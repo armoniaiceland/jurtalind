@@ -8,6 +8,14 @@ Stefnan byggir á tillögum sem við skoðuðum á hönnunarfleti og á vali Ste
 
 Rúnuð horn, skugga, litaskil (gradients), „pillur“ utan um flokka, þrjú eins spjöld í röð, tákn inni í kössum, hástafamiða yfir fyrirsögnum, örvar á eftir hverjum tengli, emoji og allt sem er miðjað af vana.
 
+## Merki
+
+- **Orðmerki:** „Jurtalind“ í Schibsted Grotesk 700, stafabil −0,03em, í `--blek`. Punkturinn yfir i-inu er vatnsdropi (lindin) í `--mosi`. Á `--mosi`-grunni er orðið í `--pappir-2` og dropinn ljósgrænn (`#C9D9C2`).
+- Enginn undirtitill í merkinu. Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
+- **Lítið tákn (favicon, 16–48 px):** hvítt J á `--mosi`-ferningi.
+- Merkið er teiknað sem SVG (`public/merki.svg`, `public/favicon.svg`) en ekki sett saman úr letri á vefnum, svo það líti eins út alls staðar.
+- Tillögurnar og valið merki eru á hönnunarfletinum („Merki – fjórar tillögur“, tillaga 4). Hönnuður gæti fínpússað dropann og stafabilið.
+
 ## Litir
 
 | Breyta | Gildi | Hlutverk |

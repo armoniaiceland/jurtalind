@@ -11,7 +11,7 @@
 
 Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima. Sérstaðan er Guðný sjálf: hennar myndir, rödd, tilraunir og árstíðirnar á Suðurlandi. Með tímanum verður vefurinn líka yfirgripsmikil, leitarhæf skrá yfir nytjajurtir og sveppi Íslands.
 
-- **Nafn:** Jurtalind, með undirtitlinum „með Guðnýju Láru“ (*undirtitill óstaðfestur*)
+- **Nafn:** Jurtalind. Merkið er orðmerki án undirtitils (sjá DESIGN.md). Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
 - **Lén:** jurtalind.is. Óskráð hjá ISNIC 5. desember 2026, en á eftir að skrá það. Nafnið hefur enga sérstafi, svo eitt lén nægir.
 - **Erlent nafn:** kemur síðar, sjá kafla 4a. herbora.is var skoðað og er líka óskráð, en ekkert hefur verið ákveðið.
 - **Fyrsta færslan:** „Manstu lyktina af blóðbergi?“ Ein mynd, rödd Guðnýjar í hálfa mínútu og spurningin „Hvert ferðu í huganum þegar þú finnur þessa lykt?“
@@ -564,6 +564,8 @@ jurtalind/
 ├─ public/
 │  ├─ style.css           # CSS-breytur og stílar úr DESIGN.md
 │  ├─ fonts/              # Schibsted Grotesk og Source Serif 4 (woff2)
+│  ├─ merki.svg           # orðmerkið
+│  ├─ favicon.svg
 │  ├─ admin.js            # myndminnkun, hljóðupptaka, forskoðun
 │  └─ kort.js             # áfangi 3
 └─ test/                  # vitest + @cloudflare/vitest-pool-workers
@@ -621,8 +623,8 @@ jurtalind/
 ## 11. Opnar spurningar
 
 - Hver skráir jurtalind.is, og hvenær? (Gott að gera það fljótt.)
-- Hönnun: stefnan er komin í DESIGN.md (náttúrutímarit, dökkgrænn mosi sem aðallitur, engin rúnuð horn). Guðný á eftir að samþykkja hana, og velja merki ef það á að vera. Spilin fá sérstaka athygli í hönnuninni.
-- Fullt nafn Guðnýjar á vefnum: „með Guðnýju Láru“?
+- Hönnun: stefnan er komin í DESIGN.md (náttúrutímarit, dökkgrænn mosi sem aðallitur, engin rúnuð horn). Merkið er valið (orðmerki með dropa). Guðný á eftir að samþykkja hvort tveggja. Spilin fá sérstaka athygli í hönnuninni.
+- Fullt nafn Guðnýjar á um-síðunni og í síðufæti?
 - Hver eru netföngin sem fá aðgang að admin?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.
 - Hvaða flokkar eiga Greinar að hafa? Flokkarnir í skemanu eru tillaga. Er bloggið Grasakarfan, eða þarf flokkinn `pistill` í Greinum (eða hvort tveggja)?
