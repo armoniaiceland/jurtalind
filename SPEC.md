@@ -30,6 +30,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | **Greining** | „Hvaða jurt er þetta?“: gesturinn velur einkenni (blómlit, blaðgerð, búsvæði, mánuð) og fær tegundir sem passa. Sjá kafla 6b. | 2 |
 | **Hefðbundin notkun** | Leit eftir einkennum fólks („kvef“) sem sýnir jurtir sem hafa hefðbundið verið notaðar við því, með heimild, varúð og fyrirvara. Ekki læknisráð. Sjá kafla 6c. | 2 |
 | **Upplýsingasíður** | Almennar síður sem Guðný stýrir, t.d. „Að tína af virðingu“, „Að þurrka jurtir“, „Varúð við sveppatínslu“ og fyrirvarinn við notkunartextana. | 2 |
+| **Tínsludagatalið** | Hvað er hægt að tína núna, og hvenær á að tína hverja tegund. Mánuð fyrir mánuð, eftir hlutum jurtarinnar (blöð, blóm, rætur, ber). Sjá kafla 6g. | 2 |
 | **Leikurinn** | „Hvaða jurt er þetta?“: mynd og svarmöguleikar, síðan rétta svarið og einkenni sem hefði hjálpað. Sjá kafla 6e. | 2 |
 | **Kortið** | Almenningur merkir fundi jurta og sveppa (og blómgun). Guðný fer yfir. Birt gróft, aldrei nákvæmur punktur. Sjá kafla 6d. | 3 |
 | **Spjall** | Gervigreindarspjall sem svarar út frá efni vefsins og vísar á síður hans. Sjá kafla 6f. | 3 |
@@ -293,6 +294,17 @@ CREATE TABLE notkun (
 );
 CREATE INDEX idx_notkun_kvilli ON notkun(stada, kvilli_leit);
 
+-- Tínslutími eftir hlutum tegundar (tínsludagatalið, 6g). Valfrjálst:
+-- ef tegund hefur engar raðir hér gildir tinsla_fra/tinsla_til í tegundir.
+CREATE TABLE tinsla (
+  tegund_id  INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  hluti      TEXT NOT NULL CHECK (hluti IN ('blod','blom','rot','ber','frae','stongull','sveppur','heil')),
+  fra        INTEGER NOT NULL CHECK (fra BETWEEN 1 AND 12),
+  til        INTEGER NOT NULL CHECK (til BETWEEN 1 AND 12),
+  athugasemd TEXT,                       -- "best fyrir blómgun", "eftir fyrsta frost"
+  PRIMARY KEY (tegund_id, hluti)
+);
+
 -- Almennar upplýsingasíður sem Guðný stýrir
 CREATE TABLE sidur (
   id           INTEGER PRIMARY KEY,
@@ -349,6 +361,8 @@ CREATE TABLE thydingar (
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
 | `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika | 2 |
 | `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
+| `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
+| `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
 | `/s/:slug` | Upplýsingasíður (`sidur`) | 2 |
 | `/kort` | Kortið (JS) og sami listi sem venjuleg síða eftir landshlutum og mánuðum (án JS) | 3 |
@@ -485,6 +499,18 @@ Hvert spil hefur:
 
 ---
 
+## 6g. Tínsludagatalið (áfangi 2)
+
+- `/dagatal` sýnir árið í tólf mánuðum, með núverandi mánuð efst. `/dagatal/:manudur` sýnir einn mánuð: hvaða tegundir eru í tínslu, flokkaðar eftir hlutum (blöð, blóm, rætur, ber, fræ, sveppir), með mynd og tengli.
+- Gögnin koma úr `tinsla` ef tegundin hefur raðir þar, annars úr `tegundir.tinsla_fra`/`tinsla_til`. Bil getur farið yfir áramót (t.d. `fra = 10`, `til = 3`) og fyrirspurnin þarf að ráða við það.
+- Á tegundarsíðu birtist sama yfirlit sem lítil tólf mánaða ræma, ein lína á hvern hluta. Hún er gerð í HTML og CSS, án JavaScript.
+- Forsíðan („tegundir í tínslu núna“, áfangi 1) notar sömu fyrirspurn.
+- Tínslutími er miðaður við Suðurland. Þegar kortið kemur (áfangi 3) má bæta við „hvenær sést þetta í þínum landshluta“ út frá samþykktum fundum.
+- Hver mánaðarsíða minnir á tínslu af virðingu (tengill á upplýsingasíðuna `/s/tinsla`) og sveppasíður á varúðina.
+- Mánaðaheiti og heiti hluta eru í `src/i18n/is.ts`.
+
+---
+
 ## 7. Öryggi og persónuvernd
 
 - Allur notendatexti (innsendingar og spjallspurningar) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown
@@ -521,6 +547,7 @@ jurtalind/
 │  ├─ routes/public.tsx
 │  ├─ routes/grasavis.tsx
 │  ├─ routes/skra.tsx     # skrá, greining, notkun (áfangi 2)
+│  ├─ routes/dagatal.tsx  # áfangi 2
 │  ├─ routes/leikur.tsx   # áfangi 2
 │  ├─ routes/kort.tsx     # áfangi 3
 │  ├─ routes/spjall.tsx   # áfangi 3
@@ -576,14 +603,15 @@ jurtalind/
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu
 17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
-18. Leikurinn (`/leikur`)
-19. Grasavís: þriggja spila lestur
+18. Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu
+19. Leikurinn (`/leikur`)
+20. Grasavís: þriggja spila lestur
 
 **Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)
-20. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir)
-21. Biðröð í admin, eyðingarslóð, persónuverndarsíða
-22. Kortið: fundir og blómgun, grófir reitir, listasíða án JS
-23. Spjallið: leit í efni vefsins, föst mörk, kostnaðarþak
+21. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir)
+22. Biðröð í admin, eyðingarslóð, persónuverndarsíða
+23. Kortið: fundir og blómgun, grófir reitir, listasíða án JS
+24. Spjallið: leit í efni vefsins, föst mörk, kostnaðarþak
 
 ---
 
