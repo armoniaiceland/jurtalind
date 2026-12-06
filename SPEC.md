@@ -9,7 +9,7 @@
 
 ## 1. Hugmyndin í stuttu máli
 
-Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima. Sérstaðan er Guðný sjálf: hennar myndir, rödd, tilraunir og árstíðirnar á Suðurlandi.
+Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima. Sérstaðan er Guðný sjálf: hennar myndir, rödd, tilraunir og árstíðirnar á Suðurlandi. Með tímanum verður vefurinn líka yfirgripsmikil, leitarhæf skrá yfir nytjajurtir og sveppi Íslands.
 
 - **Nafn:** Jurtalind, með undirtitlinum „með Guðnýju Láru“ (*undirtitill óstaðfestur*)
 - **Lén:** jurtalind.is. Óskráð hjá ISNIC 5. desember 2026, en á eftir að skrá það. Nafnið hefur enga sérstafi, svo eitt lén nægir.
@@ -18,19 +18,27 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 - **Fyrstu þrjár jurtirnar:** blóðberg, vallhumall og brenninetla
 
 ### Efnishlutar
-| Hluti | Innihald |
-|---|---|
-| **Jurtabókin** | Ein síða á hverja jurt: íslenskt og latneskt heiti, myndir, einkenni, búsvæði, tínslutími, hvað ber að varast (t.d. líkar tegundir), fróðleikur og þjóðtrú. Tenglar á uppskriftir sem nota jurtina. |
-| **Grasakarfan** | Árstíðabundin dagbók: stuttar færslur með mynd, dagsetningu og stað, settar inn úr símanum. |
-| **Jurtasmiðjan** | Uppskriftir að tei, kryddsalti, olíum, smyrslum og baðvörum. Hægt að sía eftir jurt eða tegund. |
-| **Greinar** | Lengri greinar um grasafræði og náttúru almennt: búsvæði, árstíðir, mosa, sveppi, sögu og þjóðtrú. Flokkar og tengsl við jurtir. Þetta gerir vefinn að yfirgripsmiklu safni en ekki bara jurtabók. |
-| **Grasavís** | Jurtaspil: gesturinn dregur eitt spil, sem snýst við og sýnir íslenska jurt með heilræði og spurningu. Sjá kafla 6a. |
-| **Raddir úr grasinu** | Stuttar raddklippur. Í áfanga 1 bara frá Guðnýju, í áfanga 2 líka innsendar minningar almennings. |
+| Hluti | Innihald | Áfangi |
+|---|---|---|
+| **Jurtabókin** | Ein síða á hverja jurt eða svepp: íslenskt og latneskt heiti, myndir, einkenni, búsvæði, tínslutími, hvað ber að varast (t.d. líkar tegundir), fróðleikur og þjóðtrú. Tenglar á uppskriftir sem nota tegundina. Byggir á tegundaskránni (kafli 6b). | 1 |
+| **Grasakarfan** | Árstíðabundin dagbók (bloggið): stuttar færslur með mynd, dagsetningu og stað, settar inn úr símanum. | 1 |
+| **Jurtasmiðjan** | Uppskriftir að tei, kryddsalti, olíum, smyrslum og baðvörum. Hægt að sía eftir jurt eða tegund. | 1 |
+| **Greinar** | Lengri greinar um grasafræði og náttúru almennt: búsvæði, árstíðir, mosa, sveppi, sögu og þjóðtrú. Flokkar og tengsl við tegundir. | 1 |
+| **Grasavís** | Jurtaspil: gesturinn dregur eitt spil, sem snýst við og sýnir íslenska jurt með heilræði og spurningu. Sjá kafla 6a. | 1 |
+| **Raddir úr grasinu** | Stuttar raddklippur. Fyrst bara frá Guðnýju, síðar líka innsendar minningar almennings. | 1 / 3 |
+| **Nytjajurtaskráin** | Allar nytjajurtir og sveppir Íslands, leitarhæf eftir heitum, nytjum, tínslumánuði og ætt. Flestar tegundir eru stutt skráning, sumar fá fulla síðu í Jurtabókinni. Sjá kafla 6b. | 2 |
+| **Greining** | „Hvaða jurt er þetta?“: gesturinn velur einkenni (blómlit, blaðgerð, búsvæði, mánuð) og fær tegundir sem passa. Sjá kafla 6b. | 2 |
+| **Hefðbundin notkun** | Leit eftir einkennum fólks („kvef“) sem sýnir jurtir sem hafa hefðbundið verið notaðar við því, með heimild, varúð og fyrirvara. Ekki læknisráð. Sjá kafla 6c. | 2 |
+| **Upplýsingasíður** | Almennar síður sem Guðný stýrir, t.d. „Að tína af virðingu“, „Að þurrka jurtir“, „Varúð við sveppatínslu“ og fyrirvarinn við notkunartextana. | 2 |
+| **Leikurinn** | „Hvaða jurt er þetta?“: mynd og svarmöguleikar, síðan rétta svarið og einkenni sem hefði hjálpað. Sjá kafla 6e. | 2 |
+| **Kortið** | Almenningur merkir fundi jurta og sveppa (og blómgun). Guðný fer yfir. Birt gróft, aldrei nákvæmur punktur. Sjá kafla 6d. | 3 |
+| **Spjall** | Gervigreindarspjall sem svarar út frá efni vefsins og vísar á síður hans. Sjá kafla 6f. | 3 |
 
 ### Utan verksviðs
 - Ekkert WordPress og ekkert tilbúið vefumsjónarkerfi
-- Engir notendaaðgangar fyrir almenning og engar athugasemdir í áfanga 1
+- Engir notendaaðgangar fyrir almenning og engar athugasemdir
 - Engin vefverslun (námskeið og bókanir eru á armonia.is og vefurinn tengir bara þangað). Prentaður jurtastokkur er hugmynd til framtíðar og ekki hluti af vefnum.
+- Engin læknisráð, engar sjúkdómsgreiningar og engin staðfesting á því að tegund sé æt
 
 ---
 
@@ -42,13 +50,15 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Rammi | **Hono**, með Hono JSX fyrir HTML-útgáfu bæði opinbera vefsins og admin |
 | Gagnagrunnur | **D1** (`DB`) |
 | Myndir og hljóð | **R2** (`MEDIA`) |
-| Kyrrstæðar skrár | Workers Static Assets (CSS og lítið JS fyrir admin) |
+| Kyrrstæðar skrár | Workers Static Assets (CSS og lítið JS fyrir admin, kort og spjall) |
 | Innskráning | **Cloudflare Access** (Zero Trust) fyrir framan `/admin*` og `/api*` |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
 | Talgreining (valfrjálst) | Whisper-líkan í Workers AI (`AI`) fyrir drög að texta með hljóðklippum |
-| Ruslpóstsvörn (áfangi 2) | Cloudflare Turnstile |
+| Ruslpóstsvörn (áfangi 3) | Cloudflare Turnstile |
+| Kort (áfangi 3) | Leaflet eða sambærilegt. Kortagrunnur óákveðinn (sjá kafla 11). |
+| Spjall (áfangi 3) | Líkan óákveðið. Þarf að ráða vel við íslensku (sjá kafla 6f). |
 
-Lágmarks JavaScript í vafranum: aðeins það sem þarf til myndminnkunar, hljóðupptöku og forskoðunar í admin. Opinberi vefurinn á að virka án JavaScript, Grasavís þar með talin (spilinu er snúið með CSS).
+Lágmarks JavaScript í vafranum: aðeins það sem þarf til myndminnkunar, hljóðupptöku og forskoðunar í admin. Opinberi vefurinn á að virka án JavaScript, Grasavís, greining, leit, leikurinn og spjallið þar með talin. Undantekningin er kortið sjálft, en sömu upplýsingar eru líka til sem venjuleg síða án JS. Streymandi spjallsvör eru viðbót fyrir þá sem hafa JS.
 
 ---
 
@@ -60,7 +70,7 @@ Vafri ──► Worker (Hono)
             ├─ /m/<key>          myndir og hljóð úr R2 (löng skyndiminnisgeymsla)
             ├─ /admin/*          ritstjórnarviðmót  ┐
             └─ /api/*            JSON-API            ┘ varið af Cloudflare Access
-          D1 (efni) · R2 (miðlar) · Workers AI (valfrjálst)
+          D1 (efni) · R2 (miðlar) · Workers AI (valfrjálst) · spjalllíkan (áfangi 3)
 ```
 
 ### Innskráning
@@ -70,7 +80,7 @@ Vafri ──► Worker (Hono)
 
 ### Skyndiminni
 - Opinberar síður: `Cache-Control: public, max-age=60`. Breytingar sjást innan mínútu.
-- **Undantekning:** `/grasavis/draga` skilar `Cache-Control: no-store`, annars fengju allir sama spilið í mínútu.
+- **Undantekningar** með `Cache-Control: no-store`: `/grasavis/draga`, `/leikur` (ný spurning í hvert sinn) og `/spjall`.
 - Miðlar á `/m/*`: `Cache-Control: public, max-age=31536000, immutable`. R2-lyklar breytast aldrei, ný skrá fær nýjan lykil.
 
 ---
@@ -79,6 +89,8 @@ Vafri ──► Worker (Hono)
 
 Tímar eru vistaðir sem ISO 8601 strengir (UTC). Langir textar í Markdown (`*_md`).
 Flutningar (migrations) í `migrations/` og keyrðir með `wrangler d1 migrations apply`.
+
+**Tegundaskráin er grunnurinn.** Ein tafla, `tegundir`, geymir bæði jurtir og sveppi. Allt annað (uppskriftir, greinar, dagbók, spil, notkun, fundir á korti, leikurinn og spjallið) vísar í hana. Hver tegund er annaðhvort stutt skráning (birtist bara í skránni) eða full síða í Jurtabókinni (`sida = 1`). Guðný getur hvenær sem er gert skráningu að fullri síðu án tvítekningar.
 
 ```sql
 -- migrations/0001_init.sql
@@ -102,18 +114,23 @@ CREATE TABLE hljod (
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
-CREATE TABLE jurtir (
+CREATE TABLE tegundir (
   id              INTEGER PRIMARY KEY,
   slug            TEXT NOT NULL UNIQUE,  -- "blodberg"
+  riki            TEXT NOT NULL DEFAULT 'jurt' CHECK (riki IN ('jurt','sveppur')),
   heiti           TEXT NOT NULL,         -- "Blóðberg"
   latneskt_heiti  TEXT,                  -- "Thymus praecox subsp. arcticus"
   onnur_heiti     TEXT,                  -- gömul og staðbundin heiti, kommuaðskilin
+  aett            TEXT,                  -- "Varablómaætt (Lamiaceae)"
+  leit            TEXT NOT NULL DEFAULT '', -- heiti + latneskt + önnur heiti, lágstafir án sérstafa (sjá 6b). Uppfært í kóða.
+  stutt_lysing    TEXT,                  -- ein til tvær setningar fyrir skrána, venjulegur texti
+  sida            INTEGER NOT NULL DEFAULT 0 CHECK (sida IN (0,1)), -- 1 = full síða í Jurtabókinni
   inngangur_md    TEXT,
-  einkenni_md     TEXT,
+  einkenni_md     TEXT,                  -- útlitseinkenni sem frjáls texti (leitarhæf einkenni eru í `eiginleikar`, áfangi 2)
   busvaedi_md     TEXT,
   tinsla_fra      INTEGER CHECK (tinsla_fra BETWEEN 1 AND 12),
   tinsla_til      INTEGER CHECK (tinsla_til BETWEEN 1 AND 12),
-  varast_md       TEXT,                  -- líkar tegundir, varúð
+  varast_md       TEXT,                  -- líkar tegundir, eituráhrif, varúð
   frodleikur_md   TEXT,                  -- þjóðtrú, saga, heimildir
   forsidumynd_id  INTEGER REFERENCES myndir(id) ON DELETE SET NULL,
   hljod_id        INTEGER REFERENCES hljod(id) ON DELETE SET NULL,
@@ -123,11 +140,18 @@ CREATE TABLE jurtir (
   updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
-CREATE TABLE jurt_myndir (
-  jurt_id  INTEGER NOT NULL REFERENCES jurtir(id) ON DELETE CASCADE,
-  mynd_id  INTEGER NOT NULL REFERENCES myndir(id) ON DELETE CASCADE,
-  rod      INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (jurt_id, mynd_id)
+CREATE TABLE tegund_myndir (
+  tegund_id  INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  mynd_id    INTEGER NOT NULL REFERENCES myndir(id) ON DELETE CASCADE,
+  rod        INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (tegund_id, mynd_id)
+);
+
+-- Nytjar tegundar, fyrir síur í skránni. Fylgir með strax því skráin byggir á henni.
+CREATE TABLE nytjar (
+  tegund_id  INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  nytjar     TEXT NOT NULL CHECK (nytjar IN ('te','matur','krydd','laekningar','litun','fodur','bad','annad')),
+  PRIMARY KEY (tegund_id, nytjar)
 );
 
 CREATE TABLE uppskriftir (
@@ -146,10 +170,10 @@ CREATE TABLE uppskriftir (
   updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
-CREATE TABLE uppskrift_jurt (
+CREATE TABLE uppskrift_tegund (
   uppskrift_id  INTEGER NOT NULL REFERENCES uppskriftir(id) ON DELETE CASCADE,
-  jurt_id       INTEGER NOT NULL REFERENCES jurtir(id) ON DELETE CASCADE,
-  PRIMARY KEY (uppskrift_id, jurt_id)
+  tegund_id     INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  PRIMARY KEY (uppskrift_id, tegund_id)
 );
 
 CREATE TABLE dagbok (
@@ -157,7 +181,7 @@ CREATE TABLE dagbok (
   dags        TEXT NOT NULL,             -- YYYY-MM-DD (staðardagsetning, ekki UTC)
   stadur      TEXT,                      -- "Grímsnes": byggðarlag, aldrei nákvæm hnit
   texti_md    TEXT,
-  jurt_id     INTEGER REFERENCES jurtir(id) ON DELETE SET NULL,
+  tegund_id   INTEGER REFERENCES tegundir(id) ON DELETE SET NULL,
   mynd_id     INTEGER REFERENCES myndir(id) ON DELETE SET NULL,
   hljod_id    INTEGER REFERENCES hljod(id) ON DELETE SET NULL,
   stada       TEXT NOT NULL DEFAULT 'birt' CHECK (stada IN ('drog','birt')),
@@ -168,7 +192,7 @@ CREATE TABLE greinar (
   id              INTEGER PRIMARY KEY,
   slug            TEXT NOT NULL UNIQUE,
   titill          TEXT NOT NULL,
-  flokkur         TEXT NOT NULL CHECK (flokkur IN ('grasafraedi','busvaedi','arstidir','saga','thjodtru','annad')),
+  flokkur         TEXT NOT NULL CHECK (flokkur IN ('grasafraedi','busvaedi','arstidir','sveppir','saga','thjodtru','pistill','annad')),
   inngangur_md    TEXT,                  -- stutt, birtist í listum
   meginmal_md     TEXT,
   heimildir_md    TEXT,
@@ -179,37 +203,40 @@ CREATE TABLE greinar (
   updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
-CREATE TABLE grein_jurt (
-  grein_id  INTEGER NOT NULL REFERENCES greinar(id) ON DELETE CASCADE,
-  jurt_id   INTEGER NOT NULL REFERENCES jurtir(id) ON DELETE CASCADE,
-  PRIMARY KEY (grein_id, jurt_id)
+CREATE TABLE grein_tegund (
+  grein_id   INTEGER NOT NULL REFERENCES greinar(id) ON DELETE CASCADE,
+  tegund_id  INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  PRIMARY KEY (grein_id, tegund_id)
 );
 
--- Grasavís: eitt spil á hverja jurt (í bili). Stuttir textar, venjulegur texti, ekki Markdown.
+-- Grasavís: eitt spil á hverja tegund (í bili). Stuttir textar, venjulegur texti, ekki Markdown.
 CREATE TABLE spil (
   id              INTEGER PRIMARY KEY,
   slug            TEXT NOT NULL UNIQUE,  -- "mariustakkur-ad-thiggja"
-  jurt_id         INTEGER NOT NULL REFERENCES jurtir(id) ON DELETE RESTRICT,
+  tegund_id       INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE RESTRICT,
   thema           TEXT NOT NULL,         -- "Að þiggja"
   sjon            TEXT NOT NULL,         -- það sem sést á jurtinni: "Í fellingum blaðsins hvílir tær vatnsdropi."
   heilraedi       TEXT NOT NULL,
   spurning        TEXT NOT NULL,         -- "Spurning jurtarinnar"
-  mynd_id         INTEGER REFERENCES myndir(id) ON DELETE SET NULL,  -- annars forsíðumynd jurtarinnar
+  mynd_id         INTEGER REFERENCES myndir(id) ON DELETE SET NULL,  -- annars forsíðumynd tegundarinnar
   hljod_id        INTEGER REFERENCES hljod(id) ON DELETE SET NULL,   -- "Hlustaðu á jurtina"
   stada           TEXT NOT NULL DEFAULT 'drog' CHECK (stada IN ('drog','birt')),
   created_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
   updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
--- Áfangi 2, tafla búin til strax svo seinna þurfi ekki að breyta skemanu
+-- Áfangi 3, tafla búin til strax svo seinna þurfi ekki að breyta skemanu.
+-- 'minning' = raddminning um tegund. 'fundur' = fundur á korti (blómgun er fundur með blomgun = 1).
 CREATE TABLE innsendingar (
   id                 INTEGER PRIMARY KEY,
-  tegund             TEXT NOT NULL CHECK (tegund IN ('minning','blomgun')),
-  jurt_id            INTEGER REFERENCES jurtir(id) ON DELETE SET NULL,
+  tegund             TEXT NOT NULL CHECK (tegund IN ('minning','fundur')),
+  tegund_id          INTEGER REFERENCES tegundir(id) ON DELETE SET NULL,
   nafn               TEXT,               -- valfrjálst, birtist ef gefið
-  byggdarlag         TEXT,               -- aldrei hnit
+  byggdarlag         TEXT,
+  reitur             TEXT,               -- grófur kortareitur, aldrei nákvæm hnit (sjá 6d)
+  blomgun            INTEGER NOT NULL DEFAULT 0 CHECK (blomgun IN (0,1)),
   texti              TEXT,               -- venjulegur texti, ALDREI Markdown/HTML
-  dags_athugunar     TEXT,               -- fyrir blómgun
+  dags_athugunar     TEXT,               -- fyrir fundi
   hljod_id           INTEGER REFERENCES hljod(id) ON DELETE SET NULL,
   mynd_id            INTEGER REFERENCES myndir(id) ON DELETE SET NULL,
   netfang            TEXT NOT NULL,      -- aldrei birt, til að hafa samband eða eyða
@@ -220,28 +247,75 @@ CREATE TABLE innsendingar (
   created_at         TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
-CREATE INDEX idx_jurtir_stada       ON jurtir(stada);
+CREATE INDEX idx_tegundir_stada     ON tegundir(stada, riki);
+CREATE INDEX idx_tegundir_leit      ON tegundir(leit);
 CREATE INDEX idx_uppskriftir_stada  ON uppskriftir(stada, tegund);
 CREATE INDEX idx_dagbok_dags        ON dagbok(dags DESC);
 CREATE INDEX idx_greinar_stada      ON greinar(stada, flokkur);
 CREATE INDEX idx_spil_stada         ON spil(stada);
-CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, created_at);
+CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, tegund, created_at);
 ```
 
-`updated_at` er uppfært í kóðanum við hverja vistun (ekki með trigger).
+`updated_at` er uppfært í kóðanum við hverja vistun (ekki með trigger). Sama á við um `tegundir.leit`.
 
-`spil.jurt_id` er `NOT NULL` og `ON DELETE RESTRICT`: spil án jurtar er ekki til, og ekki er hægt að eyða jurt sem á spil. Spil má hins vegar birta þótt jurtin sé enn í drögum. Þá er tengillinn „Kynnstu …“ einfaldlega falinn.
+`spil.tegund_id` er `NOT NULL` og `ON DELETE RESTRICT`: spil án tegundar er ekki til, og ekki er hægt að eyða tegund sem á spil. Spil má hins vegar birta þótt tegundin hafi ekki fulla síðu eða sé enn í drögum. Þá er tengillinn „Kynnstu …“ einfaldlega falinn.
+
+`uppskriftir.tegund` er tegund uppskriftar (te, krydd …), ekki tegund í tegundaskránni. Nafnið helst óbreytt.
+
+### Viðbætur í áfanga 2
+
+Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt.
+
+```sql
+-- migrations/0002_greining.sql
+
+-- Leitarhæf einkenni fyrir greiningu ("Hvaða jurt er þetta?"). Eitt svið getur haft mörg gildi.
+CREATE TABLE eiginleikar (
+  tegund_id  INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  svid       TEXT NOT NULL CHECK (svid IN ('blomlitur','bladgerd','haed','busvaedi','blomgun_manudur','hattlitur','fanir')),
+  gildi      TEXT NOT NULL,              -- föst gildi skilgreind í kóða, t.d. 'gulur', 'molendi', '7'
+  PRIMARY KEY (tegund_id, svid, gildi)
+);
+CREATE INDEX idx_eiginleikar ON eiginleikar(svid, gildi);
+
+-- Hefðbundin notkun eftir einkennum fólks. Sjá kafla 6c.
+CREATE TABLE notkun (
+  id          INTEGER PRIMARY KEY,
+  tegund_id   INTEGER NOT NULL REFERENCES tegundir(id) ON DELETE CASCADE,
+  kvilli      TEXT NOT NULL,             -- "kvef", "svefnleysi"
+  kvilli_leit TEXT NOT NULL,             -- lágstafir án sérstafa
+  lysing_md   TEXT NOT NULL,             -- "Vallhumall hefur verið notaður við …"
+  varud_md    TEXT NOT NULL,             -- meðganga, börn, milliverkanir. Skylda.
+  heimild     TEXT NOT NULL,             -- skylda
+  stada       TEXT NOT NULL DEFAULT 'drog' CHECK (stada IN ('drog','birt')),
+  created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX idx_notkun_kvilli ON notkun(stada, kvilli_leit);
+
+-- Almennar upplýsingasíður sem Guðný stýrir
+CREATE TABLE sidur (
+  id           INTEGER PRIMARY KEY,
+  slug         TEXT NOT NULL UNIQUE,     -- "tinsla", "sveppir-varud", "fyrirvari"
+  titill       TEXT NOT NULL,
+  meginmal_md  TEXT,
+  rod          INTEGER NOT NULL DEFAULT 0,
+  stada        TEXT NOT NULL DEFAULT 'drog' CHECK (stada IN ('drog','birt')),
+  created_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  updated_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+```
 
 ## 4a. Enska síðar
 
 Vefurinn opnar eingöngu á íslensku. Enska útgáfan kemur síðar, líklega undir sér erlendu nafni og léni sem vísar á sama Worker (workerinn velur tungumál eftir léni). Nafnið er óákveðið.
 
-Til að skemað í áfanga 1 þurfi ekki að breytast þá kemur enski textinn í **sér töflu** sem verður bætt við í nýjum flutningi:
+Til að skemað þurfi ekki að breytast þá kemur enski textinn í **sér töflu** sem verður bætt við í nýjum flutningi:
 
 ```sql
 -- síðar, t.d. migrations/00XX_thydingar.sql
 CREATE TABLE thydingar (
-  tafla     TEXT NOT NULL,     -- 'jurtir', 'uppskriftir', 'greinar', 'spil'
+  tafla     TEXT NOT NULL,     -- 'tegundir', 'uppskriftir', 'greinar', 'spil', 'notkun', 'sidur'
   rod_id    INTEGER NOT NULL,
   tungumal  TEXT NOT NULL,     -- 'en'
   reitur    TEXT NOT NULL,     -- 'heiti', 'slug', 'inngangur_md' …
@@ -250,60 +324,74 @@ CREATE TABLE thydingar (
 );
 ```
 
-Íslensku dálkarnir eru áfram aðalgögnin. Efni sem ekki er til á ensku birtist ekki á enska vefnum. Í áfanga 1 þarf aðeins að gæta þess að **allur fastur texti viðmótsins** (valmyndir, hnappar, mánaðaheiti) sé á einum stað (`src/i18n/is.ts`) en ekki dreifður um sniðmátin.
+Íslensku dálkarnir eru áfram aðalgögnin. Efni sem ekki er til á ensku birtist ekki á enska vefnum. Strax í áfanga 1 þarf að gæta þess að **allur fastur texti viðmótsins** (valmyndir, hnappar, mánaðaheiti, heiti eiginleika og nytja) sé á einum stað (`src/i18n/is.ts`) en ekki dreifður um sniðmátin.
 
 ---
 
 ## 5. Leiðir
 
 ### Opinberar
-| Leið | Innihald |
-|---|---|
-| `/` | Forsíða: hnappurinn „Dragðu jurt dagsins“, nýjasta færsla úr Grasakörfunni, jurtir í tínslu núna (eftir mánuði), nýjustu uppskriftir |
-| `/jurtir` | Allar birtar jurtir, sía eftir tínslumánuði |
-| `/jurtir/:slug` | Jurtasíða með myndasafni, raddklippu og uppskriftum sem nota jurtina |
-| `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` |
-| `/uppskriftir/:slug` | Uppskrift, tengdar jurtir, „Úr vinnubókinni“ |
-| `/grasakarfan` | Dagbókin, nýjast fyrst, síðuskipt |
-| `/grasakarfan/rss.xml` | RSS-straumur |
-| `/greinar` | Allar birtar greinar, sía eftir flokki |
-| `/greinar/:slug` | Grein, tengdar jurtir |
-| `/grasavis` | Kynning á Grasavís og hnappurinn „Dragðu spil“ |
-| `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. |
-| `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. |
-| `/um` | Um Guðnýju og tengill á armonia.is |
-| `/m/*` | Miðlar úr R2 |
-| `/sitemap.xml`, `/robots.txt` | |
+| Leið | Innihald | Áfangi |
+|---|---|---|
+| `/` | Forsíða: hnappurinn „Dragðu jurt dagsins“, nýjasta færsla úr Grasakörfunni, tegundir í tínslu núna (eftir mánuði), nýjustu uppskriftir | 1 |
+| `/jurtir` | Jurtabókin: allar birtar tegundir með fulla síðu, sía eftir tínslumánuði | 1 |
+| `/jurtir/:slug` | Tegundarsíða (jurt eða sveppur) með myndasafni, raddklippu og uppskriftum. Tegund án fullrar síðu fær stutta síðu með því sem er til. | 1 |
+| `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` | 1 |
+| `/uppskriftir/:slug` | Uppskrift, tengdar tegundir, „Úr vinnubókinni“ | 1 |
+| `/grasakarfan` | Dagbókin, nýjast fyrst, síðuskipt | 1 |
+| `/grasakarfan/rss.xml` | RSS-straumur | 1 |
+| `/greinar` | Allar birtar greinar, sía eftir flokki | 1 |
+| `/greinar/:slug` | Grein, tengdar tegundir | 1 |
+| `/grasavis` | Kynning á Grasavís og hnappurinn „Dragðu spil“ | 1 |
+| `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. | 1 |
+| `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
+| `/um` | Um Guðnýju og tengill á armonia.is | 1 |
+| `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
+| `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika | 2 |
+| `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
+| `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
+| `/s/:slug` | Upplýsingasíður (`sidur`) | 2 |
+| `/kort` | Kortið (JS) og sami listi sem venjuleg síða eftir landshlutum og mánuðum (án JS) | 3 |
+| `/innsending` | `GET` form, `POST` innsending (minning eða fundur) | 3 |
+| `/eyda/:eydingarlykill` | Sá sem sendi inn getur eytt sinni innsendingu (eyðir líka úr R2) | 3 |
+| `/personuvernd` | Persónuverndarsíða | 3 |
+| `/spjall` | Spurningaform (`POST`) sem skilar svarsíðu. `no-store`. | 3 |
+| `/m/*` | Miðlar úr R2 | 1 |
+| `/sitemap.xml`, `/robots.txt` | | 1 |
 
 Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 
 ### Admin (`/admin`, varið)
-- **Yfirlit:** stór hnappur „+ Dagbók“ efst, síðan listar yfir jurtir, uppskriftir, greinar, spil og drög
-- **„+ Dagbók“ á að virka á 30 sekúndum úti á túni:** opnar myndavél (`<input type="file" accept="image/*" capture="environment">`), dagsetning í dag forvalin, staður man síðasta gildi, tveggja línu texti, valfrjáls jurt, Vista
-- **Jurt, uppskrift og grein:** form með föstum reitum (sjá skema), Markdown-reitir með forskoðun, val á tengdum jurtum, myndaupphleðsla og röðun, staða drög/birt
-- **Spil:** jurt (skylda), þema, sjón, heilræði, spurning, mynd (valfrjáls), upplestur (valfrjáls), staða. Forskoðun sýnir spilið eins og það birtist.
+- **Yfirlit:** stór hnappur „+ Dagbók“ efst, síðan listar yfir tegundir, uppskriftir, greinar, spil og drög
+- **„+ Dagbók“ á að virka á 30 sekúndum úti á túni:** opnar myndavél (`<input type="file" accept="image/*" capture="environment">`), dagsetning í dag forvalin, staður man síðasta gildi, tveggja línu texti, valfrjáls tegund, Vista
+- **Tegund:** stutt form fyrir skráningu (heiti, latneskt heiti, önnur heiti, ætt, ríki, nytjar, stutt lýsing) og hnappurinn „Gera að fullri síðu“ sem opnar alla reitina
+- **Uppskrift og grein:** form með föstum reitum (sjá skema), Markdown-reitir með forskoðun, val á tengdum tegundum, myndaupphleðsla og röðun, staða drög/birt
+- **Spil:** tegund (skylda), þema, sjón, heilræði, spurning, mynd (valfrjáls), upplestur (valfrjáls), staða. Forskoðun sýnir spilið eins og það birtist.
 - **Hljóð:** taka upp beint í vafranum (MediaRecorder) eða hlaða upp skrá. Valfrjálst: „Búa til texta“ (Workers AI Whisper) sem býr til drög sem Guðný les yfir. Íslenska talgreiningin verður ekki fullkomin.
-- **(Áfangi 2) Innsendingar:** biðröð með spilara, mynd og texta. Samþykkja, hafna eða laga texta.
+- **(Áfangi 2) Eiginleikar, notkun og síður:** gátreitir fyrir eiginleika á tegundarforminu, form fyrir notkun (varúð og heimild eru skylda), form fyrir upplýsingasíður
+- **(Áfangi 2) CSV-innflutningur** fyrir tegundaskrána (sjá 6b)
+- **(Áfangi 3) Innsendingar:** biðröð með spilara, mynd, texta og reit á korti. Samþykkja, hafna, laga texta eða leiðrétta tegund.
 - **Hannað fyrir síma fyrst:** 44px snertifletir, 16px letur í reitum, engar sveimbendlavirkni (hover) sem eitthvað veltur á
 
 ### API (`/api`, varið, JSON)
-- `GET/POST /api/jurtir`, `GET/PUT/DELETE /api/jurtir/:id`
-- Sama mynstur fyrir `uppskriftir`, `greinar`, `dagbok`, `spil`, `hljod` og (áfangi 2) `innsendingar`
+- `GET/POST /api/tegundir`, `GET/PUT/DELETE /api/tegundir/:id`
+- Sama mynstur fyrir `uppskriftir`, `greinar`, `dagbok`, `spil`, `hljod`, (áfangi 2) `notkun`, `sidur` og (áfangi 3) `innsendingar`
 - `POST /api/myndir`: multipart með fullri mynd og smámynd (báðar þegar minnkaðar í vafranum), skilar `{id, url}`
 - `DELETE /api/myndir/:id`: eyðir líka úr R2
 - `POST /api/hljod`, `POST /api/hljod/:id/texti` (Whisper)
+- (Áfangi 2) `POST /api/tegundir/innflutningur`: CSV, skilar yfirliti yfir nýjar, breyttar og hafnaðar raðir áður en vistað er
 
 Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 
-### Áfangi 2: opinber innsending
+### Innsendingar almennings (áfangi 3)
 - `POST /innsending` (ekki undir `/api`, því það er opið): Turnstile-staðfesting, stærðarmörk (hljóð ≤ 90 sek / ≤ 5 MB, mynd ≤ 5 MB), samþykkisreitur skylda
-- `GET /eyda/:eydingarlykill`: sá sem sendi inn getur eytt sinni innsendingu (eyðir líka úr R2)
+- Fundur: tegund, dagsetning, „í blóma“, punktur á korti (eða byggðarlag án JS). Punkturinn er námundaður í reit **í vafranum og aftur á þjóninum** áður en hann er vistaður. Nákvæm hnit eru aldrei vistuð.
 
 ---
 
 ## 6. Myndir og hljóð
 
-- **Myndir eru minnkaðar í vafranum** áður en þær eru sendar upp: lengsta hlið að hámarki 2000px, WebP í ~0,82 gæðum, auk smámyndar ~600px. Lesa EXIF-snúning (`createImageBitmap` með `imageOrientation: 'from-image'`). Vista breidd og hæð.
+- **Myndir eru minnkaðar í vafranum** áður en þær eru sendar upp: lengsta hlið að hámarki 2000px, WebP í ~0,82 gæðum, auk smámyndar ~600px. Lesa EXIF-snúning (`createImageBitmap` með `imageOrientation: 'from-image'`). Vista breidd og hæð. Minnkunin hendir EXIF-gögnum, þar með GPS-hnitum.
 - **R2-lyklar:** `myndir/YYYY/MM/<uuid>.webp`, `hljod/YYYY/MM/<uuid>.<ext>`. Aldrei endurnýttir.
 - **Hljóð:** Chrome og Android taka upp `audio/webm;codecs=opus`, Safari og iOS `audio/mp4`. Vista eins og það kemur og geyma `mime`. `<audio>` með `<source type>`.
 - Alt-texti er skyldureitur við myndaupphleðslu (má vera stuttur).
@@ -320,7 +408,7 @@ Hvert spil hefur:
 3. **Heilræðið þitt:** 1–2 setningar
 4. **Spurning jurtarinnar:** ein spurning
 5. **„Hlustaðu á jurtina“:** upplestur Guðnýjar, ef til er (kannski með nokkrum tónum fyrir hverja jurt)
-6. **„Kynnstu maríustakknum →“:** tengill á jurtasíðuna, ef hún er birt
+6. **„Kynnstu maríustakknum →“:** tengill á tegundarsíðuna, ef hún er birt
 
 **Útfærsla án JavaScript:**
 - Hnappurinn er `<form method="post" action="/grasavis/draga">`. Þjónninn velur spil af handahófi og vísar (303) á `/grasavis/:slug`. Slóð spilsins er föst, svo hægt er að deila henni og geyma hana í skyndiminni.
@@ -337,18 +425,75 @@ Hvert spil hefur:
 **Ritstjórnaratriði fyrir Guðnýju:**
 - Velja eitt heiti á heilræðinu og nota það alls staðar. Í drögunum stendur ýmist „Spáin þín“ eða „Heilræðið þitt“. „Heilræði“ lofar minna en „spá“ og fer betur á jurtavef.
 - Ávarpið á spilunum er kynjað á stöku stað („þar sem þú ert **vön** að bjarga þér sjálf“). Gott er að orða þannig að það hitti alla lesendur, t.d. „þar sem þú ert vanur eða vön …“ eða „þar sem þú bjargar þér venjulega sjálf“.
-- Spil sem vísa á jurt þurfa ekki að bíða eftir jurtasíðunni. Tengillinn birtist þegar síðan er birt.
+- Spil sem vísa á jurt þurfa ekki að bíða eftir tegundarsíðunni. Tengillinn birtist þegar síðan er birt.
+- Hnappurinn heitir „Dragðu jurt dagsins“ á forsíðunni en „Dragðu spil“ á `/grasavis`. Ákveða hvort það á að vera svo.
+
+---
+
+## 6b. Tegundaskrá, leit og greining (áfangi 2)
+
+**Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu.
+
+**Textaleit** fer fram í `tegundir.leit`, sem er heiti, latneskt heiti og önnur heiti í lágstöfum og án sérstafa: á→a, ð→d, é→e, í→i, ó→o, ú→u, ý→y, þ→th, æ→ae, ö→o. Sama umbreyting er gerð á leitarorðinu, svo „blodberg“ finnur „Blóðberg“. Byrjað er á `LIKE '%…%'`. Ef það verður of hægt er skipt yfir í FTS5 með sama normaliseraða texta.
+
+**Upphafslistinn** kemur sem CSV-skrá (heiti, latneskt heiti, önnur heiti, ætt, ríki, nytjar, stutt lýsing) sem er flutt inn í admin. Síðan eru viðbætur og leiðréttingar gerðar í admin. Listinn kemur frá Guðnýju eða traustri heimild sem hún velur. Hann er ekki búinn til sjálfvirkt.
+
+**Greining** (`/greina`): `GET`-form með gátreitum fyrir hvert svið í `eiginleikar` (blómlitur, blaðgerð, hæð, búsvæði, blómgunarmánuður, og fyrir sveppi hattlitur og fanir). Niðurstöður raðast eftir því hve mörg valin einkenni passa, svo ein röng ágiskun útilokar ekki rétta tegund. Hver niðurstaða sýnir mynd og „berðu saman við“ líkar tegundir úr `varast_md`.
+
+**Sveppir:** Á hverri sveppasíðu, í greiningu og í skránni stendur skýrt að **aldrei má borða svepp eftir greiningu á vef**. Eitraðar tegundir eru merktar sérstaklega.
+
+---
+
+## 6c. Hefðbundin notkun (áfangi 2)
+
+- Gesturinn leitar að kvilla (`/notkun?q=kvef`) og fær lista yfir tegundir sem hafa **hefðbundið verið notaðar** við honum. Orðalagið er alltaf lýsing á hefð („hefur verið notaður við …“), aldrei ráðlegging („notaðu …“).
+- Hver færsla í `notkun` hefur **varúð og heimild sem skyldureiti**: meðganga og brjóstagjöf, börn, milliverkanir við lyf og líkar eitraðar tegundir.
+- Fyrirvari efst á hverri síðu: þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Textinn er á upplýsingasíðunni `/s/fyrirvari` og er sóttur þaðan.
+- Allur texti kemur frá Guðnýju og heimildum hennar. Ekkert er búið til sjálfvirkt eða af gervigreind.
+- Kanna þarf hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta áður en þetta er birt (sjá kafla 11).
+
+---
+
+## 6d. Kortið (áfangi 3)
+
+- Almenningur sendir inn **fundi** jurta og sveppa (tegund, dagsetning, „í blóma“, mynd, punktur á korti). Guðný fer yfir allt áður en það birtist.
+- **Aldrei nákvæm hnit.** Punkturinn er námundaður í grófan reit áður en hann er vistaður (stærð óákveðin, sjá kafla 11). Kortið sýnir reiti eða byggðarlög, ekki punkta. Þetta ver persónuvernd, leynistaði tínslufólks og viðkvæm búsvæði.
+- Blómgunarskráningin („Hvenær blómstrar hjá þér?“) er hluti af kortinu: fundur með `blomgun = 1`. Yfirlit eftir landshlutum og mánuðum.
+- Kortið notar JavaScript. Sami listi er til sem venjuleg síða án JS. Kortagrunnurinn er sóttur frá utanaðkomandi þjónustu, svo hann þarf að vera í CSP og nefndur á persónuverndarsíðunni.
+- Sjaldgæfar eða friðaðar tegundir má fela af kortinu (fáni í kóða eða á tegund, ákveðið síðar).
+
+---
+
+## 6e. Leikurinn (áfangi 2)
+
+- „Hvaða jurt er þetta?“: ein mynd og þrír til fjórir svarmöguleikar. Spurningarnar verða sjálfkrafa til úr birtum tegundum sem hafa mynd.
+- Án JavaScript: `GET /leikur` sýnir spurningu (formið ber auðkenni spurningarinnar), `POST /leikur` skilar svarsíðu með rétta svarinu, einu einkenni sem hefði hjálpað (úr `eiginleikar` eða `einkenni_md`), tengli á tegundarsíðuna og hnappnum „Næsta“.
+- Ekkert er vistað um leikmenn, engin stig og engar kökur. Sama regla og í Grasavís.
+- Ætir sveppir og eitraðar tegundir sem líkjast þeim koma ekki fyrir sem svarmöguleikar án varúðartexta. Leikurinn má ekki gefa til kynna að auðvelt sé að greina þá að.
+
+---
+
+## 6f. Spjall (áfangi 3)
+
+- Gesturinn spyr á íslensku og fær svar **byggt á efni vefsins**: þjónninn leitar fyrst í tegundaskránni, Jurtabókinni, greinunum, notkunartöflunni og upplýsingasíðunum og lætur líkanið aðeins svara út frá því sem finnst. Svarið vísar á viðkomandi síður. Ef ekkert finnst segir spjallið það frekar en að giska.
+- **Föst mörk:** spjallið staðfestir aldrei að tegund sé æt eftir lýsingu eða mynd, greinir ekki sjúkdóma og ráðleggur ekki um skammta. Þar vísar það á varúðartexta og lækni.
+- **Án JavaScript:** `POST /spjall` skilar svarsíðu. Streymandi svör fyrir þá sem hafa JS.
+- **Kostnaður og misnotkun:** Turnstile, takmörk á fjölda fyrirspurna og þak á mánaðarkostnað.
+- **Persónuvernd:** fólk lýsir eigin heilsu. Samtöl eru ekki vistuð. Ef eitthvað er skráð til villuleitar er það sagt skýrt á síðunni og á persónuverndarsíðunni.
+- Líkanið er óákveðið. Minni líkön eru oft veik í íslensku, svo það þarf að prófa á raunverulegum spurningum áður en valið er.
+- Spjallið kemur síðast, því það er aðeins jafn gott og efnið sem það byggir á.
 
 ---
 
 ## 7. Öryggi og persónuvernd
 
-- Allur notendatexti (áfangi 2) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown
+- Allur notendatexti (innsendingar og spjallspurningar) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown
 - Markdown Guðnýjar: hrátt HTML óvirkt, tenglar aðeins `https:`/`mailto:`
 - Öryggishausar: CSP, `X-Content-Type-Options`, `Referrer-Policy`
-- **Persónuvernd (áfangi 2):** raddupptökur eru persónuupplýsingar. Skýr texti við innsendingu um hvað er birt og hvernig á að eyða, samþykki vistað með tíma, netfang aldrei birt, persónuverndarsíða á `/personuvernd`. Gera ráð fyrir að fólk sendi inn upptökur af öðrum (t.d. látinni ömmu) og orða samþykkistextann með það í huga.
-- Staðsetning er alltaf byggðarlag, aldrei GPS-hnit (persónuvernd + leynistaðir)
-- Grasavís vistar ekkert um gesti
+- **Persónuvernd (áfangi 3):** raddupptökur eru persónuupplýsingar. Skýr texti við innsendingu um hvað er birt og hvernig á að eyða, samþykki vistað með tíma, netfang aldrei birt, persónuverndarsíða á `/personuvernd`. Gera ráð fyrir að fólk sendi inn upptökur af öðrum (t.d. látinni ömmu) og orða samþykkistextann með það í huga.
+- Staðsetning er alltaf byggðarlag eða grófur kortareitur, aldrei GPS-hnit (persónuvernd og leynistaðir). EXIF-gögnum er hent úr myndum.
+- Grasavís, leikurinn og leitin vista ekkert um gesti. Spjallið vistar ekki samtöl.
+- **Heilsa og eitrun:** engin læknisráð og engin staðfesting á ætileika. Fyrirvarar á notkunarsíðum, sveppasíðum, í leiknum og í spjallinu (kaflar 6b, 6c, 6e og 6f).
 
 ---
 
@@ -367,23 +512,30 @@ jurtalind/
 ├─ CLAUDE.md
 ├─ wrangler.jsonc
 ├─ migrations/
-│  └─ 0001_init.sql
+│  ├─ 0001_init.sql
+│  └─ 0002_greining.sql   # áfangi 2
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
 │  ├─ middleware/auth.ts  # Access JWT staðfesting
 │  ├─ routes/public.tsx
 │  ├─ routes/grasavis.tsx
+│  ├─ routes/skra.tsx     # skrá, greining, notkun (áfangi 2)
+│  ├─ routes/leikur.tsx   # áfangi 2
+│  ├─ routes/kort.tsx     # áfangi 3
+│  ├─ routes/spjall.tsx   # áfangi 3
 │  ├─ routes/admin.tsx
 │  ├─ routes/api.ts
 │  ├─ routes/media.ts     # /m/*
 │  ├─ lib/db.ts           # fyrirspurnir
 │  ├─ lib/markdown.ts
-│  ├─ i18n/is.ts         # allur fastur texti viðmótsins
-│  └─ views/              # JSX-sniðmát (layout, jurt, uppskrift, spil…)
+│  ├─ lib/leit.ts         # normalisering leitartexta (6b)
+│  ├─ i18n/is.ts          # allur fastur texti viðmótsins
+│  └─ views/              # JSX-sniðmát (layout, tegund, uppskrift, spil…)
 ├─ public/
 │  ├─ style.css
-│  └─ admin.js            # myndminnkun, hljóðupptaka, forskoðun
+│  ├─ admin.js            # myndminnkun, hljóðupptaka, forskoðun
+│  └─ kort.js             # áfangi 3
 └─ test/                  # vitest + @cloudflare/vitest-pool-workers
 ```
 
@@ -397,31 +549,41 @@ jurtalind/
 | `ACCESS_TEAM_DOMAIN` | var | `<team>.cloudflareaccess.com` |
 | `ACCESS_AUD` | var | AUD-tag Access application |
 | `ENVIRONMENT` | var | `dev` eða `production` |
-| `TURNSTILE_SECRET` | secret | áfangi 2 |
+| `TURNSTILE_SECRET` | secret | áfangi 3 |
+| spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
 ---
 
 ## 10. Röð verka fyrir Claude Code
 
-**Áfangi 1**
+**Áfangi 1: opnun** (eins og upprunalega planið, en skemað byggt á tegundaskrá)
 1. Setja upp verkefnið: Hono + TypeScript + Wrangler, `wrangler.jsonc` með bindings, vitest
 2. `migrations/0001_init.sql` eins og í kafla 4, keyra staðbundið
 3. Auth-middleware (Access JWT) með dev-framhjáhlaupi og prófum
-4. API: CRUD fyrir jurtir, uppskriftir, greinar, dagbók og spil með zod-staðfestingu
+4. API: CRUD fyrir tegundir, uppskriftir, greinar, dagbók og spil með zod-staðfestingu
 5. Myndaupphleðsla: `POST /api/myndir` + myndminnkun í `admin.js` + `/m/*`
-6. Admin-viðmót: yfirlit, „+ Dagbók“ flæðið, jurtaform, uppskriftaform, greinaform, spilaform
-7. Opinberar síður: forsíða, jurtir, uppskriftir, greinar, Grasakarfan, um, RSS, sitemap
+6. Admin-viðmót: yfirlit, „+ Dagbók“ flæðið, tegundarform, uppskriftaform, greinaform, spilaform
+7. Opinberar síður: forsíða, Jurtabókin, uppskriftir, greinar, Grasakarfan, um, RSS, sitemap
 8. Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu
-9. Hljóð: upptaka/upphleðsla, spilari á jurtasíðu, í dagbók og á spilum, valfrjáls Whisper-texti
+9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. Vikulegt afrit í R2
 11. Setja í loftið: D1 og R2 í Cloudflare, Access application, lén
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
-**Áfangi 2** (þegar fyrstu lesendurnir eru komnir)
-13. Opinbert innsendingarform með Turnstile, upptöku og samþykki
-14. Biðröð í admin, eyðingarslóð, persónuverndarsíða
-15. „Hvenær blómstrar hjá þér?“: blómgunarinnsendingar og yfirlit eftir landshlutum
-16. Grasavís: þriggja spila lestur
+**Áfangi 2: skráin og leiðsögn**
+13. `0002_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
+14. Nytjajurtaskráin (`/skra`) með textaleit og síum
+15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
+16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu
+17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
+18. Leikurinn (`/leikur`)
+19. Grasavís: þriggja spila lestur
+
+**Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)
+20. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir)
+21. Biðröð í admin, eyðingarslóð, persónuverndarsíða
+22. Kortið: fundir og blómgun, grófir reitir, listasíða án JS
+23. Spjallið: leit í efni vefsins, föst mörk, kostnaðarþak
 
 ---
 
@@ -432,6 +594,11 @@ jurtalind/
 - Fullt nafn Guðnýjar á vefnum: „með Guðnýju Láru“?
 - Hver eru netföngin sem fá aðgang að admin?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.
-- Hvaða flokkar eiga Greinar að hafa? Flokkarnir í skemanu eru tillaga.
+- Hvaða flokkar eiga Greinar að hafa? Flokkarnir í skemanu eru tillaga. Er bloggið Grasakarfan, eða þarf flokkinn `pistill` í Greinum (eða hvort tveggja)?
 - Hvaða tíu jurtir fara í fyrsta stokkinn? Eru fyrstu þrjár jurtirnar (blóðberg, vallhumall, brenninetla) þar á meðal?
 - Á drátturinn að vera alveg af handahófi, eða „jurt dagsins“ í orðsins fyllstu merkingu (sama spil fyrir alla þann daginn)? Tillagan er handahóf: hver gestur dregur sitt eigið spil.
+- **Áfangaskipting:** er skiptingin í kafla 10 rétt, eða á eitthvað úr áfanga 2 eða 3 að vera með við opnun?
+- **Nytjajurtalistinn:** hvaðan kemur upphafslistinn og hver tekur hann saman? Hvaða nytjaflokkar og eiginleikar eiga að vera í föstu listunum?
+- **Kortið:** hversu stórir eiga reitirnir að vera (t.d. 5 eða 10 km)? Hvaða kortagrunnur? Á að fela sjaldgæfar eða friðaðar tegundir?
+- **Hefðbundin notkun:** hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta, sérstaklega ef vefurinn tengist námskeiðum á armonia.is?
+- **Spjall:** hvaða líkan, hvað má það kosta á mánuði, og á það yfirhöfuð að koma ef efnið er ekki orðið nógu mikið?
