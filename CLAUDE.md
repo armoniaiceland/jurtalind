@@ -11,5 +11,6 @@
 - Ef ákvörðun víkur frá SPEC.md skaltu uppfæra SPEC.md í sömu breytingu, svo það sé alltaf rétt lýsing á verkefninu.
 - **Ekki búa til, breyta eða tengja neitt í Cloudflare** (D1, R2, Access, lén, deploy) nema notandinn biðji sérstaklega um það. Þróun fer fram staðbundið með `wrangler dev` og `--local`.
 - Opinberi vefurinn á að virka án JavaScript. Admin er hannað fyrir síma fyrst.
+- Útlit fylgir [DESIGN.md](DESIGN.md): notaðu CSS-breyturnar þaðan, aldrei hrá lita- eða stærðargildi.
 - Allur fastur texti viðmótsins á að vera í `src/i18n/is.ts`, ekki dreifður um sniðmátin (sjá kafla 4a, enska kemur síðar).
 - Notendatexti er alltaf escape-aður og aldrei keyrður í gegnum Markdown.

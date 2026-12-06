@@ -51,7 +51,8 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Rammi | **Hono**, með Hono JSX fyrir HTML-útgáfu bæði opinbera vefsins og admin |
 | Gagnagrunnur | **D1** (`DB`) |
 | Myndir og hljóð | **R2** (`MEDIA`) |
-| Kyrrstæðar skrár | Workers Static Assets (CSS og lítið JS fyrir admin, kort og spjall) |
+| Kyrrstæðar skrár | Workers Static Assets (CSS, letur og lítið JS fyrir admin, kort og spjall) |
+| Hönnun | Sjá [DESIGN.md](DESIGN.md): litir, letur, bil og einingar sem CSS-breytur í `public/style.css`. Letrið er hýst á vefnum sjálfum. |
 | Innskráning | **Cloudflare Access** (Zero Trust) fyrir framan `/admin*` og `/api*` |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
 | Talgreining (valfrjálst) | Whisper-líkan í Workers AI (`AI`) fyrir drög að texta með hljóðklippum |
@@ -536,6 +537,7 @@ Hvert spil hefur:
 jurtalind/
 ├─ SPEC.md
 ├─ CLAUDE.md
+├─ DESIGN.md             # hönnunarkerfið
 ├─ wrangler.jsonc
 ├─ migrations/
 │  ├─ 0001_init.sql
@@ -560,7 +562,8 @@ jurtalind/
 │  ├─ i18n/is.ts          # allur fastur texti viðmótsins
 │  └─ views/              # JSX-sniðmát (layout, tegund, uppskrift, spil…)
 ├─ public/
-│  ├─ style.css
+│  ├─ style.css           # CSS-breytur og stílar úr DESIGN.md
+│  ├─ fonts/              # Schibsted Grotesk og Source Serif 4 (woff2)
 │  ├─ admin.js            # myndminnkun, hljóðupptaka, forskoðun
 │  └─ kort.js             # áfangi 3
 └─ test/                  # vitest + @cloudflare/vitest-pool-workers
@@ -618,7 +621,7 @@ jurtalind/
 ## 11. Opnar spurningar
 
 - Hver skráir jurtalind.is, og hvenær? (Gott að gera það fljótt.)
-- Hönnun: litir, letur og útlit. Guðný ræður. Gera einfalt og hlutlaust útlit fyrst og hanna síðar. Spilin fá sérstaka athygli í hönnuninni.
+- Hönnun: stefnan er komin í DESIGN.md (náttúrutímarit, dökkgrænn mosi sem aðallitur, engin rúnuð horn). Guðný á eftir að samþykkja hana, og velja merki ef það á að vera. Spilin fá sérstaka athygli í hönnuninni.
 - Fullt nafn Guðnýjar á vefnum: „með Guðnýju Láru“?
 - Hver eru netföngin sem fá aðgang að admin?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.
