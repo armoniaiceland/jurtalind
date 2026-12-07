@@ -89,6 +89,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
           <span>
             {f.smidad} <a class="tengill" href={f.vefsmidjaSlod}>{f.vefsmidja}</a>
           </span>
+          <a class="tengill" href="/myndaheimildir">{f.myndaheimildir}</a>
           <a class="tengill breyta" href={props.breyta} rel="nofollow">{f.breyta}</a>
         </div>
       </div>
@@ -117,6 +118,39 @@ export function MyndTag(props: { mynd: Mynd | null | undefined; litil?: boolean;
       loading={props.lazy === false ? undefined : 'lazy'}
       decoding="async"
     />
+  )
+}
+
+/** Tilvísun í höfund og leyfi myndar (CC BY / BY-SA krefjast hennar). */
+export function MyndTilvisun(props: { mynd: Mynd | null | undefined }) {
+  const m = props.mynd
+  if (!m?.hofundur) return null
+  const ytri = (s: string | null | undefined) => (s && /^https?:\/\//.test(s) ? s : undefined)
+  return (
+    <span class="tilvisun smatt">
+      {vefur.mynd}: {ytri(m.heimild_slod) ? <a href={ytri(m.heimild_slod)} rel="noopener">{m.hofundur}</a> : m.hofundur}
+      {m.leyfi && (
+        <>
+          {' · '}
+          {ytri(m.leyfi_slod) ? <a href={ytri(m.leyfi_slod)} rel="noopener license">{m.leyfi}</a> : m.leyfi}
+        </>
+      )}
+    </span>
+  )
+}
+
+/** Stór mynd efst á efnissíðu, með tilvísun. */
+export function Adalmynd(props: { mynd: Mynd | null | undefined }) {
+  if (!props.mynd) return null
+  return (
+    <figure class="adalmynd">
+      <MyndTag mynd={props.mynd} lazy={false} />
+      {props.mynd.hofundur && (
+        <figcaption>
+          <MyndTilvisun mynd={props.mynd} />
+        </figcaption>
+      )}
+    </figure>
   )
 }
 

@@ -3,7 +3,7 @@ import type { AppEnv } from '../env'
 import { manudir, sjalfgefidMyndband, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
-import { iTinsluNuna, Md, MyndTag, Rammi, Tinsla } from '../views/vefur'
+import { Adalmynd, iTinsluNuna, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
 export const opinbert = new Hono<AppEnv>()
 
@@ -274,11 +274,7 @@ opinbert.get('/greinar/:slug', async (c) => {
             <Md texti={g.inngangur_md} class="inngangur meginmal" />
           </div>
         </header>
-        {myndir.get(g.forsidumynd_id) && (
-          <figure class="adalmynd">
-            <MyndTag mynd={myndir.get(g.forsidumynd_id)} lazy={false} />
-          </figure>
-        )}
+        <Adalmynd mynd={myndir.get(g.forsidumynd_id)} />
         <div class="flotur">
           <div class="innri">
             <Md texti={g.meginmal_md} />
@@ -370,11 +366,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
             {j.latneskt_heiti && <p class="inngangur latina">{j.latneskt_heiti}</p>}
           </div>
         </header>
-        {mynd && (
-          <figure class="adalmynd">
-            <MyndTag mynd={mynd} lazy={false} />
-          </figure>
-        )}
+        <Adalmynd mynd={mynd} />
         <div class="flotur">
           <div class="innri">
             {j.stutt_lysing && <p class="inngangur meginmal">{j.stutt_lysing}</p>}
@@ -464,9 +456,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
             <Md texti={u.inngangur_md} class="inngangur meginmal" />
           </div>
         </header>
-        {myndir.get(u.forsidumynd_id) && (
-          <figure class="adalmynd"><MyndTag mynd={myndir.get(u.forsidumynd_id)} lazy={false} /></figure>
-        )}
+        <Adalmynd mynd={myndir.get(u.forsidumynd_id)} />
         <div class="flotur">
           <div class="innri">
             {u.hraefni_md && (<section class="meginmal"><h2>{vefur.hraefni}</h2><Md texti={u.hraefni_md} /></section>)}
@@ -525,10 +515,40 @@ opinbert.get('/um', async (c) => {
           <p class="inngangur">{t('um.inngangur')}</p>
         </div>
       </section>
-      {mynd && (<figure class="adalmynd"><MyndTag mynd={mynd} lazy={false} /></figure>)}
+      <Adalmynd mynd={mynd} />
       <section class="flotur">
         <div class="innri">
           <Md texti={t('um.meginmal')} />
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+opinbert.get('/myndaheimildir', async (c) => {
+  const db = c.env.DB
+  const [t, r] = await Promise.all([
+    saekjaTexta(db),
+    db.prepare("SELECT * FROM myndir WHERE hofundur IS NOT NULL AND hofundur != '' ORDER BY alt").all<Mynd>(),
+  ])
+  return c.html(
+    <Rammi t={t} titill={vefur.myndaheimildir} breyta="/admin/myndasafn">
+      <ListaHaus titill={vefur.myndaheimildir} inngangur={vefur.myndaheimildirInngangur} />
+      <section class="flotur">
+        <div class="innri">
+          <ul class="listi">
+            {r.results.map((m) => (
+              <li>
+                <div class="rod">
+                  <div class="smamynd"><MyndTag mynd={m} litil /></div>
+                  <div>
+                    <p class="vidmot">{m.alt}</p>
+                    <MyndTilvisun mynd={m} />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </Rammi>,

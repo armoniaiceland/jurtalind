@@ -104,5 +104,5 @@ Stóra mánaðartalan („07“) á dagatalinu er 200–300px. Meginmál er að 
 - **Myndbönd** í bakgrunni eru án hljóðs, spilast í lykkju (`autoplay muted loop playsinline`) og hafa kyrrmynd (`poster`). Hvert myndband er undir 3 MB, í WebM og MP4.
 - Hverri mynd á jurtasíðu fylgir myndatexti: hvað sést, staður (byggðarlag) og mánuður.
 - Smámyndir í listum eru 4:3. Jurtaspjöld og jurtasíður eru 4:5.
-- Bráðabirgðamyndir á hönnunarfletinum eru af Wikimedia Commons, CC0 eða í almenningseigu, svo engar kvaðir fylgja þeim. Á vefnum sjálfum koma myndir Guðnýjar í þeirra stað.
+- Myndir af Wikimedia Commons mega vera CC0, í almenningseigu, CC BY eða CC BY-SA. Undir hverri mynd með leyfi stendur lítil tilvísun (`.tilvisun`, `--text-sm`): „Mynd: höfundur · leyfi“ með tenglum. Myndir Guðnýjar koma smám saman í þeirra stað og þurfa enga tilvísun.
 - Tákn eru aðeins notuð þar sem orð duga ekki (hljóð, upptaka). Þau eru einföld form og engin emoji.

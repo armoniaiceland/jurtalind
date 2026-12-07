@@ -194,6 +194,19 @@ adminApp.get('/myndasafn', async (c) => {
                   <label for={`alt-${m.id}`} class="smatt">{`#${m.id} · ${admin.mynd.alt}`}</label>
                   <input type="text" id={`alt-${m.id}`} name="alt" value={m.alt} maxlength={300} required />
                 </div>
+                {(
+                  [
+                    ['hofundur', admin.mynd.hofundur],
+                    ['leyfi', admin.mynd.leyfi],
+                    ['leyfi_slod', admin.mynd.leyfiSlod],
+                    ['heimild_slod', admin.mynd.heimildSlod],
+                  ] as const
+                ).map(([k, merki]) => (
+                  <div class="reitur">
+                    <label for={`${k}-${m.id}`} class="smatt">{merki}</label>
+                    <input type="text" id={`${k}-${m.id}`} name={k} value={m[k] ?? ''} maxlength={500} />
+                  </div>
+                ))}
                 <button class="takki auka" type="submit">{admin.form.vista}</button>
               </form>
               <form method="post" action={`/admin/myndasafn/${m.id}/eyda`} data-stadfesta={admin.mynd.eydaSpurning}>
@@ -210,8 +223,17 @@ adminApp.get('/myndasafn', async (c) => {
 adminApp.post('/myndasafn/:id', async (c) => {
   const id = Number(c.req.param('id'))
   const form = await c.req.parseBody()
-  const alt = typeof form.alt === 'string' ? form.alt.trim().slice(0, 300) : ''
-  if (Number.isInteger(id) && alt) await c.env.DB.prepare('UPDATE myndir SET alt = ? WHERE id = ?').bind(alt, id).run()
+  const texti = (k: string, n = 500) => (typeof form[k] === 'string' ? (form[k] as string).trim().slice(0, n) : '') || null
+  const slod = (k: string) => {
+    const v = texti(k)
+    return v && /^https:\/\//.test(v) ? v : null
+  }
+  const alt = texti('alt', 300)
+  if (Number.isInteger(id) && alt) {
+    await c.env.DB.prepare('UPDATE myndir SET alt = ?, hofundur = ?, leyfi = ?, leyfi_slod = ?, heimild_slod = ? WHERE id = ?')
+      .bind(alt, texti('hofundur', 200), texti('leyfi', 100), slod('leyfi_slod'), slod('heimild_slod'), id)
+      .run()
+  }
   return c.redirect('/admin/myndasafn?s=vistad', 303)
 })
 

@@ -113,6 +113,9 @@ CREATE TABLE myndir (
   haed        INTEGER,
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
+-- Bætt við í 0003_myndir_hofundur.sql: höfundur og leyfi myndar (sjá kafla 6)
+--   hofundur TEXT, leyfi TEXT ("CC BY-SA 4.0"), leyfi_slod TEXT, heimild_slod TEXT
+-- Allt NULL = mynd Guðnýjar, engin tilvísun birt.
 
 CREATE TABLE hljod (
   id          INTEGER PRIMARY KEY,
@@ -292,7 +295,7 @@ CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, tegund, created_at);
 Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt. (`0002_access.sql` fjarlægði töfluna `innskraningar`, sem var notuð í stuttan tíma fyrir lykilorðsinnskráningu.)
 
 ```sql
--- migrations/0003_greining.sql
+-- migrations/0004_greining.sql
 
 -- Leitarhæf einkenni fyrir greiningu ("Hvaða jurt er þetta?"). Eitt svið getur haft mörg gildi.
 CREATE TABLE eiginleikar (
@@ -385,6 +388,7 @@ CREATE TABLE thydingar (
 | `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. | 1 |
 | `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
 | `/um` | Um Guðnýju og tengill á armonia.is | 1 |
+| `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
 | `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika | 2 |
 | `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
@@ -440,6 +444,8 @@ Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 - **R2-lyklar:** `myndir/YYYY/MM/<uuid>.webp` (eða `.jpg`), smámynd `<uuid>-600.webp`, `hljod/YYYY/MM/<uuid>.<ext>`. Aldrei endurnýttir.
 - **Hljóð:** Chrome og Android taka upp `audio/webm;codecs=opus`, Safari og iOS `audio/mp4`. Vista eins og það kemur og geyma `mime`. `<audio>` með `<source type>`.
 - Alt-texti er skyldureitur við myndaupphleðslu (má vera stuttur).
+- **Myndir annarra:** leyfðar eru myndir í almenningseigu, CC0, CC BY og CC BY-SA (t.d. af Wikimedia Commons). Höfundur, leyfi og slóð á upprunann eru skráð í `myndir` og birt undir myndinni („Mynd: höfundur · leyfi“) og á `/myndaheimildir`. Myndir Guðnýjar koma smám saman í þeirra stað.
+- **Grunnefni Jurtabókarinnar:** `data/nytjajurtir.json` geymir íslenskar nytjajurtir (texti og tínslutími). `scripts/flytja-inn.mjs <myndamappa> --local|--remote` setur þær í D1 sem birtar síður og myndirnar í R2 (`myndir/2026/12/nytjajurt-<slug>.webp`). Skriftan snertir ekki tegund sem er þegar til, svo breytingar í admin glatast ekki.
 
 ---
 
@@ -576,9 +582,13 @@ jurtalind/
 ├─ DESIGN.md             # hönnunarkerfið
 ├─ wrangler.jsonc
 ├─ scripts/kyrrt.mjs     # sendir public/ í R2 (vefur/)
+├─ scripts/flytja-inn.mjs # grunnefni Jurtabókarinnar í D1 og R2
+├─ data/nytjajurtir.json
 ├─ migrations/
 │  ├─ 0001_init.sql
-│  └─ 0003_greining.sql   # áfangi 2
+│  ├─ 0002_access.sql
+│  ├─ 0003_myndir_hofundur.sql
+│  └─ 0004_greining.sql   # áfangi 2
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
@@ -642,7 +652,7 @@ jurtalind/
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
-13. `0003_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
+13. `0004_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
 14. Nytjajurtaskráin (`/skra`) með textaleit og síum
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu

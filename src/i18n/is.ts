@@ -83,6 +83,10 @@ export const vefur = {
   fannstEkki: 'Síðan fannst ekki',
   fannstEkkiTexti: 'Kannski hefur hún verið færð eða er ekki tilbúin enn.',
   aForsidu: 'Á forsíðu',
+  mynd: 'Mynd',
+  myndaheimildir: 'Myndir og leyfi',
+  myndaheimildirInngangur: 'Myndir sem ekki eru teknar af Guðnýju eru birtar með leyfi höfunda samkvæmt Creative Commons eða eru í almenningseign. Hér eru höfundar þeirra og leyfi.',
+  heimildMyndar: 'Uppruni',
   // Síðufótur (SPEC.md, kafli 1)
   fotur: {
     samband: 'Samband',
@@ -93,6 +97,7 @@ export const vefur = {
     vefsmidja: 'vefsmidja.is',
     vefsmidjaSlod: 'https://vefsmidja.is',
     breyta: 'Breyta',
+    myndaheimildir: 'Myndir og leyfi',
   },
 } as const
 
@@ -237,6 +242,10 @@ export const admin = {
     velja: 'Velja úr myndasafni',
     ny: 'Hlaða upp nýrri mynd',
     alt: 'Lýsing myndar (fyrir skjálesara)',
+    hofundur: 'Höfundur (tómt ef mynd Guðnýjar)',
+    leyfi: 'Leyfi, t.d. CC BY-SA 4.0',
+    leyfiSlod: 'Slóð á leyfið',
+    heimildSlod: 'Uppruni myndar (slóð)',
     altFyrst: 'Skrifaðu stutta lýsingu á myndinni fyrst.',
     minnka: 'Minnka mynd…',
     hleda: 'Hleð upp…',

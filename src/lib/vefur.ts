@@ -11,7 +11,18 @@ export async function saekjaTexta(db: D1Database): Promise<Textar> {
   return (lykill) => yfir.get(lykill) ?? sjalfgefid.get(lykill) ?? ''
 }
 
-export type Mynd = { id: number; r2_key: string; r2_key_litil: string | null; alt: string; breidd: number | null; haed: number | null }
+export type Mynd = {
+  id: number
+  r2_key: string
+  r2_key_litil: string | null
+  alt: string
+  breidd: number | null
+  haed: number | null
+  hofundur?: string | null
+  leyfi?: string | null
+  leyfi_slod?: string | null
+  heimild_slod?: string | null
+}
 
 export const myndSlod = (key: string) => `/m/${key}`
 
