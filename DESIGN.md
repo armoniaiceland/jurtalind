@@ -63,7 +63,7 @@ Stóra mánaðartalan („07“) á dagatalinu er 200–300px. Meginmál er að 
 - Grunnur 8px.
 - Spássía 60px á tölvu, 16px í síma. Efni fyllir breiddina upp að 1280px.
 - Fletir (sections) hafa 72–110px bólstrun á tölvu og 24–44px í síma.
-- Kaflar eru oft tveir dálkar: heiti með §-númeri vinstra megin, efni hægra megin, aðskilið með 1px striki.
+- Kaflar eru oft tveir dálkar: heiti með §-númeri vinstra megin, efni hægra megin, aðskilið með 1px striki. Vinstri dálkurinn er minnst 280px og breikkar ef langt orð í heitinu þarf meira pláss; undir 1100px fer heitið ofan á efnið. Myndir úr Grasakörfunni á forsíðu eru skornar í 3:2.
 
 ## Einingar
 

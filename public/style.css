@@ -115,9 +115,11 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .dokkt .aukatexti { color: var(--ljos); }
 .ljost-2 { background: var(--krem-2); }
 .aukatexti { color: var(--blek-2); }
-.kafli { display: grid; grid-template-columns: 280px 1fr; gap: var(--b-5); border-top: 1px solid var(--strik); padding-top: var(--b-4); }
+.kafli { display: grid; grid-template-columns: minmax(280px, min-content) minmax(0, 1fr); gap: var(--b-5); border-top: 1px solid var(--strik); padding-top: var(--b-4); }
 .dokkt .kafli { border-color: var(--strik-dokkt); }
-@media (max-width: 760px) { .kafli { grid-template-columns: 1fr; gap: var(--b-3); } }
+/* Langt orð í kaflaheiti (t.d. „Grasakörfunni“) breikkar vinstri dálkinn; á mjórri skjám fer heitið ofan á efnið. */
+@media (max-width: 1100px) { .kafli { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }
+.kafli .dagbok img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* --- Haus og merki ---------------------------------------------------- */
 .haus { background: var(--mosi); color: var(--krem); }

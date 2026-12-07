@@ -190,7 +190,7 @@ opinbert.get('/', async (c) => {
 function DagbokListi(props: { radir: Rod[]; myndir: Map<number, Mynd> }) {
   if (props.radir.length === 0) return <p class="aukatexti">{vefur.ekkertEnn}</p>
   return (
-    <ul class="listi">
+    <ul class="listi dagbok">
       {props.radir.map((d) => (
         <li id={`faersla-${d.id}`}>
           <div class="flotur-litill">
