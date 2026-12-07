@@ -21,9 +21,9 @@
   ],
   "vars": {
     "ENVIRONMENT": "production",
-    // Cloudflare Access (SPEC.md, kafli 3). TEAM_DOMAIN og AUD eru fyllt út þegar Access-forritið er til.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    // Cloudflare Access (SPEC.md, kafli 3). Forritið „Jurtalind ritstjórn“ í Zero Trust.
+    "ACCESS_TEAM_DOMAIN": "proud-dawn-c72b.cloudflareaccess.com",
+    "ACCESS_AUD": "77cec0f00b524b62b460e2d6a7293d7aaab501ffa89b3b63acb4acbaa72539a9",
     "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com"
   },
   "routes": [

@@ -80,6 +80,8 @@ Vafri ──► Worker (Hono)
 - Hlekkurinn **„Breyta“** neðst í síðufæti vísar á admin. Á efnissíðum vísar hann beint á ritstjórnarform þeirrar síðu (t.d. `/admin/greinar/3`). Slóðin er sú sama fyrir alla gesti, svo síðan má vera í skyndiminni.
 - **Cloudflare Access** application á `jurtalind.is/admin*` og `jurtalind.is/api*`. Innskráning með kóða í tölvupósti (One-time PIN). Aðgangur aðeins fyrir stefan@tolvuadstod.is, vetrarkvold@gmail.com og armoniaiceland@gmail.com. Ákveðið 7. desember 2026, eftir að lykilorð hafði verið prófað í stuttan tíma.
 - Workerinn **staðfestir líka** `Cf-Access-Jwt-Assertion` hausinn (`jose`, RS256) gegn `https://<team>.cloudflareaccess.com/cdn-cgi/access/certs` og athugar `aud`, `iss` og gildistíma. Netfangið í tókninu þarf auk þess að vera á listanum `ACCESS_NETFONG`. Hann treystir aldrei bara því að Access sé fyrir framan.
+- Uppsetning: teymi `proud-dawn-c72b.cloudflareaccess.com`, forritið „Jurtalind ritstjórn“ (slóðir `jurtalind.is/admin*` og `jurtalind.is/api*`), stefnan „Ritstjórar Jurtalindar“ með netföngunum þremur, innskráning gildir í 30 daga. Innskráningarleiðir: kóði í tölvupósti (One-time PIN) og Cloudflare-innskráning fyrir meðlimi aðgangsins.
+- www.jurtalind.is vísar á jurtalind.is áður en nokkuð annað gerist, og workers.dev-slóðin er óvirk, svo ekki er hægt að komast fram hjá Access.
 - Ef `ACCESS_TEAM_DOMAIN` eða `ACCESS_AUD` vantar er öllum hafnað (lokast, opnast ekki).
 - Útskráning: `/cdn-cgi/access/logout`.
 - **CSRF:** middleware hafnar öllum `POST`/`PUT`/`DELETE` á `/admin` og `/api` sem koma með `Origin` (eða `Sec-Fetch-Site`) frá öðrum vef.
