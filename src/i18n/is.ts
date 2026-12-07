@@ -126,11 +126,17 @@ export const breytanlegirTextar = [
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {
     lykill: 'um.inngangur', hopur: 'Um-síðan', merki: 'Inngangur', langur: true,
-    sjalfgefid: 'Persónulegur jurtavefur þar sem þú kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima.',
+    sjalfgefid: 'Persónulegur jurtavefur Guðnýjar Láru Gunnarsdóttur grasakonu, þar sem þú kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima.',
   },
   {
     lykill: 'um.meginmal', hopur: 'Um-síðan', merki: 'Meginmál', md: true,
-    sjalfgefid: 'Guðný Lára er grasafræðingur og heldur námskeið á [armonia.is](https://armonia.is).',
+    sjalfgefid: [
+      '## Guðný Lára',
+      'Það er eitthvað við ilminn af blóðberginu sem flytur mig samstundis aftur í bernskuna. Aftur út í móa, þar sem ég var með ömmu minni og heimurinn var fullur af undrum. Hún kenndi mér að þekkja jurtirnar og að taka eftir fuglunum, dýrunum og öllum litlu merkjunum sem náttúran sendir okkur, ef við gefum okkur tíma til að hlusta og horfa.',
+      'Rætur fjölskyldu minnar liggja á Austfjörðum, mamma er frá Seyðisfirði og pabbi frá Reyðarfirði, en ég ólst líka upp í Grímsnesi og þekki fjöllin þar eins og handarbakið á mér. Mamma vann við garðyrkju á Sólheimum og saman ræktuðum við tré, jurtir og blóm í brekku við sveitabæinn. Seinna vann ég sjálf við lífræna ræktun í Skjóli Skyggnis.',
+      'Í kennaranáminu við Háskólann á Akureyri gerði ég mitt eigið herbaríum, sem ég á enn. Síðar sótti ég jurtagöngur og námskeið, kynnti mér kínverska læknisfræði og lærði loks í Skóla grasakonunnar (HerbWoman). Lokaverkefnið mitt þaðan, [Rætur þekkingar](/skjol/raetur-thekkingar.pdf), er materia medica um tíu íslenskar lækningajurtir, og [greinarnar um þær hér á vefnum](/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir) byggja á því.',
+      'Ég er líka tónlistarkona, jógakennari (Nidra og Yin) og listakona. Með Stefáni Erni held ég kirtan, tónheilun og retreat í Grímsnesi. Nánar á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
+    ].join('\n\n'),
   },
   { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Ein síða á hverja jurt og svepp: einkenni, búsvæði, tínslutími og hvað ber að varast.' },
   { lykill: 'sidur.uppskriftir_inngangur', hopur: 'Inngangar síðna', merki: 'Uppskriftir', langur: true, sjalfgefid: 'Te, kryddsalt, olíur, smyrsl og baðvörur úr því sem landið gefur.' },
@@ -152,7 +158,7 @@ export type TextaLykill = (typeof breytanlegirTextar)[number]['lykill']
 export const vefmyndaRaufar = [
   { lykill: 'forsida.vinstri', merki: 'Forsíða, vinstri flötur', sjalfgefid: 'myndband' },
   { lykill: 'forsida.haegri', merki: 'Forsíða, hægri flötur', sjalfgefid: 'myndband' },
-  { lykill: 'um.mynd', merki: 'Um-síðan', sjalfgefid: null },
+  { lykill: 'um.mynd', merki: 'Um-síðan', sjalfgefid: 'gudny' },
 ] as const
 
 export type VefmyndaLykill = (typeof vefmyndaRaufar)[number]['lykill']
@@ -162,6 +168,14 @@ export const sjalfgefidMyndband = {
   webm: '/myndir/gras.webm',
   mp4: '/myndir/gras.mp4',
   alt: 'Fíflar og gras bærast í golu',
+}
+
+/** Sjálfgefin mynd á Um-síðunni ef engin er valin í admin. */
+export const sjalfgefinUmMynd = {
+  slod: '/myndir/gudny-lara.webp',
+  alt: 'Guðný Lára Gunnarsdóttir',
+  breidd: 570,
+  haed: 696,
 }
 
 export const admin = {
@@ -264,6 +278,7 @@ export const admin = {
     jsVantar: 'Kveiktu á JavaScript til að hlaða upp myndum (þær eru minnkaðar í símanum áður en þær eru sendar).',
     eydaSpurning: 'Eyða myndinni alls staðar þar sem hún er notuð?',
     sjalfgefin: 'Sjálfgefið (myndband af grasi)',
+    sjalfgefinUm: 'Sjálfgefið (mynd af Guðnýju)',
     engarMyndir: 'Engar myndir enn.',
   },
   textar: {

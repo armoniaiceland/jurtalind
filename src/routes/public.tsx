@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { manudir, sjalfgefidMyndband, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
+import { manudir, sjalfgefidMyndband, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
 import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
@@ -516,10 +516,23 @@ opinbert.get('/um', async (c) => {
           <p class="inngangur">{t('um.inngangur')}</p>
         </div>
       </section>
-      <Adalmynd mynd={mynd} />
       <section class="flotur">
-        <div class="innri">
+        <div class="innri um-grind">
           <Md texti={t('um.meginmal')} />
+          <figure class="um-mynd">
+            {mynd ? (
+              <>
+                <MyndTag mynd={mynd} lazy={false} />
+                {mynd.hofundur && (
+                  <figcaption>
+                    <MyndTilvisun mynd={mynd} />
+                  </figcaption>
+                )}
+              </>
+            ) : (
+              <img src={sjalfgefinUmMynd.slod} alt={sjalfgefinUmMynd.alt} width={sjalfgefinUmMynd.breidd} height={sjalfgefinUmMynd.haed} />
+            )}
+          </figure>
         </div>
       </section>
     </Rammi>,

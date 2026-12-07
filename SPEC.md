@@ -387,7 +387,7 @@ CREATE TABLE thydingar (
 | `/grasavis` | Kynning á Grasavís og hnappurinn „Dragðu spil“ | 1 |
 | `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. | 1 |
 | `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
-| `/um` | Um Guðnýju og tengill á armonia.is | 1 |
+| `/um` | Um Guðnýju: texti úr inngangi ritgerðarinnar og portrett (`public/myndir/gudny-lara.webp`, af retreatsiceland.com) sem Guðný getur skipt út í admin; tenglar á armonia.is og retreatsiceland.com | 1 |
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
