@@ -13,7 +13,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 
 - **Nafn:** Jurtalind. Merkið er orðmerki án undirtitils (sjá DESIGN.md). Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
 - **Síðufótur:** samskiptaupplýsingar (Armonia ehf, armonia@armonia.is sem `mailto:`-tengill), „© {ár} Armonia ehf. Allur réttur áskilinn.“ og „Vefur smíðaður af vefsmidja.is“ með tengli á https://vefsmidja.is. Textinn er í `src/i18n/is.ts`.
-- **Lén:** jurtalind.is. Óskráð hjá ISNIC 5. desember 2026, en á eftir að skrá það. Nafnið hefur enga sérstafi, svo eitt lén nægir.
+- **Lén:** jurtalind.is, í loftinu frá 7. desember 2026 (Cloudflare-aðgangur Armonia). www.jurtalind.is vísar á jurtalind.is. Nafnið hefur enga sérstafi, svo eitt lén nægir.
 - **Erlent nafn:** kemur síðar, sjá kafla 4a. herbora.is var skoðað og er líka óskráð, en ekkert hefur verið ákveðið.
 - **Fyrsta færslan:** „Manstu lyktina af blóðbergi?“ Ein mynd, rödd Guðnýjar í hálfa mínútu og spurningin „Hvert ferðu í huganum þegar þú finnur þessa lykt?“
 - **Fyrstu þrjár jurtirnar:** blóðberg, vallhumall og brenninetla
@@ -52,7 +52,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Rammi | **Hono**, með Hono JSX fyrir HTML-útgáfu bæði opinbera vefsins og admin |
 | Gagnagrunnur | **D1** (`DB`) |
 | Myndir og hljóð | **R2** (`MEDIA`) |
-| Kyrrstæðar skrár | Workers Static Assets (CSS, letur og lítið JS fyrir admin, kort og spjall) |
+| Kyrrstæðar skrár | `public/` (CSS, letur, sjálfgefið myndband, lítið JS fyrir admin) er sent í R2 undir `vefur/` með `scripts/kyrrt.mjs` og Workerinn sendir það áfram (`src/routes/kyrrt.ts`). Workers Static Assets er ekki notað, því upphleðsla þess fer ekki í gegnum proxy-ið í skýjaumhverfi Claude Code. |
 | Hönnun | Sjá [DESIGN.md](DESIGN.md): litir, letur, bil og einingar sem CSS-breytur í `public/style.css`. Letrið er hýst á vefnum sjálfum. |
 | Innskráning | **Lykilorð** og undirrituð kaka, smíðað í Workernum sjálfum (sjá kafla 3) |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
@@ -623,10 +623,10 @@ jurtalind/
 | `DB` | D1 | `jurtalind-db` |
 | `MEDIA` | R2 | `jurtalind-media` |
 | `AI` | Workers AI | valfrjálst, talgreining |
-| `ASSETS` | Static Assets | `public/` |
+| `ENVIRONMENT=dev` | .dev.vars | staðbundið; `production` í wrangler.jsonc |
 | `ADMIN_LYKILORD_HASH` | secret | PBKDF2-hash lykilorðsins (kafli 3) |
 | `SESSION_LYKILL` | secret | lykill til að undirrita innskráningarkökuna |
-| `ENVIRONMENT` | var | `dev` eða `production` |
+
 | `TURNSTILE_SECRET` | secret | áfangi 3 |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
@@ -645,7 +645,7 @@ jurtalind/
 8. Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu
 9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. Vikulegt afrit í R2
-11. Setja í loftið: D1 og R2 í Cloudflare, leyndarmálin `ADMIN_LYKILORD_HASH` og `SESSION_LYKILL`, lén
+11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, leyndarmálin `ADMIN_LYKILORD_HASH` og `SESSION_LYKILL`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`.
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
@@ -668,7 +668,6 @@ jurtalind/
 
 ## 11. Opnar spurningar
 
-- Hver skráir jurtalind.is, og hvenær? (Gott að gera það fljótt.)
 - Hönnun: stefnan er komin í DESIGN.md (Herbaria-stíll: dökkgrænir og kremlitaðir fletir, sítrónugul áhersla, hreyfing í CSS, myndband á forsíðu). Merkið er valið (orðmerki með dropa sem fellur í i-ið). Endanlegar ljósmyndir og myndbönd Guðnýjar vantar enn.
 - Fullt nafn Guðnýjar á um-síðunni og í síðufæti?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.

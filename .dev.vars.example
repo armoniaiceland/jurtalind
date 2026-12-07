@@ -3,3 +3,4 @@
 ADMIN_LYKILORD_HASH=
 # Handahófskenndur lykill: node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
 SESSION_LYKILL=
+ENVIRONMENT=dev

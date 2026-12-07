@@ -3,6 +3,7 @@ import type { AppEnv } from './env'
 import { krefjastInnskraningar, sammaUppruni } from './middleware/auth'
 import { adminApp } from './routes/admin'
 import { api } from './routes/api'
+import { kyrrt, KYRRAR_SLODIR } from './routes/kyrrt'
 import { midlar } from './routes/media'
 import { ekkiFundid, opinbert } from './routes/public'
 import { saekjaTexta } from './lib/vefur'
@@ -23,6 +24,16 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ')
 
+// www.jurtalind.is vísar á jurtalind.is
+app.use('*', async (c, next) => {
+  const url = new URL(c.req.url)
+  if (url.hostname.startsWith('www.')) {
+    url.hostname = url.hostname.slice(4)
+    return c.redirect(url.toString(), 301)
+  }
+  await next()
+})
+
 app.use('*', async (c, next) => {
   await next()
   c.header('Content-Security-Policy', CSP)
@@ -39,6 +50,7 @@ app.use('/api/*', sammaUppruni, krefjastInnskraningar)
 app.route('/api', api)
 
 app.route('/m', midlar)
+for (const slod of KYRRAR_SLODIR) app.get(slod, (c) => kyrrt.fetch(c.req.raw, c.env, c.executionCtx))
 
 app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /admin\nDisallow: /api\n'))
 
