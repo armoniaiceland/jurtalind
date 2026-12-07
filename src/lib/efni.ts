@@ -156,8 +156,7 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
     hefurUpdatedAt: true,
     hefurBirtAt: false,
     rodun: 'updated_at DESC',
-    // Spilasíðan kemur í verki 8.
-    opinberSlod: () => null,
+    opinberSlod: (r) => `/grasavis/${r.slug}`,
   },
 }
 

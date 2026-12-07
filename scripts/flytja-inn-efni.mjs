@@ -1,9 +1,9 @@
-// Flytur uppskriftir, greinar og Grasakörfufærslur úr data/efni.json inn í D1, birtar.
+// Flytur uppskriftir, greinar, Grasakörfufærslur og Grasavís-spil úr data/efni.json inn í D1, birtar.
 // Notkun: node scripts/flytja-inn-efni.mjs --local | --remote
 //
 // Keyrið scripts/flytja-inn.mjs fyrst: myndir og tengsl vísa í tegundir eftir slug.
 // Hver færsla fær forsíðumynd fyrstu tengdu tegundarinnar.
-// Endurkeyranlegt: uppskrift eða grein með sama slug, og færsla með sömu dagsetningu
+// Endurkeyranlegt: uppskrift, grein eða spil með sama slug, og færsla með sömu dagsetningu
 // og sama texta, er ekki snert.
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
@@ -19,7 +19,7 @@ if (hvar !== '--local' && hvar !== '--remote') {
 const q = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`)
 const nuna = new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 const mynd = (slug) => `(SELECT forsidumynd_id FROM tegundir WHERE slug = ${q(slug)})`
-const { uppskriftir, greinar, grasakarfan } = JSON.parse(readFileSync('data/efni.json', 'utf8'))
+const { uppskriftir, greinar, grasakarfan, spil = [] } = JSON.parse(readFileSync('data/efni.json', 'utf8'))
 
 const sql = []
 const tengja = (tafla, dalkur, foreldri, slug, jurtir) => {
@@ -53,7 +53,14 @@ for (const d of grasakarfan) {
   )
 }
 
+// Spil fá enga eigin mynd: spilasíðan notar þá forsíðumynd tegundarinnar.
+for (const s of spil) {
+  sql.push(
+    `INSERT INTO spil (slug, tegund_id, thema, sjon, heilraedi, spurning, stada, updated_at) SELECT ${[s.slug].map(q).join(', ')}, id, ${[s.thema, s.sjon, s.heilraedi, s.spurning].map(q).join(', ')}, 'birt', ${q(nuna)} FROM tegundir WHERE slug = ${q(s.tegund)} ON CONFLICT(slug) DO NOTHING;`,
+  )
+}
+
 const skra = join(mkdtempSync(join(tmpdir(), 'jurtalind-')), 'efni.sql')
 writeFileSync(skra, sql.join('\n') + '\n')
 execFileSync('npx', ['wrangler', 'd1', 'execute', 'jurtalind-db', hvar, '--file', skra, '-y'], { stdio: ['ignore', 'ignore', 'inherit'] })
-console.log(`${uppskriftir.length} uppskriftir, ${greinar.length} greinar, ${grasakarfan.length} færslur`)
+console.log(`${uppskriftir.length} uppskriftir, ${greinar.length} greinar, ${grasakarfan.length} færslur, ${spil.length} spil`)

@@ -45,6 +45,8 @@
   --breidd: 1280px;
   --texti-breidd: 68ch;
   --reitur: 48px;
+  --spil-breidd: 440px;
+  --spil-hlutfall: 5 / 8;
 
   --strik-dokkt: color-mix(in srgb, var(--krem) 18%, transparent);
   --slaeda-graen: color-mix(in srgb, var(--mosi-dokkur) 70%, transparent);
@@ -304,6 +306,7 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
 @keyframes windUp { from { letter-spacing: .32em; opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes snua { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sitrona) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
 @keyframes dropIn {
@@ -317,6 +320,49 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 @keyframes drip { 0%, 88%, 100% { transform: translate(-50%, 0) scale(1); } 92% { transform: translate(-50%, 1px) scale(1.25, .8); } 96% { transform: translate(-50%, -3px) scale(.92, 1.08); } }
 @keyframes ripple { 0% { transform: translateX(-50%) scale(.2); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateX(-50%) scale(3.2); opacity: 0; } }
 @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 5px var(--sitrona)); } }
+
+/* --- Grasavís: spil sem snýst við (CSS, keyrir einu sinni) --------------- */
+.grasavis-svid { padding-top: var(--b-5); }
+.spil-stokkur { perspective: 1600px; display: flex; justify-content: center; }
+.spil-kort {
+  position: relative; width: 100%; max-width: var(--spil-breidd);
+  transform-style: preserve-3d; animation: snua 1.4s var(--mjukt) .2s both;
+}
+.spil-hlid { backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--strik); }
+.spil-framhlid { background: var(--hvitt); color: var(--blek); }
+.spil-bakhlid {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  display: grid; place-items: center; background: var(--mosi); color: var(--sitrona);
+  background-image: repeating-linear-gradient(45deg, var(--strik-dokkt) 0 1px, transparent 1px var(--b-3)), repeating-linear-gradient(-45deg, var(--strik-dokkt) 0 1px, transparent 1px var(--b-3));
+  border-color: var(--mosi-dokkur);
+}
+.spil-bakmerki { font-family: var(--letur-grotesk); font-size: var(--l-3); font-weight: 700; padding: var(--b-2) var(--b-3); background: var(--mosi); border: 1px solid var(--sitrona); }
+/* Lokað spil (kynningarsíða, forsíða): bakhliðin snýr upp og er í flæði. */
+.spil-kort.lokad { animation: none; aspect-ratio: var(--spil-hlutfall); }
+.spil-kort.lokad .spil-bakhlid { transform: none; }
+.spil-mynd img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.spil-texti { padding: var(--b-3) var(--b-3) var(--b-4); }
+.spil-texti h1 { font-size: var(--l-3); line-height: 1.1; margin: 0; }
+.spil-jurt { display: block; }
+.spil-thema { display: block; font-family: var(--letur-serif); font-style: italic; font-weight: 400; color: var(--mosi); }
+.spil-texti .latina { margin: var(--b-1) 0 0; }
+.spil-sjon { font-style: italic; color: var(--blek-2); border-top: 1px solid var(--strik); border-bottom: 1px solid var(--strik); padding: var(--b-2) 0; margin: var(--b-3) 0; }
+.spil-texti h2 { font-family: var(--letur-grotesk); font-size: var(--l-smatt); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--rau); margin: var(--b-3) 0 var(--b-1); }
+.spil-texti p { margin: 0; }
+.spil-spurning { font-size: var(--l-inngangur); }
+.spil-takkar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--b-2) var(--b-4); margin-top: var(--b-4); }
+.dragaform { margin: 0; }
+.spil-tilvisun { text-align: center; margin-top: var(--b-3); }
+.grasavis-svid > .innri > .midi { text-align: center; }
+/* Lokaði stokkurinn: spilið er hnappur sem hallar og réttist við sveim. */
+.drag-stokkur { display: flex; flex-direction: column; align-items: center; gap: var(--b-4); }
+.stokkur-hnappur { display: block; width: 100%; max-width: calc(var(--spil-breidd) * .6); padding: 0; border: 0; background: none; cursor: pointer; }
+.stokkur-hnappur .spil-kort { transform: rotate(-4deg); transition: transform .5s var(--mjukt); box-shadow: var(--b-1) var(--b-1) 0 var(--mosi-dokkur); }
+.stokkur-hnappur:hover .spil-kort { transform: rotate(0) translateY(-4px); }
+.forsida-stokkur { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--b-5); margin-top: var(--b-4); }
+.forsida-stokkur .stokkur-hnappur { max-width: calc(var(--spil-breidd) * .4); }
+.forsida-stokkur .spil-bakmerki { font-size: var(--l-vidmot); padding: var(--b-1) var(--b-2); }
+@media (max-width: 760px) { .forsida-stokkur { gap: var(--b-3); } .forsida-stokkur .stokkur-hnappur { max-width: calc(var(--spil-breidd) * .3); } }
 
 @supports (animation-timeline: view()) {
   .renna-inn { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }

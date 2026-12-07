@@ -12,6 +12,7 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['uppskriftir', '/uppskriftir'],
   ['greinar', '/greinar'],
   ['grasakarfan', '/grasakarfan'],
+  ['grasavis', '/grasavis'],
   ['um', '/um'],
 ]
 

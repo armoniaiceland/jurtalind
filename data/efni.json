@@ -455,5 +455,87 @@
    "tegund": "vallhumall",
    "texti_md": "Fyrsti snjórinn. Krukkurnar í búrinu eru fullar: blóðberg, vallhumall, fjallagrös og mjaðurt. Sumarið geymist í þeim fram á vor."
   }
+ ],
+ "spil": [
+  {
+   "slug": "blodberg-ad-muna",
+   "tegund": "blodberg",
+   "thema": "Að muna",
+   "sjon": "Örsmá fjólublá blóm í þéttum þúfum, og ilmurinn stígur upp um leið og þú strýkur yfir þær.",
+   "heilraedi": "Það sem skiptir mestu þarf ekki að vera stórt til að fylla loftið. Leyfðu litlu hlutunum að minna þig á hvaðan þú kemur.",
+   "spurning": "Hvaða ilmur flytur þig heim?"
+  },
+  {
+   "slug": "vallhumall-ad-graeda",
+   "tegund": "vallhumall",
+   "thema": "Að græða",
+   "sjon": "Ótal smáblóm mynda saman einn flatan, hvítan skjöld og blöðin eru fínskipt eins og fjaðrir.",
+   "heilraedi": "Margt smátt gerir eitt stórt. Sár grær ekki í einu skrefi heldur mörgum litlum.",
+   "spurning": "Hvaða litla skref í átt að bata getur þú tekið í dag?"
+  },
+  {
+   "slug": "brenninetla-ad-setja-mork",
+   "tegund": "brenninetla",
+   "thema": "Að setja mörk",
+   "sjon": "Blöð og stönglar eru alsett brennihárum sem stinga þann sem grípur ógætilega.",
+   "heilraedi": "Netlan stingur, en sá sem kann á hana fær úr henni mat, trefjar og lyf. Mörkin þín vernda það sem þú hefur að gefa.",
+   "spurning": "Hvar þarftu að segja nei svo þú getir sagt já?"
+  },
+  {
+   "slug": "burnirot-ad-standa-af-ser",
+   "tegund": "burnirot",
+   "thema": "Að standa af sér",
+   "sjon": "Þykk, holdug blöð sem geyma vatn, og rótin ilmar af rósum þegar hún er skorin.",
+   "heilraedi": "Þú hefur safnað meiri forða en þú heldur. Úr hörðum klettum og köldum vindi getur líka komið ilmur.",
+   "spurning": "Hvað hefur borið þig í gegnum erfiða tíma áður?"
+  },
+  {
+   "slug": "fjallagros-ad-naera",
+   "tegund": "fjallagros",
+   "thema": "Að næra",
+   "sjon": "Kræklóttir, brúngrænir bleðlar sem skorpna í þurrki en lifna við í fyrstu rigningu.",
+   "heilraedi": "Það sem virðist visnað bíður stundum bara eftir vætu. Gefðu þér tíma og næringu áður en þú dæmir.",
+   "spurning": "Hvað þarftu til að lifna við aftur?"
+  },
+  {
+   "slug": "mjadurt-ad-njota",
+   "tegund": "mjadurt",
+   "thema": "Að njóta",
+   "sjon": "Rjómahvítir, froðukenndir blómskúfar sem ilma sætt yfir rökum engjum.",
+   "heilraedi": "Sætleikinn þarf ekki að réttlæta sig. Leyfðu þér að njóta þess sem ilmar vel, án þess að það sé til nokkurs gagns.",
+   "spurning": "Hvenær gafstu þér síðast tíma til að njóta?"
+  },
+  {
+   "slug": "tunfifill-ad-sleppa",
+   "tegund": "tunfifill",
+   "thema": "Að sleppa",
+   "sjon": "Gula blómið verður að hvítri biðukollu og fræin fljúga burt með fyrsta vindgusti.",
+   "heilraedi": "Það sem þú sleppir getur fest rætur annars staðar. Stundum felst mesti vöxturinn í því að láta frá sér.",
+   "spurning": "Hverju er tímabært að sleppa?"
+  },
+  {
+   "slug": "gulvidir-ad-gefa-eftir",
+   "tegund": "gulvidir",
+   "thema": "Að gefa eftir",
+   "sjon": "Mjúkar, seigar greinar sem svigna undan snjó og vindi en brotna ekki.",
+   "heilraedi": "Styrkur felst ekki alltaf í því að standa beinn. Sá sem beygir sig fyrir storminum réttir sig við þegar lægir.",
+   "spurning": "Hvar gætir þú gefið eftir án þess að brotna?"
+  },
+  {
+   "slug": "aetihvonn-ad-vaxa",
+   "tegund": "aetihvonn",
+   "thema": "Að vaxa",
+   "sjon": "Holur, sterkur stöngull sem teygir sig hærra en maður, með stórum, kúlulaga sveip efst.",
+   "heilraedi": "Þú mátt taka pláss. Hvönnin vex þar sem vatnið rennur og teygir sig alltaf í átt að ljósinu.",
+   "spurning": "Hvert leitar þú þegar þú vilt vaxa?"
+  },
+  {
+   "slug": "adalblaber-ad-bida",
+   "tegund": "adalblaber",
+   "thema": "Að bíða",
+   "sjon": "Blá ber með daufri hélu sem þroskast hægt síðsumars, falin undir smáum, grænum blöðum.",
+   "heilraedi": "Það besta þroskast hægt. Það sem þú bíður eftir gæti verið nær en þú heldur, falið undir laufinu.",
+   "spurning": "Hvað er að þroskast hjá þér núna?"
+  }
  ]
 }

@@ -64,12 +64,13 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, dagbok, tegundir] = await Promise.all([
+  const [t, vm, greinar, dagbok, tegundir, spilFjoldi] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
     db.prepare("SELECT * FROM dagbok WHERE stada = 'birt' ORDER BY dags DESC, id DESC LIMIT 4").all<Rod>(),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
+    db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
   ])
   const iTinslu = tegundir.results.filter((r) => iTinsluNuna(r.tinsla_fra, r.tinsla_til)).slice(0, 6)
   const myndir = await myndirEftirId(db, [
@@ -180,6 +181,19 @@ opinbert.get('/', async (c) => {
             <p>
               <a class="tengill vidmot" href="/grasakarfan">{vefur.allar.grasakarfan}</a>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flotur renna-inn">
+        <div class="innri kafli">
+          <div>
+            <p class="midi">§ IV — {vefur.sidur.grasavis}</p>
+            <h2>{t('forsida.grasavis_titill')}</h2>
+          </div>
+          <div>
+            <p class="inngangur">{t('forsida.grasavis_texti')}</p>
+            {spilFjoldi?.n ? <Dragaform texti={vefur.grasavis.dragaDagsins} stokkur class="drag-stokkur forsida-stokkur" /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
           </div>
         </div>
       </section>
@@ -533,6 +547,132 @@ opinbert.get('/um', async (c) => {
               <img src={sjalfgefinUmMynd.slod} alt={sjalfgefinUmMynd.alt} width={sjalfgefinUmMynd.breidd} height={sjalfgefinUmMynd.haed} />
             )}
           </figure>
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+// --- Grasavís -----------------------------------------------------------------
+
+/** Dráttarhnappur. Virkar án JS: POST og 303 á spilið. `fra` útilokar spilið sem er opið. */
+function Dragaform(props: { texti: string; fra?: string; stokkur?: boolean; class?: string }) {
+  return (
+    <form method="post" action="/grasavis/draga" class={`dragaform ${props.class ?? ''}`}>
+      {props.fra && <input type="hidden" name="fra" value={props.fra} />}
+      {/* Stokkurinn sjálfur er líka hnappur fyrir mús og fingur; lyklaborð og skjálesarar nota textahnappinn. */}
+      {props.stokkur && (
+        <button type="submit" class="stokkur-hnappur" tabindex={-1} aria-hidden="true">
+          <div class="spil-kort lokad">
+            <Bakhlid />
+          </div>
+        </button>
+      )}
+      <button type="submit" class="takki">
+        {props.texti}
+      </button>
+    </form>
+  )
+}
+
+/** Bakhlið spils: sama munstur á öllum spilum. */
+function Bakhlid() {
+  return (
+    <div class="spil-hlid spil-bakhlid" aria-hidden="true">
+      <span class="spil-bakmerki">{vefur.sidur.grasavis}</span>
+    </div>
+  )
+}
+
+opinbert.get('/grasavis', async (c) => {
+  const db = c.env.DB
+  const [t, fjoldi] = await Promise.all([saekjaTexta(db), db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>()])
+  return c.html(
+    <Rammi t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
+      <section class="efnishaus">
+        <div class="innri">
+          <h1>{vefur.sidur.grasavis}</h1>
+          <p class="inngangur">{t('sidur.grasavis_inngangur')}</p>
+        </div>
+      </section>
+      <section class="flotur grasavis-svid">
+        <div class="innri">
+          {fjoldi?.n ? <Dragaform texti={vefur.grasavis.draga} stokkur class="drag-stokkur" /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+opinbert.post('/grasavis/draga', async (c) => {
+  const form = await c.req.parseBody()
+  const fra = typeof form.fra === 'string' ? form.fra : ''
+  const db = c.env.DB
+  const spil =
+    (await db.prepare("SELECT slug FROM spil WHERE stada = 'birt' AND slug != ? ORDER BY random() LIMIT 1").bind(fra).first<{ slug: string }>()) ??
+    (await db.prepare("SELECT slug FROM spil WHERE stada = 'birt' ORDER BY random() LIMIT 1").first<{ slug: string }>())
+  c.header('Cache-Control', 'no-store')
+  return c.redirect(spil ? `/grasavis/${spil.slug}` : '/grasavis', 303)
+})
+
+opinbert.get('/grasavis/:slug', async (c) => {
+  const db = c.env.DB
+  const [t, s] = await Promise.all([
+    saekjaTexta(db),
+    db
+      .prepare(
+        `SELECT s.*, t.slug AS tegund_slug, t.heiti, t.latneskt_heiti, t.sida, t.stada AS tegund_stada, t.forsidumynd_id
+         FROM spil s JOIN tegundir t ON t.id = s.tegund_id WHERE s.slug = ? AND s.stada = 'birt'`,
+      )
+      .bind(c.req.param('slug'))
+      .first<Rod>(),
+  ])
+  if (!s) return ekkiFundid(c, t)
+  const myndir = await myndirEftirId(db, [s.mynd_id ?? s.forsidumynd_id])
+  const mynd = myndir.get(s.mynd_id ?? s.forsidumynd_id)
+  const jurtabok = s.sida === 1 && s.tegund_stada === 'birt'
+  return c.html(
+    <Rammi t={t} titill={vefur.grasavis.titill(s.heiti, s.thema)} virk="grasavis" lysing={s.heilraedi}>
+      <section class="flotur grasavis-svid">
+        <div class="innri">
+          <p class="midi">{vefur.sidur.grasavis}</p>
+          <div class="spil-stokkur">
+            <article class="spil-kort" aria-labelledby="spil-titill">
+              <div class="spil-hlid spil-framhlid">
+                {mynd && (
+                  <div class="spil-mynd">
+                    <MyndTag mynd={mynd} lazy={false} />
+                  </div>
+                )}
+                <div class="spil-texti">
+                  <h1 id="spil-titill">
+                    <span class="spil-jurt">{s.heiti}</span>
+                    <span class="spil-thema">{s.thema}</span>
+                  </h1>
+                  {s.latneskt_heiti && <p class="latina aukatexti">{s.latneskt_heiti}</p>}
+                  <p class="spil-sjon">{s.sjon}</p>
+                  <h2>{vefur.grasavis.heilraedi}</h2>
+                  <p>{s.heilraedi}</p>
+                  <h2>{vefur.grasavis.spurning}</h2>
+                  <p class="spil-spurning">{s.spurning}</p>
+                </div>
+              </div>
+              <Bakhlid />
+            </article>
+          </div>
+          <div class="spil-takkar">
+            <Dragaform texti={vefur.grasavis.annad} fra={s.slug} />
+            {jurtabok && (
+              <a class="tengill vidmot" href={`/jurtir/${s.tegund_slug}`}>
+                {vefur.grasavis.jurtabok(s.heiti)} →
+              </a>
+            )}
+          </div>
+          {mynd?.hofundur && (
+            <p class="smatt aukatexti spil-tilvisun">
+              <MyndTilvisun mynd={mynd} />
+            </p>
+          )}
         </div>
       </section>
     </Rammi>,

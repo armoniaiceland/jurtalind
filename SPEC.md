@@ -471,6 +471,13 @@ Hvert spil hefur:
 
 **Byrjun:** tíu spil úr jurtunum sem Guðný er þegar að vinna með í lokaverkefninu. Einn dráttur á forsíðunni.
 
+**Útfært (verk 8):**
+- Drátturinn er af handahófi og hver gestur dregur sitt eigið spil. Hnappurinn „Dragðu annað spil“ sendir slóð opna spilsins með (`fra`), svo sama spil kemur ekki strax aftur.
+- Tíu fyrstu spilin eru drög að texta úr jurtunum tíu í ritgerðinni (`spil` í `data/efni.json`, flutt inn með `scripts/flytja-inn-efni.mjs`). Guðný fer yfir þau og breytir í admin.
+- Spil án eigin myndar sýnir forsíðumynd tegundarinnar, með tilvísun í höfund ef hún er ekki Guðnýjar.
+- Á `/grasavis` og forsíðunni (§ IV) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
+- Grasavís er í aðalvalmyndinni, milli Grasakörfunnar og Um.
+
 **Síðar (ekki í áfanga 1):**
 - Þriggja spila lestur: *Hvað er að skjóta rótum? · Hvað þarf umönnun? · Hverju má ég sleppa?* Sama mynstur: `POST /grasavis/lestur` vísar á `/grasavis/lestur/:a/:b/:c`. Kallar ekki á breytingu á skemanu.
 - Prentaður jurtastokkur með lítilli bók og upplestri. Utan vefsins.
@@ -651,7 +658,7 @@ jurtalind/
 5. Myndaupphleðsla: `POST /api/myndir` + myndminnkun í `admin.js` + `/m/*`
 6. Admin-viðmót: yfirlit, „+ Dagbók“ flæðið, tegundarform, uppskriftaform, greinaform, spilaform
 7. Opinberar síður: forsíða, Jurtabókin, uppskriftir, greinar, Grasakarfan, um, RSS, sitemap
-8. Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu
+8. ~~Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu~~ (gert 7. desember 2026, sjá 6a)
 9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. Vikulegt afrit í R2
 11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, Cloudflare Access fyrir `/admin*` og `/api*`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`.
@@ -682,7 +689,6 @@ jurtalind/
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.
 - Hvaða flokkar eiga Greinar að hafa? Flokkarnir í skemanu eru tillaga. Er bloggið Grasakarfan, eða þarf flokkinn `pistill` í Greinum (eða hvort tveggja)?
 - Hvaða tíu jurtir fara í fyrsta stokkinn? Eru fyrstu þrjár jurtirnar (blóðberg, vallhumall, brenninetla) þar á meðal?
-- Á drátturinn að vera alveg af handahófi, eða „jurt dagsins“ í orðsins fyllstu merkingu (sama spil fyrir alla þann daginn)? Tillagan er handahóf: hver gestur dregur sitt eigið spil.
 - **Áfangaskipting:** er skiptingin í kafla 10 rétt, eða á eitthvað úr áfanga 2 eða 3 að vera með við opnun?
 - **Nytjajurtalistinn:** hvaðan kemur upphafslistinn og hver tekur hann saman? Hvaða nytjaflokkar og eiginleikar eiga að vera í föstu listunum?
 - **Kortið:** hversu stórir eiga reitirnir að vera (t.d. 5 eða 10 km)? Hvaða kortagrunnur? Á að fela sjaldgæfar eða friðaðar tegundir?
