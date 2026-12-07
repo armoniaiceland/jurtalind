@@ -10,7 +10,7 @@ if (hvar !== '--local' && hvar !== '--remote') {
   console.error('Notkun: node scripts/kyrrt.mjs --local | --remote')
   process.exit(1)
 }
-const tegundir = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', woff2: 'font/woff2', jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png', mp4: 'video/mp4', webm: 'video/webm' }
+const tegundir = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', woff2: 'font/woff2', jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png', mp4: 'video/mp4', webm: 'video/webm', pdf: 'application/pdf' }
 const rot = 'public'
 const skrar = []
 const ganga = (d) => readdirSync(d).forEach((f) => (statSync(join(d, f)).isDirectory() ? ganga(join(d, f)) : skrar.push(join(d, f))))

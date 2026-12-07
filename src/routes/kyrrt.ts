@@ -18,16 +18,17 @@ const tegundir: Record<string, string> = {
   png: 'image/png',
   mp4: 'video/mp4',
   webm: 'video/webm',
+  pdf: 'application/pdf',
 }
 
 // CSS og JS breytast með nýjum útgáfum: stutt skyndiminni + ETag. Annað breytist sjaldan.
 const minni = (ending: string) => (ending === 'css' || ending === 'js' ? 'public, max-age=300' : 'public, max-age=2592000')
 
-export const KYRRAR_SLODIR = ['/style.css', '/admin.js', '/favicon.svg', '/merki.svg', '/fonts/*', '/myndir/*']
+export const KYRRAR_SLODIR = ['/style.css', '/admin.js', '/favicon.svg', '/merki.svg', '/fonts/*', '/myndir/*', '/skjol/*']
 
 kyrrt.get('*', async (c) => {
   const slod = c.req.path
-  const m = /^\/((?:fonts\/|myndir\/)?[a-z0-9-]+\.(css|js|svg|woff2|jpg|webp|png|mp4|webm))$/.exec(slod)
+  const m = /^\/((?:fonts\/|myndir\/|skjol\/)?[a-z0-9-]+\.(css|js|svg|woff2|jpg|webp|png|mp4|webm|pdf))$/.exec(slod)
   if (!m) return c.notFound()
   const [, nafn, ending] = m
   const range = c.req.header('range')
@@ -42,6 +43,7 @@ kyrrt.get('*', async (c) => {
     ETag: obj.httpEtag,
     'Accept-Ranges': 'bytes',
   })
+  if (ending === 'pdf') h.set('Content-Disposition', `inline; filename="${nafn.split('/').pop()}"`)
   if (!('body' in obj)) return new Response(null, { status: 304, headers: h })
   if (obj.range && range) {
     const r = obj.range as { offset: number; length: number }

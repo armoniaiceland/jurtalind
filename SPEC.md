@@ -52,7 +52,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Rammi | **Hono**, með Hono JSX fyrir HTML-útgáfu bæði opinbera vefsins og admin |
 | Gagnagrunnur | **D1** (`DB`) |
 | Myndir og hljóð | **R2** (`MEDIA`) |
-| Kyrrstæðar skrár | `public/` (CSS, letur, sjálfgefið myndband, lítið JS fyrir admin) er sent í R2 undir `vefur/` með `scripts/kyrrt.mjs` og Workerinn sendir það áfram (`src/routes/kyrrt.ts`). Workers Static Assets er ekki notað, því upphleðsla þess fer ekki í gegnum proxy-ið í skýjaumhverfi Claude Code. |
+| Kyrrstæðar skrár | `public/` (CSS, letur, sjálfgefið myndband, lítið JS fyrir admin, skjöl í `public/skjol/` eins og ritgerð Guðnýjar sem PDF) er sent í R2 undir `vefur/` með `scripts/kyrrt.mjs` og Workerinn sendir það áfram (`src/routes/kyrrt.ts`). Workers Static Assets er ekki notað, því upphleðsla þess fer ekki í gegnum proxy-ið í skýjaumhverfi Claude Code. |
 | Hönnun | Sjá [DESIGN.md](DESIGN.md): litir, letur, bil og einingar sem CSS-breytur í `public/style.css`. Letrið er hýst á vefnum sjálfum. |
 | Innskráning | **Cloudflare Access** (Zero Trust) fyrir framan `/admin*` og `/api*`, kóði í tölvupósti. Workerinn staðfestir auðkennið sjálfur með `jose` (sjá kafla 3). |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
