@@ -77,7 +77,7 @@ body {
   font-size: var(--l-meginmal);
   line-height: 1.6;
 }
-img, video { max-width: 100%; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--mosi); outline-offset: 2px; }
 .dokkt :focus-visible, .haus :focus-visible, .fotur :focus-visible { outline-color: var(--sitrona); }
