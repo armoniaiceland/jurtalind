@@ -289,6 +289,9 @@ CREATE TABLE notkun (
   lysing_md   TEXT NOT NULL,             -- "Vallhumall hefur verið notaður við …"
   varud_md    TEXT NOT NULL,             -- meðganga, börn, milliverkanir. Skylda.
   heimild     TEXT NOT NULL,             -- skylda
+  grunnur     TEXT NOT NULL DEFAULT 'hefdbundin'
+              CHECK (grunnur IN ('hefdbundin','rannsokn')),  -- sjá 6c
+  ema_slod    TEXT,                      -- slóð á EMA-einrit ef til er
   stada       TEXT NOT NULL DEFAULT 'drog' CHECK (stada IN ('drog','birt')),
   created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
   updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
@@ -383,7 +386,7 @@ Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 - **Uppskrift og grein:** form með föstum reitum (sjá skema), Markdown-reitir með forskoðun, val á tengdum tegundum, myndaupphleðsla og röðun, staða drög/birt
 - **Spil:** tegund (skylda), þema, sjón, heilræði, spurning, mynd (valfrjáls), upplestur (valfrjáls), staða. Forskoðun sýnir spilið eins og það birtist.
 - **Hljóð:** taka upp beint í vafranum (MediaRecorder) eða hlaða upp skrá. Valfrjálst: „Búa til texta“ (Workers AI Whisper) sem býr til drög sem Guðný les yfir. Íslenska talgreiningin verður ekki fullkomin.
-- **(Áfangi 2) Eiginleikar, notkun og síður:** gátreitir fyrir eiginleika á tegundarforminu, form fyrir notkun (varúð og heimild eru skylda), form fyrir upplýsingasíður
+- **(Áfangi 2) Eiginleikar, notkun og síður:** gátreitir fyrir eiginleika á tegundarforminu, form fyrir notkun (varúð og heimild eru skylda, grunnur valinn og EMA-slóð valfrjáls), form fyrir upplýsingasíður
 - **(Áfangi 2) CSV-innflutningur** fyrir tegundaskrána (sjá 6b)
 - **(Áfangi 3) Innsendingar:** biðröð með spilara, mynd, texta og reit á korti. Samþykkja, hafna, laga texta eða leiðrétta tegund.
 - **Hannað fyrir síma fyrst:** 44px snertifletir, 16px letur í reitum, engar sveimbendlavirkni (hover) sem eitthvað veltur á
@@ -463,6 +466,12 @@ Hvert spil hefur:
 
 - Gesturinn leitar að kvilla (`/notkun?q=kvef`) og fær lista yfir tegundir sem hafa **hefðbundið verið notaðar** við honum. Orðalagið er alltaf lýsing á hefð („hefur verið notaður við …“), aldrei ráðlegging („notaðu …“).
 - Hver færsla í `notkun` hefur **varúð og heimild sem skyldureiti**: meðganga og brjóstagjöf, börn, milliverkanir við lyf og líkar eitraðar tegundir.
+- **Grunnur notkunar** (`grunnur`) fylgir skiptingu Lyfjastofnunar Evrópu (EMA, nefndin HMPC) í einritum um jurtalyf:
+  - `hefdbundin`: notkunin byggir á langri hefð. Þetta er sjálfgefið og á við flestar færslur.
+  - `rannsokn`: EMA eða sambærileg heimild telur virknina studda rannsóknum („viðurkennd notkun“).
+  - Síðan sýnir grunninn með orðum við hverja færslu („Hefð“ eða „Stutt rannsóknum“), ekki með tákni eða lit eingöngu.
+  - Ef EMA hefur gefið út einrit um tegundina er tengt í það (`ema_slod`). Lyfjastofnun Íslands fylgir sömu reglum.
+- Aðrar heimildir sem Guðný getur stuðst við og vísað í: einrit WHO um lækningajurtir, NCCIH („Herbs at a Glance“), MedlinePlus og gagnagrunnur Memorial Sloan Kettering um milliverkanir við lyf.
 - Fyrirvari efst á hverri síðu: þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Textinn er á upplýsingasíðunni `/s/fyrirvari` og er sóttur þaðan.
 - Allur texti kemur frá Guðnýju og heimildum hennar. Ekkert er búið til sjálfvirkt eða af gervigreind.
 - Kanna þarf hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta áður en þetta er birt (sjá kafla 11).
