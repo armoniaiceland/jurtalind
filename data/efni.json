@@ -1,0 +1,328 @@
+{
+ "uppskriftir": [
+  {
+   "slug": "blodbergste",
+   "titill": "Blóðbergste",
+   "tegund": "te",
+   "jurtir": [
+    "blodberg"
+   ],
+   "inngangur_md": "Einfaldasta og vinsælasta jurtate landsins. Gott eitt og sér eða með hunangi á köldum kvöldum.",
+   "hraefni_md": "- 1–2 tsk þurrkað blóðberg (eða lítil handfylli af fersku)\n- 2,5 dl vatn, nýsoðið\n- Hunang eftir smekk",
+   "adferd_md": "1. Setjið blóðbergið í tekönnu eða tesíu.\n2. Hellið vatninu yfir, rétt undir suðu.\n3. Látið standa undir loki í 5–8 mínútur svo ilmolíurnar sleppi ekki út.\n4. Síið og sætið með hunangi ef vill."
+  },
+  {
+   "slug": "blodbergssalt",
+   "titill": "Blóðbergssalt",
+   "tegund": "krydd",
+   "jurtir": [
+    "blodberg"
+   ],
+   "inngangur_md": "Kryddsalt á lambakjöt, fisk og kartöflur. Fljótlegt og geymist vel.",
+   "hraefni_md": "- 1 dl gróft sjávarsalt\n- 3 msk þurrkað blóðberg\n- Rifinn börkur af hálfri sítrónu (má sleppa)",
+   "adferd_md": "1. Myljið blóðbergið milli fingranna eða í mortéli.\n2. Blandið saman við saltið og sítrónubörkinn.\n3. Ef börkur er notaður: breiðið úr saltinu á bökunarpappír og látið þorna í sólarhring.\n4. Geymið í lokaðri krukku á dimmum stað."
+  },
+  {
+   "slug": "hvannarsalt",
+   "titill": "Hvannarsalt",
+   "tegund": "krydd",
+   "jurtir": [
+    "aetihvonn"
+   ],
+   "inngangur_md": "Ætihvönn gefur salti ferskt, örlítið sætt og kryddað bragð. Gott á fisk og í súpur.",
+   "hraefni_md": "- 1 dl gróft sjávarsalt\n- 2 msk þurrkuð hvannarblöð\n- 1 tsk mulin hvannarfræ (má sleppa)",
+   "adferd_md": "1. Þurrkið ung hvannarblöð í skugga þar til þau molna.\n2. Myljið blöð og fræ og blandið saman við saltið.\n3. Geymið í lokaðri krukku.\n\nGætið þess að þekkja ætihvönn vel. Sjá varúð á síðu jurtarinnar."
+  },
+  {
+   "slug": "kumenkaffi",
+   "titill": "Kúmenkaffi",
+   "tegund": "drykkur",
+   "jurtir": [
+    "kumen"
+   ],
+   "inngangur_md": "Gamall íslenskur siður: kúmenfræ soðin með kaffinu. Gefur mildan, kryddaðan keim.",
+   "hraefni_md": "- 1 tsk kúmenfræ\n- Kaffi fyrir 4 bolla",
+   "adferd_md": "1. Merjið kúmenfræin létt í mortéli.\n2. Setjið þau í pokann eða síuna með kaffinu, eða sjóðið með ketilkaffi.\n3. Hellið upp á eins og venjulega."
+  },
+  {
+   "slug": "fjallagrasamjolk",
+   "titill": "Fjallagrasamjólk",
+   "tegund": "drykkur",
+   "jurtir": [
+    "fjallagros"
+   ],
+   "inngangur_md": "Hlý fjallagrasamjólk var drukkin á mörgum heimilum, einkum við hósta og kvefi. Mild og örlítið beisk.",
+   "hraefni_md": "- 1 lítil handfylli þurrkuð fjallagrös\n- 5 dl mjólk\n- 1–2 tsk hunang eða púðursykur\n- Ögn af salti",
+   "adferd_md": "1. Skolið fjallagrösin vel og tínið úr þeim mosa og strá.\n2. Hitið mjólkina með grösunum að suðu og látið malla við vægan hita í um 10 mínútur. Hrærið í svo ekki brenni við.\n3. Síið eða látið grösin fylgja með.\n4. Sætið og saltið eftir smekk."
+  },
+  {
+   "slug": "kraekiberjasaft",
+   "titill": "Krækiberjasaft",
+   "tegund": "drykkur",
+   "jurtir": [
+    "kraekilyng"
+   ],
+   "inngangur_md": "Dökk og fersk saft úr krækiberjum. Góð út í vatn, á skyr eða sem grunnur í hlaup.",
+   "hraefni_md": "- 1 kg krækiber\n- 2 dl vatn\n- 300–400 g sykur á hvern lítra af safa",
+   "adferd_md": "1. Hreinsið berin og sjóðið þau í vatninu í 5 mínútur.\n2. Merjið og síið í gegnum grisju.\n3. Mælið safann, bætið sykri við og hitið að suðu þar til sykurinn er uppleystur.\n4. Hellið á hreinar, heitar flöskur og lokið strax. Geymist í kæli."
+  },
+  {
+   "slug": "blaberjasulta",
+   "titill": "Bláberjasulta",
+   "tegund": "annad",
+   "jurtir": [
+    "blaber",
+    "adalblaber"
+   ],
+   "inngangur_md": "Sulta úr bláberjum eða aðalbláberjum, eða hvoru tveggja. Minni sykur gefur meira berjabragð.",
+   "hraefni_md": "- 1 kg bláber\n- 500 g sykur\n- Safi úr hálfri sítrónu",
+   "adferd_md": "1. Setjið ber, sykur og sítrónusafa í pott og látið standa í klukkustund.\n2. Sjóðið við meðalhita í 15–20 mínútur og fleytið froðuna af.\n3. Setjið smá sultu á kaldan disk: ef hún hrukkast þegar ýtt er við henni er hún tilbúin.\n4. Hellið á hreinar, heitar krukkur og lokið strax."
+  },
+  {
+   "slug": "mjadurtarsirop",
+   "titill": "Mjaðurtarsíróp",
+   "tegund": "drykkur",
+   "jurtir": [
+    "mjadurt"
+   ],
+   "inngangur_md": "Mjaðurtin ilmar af hunangi og möndlum. Sírópið er gott út í sódavatn eða á pönnukökur.",
+   "hraefni_md": "- 20 blómskúfar af mjaðurt\n- 1 l vatn\n- 700 g sykur\n- 1 sítróna, í sneiðum",
+   "adferd_md": "1. Hristið skordýr úr blómunum en skolið þau ekki.\n2. Setjið blóm og sítrónu í skál og hellið sjóðandi vatni yfir.\n3. Látið standa undir loki í sólarhring.\n4. Síið, bætið sykrinum við og hitið þar til hann er uppleystur.\n5. Hellið á hreinar flöskur. Geymist í kæli í nokkrar vikur.\n\nMjaðurt inniheldur salisýlöt. Þeir sem þola ekki aspirín ættu að sleppa henni."
+  },
+  {
+   "slug": "tunfifilssirop",
+   "titill": "Túnfífilssíróp",
+   "tegund": "annad",
+   "jurtir": [
+    "tunfifill"
+   ],
+   "inngangur_md": "Gyllt síróp úr fíflablómum, stundum kallað fíflahunang. Notað eins og hunang.",
+   "hraefni_md": "- 4 dl fíflablóm (bara gulu krónurnar)\n- 5 dl vatn\n- 400 g sykur\n- Safi úr hálfri sítrónu",
+   "adferd_md": "1. Tínið blómin á sólríkum degi þegar þau eru opin, fjarri vegum.\n2. Klippið grænu bikarblöðin frá svo sírópið verði ekki beiskt.\n3. Sjóðið blómin í vatninu í 15 mínútur og látið standa yfir nótt.\n4. Síið, bætið sykri og sítrónusafa við og sjóðið við vægan hita þar til sírópið þykknar, um 30–45 mínútur.\n5. Hellið á hreinar krukkur."
+  },
+  {
+   "slug": "vallhumalssmyrsl",
+   "titill": "Vallhumalssmyrsl",
+   "tegund": "smyrsl",
+   "jurtir": [
+    "vallhumall"
+   ],
+   "inngangur_md": "Einfalt smyrsl úr vallhumli, olíu og bývaxi. Vallhumall hefur löngum verið notaður við skrámur og þurra húð.",
+   "hraefni_md": "- 2 dl ólífuolía eða sólblómaolía\n- 2 handfylli þurrkaður vallhumall (blóm og blöð)\n- 20 g bývax",
+   "adferd_md": "1. Notið vel þurrkaðar jurtir. Raki í olíunni getur valdið myglu.\n2. Setjið jurtir og olíu í skál yfir vatnsbaði og haldið volgu (ekki heitu) í 2–3 klukkustundir.\n3. Síið olíuna í gegnum grisju.\n4. Bræðið bývaxið saman við olíuna yfir vatnsbaðinu.\n5. Hellið í litlar krukkur og látið storkna.\n\nPrófið smyrslið fyrst á litlum bletti. Vallhumall getur valdið ofnæmi hjá þeim sem eru viðkvæmir fyrir körfublómaætt."
+  },
+  {
+   "slug": "birkiolia",
+   "titill": "Birkiolía",
+   "tegund": "olia",
+   "jurtir": [
+    "birki"
+   ],
+   "inngangur_md": "Ilmandi olía úr ungum birkilaufum. Notuð sem nuddolía eða grunnur í smyrsl.",
+   "hraefni_md": "- Ung birkilauf, nóg til að fylla krukku lauslega\n- Ólífuolía eða önnur mild olía",
+   "adferd_md": "1. Tínið laufin á vorin þegar þau eru nýsprungin út og ilma mest.\n2. Látið þau visna í sólarhring svo rakinn minnki.\n3. Setjið laufin í hreina krukku og hellið olíu yfir svo hún hylji þau alveg.\n4. Geymið á hlýjum, dimmum stað í 3–4 vikur og hristið öðru hverju.\n5. Síið og geymið á dökkri flösku."
+  },
+  {
+   "slug": "lyngbad",
+   "titill": "Fótabað með blóðbergi og beitilyngi",
+   "tegund": "bad",
+   "jurtir": [
+    "blodberg",
+    "beitilyng"
+   ],
+   "inngangur_md": "Hlýtt og ilmandi fótabað eftir langan dag á fjöllum.",
+   "hraefni_md": "- 1 handfylli þurrkað blóðberg\n- 1 handfylli þurrkað beitilyng\n- 2 msk gróft salt\n- 1 l sjóðandi vatn",
+   "adferd_md": "1. Hellið sjóðandi vatninu yfir jurtirnar og látið standa í 15 mínútur.\n2. Síið út í bala og bætið við köldu vatni þar til hitinn er þægilegur.\n3. Hrærið saltinu saman við.\n4. Hvílið fæturna í baðinu í 15–20 mínútur."
+  },
+  {
+   "slug": "sol-i-smjori",
+   "titill": "Söl steikt í smjöri",
+   "tegund": "annad",
+   "jurtir": [
+    "sol"
+   ],
+   "inngangur_md": "Söl hafa verið borðuð á Íslandi frá landnámi. Steikt í smjöri verða þau stökk og bragðmikil.",
+   "hraefni_md": "- 1 handfylli þurrkuð söl\n- 1 msk smjör",
+   "adferd_md": "1. Klippið sölin í hæfilega bita.\n2. Bræðið smjörið á pönnu við meðalhita.\n3. Steikið sölin í 1–2 mínútur þar til þau verða stökk og skipta lit.\n4. Borðið sem snakk eða myljið yfir fisk og salat."
+  },
+  {
+   "slug": "fjorugrasabudingur",
+   "titill": "Fjörugrasabúðingur",
+   "tegund": "annad",
+   "jurtir": [
+    "fjorugros"
+   ],
+   "inngangur_md": "Fjörugrös hlaupa mjólk eins og matarlím. Úr verður mjúkur búðingur.",
+   "hraefni_md": "- 10 g þurrkuð fjörugrös\n- 5 dl mjólk\n- 2 msk sykur\n- Vanilla eða rifinn sítrónubörkur",
+   "adferd_md": "1. Leggið fjörugrösin í bleyti í kalt vatn í 15 mínútur og skolið vel.\n2. Hitið mjólkina með grösunum og látið malla við vægan hita í 20 mínútur.\n3. Síið, pressið vel úr grösunum og bætið sykri og vanillu við.\n4. Hellið í skálar og kælið í nokkrar klukkustundir þar til búðingurinn hleypur.\n5. Berið fram með berjum eða saft."
+  }
+ ],
+ "greinar": [
+  {
+   "slug": "ad-tina-af-virdingu",
+   "titill": "Að tína af virðingu",
+   "flokkur": "pistill",
+   "jurtir": [
+    "burnirot",
+    "blalilja"
+   ],
+   "inngangur_md": "Náttúran gefur mikið, en hún er ekki ótæmandi. Nokkrar einfaldar reglur tryggja að hægt verði að tína á sama stað næsta ár.",
+   "meginmal_md": "Íslenskur gróður vex hægt. Sumarið er stutt og margar plöntur eru áratugi að ná fullri stærð. Þess vegna skiptir máli hvernig er tínt, ekki bara hvað.\n\n## Þekktu jurtina\n\nTíndu aldrei neitt sem þú ert ekki viss um. Margar jurtir eiga sér líkar tegundir og sumar þeirra eru eitraðar. Lestu kaflann um það sem ber að varast á síðu hverrar jurtar.\n\n## Taktu lítið af hverjum stað\n\nGóð þumalputtaregla er að taka ekki meira en tíunda hluta af því sem vex á hverjum stað. Dreifðu tínslunni og skildu alltaf eftir nóg til að plantan geti blómstrað og sáð sér.\n\n## Skildu rótina eftir\n\nKlipptu ofanjarðarhluta með skærum í stað þess að rífa plöntuna upp. Rætur skaltu aðeins taka þar sem mikið er af jurtinni, og aldrei af sjaldgæfum tegundum. Burnirót og blálilja eru dæmi um tegundir sem eru víða orðnar fágætar vegna tínslu.\n\n## Veldu staðinn\n\nTíndu ekki við fjölfarna vegi, í vegköntum sem kunna að hafa verið úðaðir eða þar sem búfé gengur mikið. Söl og fjörugrös skal aðeins tína í hreinum sjó, fjarri frárennsli og höfnum.\n\n## Friðlönd og einkaland\n\nÍ friðlöndum og þjóðgörðum gilda sérstakar reglur og víða er bannað að tína. Á einkalandi skaltu fá leyfi hjá landeiganda.\n\n## Farðu vel með það sem þú tekur\n\nTíndu aðeins það sem þú ætlar að nota. Jurtir sem rotna í poka eru sóun á því sem náttúran gaf.",
+   "heimildir_md": null
+  },
+  {
+   "slug": "ad-thurrka-jurtir",
+   "titill": "Að þurrka jurtir",
+   "flokkur": "grasafraedi",
+   "jurtir": [
+    "blodberg",
+    "vallhumall",
+    "fjallagros"
+   ],
+   "inngangur_md": "Vel þurrkaðar jurtir halda lit, ilm og bragði í heilt ár. Illa þurrkaðar mygla eða missa allt bragð.",
+   "meginmal_md": "Tilgangurinn með þurrkun er að ná rakanum úr jurtinni sem fyrst, án þess að hiti og sól eyðileggi ilmolíur og lit.\n\n## Tíndu á réttum tíma\n\nBest er að tína á þurrum degi, eftir að döggin hefur gufað upp en áður en sólin verður of sterk. Blöð eru yfirleitt best rétt fyrir blómgun, blóm þegar þau eru nýútsprungin.\n\n## Hengdu upp eða breiddu úr\n\n- **Í knippum:** Bittu litla vendi og hengdu þá á hvolf á hlýjum, loftgóðum og dimmum stað. Hentar jurtum með löngum stönglum, eins og vallhumli og blóðbergi.\n- **Á grind:** Breiddu jurtirnar í þunnt lag á grisju, net eða bökunarpappír. Hentar blómum, lausum blöðum og fjallagrösum. Snúðu þeim daglega.\n\nForðastu beint sólarljós. Það upplitar jurtirnar og eyðir ilminum.\n\n## Hvenær eru þær tilbúnar?\n\nJurtirnar eru tilbúnar þegar blöðin molna milli fingranna og stönglarnir brotna í stað þess að bogna. Það tekur yfirleitt eina til tvær vikur.\n\n## Geymsla\n\nGeymdu jurtirnar í loftþéttum glerkrukkum á dimmum og köldum stað. Merktu krukkuna með heiti og dagsetningu. Flestar jurtir halda sér vel í um ár. Eftir það er best að skila þeim til moldar og tína nýjar.",
+   "heimildir_md": null
+  },
+  {
+   "slug": "aetihvonn-i-sogu-islendinga",
+   "titill": "Ætihvönn í sögu Íslendinga",
+   "flokkur": "saga",
+   "jurtir": [
+    "aetihvonn"
+   ],
+   "inngangur_md": "Ætihvönn var ein verðmætasta nytjajurt landsins. Hvannagarðar voru hlunnindi og hvönnin var flutt út til Noregs.",
+   "meginmal_md": "Ætihvönn er stórvaxnasta jurt íslensku flórunnar og hefur fylgt þjóðinni frá landnámi. Hún var bæði matur og lyf, og fáar jurtir eru jafn oft nefndar í gömlum heimildum.\n\n## Hvannagarðar og hvannatekja\n\nÍ Grágás, fornum lögum þjóðveldisaldar, eru ákvæði um hvannatekju í annarra manna landi. Það sýnir að hvönnin var verðmæti sem menn deildu um. Hvannagarðar voru girtir reitir þar sem hvönn var ræktuð eða vernduð, og örnefni sem kennd eru við hvönn finnast um allt land.\n\n## Matur og lyf\n\nRótin og stönglarnir voru borðuð, ýmist hrá, soðin eða söltuð. Hvönnin var talin styrkjandi og góð við ýmsum kvillum, og hún var notuð í brennivín og bitter. Í Grasnytjum Björns Halldórssonar frá 1783 er hvönn meðal þeirra jurta sem mælt er með til matar.\n\n## Hvönn í dag\n\nHvönn er enn nýtt á Íslandi. Hún er notuð í krydd, te og drykki, og fræin eru vinsæl í matargerð. Í Hrísey og víðar hefur verið unnið úr henni í fæðubótarefni og snyrtivörur.\n\n## Að þekkja hvönnina\n\nHvönnin á sér líkar ættingja í sveipjurtaætt. Sumir þeirra eru eitraðir og safinn úr hvönninni sjálfri getur valdið bruna á húð í sólskini. Lestu varúðarkaflann á síðu jurtarinnar áður en þú tínir.",
+   "heimildir_md": "- Björn Halldórsson: *Grasnytjar* (1783)\n- Hörður Kristinsson: *Íslenska plöntuhandbókin*"
+  },
+  {
+   "slug": "fjallagros-flettan-sem-faeddi",
+   "titill": "Fjallagrös: fléttan sem fæddi þjóðina",
+   "flokkur": "saga",
+   "jurtir": [
+    "fjallagros"
+   ],
+   "inngangur_md": "Fjallagrös eru ekki gras heldur flétta. Öldum saman voru þau mikilvæg fæða og grasaferðir fastur liður í sveitalífinu.",
+   "meginmal_md": "Þrátt fyrir nafnið eru fjallagrös ekki gras, heldur flétta: sambýli svepps og þörungs. Þau vaxa hægt í mólendi og heiðum og eru meðal þekktustu nytjajurta Íslands.\n\n## Grasaferðir\n\nFram á 20. öld fóru menn, oft konur og unglingar, í grasaferðir á heiðar á sumrin. Hópurinn lá úti í tjöldum í nokkra daga og tíndi fjallagrös í poka. Best þótti að tína í vætu og þoku, því þá eru grösin mjúk og sjást vel.\n\n## Matur\n\nFjallagrösin voru þurrkuð, söxuð og notuð í grauta, brauð og slátur. Þau drýgðu mjölið, sem var dýrt og oft af skornum skammti. Fjallagrasamjólk og fjallagrasagrautur voru algengir réttir. Í hallærum gátu fjallagrösin skilið á milli lífs og dauða.\n\n## Lyf\n\nFjallagrös innihalda slímefni sem mýkja háls og voru notuð við hósta og kvefi. Þau eru enn notuð í hálstöflur og te.\n\n## Að tína í dag\n\nFjallagrös vaxa hægt og geta verið mörg ár að jafna sig eftir tínslu. Tíndu þau með höndunum, skildu neðsta hlutann eftir og dreifðu tínslunni.",
+   "heimildir_md": "- Hörður Kristinsson: *Íslenska plöntuhandbókin*\n- Björn Halldórsson: *Grasnytjar* (1783)"
+  },
+  {
+   "slug": "melkorn-og-hallaerisfaeda",
+   "titill": "Melkorn og hallærisfæða",
+   "flokkur": "saga",
+   "jurtir": [
+    "melgresi",
+    "tagamura",
+    "lambagras",
+    "sol"
+   ],
+   "inngangur_md": "Þegar korn var dýrt og harðindi gengu yfir leituðu Íslendingar í villtar jurtir. Sumar þeirra voru nýttar öldum saman.",
+   "meginmal_md": "Korn var lengst af innflutt og dýrt á Íslandi, og í harðindum var oft lítið til af því. Þá nýttu menn það sem landið og fjaran gáfu.\n\n## Melkorn\n\nMelgresi er eina villta korntegundin sem skorin var á Íslandi. Í Skaftafellssýslum var melskurður stundaður fram á 19. öld. Öxin voru skorin síðsumars, þurrkuð, þreskt og möluð í mjöl sem notað var í grauta og brauð. Melgresið var einnig notað í reipi, mottur og til þakgerðar.\n\n## Rætur\n\nRætur tágamuru, svokallaðar mururætur, voru grafnar upp á haustin og borðaðar soðnar. Rót lambagrass var soðin í mjólk. Hvannarætur voru líka borðaðar.\n\n## Fjaran\n\nSöl, fjörugrös og annar þari voru mikilvæg fæða í sjávarbyggðum. Sölvafjörur voru verðmæt hlunnindi og söl voru verslunarvara sem skipt var fyrir mjöl, fisk og smjör.\n\n## Í dag\n\nMargar þessara jurta eru enn ætar og bragðgóðar. Melgresi er nú einkum notað til að binda sand, en söl og fjörugrös njóta vaxandi vinsælda í matargerð.",
+   "heimildir_md": "- Hörður Kristinsson: *Íslenska plöntuhandbókin*\n- Björn Halldórsson: *Grasnytjar* (1783)"
+  },
+  {
+   "slug": "jonsmessunott-og-grosin",
+   "titill": "Jónsmessunótt og grösin",
+   "flokkur": "thjodtru",
+   "jurtir": [
+    "brenninetla",
+    "blodberg"
+   ],
+   "inngangur_md": "Á Jónsmessunótt áttu grösin að búa yfir sérstökum krafti. Döggin var heilnæm og steinar og jurtir gáfu af sér undur.",
+   "meginmal_md": "Jónsmessa er 24. júní, í kringum sumarsólstöður, þegar nóttin er björtust. Í íslenskri þjóðtrú var Jónsmessunótt ein af fáum nóttum ársins þegar náttúran bjó yfir sérstökum kröftum.\n\n## Döggin\n\nTalið var að döggin á Jónsmessunótt væri heilnæm. Sá sem velti sér nakinn í dögginni átti að fá bót meina sinna, einkum kláða og útbrota.\n\n## Grösin\n\nJurtir sem tíndar voru á Jónsmessunótt áttu að vera kröftugri en aðrar. Sumir leituðu að grösum sem sögð voru búa yfir töframætti, svo sem lásagrasi, sem átti að opna alla lása.\n\n## Steinar\n\nÁ sömu nótt áttu náttúrusteinar, svo sem lausnarsteinar og óskasteinar, að fljóta upp í tjörnum og verða auðfundnir.",
+   "heimildir_md": "- Jón Árnason: *Íslenzkar þjóðsögur og æfintýri*\n- Árni Björnsson: *Saga daganna*"
+  },
+  {
+   "slug": "lyngmoinn",
+   "titill": "Lyngmóinn",
+   "flokkur": "busvaedi",
+   "jurtir": [
+    "kraekilyng",
+    "blaber",
+    "sortulyng",
+    "beitilyng",
+    "fjalldrapi"
+   ],
+   "inngangur_md": "Lyngmóinn er eitt algengasta gróðurlendi landsins og matarkista síðsumars, þegar berin þroskast.",
+   "meginmal_md": "Lyngmóar þekja stóran hluta af gróðurlendi Íslands. Þeir myndast á þurru eða hæfilega röku landi þar sem snjór liggur á vetrum og skýlir gróðrinum fyrir frosti og vindi.\n\n## Hverjir búa þar?\n\nEinkennisplöntur lyngmóans eru krækilyng, bláberjalyng, sortulyng og beitilyng, auk fjalldrapa og víðis. Inn á milli vaxa fléttur, mosar og blómjurtir eins og blóðberg og holtasóley.\n\n## Árið í móanum\n\nÁ vorin blómstrar lyngið smáum, oft lítt áberandi blómum. Á sumrin koma blómjurtirnar í ljós. Síðsumars þroskast berin og í september skiptir móinn litum: fjalldrapinn verður rauður, bláberjalyngið purpurarautt og beitilyngið bleikt.\n\n## Berjatími\n\nKrækiber, bláber og aðalbláber eru tínd frá ágúst og fram í september. Berin eru best eftir fyrstu frostnæturnar en skemmast ef frostið verður of mikið.\n\n## Viðkvæmur\n\nLyngmóinn er viðkvæmur fyrir traðki og akstri utan vega. Sár í mólendi geta verið áratugi að gróa.",
+   "heimildir_md": "- Hörður Kristinsson: *Íslenska plöntuhandbókin*"
+  },
+  {
+   "slug": "fjaran-sem-matarkista",
+   "titill": "Fjaran sem matarkista",
+   "flokkur": "busvaedi",
+   "jurtir": [
+    "sol",
+    "fjorugros",
+    "marinkjarni",
+    "fjoruarfi",
+    "blalilja",
+    "skarfakal"
+   ],
+   "inngangur_md": "Í fjörunni vaxa bæði þörungar og landplöntur sem eru ætar. Margar þeirra hafa verið nýttar frá landnámi.",
+   "meginmal_md": "Fjaran er belti á mörkum lands og sjávar þar sem allt er á hreyfingu. Þar vaxa þörungar sem þola að vera ýmist á kafi eða á þurru, og ofan við flæðarmálið taka við harðgerðar strandjurtir.\n\n## Þörungarnir\n\n- **Söl** vaxa neðarlega í fjörunni og eru tínd á stórstraumsfjöru. Þau eru þurrkuð og borðuð sem snakk.\n- **Fjörugrös** eru notuð til að hleypa mjólk í búðinga.\n- **Marinkjarni** vex neðan við fjörumörk og er borðaður ferskur eða þurrkaður.\n\n## Strandjurtirnar\n\n- **Fjöruarfi** myndar þéttar breiður í sandi og er ríkur af C-vítamíni.\n- **Blálilja** er með blágræn blöð sem bragðast eins og ostrur.\n- **Skarfakál** var borðað til varnar skyrbjúgi.\n\n## Að tína í fjörunni\n\nTíndu aðeins í hreinum sjó, fjarri frárennsli, höfnum og fiskeldi. Skerðu þörungana í stað þess að rífa þá af festunni, svo þeir vaxi aftur. Fylgstu með sjávarföllum: aðfallið getur komið hratt.",
+   "heimildir_md": "- Hörður Kristinsson: *Íslenska plöntuhandbókin*"
+  }
+ ],
+ "grasakarfan": [
+  {
+   "dags": "2026-04-28",
+   "stadur": null,
+   "tegund": "birki",
+   "texti_md": "Birkið er að springa út. Á hlýjum vordegi fyllist loftið af ilmi af ungu laufi. Nú er tíminn til að tína nokkur lauf í birkiolíu, áður en þau harðna."
+  },
+  {
+   "dags": "2026-05-20",
+   "stadur": null,
+   "tegund": "tunfifill",
+   "texti_md": "Túnin eru orðin gul af fíflum. Ung fíflablöð eru best áður en jurtin blómstrar, en blómin sjálf má nota í síróp. Tínið fjarri vegum."
+  },
+  {
+   "dags": "2026-06-21",
+   "stadur": null,
+   "tegund": "blodberg",
+   "texti_md": "Blóðbergið blómstrar á melunum. Fyrstu vendirnir hanga nú til þerris. Ilmurinn þegar maður krýpur á melnum er eitt af því besta við sumarið."
+  },
+  {
+   "dags": "2026-06-24",
+   "stadur": null,
+   "tegund": "mariustakkur",
+   "texti_md": "Jónsmessunótt. Döggin glitrar í maríustakknum eins og perlur. Gamla trúin sagði að döggin á þessari nótt væri heilnæm."
+  },
+  {
+   "dags": "2026-07-12",
+   "stadur": null,
+   "tegund": "mjadurt",
+   "texti_md": "Mjaðurtin blómstrar í skurðum og lækjargiljum. Hunangsilmurinn finnst langar leiðir. Blómskúfarnir fara í síróp."
+  },
+  {
+   "dags": "2026-07-30",
+   "stadur": null,
+   "tegund": "fjallagros",
+   "texti_md": "Þoka og súld á heiðinni, besta veðrið til grasatínslu. Fjallagrösin eru mjúk og sjást vel í vætunni."
+  },
+  {
+   "dags": "2026-08-18",
+   "stadur": null,
+   "tegund": "kraekilyng",
+   "texti_md": "Krækiberin eru orðin svört og gljáandi. Fyrsta fatan komin í hús. Bláberin eru aðeins á eftir."
+  },
+  {
+   "dags": "2026-09-06",
+   "stadur": null,
+   "tegund": "blaber",
+   "texti_md": "Berjamór. Bláberin eru fullþroskuð eftir fyrstu frostnóttina og sætari en nokkru sinni. Lyngið er farið að roðna."
+  },
+  {
+   "dags": "2026-10-02",
+   "stadur": null,
+   "tegund": "aetihvonn",
+   "texti_md": "Hvannarfræin eru fullþroskuð og brún. Nú má safna þeim í pappírspoka og þurrka fyrir veturinn."
+  },
+  {
+   "dags": "2026-11-15",
+   "stadur": null,
+   "tegund": "vallhumall",
+   "texti_md": "Fyrsti snjórinn. Krukkurnar í búrinu eru fullar: blóðberg, vallhumall, fjallagrös og mjaðurt. Sumarið geymist í þeim fram á vor."
+  }
+ ]
+}
