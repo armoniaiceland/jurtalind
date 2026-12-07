@@ -49,6 +49,8 @@
   --strik-dokkt: color-mix(in srgb, var(--krem) 18%, transparent);
   --slaeda-graen: color-mix(in srgb, var(--mosi-dokkur) 70%, transparent);
   --slaeda-krem: color-mix(in srgb, var(--krem) 75%, transparent);
+  --slaeda-graen-litil: color-mix(in srgb, var(--mosi-dokkur) 15%, transparent);
+  --slaeda-krem-litil: color-mix(in srgb, var(--krem) 45%, transparent);
   --mjukt: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -159,16 +161,18 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 
 /* --- Forsíða: tvískipt hetja ------------------------------------------- */
 .hetja { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; height: 78vh; max-height: 820px; overflow: hidden; }
-.hetja .hlid { position: relative; overflow: hidden; background: var(--mosi-dokkur); }
-.hetja .hlid.haegri { background: var(--krem-2); }
-.hetja .hlid img, .hetja .hlid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hetja .hlid.vinstri img, .hetja .hlid.vinstri video { object-position: 12% 50%; }
-.hetja .hlid.haegri img, .hetja .hlid.haegri video { object-position: 100% 50%; }
-.hetja .hlid.vinstri::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--slaeda-graen)); }
-.hetja .hlid.haegri::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--slaeda-krem)); }
-.hetja .hlid.vinstri { animation: revealDown 1.3s cubic-bezier(.86,0,.07,1) both; }
-.hetja .hlid.haegri { animation: revealUp 1.3s cubic-bezier(.86,0,.07,1) both; }
-.hetja .hlid img { animation: kenburns 26s ease-in-out 1s infinite alternate; transform-origin: 60% 40%; }
+.hetja .bakgrunnur { position: absolute; inset: 0; background: var(--mosi-dokkur); }
+.hetja .bakgrunnur img, .hetja .bakgrunnur video, .hetja .hlid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hetja .hlid { position: relative; overflow: hidden; }
+.hetja .hlid.med-mynd { background: var(--mosi-dokkur); }
+.hetja .hlid.haegri.med-mynd { background: var(--krem-2); }
+.hetja .hlid::after { content: ""; position: absolute; inset: 0; }
+.hetja .hlid.vinstri::after { background: linear-gradient(to bottom, var(--slaeda-graen-litil), var(--slaeda-graen)); }
+.hetja .hlid.haegri::after { background: linear-gradient(to bottom, var(--slaeda-krem-litil), var(--slaeda-krem)); }
+/* Opnun: fletirnir renna inn. `backwards` svo ekkert clip-path sitji eftir yfir myndbandinu. */
+.hetja .hlid.vinstri { animation: revealDown 1.3s cubic-bezier(.86,0,.07,1) backwards; }
+.hetja .hlid.haegri { animation: revealUp 1.3s cubic-bezier(.86,0,.07,1) backwards; }
+.hetja .hlid.med-mynd img { animation: kenburns 26s ease-in-out 1s infinite alternate; transform-origin: 60% 40%; }
 .hetja .titill { position: absolute; inset: auto 0 var(--b-7) 0; z-index: 2; padding: 0 var(--spassia); display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
 .hetja .titill { font-size: var(--l-risi); margin: 0; }
 .hetja .titill span { display: block; }

@@ -40,18 +40,17 @@ export function ekkiFundid(c: Context<AppEnv>, t: Textar) {
   )
 }
 
+/** Annar helmingur hetjunnar: valin mynd, eða gegnsær (þá sést sameiginlega myndbandið undir). */
 function Flotur(props: { mynd: Mynd | undefined; hlid: 'vinstri' | 'haegri' }) {
-  if (props.mynd) {
-    return (
-      <div class={`hlid ${props.hlid}`}>
-        <MyndTag mynd={props.mynd} lazy={false} />
-      </div>
-    )
-  }
+  return <div class={`hlid ${props.hlid}${props.mynd ? ' med-mynd' : ''}`}>{props.mynd && <MyndTag mynd={props.mynd} lazy={false} />}</div>
+}
+
+/** Eitt sameiginlegt myndband undir báðum helmingum, ef annar hvor þeirra hefur enga mynd. */
+function Myndband() {
   const v = sjalfgefidMyndband
   return (
-    <div class={`hlid ${props.hlid}`}>
-      <img src={v.poster} alt={props.hlid === 'vinstri' ? v.alt : ''} />
+    <div class="bakgrunnur">
+      <img src={v.poster} alt={v.alt} />
       <video class="myndband" autoplay muted loop playsinline poster={v.poster} aria-hidden="true">
         <source src={v.mp4} type="video/mp4" />
         <source src={v.webm} type="video/webm" />
@@ -81,7 +80,8 @@ opinbert.get('/', async (c) => {
 
   return c.html(
     <Rammi t={t} virk="forsida" lysing={t('forsida.inngangur')}>
-      <section class="hetja korn">
+      <section class="hetja">
+        {(!vm.get('forsida.vinstri' as VefmyndaLykill) || !vm.get('forsida.haegri' as VefmyndaLykill)) && <Myndband />}
         <Flotur mynd={vm.get('forsida.vinstri' as VefmyndaLykill)} hlid="vinstri" />
         <Flotur mynd={vm.get('forsida.haegri' as VefmyndaLykill)} hlid="haegri" />
         <h1 class="titill">
