@@ -389,6 +389,7 @@ CREATE TABLE thydingar (
 | `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
 | `/um` | Um Guðnýju og tengill á armonia.is | 1 |
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
+| `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
 | `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika | 2 |
 | `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
@@ -487,6 +488,8 @@ Hvert spil hefur:
 **Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu.
 
 **Textaleit** fer fram í `tegundir.leit`, sem er heiti, latneskt heiti og önnur heiti í lágstöfum og án sérstafa: á→a, ð→d, é→e, í→i, ó→o, ú→u, ý→y, þ→th, æ→ae, ö→o. Sama umbreyting er gerð á leitarorðinu, svo „blodberg“ finnur „Blóðberg“. Byrjað er á `LIKE '%…%'`. Ef það verður of hægt er skipt yfir í FTS5 með sama normaliseraða texta.
+
+**Leit á öllum vefnum** (`/leit`, `src/lib/leit.ts`) notar sömu normaliseringu. Allt birt efni er sótt og borið saman í kóða: öll leitarorðin verða að finnast, titill vegur mest, þá latnesk og önnur heiti, síðan meginmál. Hver niðurstaða sýnir stuttan útdrátt með leitarorðin merkt. Heimildaskrár greina eru ekki með. Þetta dugar meðan efnið er nokkur hundruð færslur. Síðar má færa það í FTS5.
 
 **Upphafslistinn** kemur sem CSV-skrá (heiti, latneskt heiti, önnur heiti, ætt, ríki, nytjar, stutt lýsing) sem er flutt inn í admin. Síðan eru viðbætur og leiðréttingar gerðar í admin. Listinn kemur frá Guðnýju eða traustri heimild sem hún velur. Hann er ekki búinn til sjálfvirkt.
 
@@ -610,7 +613,7 @@ jurtalind/
 │  ├─ routes/media.ts     # /m/*
 │  ├─ lib/db.ts           # fyrirspurnir
 │  ├─ lib/markdown.ts
-│  ├─ lib/leit.ts         # normalisering leitartexta (6b)
+│  ├─ lib/leit.ts         # leit á öllum vefnum (6b); normalisering er í lib/texti.ts
 │  ├─ i18n/is.ts          # allur fastur texti viðmótsins
 │  └─ views/              # JSX-sniðmát (layout, tegund, uppskrift, spil…)
 ├─ public/

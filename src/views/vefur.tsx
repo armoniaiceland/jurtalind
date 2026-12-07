@@ -27,6 +27,16 @@ function Valmynd(props: { virk?: SidaLykill; class?: string }) {
   )
 }
 
+function Leitarreitur(props: { class?: string; id: string }) {
+  return (
+    <form class={`haus-leit ${props.class ?? ''}`} action="/leit" method="get" role="search">
+      <label class="visually-hidden" for={props.id}>{vefur.leit.reitur}</label>
+      <input id={props.id} type="search" name="q" placeholder={vefur.leit.titill} maxlength={100} />
+      <button type="submit" class="visually-hidden">{vefur.leit.hnappur}</button>
+    </form>
+  )
+}
+
 /**
  * Rammi opinbera vefsins. `breyta` er slóðin sem „Breyta“ í síðufæti vísar á (t.d. á
  * ritstjórnarform greinarinnar). Hún er sú sama fyrir alla gesti, svo síðan má vera í
@@ -51,9 +61,13 @@ export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLyki
           <div class="innri">
             <Merki />
             <Valmynd virk={props.virk} class="adal" />
+            <Leitarreitur class="adal" id="haus-leit" />
             <details class="valmynd-simi">
               <summary class="vidmot">{vefur.valmynd}</summary>
-              <Valmynd virk={props.virk} />
+              <div class="valmynd-simi-innri">
+                <Leitarreitur id="haus-leit-simi" />
+                <Valmynd virk={props.virk} />
+              </div>
             </details>
           </div>
         </header>

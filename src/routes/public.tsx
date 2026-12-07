@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { manudir, sjalfgefidMyndband, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
+import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
 import { Adalmynd, iTinsluNuna, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -521,6 +522,82 @@ opinbert.get('/um', async (c) => {
           <Md texti={t('um.meginmal')} />
         </div>
       </section>
+    </Rammi>,
+  )
+})
+
+// --- Leit --------------------------------------------------------------------
+
+/** Allt birt efni sem leitarskjöl. */
+async function leitarskjol(db: D1Database): Promise<Skjal[]> {
+  const [teg, upp, gr, dag] = await db.batch<Rod>([
+    db.prepare("SELECT slug, heiti, latneskt_heiti, onnur_heiti, stutt_lysing, inngangur_md, einkenni_md, busvaedi_md, varast_md, frodleikur_md, forsidumynd_id FROM tegundir WHERE stada = 'birt'"),
+    db.prepare("SELECT slug, titill, inngangur_md, hraefni_md, adferd_md, forsidumynd_id FROM uppskriftir WHERE stada = 'birt'"),
+    db.prepare("SELECT slug, titill, inngangur_md, meginmal_md, forsidumynd_id FROM greinar WHERE stada = 'birt'"),
+    db.prepare("SELECT id, dags, stadur, texti_md, mynd_id FROM dagbok WHERE stada = 'birt'"),
+  ])
+  const t = (...a: (string | null | undefined)[]) => a.map(hreinnTexti).filter(Boolean).join(' ')
+  return [
+    ...teg.results.map((r): Skjal => ({
+      flokkur: 'jurtir', slod: `/jurtir/${r.slug}`, titill: r.heiti, auka: [r.latneskt_heiti, r.onnur_heiti].filter(Boolean).join(' '),
+      texti: t(r.stutt_lysing, r.inngangur_md, r.einkenni_md, r.busvaedi_md, r.varast_md, r.frodleikur_md), mynd_id: r.forsidumynd_id,
+    })),
+    ...upp.results.map((r): Skjal => ({
+      flokkur: 'uppskriftir', slod: `/uppskriftir/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.hraefni_md, r.adferd_md), mynd_id: r.forsidumynd_id,
+    })),
+    ...gr.results.map((r): Skjal => ({
+      flokkur: 'greinar', slod: `/greinar/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.meginmal_md), mynd_id: r.forsidumynd_id,
+    })),
+    ...dag.results.map((r): Skjal => ({
+      flokkur: 'grasakarfan', slod: `/grasakarfan#faersla-${r.id}`, titill: dagsetning(r.dags) + (r.stadur ? ` · ${r.stadur}` : ''),
+      auka: r.stadur, texti: t(r.texti_md), mynd_id: r.mynd_id,
+    })),
+  ]
+}
+
+opinbert.get('/leit', async (c) => {
+  const db = c.env.DB
+  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  const [t, skjol] = await Promise.all([saekjaTexta(db), q ? leitarskjol(db) : Promise.resolve([])])
+  const nidurstodur = q ? leita(skjol, q) : []
+  const myndir = await myndirEftirId(db, nidurstodur.map((n) => n.mynd_id))
+  const L = vefur.leit
+  return c.html(
+    <Rammi t={t} titill={q ? `${L.titill}: ${q}` : L.titill}>
+      <section class="efnishaus">
+        <div class="innri">
+          <h1>{L.titill}</h1>
+          <form class="leitarform" action="/leit" method="get" role="search">
+            <label class="visually-hidden" for="leit-q">{L.reitur}</label>
+            <input id="leit-q" type="search" name="q" value={q} placeholder={L.reitur} maxlength={MEST_LEITARORD} autofocus={!q} />
+            <button class="takki" type="submit">{L.hnappur}</button>
+          </form>
+          <p class="inngangur">{q ? (nidurstodur.length ? L.fjoldi(nidurstodur.length, q) : L.ekkert(q)) : L.inngangur}</p>
+          {q && !nidurstodur.length && <p class="aukatexti">{L.abending}</p>}
+        </div>
+      </section>
+      {nidurstodur.length > 0 && (
+        <section class="flotur leitarnidurstodur">
+          <div class="innri">
+            <ul class="listi leitarlisti">
+              {nidurstodur.map((n) => (
+                <li>
+                  <a class="rod" href={n.slod}>
+                    <div class="smamynd"><MyndTag mynd={myndir.get(n.mynd_id ?? -1)} litil /></div>
+                    <div>
+                      <p class="smatt aukatexti vidmot">{L.flokkar[n.flokkur]}</p>
+                      <h3>{n.titill}</h3>
+                      {n.utdrattur.length > 0 && (
+                        <p class="utdrattur">{n.utdrattur.map((h) => (h.merkt ? <mark>{h.texti}</mark> : h.texti))}</p>
+                      )}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </Rammi>,
   )
 })
