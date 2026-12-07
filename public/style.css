@@ -243,6 +243,9 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .meginmal h3 { font-size: var(--l-inngangur); margin: var(--b-4) 0 var(--b-1); }
 .meginmal a { color: var(--mosi); }
 .meginmal blockquote { margin: var(--b-4) 0; padding-left: var(--b-3); border-left: 3px solid var(--mosi); font-style: italic; font-size: var(--l-inngangur); }
+.meginmal table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: var(--b-3) 0; font-family: var(--letur-grotesk); font-size: var(--l-smatt); line-height: 1.45; }
+.meginmal th, .meginmal td { text-align: left; vertical-align: top; padding: var(--b-1) var(--b-1) var(--b-1) 0; border-bottom: 1px solid var(--strik); hyphens: auto; overflow-wrap: break-word; }
+.meginmal th { font-weight: 600; border-bottom: 2px solid var(--mosi); }
 .varud { background: var(--varud-ljos); border-left: 3px solid var(--rau); padding: var(--b-2) var(--b-3); margin: var(--b-4) 0; max-width: var(--texti-breidd); }
 .varud > :first-child { margin-top: 0; }
 .varud > :last-child { margin-bottom: 0; }

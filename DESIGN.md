@@ -56,7 +56,7 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 | `--l-vidmot` | 15 / 1,4 | Grotesk 500 | Valmyndir, takkar, merkimiðar |
 | `--l-smatt` | 14 / 1,4 | Grotesk 400 | Myndatextar, dagsetningar |
 
-Stóra mánaðartalan („07“) á dagatalinu er 200–300px. Meginmál er að hámarki 68 stafir á línu. Ekkert letur undir 12px, og reitir í formum eru 16px eða stærri.
+Stóra mánaðartalan („07“) á dagatalinu er 200–300px. Meginmál er að hámarki 68 stafir á línu. Töflur í meginmáli eru í Schibsted Grotesk (`--l-smatt`), vinstrijafnaðar, með `--strik` milli raða og `--mosi` undir haus, og skrunast lárétt ef þær komast ekki fyrir. Ekkert letur undir 12px, og reitir í formum eru 16px eða stærri.
 
 ## Bil og breidd
 
