@@ -347,7 +347,3 @@ input:focus, select:focus, textarea:focus { background: var(--hvitt); outline: 2
 .myndasafn figure { margin: 0; display: grid; gap: var(--b-1); }
 .myndasafn img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--strik); }
 
-.innskraning { min-height: 100vh; display: grid; place-items: center; background: var(--mosi); color: var(--krem); padding: var(--b-3); }
-.innskraning form { width: min(100%, 380px); display: grid; gap: var(--b-3); }
-.innskraning input { background: var(--krem); }
-.innskraning .villa { color: var(--sitrona); font-family: var(--letur-grotesk); }

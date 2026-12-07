@@ -20,14 +20,15 @@
     }
   ],
   "vars": {
-    "ENVIRONMENT": "production"
+    "ENVIRONMENT": "production",
+    // Cloudflare Access (SPEC.md, kafli 3). TEAM_DOMAIN og AUD eru fyllt út þegar Access-forritið er til.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com"
   },
   "routes": [
     { "pattern": "jurtalind.is", "custom_domain": true },
     { "pattern": "www.jurtalind.is", "custom_domain": true }
   ],
   "observability": { "enabled": true }
-  // Leyndarmál (í .dev.vars staðbundið, `wrangler secret put` í framleiðslu):
-  //   ADMIN_LYKILORD_HASH  PBKDF2-hash lykilorðsins, búið til með `npm run lykilord`
-  //   SESSION_LYKILL       handahófskenndur lykill (32+ bæti) til að undirrita innskráningarkökuna
 }

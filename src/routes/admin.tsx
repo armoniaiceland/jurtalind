@@ -1,98 +1,15 @@
 import { Hono, type Context } from 'hono'
-import { deleteCookie, setCookie } from 'hono/cookie'
 import type { AppEnv } from '../env'
 import { admin, breytanlegirTextar, valkostir, vefmyndaRaufar } from '../i18n/is'
 import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
-import { buaTilSetu, stadfestaLykilord } from '../lib/lykilord'
 import { myndSlod, type Mynd } from '../lib/vefur'
-import { erInnskrad, KAKA, krefjastInnskraningar, oruggAfturSlod, SETA_SEK } from '../middleware/auth'
+import { krefjastInnskraningar } from '../middleware/auth'
 import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '../views/admin'
-import { Merki } from '../views/merki'
 import { eydaMynd } from './api'
 
 export const adminApp = new Hono<AppEnv>()
 
-const HAMARK_TILRAUNA = 10
-const TILRAUNA_GLUGGI_MIN = 15
-
-// --- Innskráning (opið) ------------------------------------------------------
-
-function InnskraningSida(props: { aftur: string; villa?: string }) {
-  return (
-    <html lang="is">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="noindex" />
-        <title>{admin.innskraning.titill}</title>
-        <link rel="stylesheet" href="/style.css" />
-      </head>
-      <body class="innskraning">
-        <form method="post" action="/admin/innskraning">
-          <Merki />
-          <h1>{admin.innskraning.titill}</h1>
-          {props.villa && <p class="villa" role="alert">{props.villa}</p>}
-          <input type="hidden" name="aftur" value={props.aftur} />
-          <div class="reitur">
-            <label for="lykilord">{admin.innskraning.lykilord}</label>
-            <input type="password" id="lykilord" name="lykilord" autocomplete="current-password" required autofocus />
-          </div>
-          <button class="takki" type="submit">{admin.innskraning.hnappur}</button>
-          <a class="tengill vidmot" href="/">{admin.innskraning.aftur}</a>
-        </form>
-      </body>
-    </html>
-  )
-}
-
-adminApp.get('/innskraning', async (c) => {
-  const aftur = oruggAfturSlod(c.req.query('aftur'))
-  if (await erInnskrad(c)) return c.redirect(aftur, 303)
-  c.header('Cache-Control', 'no-store')
-  return c.html(<InnskraningSida aftur={aftur} />)
-})
-
-adminApp.post('/innskraning', async (c) => {
-  c.header('Cache-Control', 'no-store')
-  const form = await c.req.parseBody()
-  const aftur = oruggAfturSlod(typeof form.aftur === 'string' ? form.aftur : undefined)
-  const { ADMIN_LYKILORD_HASH: hash, SESSION_LYKILL: lykill } = c.env
-  if (!hash || !lykill) return c.html(<InnskraningSida aftur={aftur} villa={admin.innskraning.ekkiUppsett} />, 503)
-
-  const ip = c.req.header('cf-connecting-ip') ?? 'stadbundid'
-  const db = c.env.DB
-  const fra = new Date(Date.now() - TILRAUNA_GLUGGI_MIN * 60_000).toISOString()
-  const fjoldi = await db.prepare('SELECT COUNT(*) AS n FROM innskraningar WHERE ip = ? AND timi > ?').bind(ip, fra).first<{ n: number }>()
-  if ((fjoldi?.n ?? 0) >= HAMARK_TILRAUNA) {
-    return c.html(<InnskraningSida aftur={aftur} villa={admin.innskraning.ofMargar} />, 429)
-  }
-
-  const lykilord = typeof form.lykilord === 'string' ? form.lykilord : ''
-  if (!(await stadfestaLykilord(lykilord, hash))) {
-    await db.batch([
-      db.prepare('INSERT INTO innskraningar (ip) VALUES (?)').bind(ip),
-      db.prepare('DELETE FROM innskraningar WHERE timi < ?').bind(new Date(Date.now() - 86_400_000).toISOString()),
-    ])
-    return c.html(<InnskraningSida aftur={aftur} villa={admin.innskraning.rangt} />, 401)
-  }
-
-  const rennurUt = Math.floor(Date.now() / 1000) + SETA_SEK
-  setCookie(c, KAKA, await buaTilSetu(lykill, hash, rennurUt), {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'Strict',
-    path: '/',
-    maxAge: SETA_SEK,
-  })
-  return c.redirect(aftur, 303)
-})
-
-adminApp.post('/utskra', (c) => {
-  deleteCookie(c, KAKA, { path: '/', secure: true })
-  return c.redirect('/', 303)
-})
-
-// --- Allt hér fyrir neðan krefst innskráningar --------------------------------
+// --- Allt krefst innskráningar (Cloudflare Access, sjá middleware/auth.ts) -----
 
 adminApp.use('*', krefjastInnskraningar)
 

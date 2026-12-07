@@ -30,7 +30,7 @@ function Valmynd(props: { virk?: SidaLykill; class?: string }) {
 /**
  * Rammi opinbera vefsins. `breyta` er slóðin sem „Breyta“ í síðufæti vísar á (t.d. á
  * ritstjórnarform greinarinnar). Hún er sú sama fyrir alla gesti, svo síðan má vera í
- * skyndiminni; innskráningin sjálf er á /admin.
+ * skyndiminni; Cloudflare Access sér um innskráninguna á /admin.
  */
 export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLykill; breyta?: string; t: Textar; children: Child }) {
   const titill = props.titill ? `${props.titill} · ${vefur.nafn}` : vefur.nafn

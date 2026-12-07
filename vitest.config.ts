@@ -11,9 +11,9 @@ export default defineConfig(async () => {
         miniflare: {
           bindings: {
             TEST_MIGRATIONS: migrations,
-            SESSION_LYKILL: 'profunarlykill-sem-er-nogu-langur-123',
-            // Hash fyrir „profun-lykilord-123“, búið til í test/setup.ts
-            ADMIN_LYKILORD_HASH: '',
+            ACCESS_TEAM_DOMAIN: 'profun.cloudflareaccess.com',
+            ACCESS_AUD: 'profun-aud',
+            ACCESS_NETFONG: 'stefan@tolvuadstod.is, Vetrarkvold@gmail.com',
           },
         },
       }),

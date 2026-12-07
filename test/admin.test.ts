@@ -1,46 +1,63 @@
 import { env } from 'cloudflare:test'
 import { exports } from 'cloudflare:workers'
+import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT, type CryptoKey } from 'jose'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buaTilSetu, hashLykilord, stadfestaLykilord, stadfestaSetu } from '../src/lib/lykilord'
-import { oruggAfturSlod } from '../src/middleware/auth'
 import { md } from '../src/lib/markdown'
 import { buaTilSlug } from '../src/lib/texti'
+import { setjaLyklaSaekjara } from '../src/middleware/auth'
 
-const LYKILORD = 'profun-lykilord-123'
 const B = 'https://jurtalind.test'
 const SAMI = { Origin: B, 'Content-Type': 'application/x-www-form-urlencoded' }
 const fetchW = (url: string, init?: RequestInit) => (exports as any).default.fetch(new Request(B + url, { redirect: 'manual', ...init }))
 
+let lykill: CryptoKey
+let annarLykill: CryptoKey
+
 beforeAll(async () => {
-  // Bindings eru föst í stillingunum, svo hashið er sett hér.
-  ;(env as any).ADMIN_LYKILORD_HASH = await hashLykilord(LYKILORD)
+  const par = await generateKeyPair('RS256')
+  lykill = par.privateKey
+  annarLykill = (await generateKeyPair('RS256')).privateKey
+  const jwk = { ...(await exportJWK(par.publicKey)), kid: 'k1', alg: 'RS256' }
+  setjaLyklaSaekjara(() => createLocalJWKSet({ keys: [jwk] }))
 })
 
-describe('lykilorð og kaka', () => {
-  it('staðfestir rétt lykilorð og hafnar röngu', async () => {
-    const h = await hashLykilord('eitthvad-langt')
-    expect(await stadfestaLykilord('eitthvad-langt', h)).toBe(true)
-    expect(await stadfestaLykilord('eitthvad-annad', h)).toBe(false)
-    expect(await stadfestaLykilord('x', undefined)).toBe(false)
-    expect(await stadfestaLykilord('x', 'drasl')).toBe(false)
+async function tokn(o: { email?: string; aud?: string; iss?: string; exp?: string; key?: CryptoKey } = {}) {
+  return new SignJWT({ email: o.email ?? 'stefan@tolvuadstod.is' })
+    .setProtectedHeader({ alg: 'RS256', kid: 'k1' })
+    .setIssuer(o.iss ?? `https://${env.ACCESS_TEAM_DOMAIN}`)
+    .setAudience(o.aud ?? env.ACCESS_AUD)
+    .setIssuedAt()
+    .setExpirationTime(o.exp ?? '1h')
+    .sign(o.key ?? lykill)
+}
+
+async function hausar(o?: Parameters<typeof tokn>[0]) {
+  return { ...SAMI, 'Cf-Access-Jwt-Assertion': await tokn(o) }
+}
+
+describe('Cloudflare Access', () => {
+  it('hleypir leyfðu netfangi inn (óháð hástöfum)', async () => {
+    expect((await fetchW('/admin', { headers: await hausar() })).status).toBe(200)
+    expect((await fetchW('/admin', { headers: await hausar({ email: 'VETRARKVOLD@gmail.com' }) })).status).toBe(200)
   })
 
-  it('kaka rennur út og fellur úr gildi þegar lykilorði er breytt', async () => {
-    const nu = 1_000_000
-    const k = await buaTilSetu('lykill', 'hash-a', nu + 60)
-    expect(await stadfestaSetu(k, 'lykill', 'hash-a', nu)).toBe(true)
-    expect(await stadfestaSetu(k, 'lykill', 'hash-a', nu + 61)).toBe(false)
-    expect(await stadfestaSetu(k, 'lykill', 'hash-b', nu)).toBe(false)
-    expect(await stadfestaSetu(k, 'annar', 'hash-a', nu)).toBe(false)
-    expect(await stadfestaSetu(`${nu + 9999}.${k.split('.')[1]}`, 'lykill', 'hash-a', nu)).toBe(false)
+  it('hafnar án tókns, röngu netfangi, aud, iss, útrunnu og fölsuðu tókni', async () => {
+    expect((await fetchW('/admin')).status).toBe(403)
+    expect((await fetchW('/api/myndir', { method: 'POST', headers: { Origin: B } })).status).toBe(401)
+    for (const o of [
+      { email: 'vondur@example.com' },
+      { aud: 'annad-forrit' },
+      { iss: 'https://vondur.cloudflareaccess.com' },
+      { exp: '-1m' },
+      { key: annarLykill },
+    ]) {
+      expect((await fetchW('/admin', { headers: await hausar(o) })).status, JSON.stringify(Object.keys(o))).toBe(403)
+    }
   })
 
-  it('áframsending eftir innskráningu fer aldrei út fyrir admin', () => {
-    expect(oruggAfturSlod('/admin/greinar/1')).toBe('/admin/greinar/1')
-    expect(oruggAfturSlod('https://vondur.is')).toBe('/admin')
-    expect(oruggAfturSlod('//vondur.is')).toBe('/admin')
-    expect(oruggAfturSlod('/adminx')).toBe('/admin')
-    expect(oruggAfturSlod('/admin//vondur.is')).toBe('/admin')
+  it('hafnar POST frá öðrum vef', async () => {
+    const r = await fetchW('/admin/textar', { method: 'POST', headers: { ...(await hausar()), Origin: 'https://vondur.is' }, body: 'x=1' })
+    expect(r.status).toBe(403)
   })
 })
 
@@ -58,39 +75,9 @@ describe('texti', () => {
   })
 })
 
-async function skraInn(): Promise<string> {
-  const r = await fetchW('/admin/innskraning', { method: 'POST', headers: SAMI, body: `lykilord=${LYKILORD}&aftur=%2Fadmin` })
-  expect(r.status).toBe(303)
-  const kaka = r.headers.get('set-cookie')!
-  expect(kaka).toMatch(/HttpOnly/i)
-  expect(kaka).toMatch(/SameSite=Strict/i)
-  return kaka.split(';')[0]
-}
-
 describe('admin', () => {
-  it('vísar óinnskráðum á innskráningu og API skilar 401', async () => {
-    const r = await fetchW('/admin/greinar')
-    expect(r.status).toBe(303)
-    expect(r.headers.get('location')).toContain('/admin/innskraning')
-    expect((await fetchW('/api/myndir', { method: 'POST', headers: { Origin: B } })).status).toBe(401)
-  })
-
-  it('hafnar röngu lykilorði og takmarkar tilraunir', async () => {
-    const reyna = () => fetchW('/admin/innskraning', { method: 'POST', headers: { ...SAMI, 'CF-Connecting-IP': '10.0.0.9' }, body: 'lykilord=rangt' })
-    expect((await reyna()).status).toBe(401)
-    for (let i = 0; i < 9; i++) await reyna()
-    expect((await reyna()).status).toBe(429)
-  })
-
-  it('hafnar POST frá öðrum vef', async () => {
-    const kaka = await skraInn()
-    const r = await fetchW('/admin/textar', { method: 'POST', headers: { ...SAMI, Origin: 'https://vondur.is', Cookie: kaka }, body: 'x=1' })
-    expect(r.status).toBe(403)
-  })
-
   it('býr til grein, birtir hana og breytir texta vefsins', async () => {
-    const kaka = await skraInn()
-    const h = { ...SAMI, Cookie: kaka }
+    const h = await hausar()
     const ny = await fetchW('/admin/greinar/ny', { method: 'POST', headers: h, body: new URLSearchParams({ titill: 'Mosar á Íslandi', flokkur: 'grasafraedi', meginmal_md: 'Halló **mosi**', stada: 'birt' }).toString() })
     expect(ny.status).toBe(303)
     const sida = await fetchW('/greinar/mosar-a-islandi')
@@ -111,8 +98,7 @@ describe('admin', () => {
   })
 
   it('hafnar ógildu formi án þess að vista', async () => {
-    const kaka = await skraInn()
-    const r = await fetchW('/admin/greinar/ny', { method: 'POST', headers: { ...SAMI, Cookie: kaka }, body: 'titill=&flokkur=rugl' })
+    const r = await fetchW('/admin/greinar/ny', { method: 'POST', headers: await hausar(), body: 'titill=&flokkur=rugl' })
     expect(r.status).toBe(400)
   })
 })

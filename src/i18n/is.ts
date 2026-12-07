@@ -152,14 +152,7 @@ export const sjalfgefidMyndband = {
 export const admin = {
   titill: 'Ritstjórn',
   innskraning: {
-    titill: 'Innskráning',
-    lykilord: 'Lykilorð',
-    hnappur: 'Skrá inn',
-    rangt: 'Rangt lykilorð.',
-    ofMargar: 'Of margar tilraunir. Reyndu aftur eftir korter.',
-    ekkiUppsett: 'Innskráning hefur ekki verið sett upp (ADMIN_LYKILORD_HASH og SESSION_LYKILL vantar).',
     utskra: 'Skrá út',
-    aftur: 'Aftur á vefinn',
   },
   valmynd: {
     yfirlit: 'Yfirlit',

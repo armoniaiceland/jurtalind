@@ -55,9 +55,7 @@ function AdminValmynd(props: { tengill: (s: string, n: Sida, t: string) => Child
       {t('/admin/vefmyndir', 'vefmyndir', admin.valmynd.vefmyndir)}
       {t('/admin/myndasafn', 'myndasafn', admin.valmynd.myndasafn)}
       <a href="/">{admin.valmynd.skodaVef}</a>
-      <form method="post" action="/admin/utskra">
-        <button class="takki auka" type="submit">{admin.innskraning.utskra}</button>
-      </form>
+      <a href="/cdn-cgi/access/logout">{admin.innskraning.utskra}</a>
     </nav>
   )
 }

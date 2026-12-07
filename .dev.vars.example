@@ -1,6 +1,2 @@
-# Afritaðu í .dev.vars (sem er í .gitignore) og settu inn eigin gildi.
-# Hash lykilorðsins: npm run lykilord -- "lykilorðið þitt"
-ADMIN_LYKILORD_HASH=
-# Handahófskenndur lykill: node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
-SESSION_LYKILL=
+# Staðbundin þróun. Án ACCESS_AUD er innskráningu sleppt (aðeins þegar ENVIRONMENT=dev).
 ENVIRONMENT=dev

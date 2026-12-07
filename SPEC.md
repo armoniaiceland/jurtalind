@@ -54,7 +54,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Myndir og hljóð | **R2** (`MEDIA`) |
 | Kyrrstæðar skrár | `public/` (CSS, letur, sjálfgefið myndband, lítið JS fyrir admin) er sent í R2 undir `vefur/` með `scripts/kyrrt.mjs` og Workerinn sendir það áfram (`src/routes/kyrrt.ts`). Workers Static Assets er ekki notað, því upphleðsla þess fer ekki í gegnum proxy-ið í skýjaumhverfi Claude Code. |
 | Hönnun | Sjá [DESIGN.md](DESIGN.md): litir, letur, bil og einingar sem CSS-breytur í `public/style.css`. Letrið er hýst á vefnum sjálfum. |
-| Innskráning | **Lykilorð** og undirrituð kaka, smíðað í Workernum sjálfum (sjá kafla 3) |
+| Innskráning | **Cloudflare Access** (Zero Trust) fyrir framan `/admin*` og `/api*`, kóði í tölvupósti. Workerinn staðfestir auðkennið sjálfur með `jose` (sjá kafla 3). |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
 | Talgreining (valfrjálst) | Whisper-líkan í Workers AI (`AI`) fyrir drög að texta með hljóðklippum |
 | Ruslpóstsvörn (áfangi 3) | Cloudflare Turnstile |
@@ -72,19 +72,18 @@ Vafri ──► Worker (Hono)
             ├─ /                 opinberar síður (SSR úr D1)
             ├─ /m/<key>          myndir og hljóð úr R2 (löng skyndiminnisgeymsla)
             ├─ /admin/*          ritstjórnarviðmót  ┐
-            └─ /api/*            JSON-API            ┘ varið með lykilorði og köku
+            └─ /api/*            JSON-API            ┘ varið af Cloudflare Access
           D1 (efni) · R2 (miðlar) · Workers AI (valfrjálst) · spjalllíkan (áfangi 3)
 ```
 
 ### Innskráning
 - Hlekkurinn **„Breyta“** neðst í síðufæti vísar á admin. Á efnissíðum vísar hann beint á ritstjórnarform þeirrar síðu (t.d. `/admin/greinar/3`). Slóðin er sú sama fyrir alla gesti, svo síðan má vera í skyndiminni.
-- Óinnskráðir sem opna `/admin*` eru sendir á `/admin/innskraning?aftur=…`. `aftur` má aðeins vera slóð innan `/admin` (engin opin áframsending). `/api*` skilar `401`.
-- **Eitt sameiginlegt lykilorð** fyrir Guðnýju og Stefán (ákveðið 7. desember 2026 í stað Cloudflare Access). Aðeins PBKDF2-hash þess er geymt, sem leyndarmálið `ADMIN_LYKILORD_HASH` (SHA-256, 100.000 ítranir, búið til með `npm run lykilord -- "…"`). Lykilorðið er að minnsta kosti 12 stafir.
-- Eftir innskráningu fær vafrinn kökuna `jl_seta`: gildistími + HMAC-SHA256 undirritun með leyndarmálinu `SESSION_LYKILL`. `HttpOnly`, `Secure`, `SameSite=Strict`, gildir í 30 daga. Undirritunin nær líka yfir lykilorðs-hashið, svo þegar lykilorðinu er breytt falla allar eldri kökur úr gildi.
-- **Hraðatakmörkun:** misheppnaðar tilraunir eru skráðar í `innskraningar` eftir IP-tölu. Eftir 10 tilraunir á 15 mínútum er svarað með `429`.
-- **CSRF:** auk `SameSite=Strict` hafnar middleware öllum `POST`/`PUT`/`DELETE` á `/admin` og `/api` sem koma með `Origin` (eða `Sec-Fetch-Site`) frá öðrum vef.
-- Ef leyndarmálin vantar er innskráning óvirk (lokast, opnast ekki). Staðbundið eru þau í `.dev.vars` (sjá `.dev.vars.example`).
-- Ef seinna þarf aðskilda aðganga eða tveggja þrepa innskráningu má setja Cloudflare Access fyrir framan `/admin*` án þess að breyta kóðanum.
+- **Cloudflare Access** application á `jurtalind.is/admin*` og `jurtalind.is/api*`. Innskráning með kóða í tölvupósti (One-time PIN). Aðgangur aðeins fyrir stefan@tolvuadstod.is, vetrarkvold@gmail.com og armoniaiceland@gmail.com. Ákveðið 7. desember 2026, eftir að lykilorð hafði verið prófað í stuttan tíma.
+- Workerinn **staðfestir líka** `Cf-Access-Jwt-Assertion` hausinn (`jose`, RS256) gegn `https://<team>.cloudflareaccess.com/cdn-cgi/access/certs` og athugar `aud`, `iss` og gildistíma. Netfangið í tókninu þarf auk þess að vera á listanum `ACCESS_NETFONG`. Hann treystir aldrei bara því að Access sé fyrir framan.
+- Ef `ACCESS_TEAM_DOMAIN` eða `ACCESS_AUD` vantar er öllum hafnað (lokast, opnast ekki).
+- Útskráning: `/cdn-cgi/access/logout`.
+- **CSRF:** middleware hafnar öllum `POST`/`PUT`/`DELETE` á `/admin` og `/api` sem koma með `Origin` (eða `Sec-Fetch-Site`) frá öðrum vef.
+- Í staðbundinni þróun: framhjáhlaup aðeins ef `ENVIRONMENT === "dev"` og `ACCESS_AUD` er tómt. Má aldrei virka í framleiðslu.
 
 ### Skyndiminni
 - Opinberar síður: `Cache-Control: public, max-age=60`. Breytingar sjást innan mínútu.
@@ -271,12 +270,6 @@ CREATE TABLE vefmyndir (
   updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
--- Misheppnaðar innskráningar, til að takmarka ágiskanir (kafli 3). Raðir eldri en sólarhrings eru hreinsaðar.
-CREATE TABLE innskraningar (
-  ip    TEXT NOT NULL,
-  timi  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
-);
-
 CREATE INDEX idx_tegundir_stada     ON tegundir(stada, riki);
 CREATE INDEX idx_tegundir_leit      ON tegundir(leit);
 CREATE INDEX idx_uppskriftir_stada  ON uppskriftir(stada, tegund);
@@ -284,7 +277,6 @@ CREATE INDEX idx_dagbok_dags        ON dagbok(dags DESC);
 CREATE INDEX idx_greinar_stada      ON greinar(stada, flokkur);
 CREATE INDEX idx_spil_stada         ON spil(stada);
 CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, tegund, created_at);
-CREATE INDEX idx_innskraningar      ON innskraningar(ip, timi);
 ```
 
 `updated_at` er uppfært í kóðanum við hverja vistun (ekki með trigger). Sama á við um `tegundir.leit`.
@@ -295,10 +287,10 @@ CREATE INDEX idx_innskraningar      ON innskraningar(ip, timi);
 
 ### Viðbætur í áfanga 2
 
-Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt.
+Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt. (`0002_access.sql` fjarlægði töfluna `innskraningar`, sem var notuð í stuttan tíma fyrir lykilorðsinnskráningu.)
 
 ```sql
--- migrations/0002_greining.sql
+-- migrations/0003_greining.sql
 
 -- Leitarhæf einkenni fyrir greiningu ("Hvaða jurt er þetta?"). Eitt svið getur haft mörg gildi.
 CREATE TABLE eiginleikar (
@@ -581,15 +573,14 @@ jurtalind/
 ├─ CLAUDE.md
 ├─ DESIGN.md             # hönnunarkerfið
 ├─ wrangler.jsonc
-├─ scripts/lykilord.mjs  # býr til ADMIN_LYKILORD_HASH
+├─ scripts/kyrrt.mjs     # sendir public/ í R2 (vefur/)
 ├─ migrations/
 │  ├─ 0001_init.sql
-│  └─ 0002_greining.sql   # áfangi 2
+│  └─ 0003_greining.sql   # áfangi 2
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
-│  ├─ middleware/auth.ts  # innskráningarkaka, CSRF-vörn
-│  ├─ lib/lykilord.ts     # PBKDF2 og HMAC (WebCrypto)
+│  ├─ middleware/auth.ts  # Access JWT staðfesting, CSRF-vörn
 │  ├─ lib/efni.ts         # efnisgerðir admin: reitir, staðfesting, SQL
 │  ├─ lib/vefur.ts        # textar og myndir vefsins
 │  ├─ routes/public.tsx
@@ -624,8 +615,9 @@ jurtalind/
 | `MEDIA` | R2 | `jurtalind-media` |
 | `AI` | Workers AI | valfrjálst, talgreining |
 | `ENVIRONMENT` | var | `production` í wrangler.jsonc, `dev` í .dev.vars |
-| `ADMIN_LYKILORD_HASH` | secret | PBKDF2-hash lykilorðsins (kafli 3) |
-| `SESSION_LYKILL` | secret | lykill til að undirrita innskráningarkökuna |
+| `ACCESS_TEAM_DOMAIN` | var | `<team>.cloudflareaccess.com` |
+| `ACCESS_AUD` | var | AUD-tag Access application |
+| `ACCESS_NETFONG` | var | kommuaðskilin netföng sem fá aðgang |
 | `TURNSTILE_SECRET` | secret | áfangi 3 |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
@@ -636,7 +628,7 @@ jurtalind/
 **Áfangi 1: opnun** (eins og upprunalega planið, en skemað byggt á tegundaskrá)
 1. Setja upp verkefnið: Hono + TypeScript + Wrangler, `wrangler.jsonc` með bindings, vitest
 2. `migrations/0001_init.sql` eins og í kafla 4, keyra staðbundið
-3. Innskráning með lykilorði, kaka, hraðatakmörkun og CSRF-vörn, með prófum
+3. Auth-middleware (Access JWT) með dev-framhjáhlaupi, CSRF-vörn og prófum
 4. Admin-form fyrir tegundir, uppskriftir, greinar, dagbók og spil með zod-staðfestingu, auk texta og mynda vefsins
 5. Myndaupphleðsla: `POST /api/myndir` + myndminnkun í `admin.js` + `/m/*`
 6. Admin-viðmót: yfirlit, „+ Dagbók“ flæðið, tegundarform, uppskriftaform, greinaform, spilaform
@@ -644,11 +636,11 @@ jurtalind/
 8. Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu
 9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. Vikulegt afrit í R2
-11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, leyndarmálin `ADMIN_LYKILORD_HASH` og `SESSION_LYKILL`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`.
+11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, Cloudflare Access fyrir `/admin*` og `/api*`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`.
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
-13. `0002_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
+13. `0003_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
 14. Nytjajurtaskráin (`/skra`) með textaleit og síum
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu

@@ -2,10 +2,12 @@ export type Env = {
   DB: D1Database
   MEDIA: R2Bucket
   ENVIRONMENT: 'dev' | 'production'
-  /** PBKDF2-hash lykilorðsins, sjá src/lib/lykilord.ts og `npm run lykilord`. */
-  ADMIN_LYKILORD_HASH?: string
-  /** Lykill til að undirrita innskráningarkökuna. */
-  SESSION_LYKILL?: string
+  /** Teymislén Cloudflare Access, t.d. "armonia.cloudflareaccess.com". */
+  ACCESS_TEAM_DOMAIN?: string
+  /** AUD-tag Access-forritsins fyrir /admin* og /api*. */
+  ACCESS_AUD?: string
+  /** Kommuaðskilin netföng sem fá aðgang (auk reglunnar í Access sjálfu). */
+  ACCESS_NETFONG?: string
 }
 
 export type AppEnv = { Bindings: Env }
