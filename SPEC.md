@@ -633,7 +633,7 @@ jurtalind/
 ## 11. Opnar spurningar
 
 - Hver skráir jurtalind.is, og hvenær? (Gott að gera það fljótt.)
-- Hönnun: stefnan er komin í DESIGN.md (náttúrutímarit, dökkgrænn mosi sem aðallitur, engin rúnuð horn). Merkið er valið (orðmerki með dropa). Guðný á eftir að samþykkja hvort tveggja. Spilin fá sérstaka athygli í hönnuninni.
+- Hönnun: stefnan er komin í DESIGN.md (Herbaria-stíll: dökkgrænir og kremlitaðir fletir, sítrónugul áhersla, hreyfing í CSS, myndband á forsíðu). Merkið er valið (orðmerki með dropa sem fellur í i-ið). Endanlegar ljósmyndir og myndbönd Guðnýjar vantar enn.
 - Fullt nafn Guðnýjar á um-síðunni og í síðufæti?
 - Hver eru netföngin sem fá aðgang að admin?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.

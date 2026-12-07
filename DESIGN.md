@@ -1,90 +1,108 @@
 # Jurtalind: hönnun
 
-Stefnan er **náttúrutímarit**: ákveðin uppbygging með dálkum og fínum strikum, eins og vandað tímarit, en hlý og róleg, og ljósmyndir Guðnýjar fá mest rými. Aðalliturinn er dökkgrænn mosi.
+Stefnan er **grasasafn í tímaritsformi** (kölluð „Herbaria-stíll“ á hönnunarfletinum). Síður skiptast í dökkgræna og kremlitaða fleti. Fyrirsagnir eru stórar og feitar og ljósmyndir og myndbönd fá mikið rými. Hreyfing er hófleg en lífleg. Allt er gert með CSS, svo vefurinn virkar án JavaScript.
 
-Stefnan byggir á tillögum sem við skoðuðum á hönnunarfleti og á vali Stefáns (6. desember 2026), ekki á samanburði við aðra vefi. Guðný á eftir að samþykkja hana (sjá SPEC.md, kafla 11). Allur kóði notar nöfnin hér að neðan sem CSS-breytur í `public/style.css`, aldrei hrá gildi.
+Stefnan byggir á sniðmátinu „Herbaria Officina“ (Kombai), sem Stefán og Guðný völdu 7. desember 2026. Við tókum liti, uppbyggingu og hreyfingu þaðan, en letrið, merkið og efnið eru okkar. Áður hafði verið valinn ljósari tímaritsstíll með hvítum grunni, og hann er enn á hönnunarfletinum til samanburðar. Allur kóði notar nöfnin hér að neðan sem CSS-breytur í `public/style.css`, aldrei hrá gildi.
 
 ## Það sem við forðumst
 
-Rúnuð horn, skugga, litaskil (gradients), „pillur“ utan um flokka, þrjú eins spjöld í röð, tákn inni í kössum, hástafamiða yfir fyrirsögnum, örvar á eftir hverjum tengli, emoji og allt sem er miðjað af vana.
+Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, tákn inni í kössum, hástafamiðar með breiðu stafabili, emoji og hreyfing sem tefur fólk eða er ekki hægt að slökkva á.
 
 ## Merki
 
-- **Orðmerki:** „Jurtalind“ í Schibsted Grotesk 700, stafabil −0,03em, í `--blek`. Punkturinn yfir i-inu er vatnsdropi (lindin) í `--mosi`. Á `--mosi`-grunni er orðið í `--pappir-2` og dropinn ljósgrænn (`#C9D9C2`).
+- **Orðmerki:** „Jurtalind“ í Schibsted Grotesk 700, stafabil −0,03em. Punkturinn yfir i-inu er vatnsdropi (lindin).
+  - Á dökkgrænum grunni (haus og fótur) er orðið í `--krem` og dropinn í `--sitrona`.
+  - Á ljósum grunni er orðið í `--blek` og dropinn í `--mosi`.
+- **Hreyfing:**
+  - Þegar síðan opnast fellur dropinn í i-ið, skoppar og myndar gára.
+  - Síðan glóir dropinn hægt og hristist á um 7 sekúndna fresti.
+  - Undir bendli fellur dropinn aftur.
 - Enginn undirtitill í merkinu. Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
-- **Lítið tákn (favicon, 16–48 px):** hvítt J á `--mosi`-ferningi.
-- Merkið er teiknað sem SVG (`public/merki.svg`, `public/favicon.svg`) en ekki sett saman úr letri á vefnum, svo það líti eins út alls staðar.
-- Tillögurnar og valið merki eru á hönnunarfletinum („Merki – fjórar tillögur“, tillaga 4). Hönnuður gæti fínpússað dropann og stafabilið.
+- **Lítið tákn (favicon, 16–48 px):** `--krem` J á `--mosi`-ferningi.
+- Kyrrstæða merkið er teiknað sem SVG (`public/merki.svg`, `public/favicon.svg`). Í hausnum er merkið sett saman úr letri og SVG-dropa, svo hægt sé að hreyfa dropann.
 
 ## Litir
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
-| `--pappir` | `#FFFFFF` | Bakgrunnur |
-| `--pappir-2` | `#F3F2EE` | Svæði sem þurfa að skera sig frá (síðufótur, myndastaðgenglar, valið atriði) |
-| `--strik` | `#D6D4CC` | Fín strik milli atriða í listum |
-| `--blek` | `#1C1F1A` | Texti, og þykka strikið undir haus síðunnar |
-| `--blek-2` | `#4D524A` | Aukatexti: inngangar, myndatextar |
-| `--blek-3` | `#6B7066` | Smátexti og rammar um reiti (≥ 4,5:1 á hvítu) |
-| `--mosi` | `#2F4A32` | Aðallitur: takkar, virkur tengill í valmynd, fókus, tínsluræmur |
-| `--mosi-dokkur` | `#233826` | Takki undir bendli eða í notkun |
-| `--mosi-ljos` | `#E5EBE2` | Valinn mánuður, valin sía |
-| `--varud` | `#8A5A12` | Aðeins varúðartextar (eitraðar tegundir, sveppir, notkun) |
+| `--mosi` | `#1A4D2E` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
+| `--mosi-dokkur` | `#143D24` | Borðar, myndastaðgenglar, skuggaspjöld |
+| `--krem` | `#F2EADA` | Ljós grunnur og texti á dökkum flötum |
+| `--krem-2` | `#EDE4CC` | Ljós svæði sem þurfa að skera sig frá |
+| `--strik` | `#D9CDB2` | Fín strik milli atriða á ljósum grunni |
+| `--blek` | `#1C1612` | Meginmál á ljósum grunni |
+| `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
+| `--ljos` | `#B9CBBE` | Aukatexti á dökkum grunni |
+| `--sitrona` | `#C8D400` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
+| `--rau` | `#B83A1A` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
-| `--villa` | `#A2321F` | Villuboð í formum (admin) |
 
-Enginn annar litur er notaður. Litirnir á síðunni koma úr ljósmyndunum. Engin dökk útgáfa í áfanga 1.
+`--sitrona` er aldrei textalitur á ljósum grunni (of lítil skerpa). Á `--mosi` hefur hann nægilega skerpu fyrir texta. Engin dökk útgáfa er gerð sérstaklega, því vefurinn er þegar að hluta dökkur.
 
 ## Letur
 
-- **Schibsted Grotesk** (400, 500, 700): fyrirsagnir, valmyndir, takkar, myndatextar og allt viðmót. Hún ræður vel við íslenska stafi og hefur skýran, norrænan svip.
-- **Source Serif 4** (400, 400 skáletrað, 600): meginmál í greinum, jurtasíðum og uppskriftum, og **latnesk heiti, alltaf skáletruð**.
+- **Schibsted Grotesk** (400, 500, 700): fyrirsagnir, valmyndir, takkar, merkimiðar og allt viðmót. Fyrirsagnir eru 700 með stafabil −0,03em.
+- **Source Serif 4** (400, 400 skáletrað, 600): meginmál, inngangar, tilvitnanir og **latnesk heiti, alltaf skáletruð**.
 - Bæði letrin eru hýst á vefnum sjálfum (ekki sótt frá Google við hverja heimsókn), vegna persónuverndar og hraða.
 
 | Heiti | Stærð / línubil | Letur | Notkun |
 |---|---|---|---|
-| `--l-risi` | 64 / 1,0 (40 í síma) | Grotesk 700, −0,02em | Fyrirsögn forsíðu og jurtasíðu |
-| `--l-1` | 46 / 1,05 (32) | Grotesk 700 | H1 annarra síðna |
-| `--l-2` | 34 / 1,1 (26) | Grotesk 500 | H2, kaflaheiti |
-| `--l-3` | 26 / 1,2 (22) | Grotesk 500 | H3, heiti í listum |
-| `--l-inngangur` | 21 / 1,5 (19) | Serif 400 | Inngangar |
-| `--l-meginmal` | 18 / 1,6 | Serif 400 | Meginmál |
-| `--l-vidmot` | 16 / 1,4 | Grotesk 400/500 | Valmyndir, takkar, reitir, listar |
-| `--l-smatt` | 14 / 1,4 | Grotesk 400 | Myndatextar, dagsetningar, staður |
+| `--l-risi` | 108 / 1,0 (56 í síma) | Grotesk 700 | Forsíðufyrirsögn, heiti á jurtasíðu |
+| `--l-1` | 88 / 1,0 (48) | Grotesk 700 | H1 annarra síðna |
+| `--l-2` | 72 / 1,0 (34) | Grotesk 700 | Kaflaheiti |
+| `--l-3` | 30 / 1,1 (22) | Grotesk 700 | Heiti í listum og spjöldum |
+| `--l-inngangur` | 20 / 1,55 (19) | Serif 400 | Inngangar og tilvitnanir (skáletraðar) |
+| `--l-meginmal` | 17 / 1,6 | Serif 400 | Meginmál |
+| `--l-vidmot` | 15 / 1,4 | Grotesk 500 | Valmyndir, takkar, merkimiðar |
+| `--l-smatt` | 14 / 1,4 | Grotesk 400 | Myndatextar, dagsetningar |
 
-Meginmál er að hámarki 68 stafir á línu (`max-width: 68ch`). Ekkert letur undir 14px. Reitir í formum eru 16px eða stærri (svo símar stækki ekki síðuna).
+Stóra mánaðartalan („07“) á dagatalinu er 200–300px. Meginmál er að hámarki 68 stafir á línu. Ekkert letur undir 12px, og reitir í formum eru 16px eða stærri.
 
 ## Bil og breidd
 
-- Grunnur 8px: `4 8 12 16 24 32 48 64 96`.
-- Breidd efnis að hámarki 1200px, með 32px spássíu (16px í síma).
-- Bil milli hluta á síðu: 64px (40px í síma). Bil innan hluta: 24px.
-- Síður eru í dálkum: á tölvu oftast 2/3 + 1/3 eða tveir jafnir, aðskildir með 1px `--strik` eða bara rými. Í síma er allt í einum dálki.
-
-## Form og dýpt
-
-- **Horn: 0 alls staðar.** Engir skuggar.
-- Strik: 1px `--strik` milli atriða í listum, 2px `--blek` aðeins undir haus síðunnar og fyrir ofan síðufót.
+- Grunnur 8px.
+- Spássía 60px á tölvu, 16px í síma. Efni fyllir breiddina upp að 1280px.
+- Fletir (sections) hafa 72–110px bólstrun á tölvu og 24–44px í síma.
+- Kaflar eru oft tveir dálkar: heiti með §-númeri vinstra megin, efni hægra megin, aðskilið með 1px striki.
 
 ## Einingar
 
-- **Aðaltakki:** `--mosi`, hvítur texti, Grotesk 500 16px, hæð 48px, bólstrun 0 24px. Undir bendli `--mosi-dokkur`.
-- **Aukatakki:** gegnsær, 1px `--blek`-rammi, `--blek`-texti.
-- **Hljóðlátur takki:** undirstrikaður texti, eins og tengill.
-- **Fókus (öllum):** 2px útlína í `--mosi`, 2px frá. Aldrei fjarlægð.
-- **Óvirkt:** `--pappir-2` bakgrunnur, `--blek-3` texti.
-- **Tenglar:** `--blek`, 1px undirstrik 3px fyrir neðan, `--mosi` undir bendli. Engar örvar.
-- **Reitir:** hæð 48px, 1px `--blek-3`-rammi, 0 horn. Við fókus 2px `--mosi`. Merkimiði fyrir ofan, alltaf sýnilegur.
-- **Valmynd:** textatenglar í einni röð. Virk síða er undirstrikuð með 2px `--mosi`. Í síma: „Valmynd“ sem opnar lista (`<details>`, virkar án JS).
-- **Listar í stað spjalda:** atriði eru mynd + texti í röð, aðskilin með 1px `--strik`. Engir rammar eða bakgrunnur utan um atriði.
-- **Varúðartexti:** `--varud-ljos` bakgrunnur, 1px `--varud`-rammi, texti í `--blek`, byrjar á feitletruðu orði („Varúð:“). Ekkert tákn.
-- **Tínsluræma:** 12 reitir, `--mosi` fyrir tínslutíma, `--pappir-2` annars, 2px bil, 0 horn.
-- **Grasavís-spilið:** eini staðurinn með stórum litfleti (`--mosi`, ljós texti). Spilið er ferhyrnt, hlutföll eins og spilastokkur (5:7).
-- **Síðufótur:** `--pappir-2` bakgrunnur, 2px `--blek`-strik fyrir ofan.
+- **Aðaltakki:** `--sitrona` bakgrunnur, `--blek` texti, Grotesk 500, hæð 48px, 0 horn. Lyftist 2px undir bendli.
+- **Aukatakki:** gegnsær, 1px rammi í lit textans.
+- **Tenglar:** 1px undirstrik sem fyllist frá vinstri undir bendli.
+- **Valmynd:** textatenglar í `--krem` á `--mosi`. Virk síða er í `--sitrona` með 2px undirstriki. Í síma: „Valmynd“ sem opnar lista (`<details>`, virkar án JS).
+- **Merkimiðar yfir fyrirsögnum:** venjulegur texti (ekki hástafir), t.d. „§ II — Jurtabókin“ eða „Júlí · Sólmánuður“. Litur er `--sitrona` á dökkum grunni og `--rau` á ljósum.
+- **Reitir í formum:** hæð 48px, 1px `--blek`-rammi, 0 horn. Við fókus fá þeir hvítan grunn, `--sitrona`-línu neðst og 2px `--mosi`-útlínu.
+- **Fókus (öllum):** sýnileg útlína, aldrei fjarlægð.
+- **Varúðartexti:** `--varud-ljos` bakgrunnur, 3px `--rau`-rönd vinstra megin, texti í `--blek`, byrjar á feitletruðu orði („Varúð:“). Ekkert tákn.
+- **Tínsluræma:** 12 reitir með 3px bili. `--mosi` er tínslutími og `--strik` annars. Núverandi mánuður er `--sitrona` og slær í takt.
+- **Listar:** mynd (4:3) + texti + tínsluræma í röð, aðskilið með 1px striki. Undir bendli birtist `--sitrona`-rönd og myndin stækkar örlítið.
+- **Jurtaspjöld:** mynd 4:5, númer („Nr. 014“), heiti og latneskt heiti. Miðspjaldið er lægra en hin. Undir bendli birtist „Lesa síðuna“.
+- **Jurtaborði:** nöfn og latnesk heiti renna þvert yfir síðuna á `--mosi-dokkur`. Hann stöðvast undir bendli.
+- **Grasavís-spilið:** kremlitað spil (5:7) á `--mosi`-grunni, hallar 1,5° og hefur hart `--mosi-dokkur`-skuggaspjald. Það snýst inn þegar síðan opnast og ljósglampi fer yfir það öðru hvoru.
+- **Síðufótur:** `--mosi`. Þar er „Jurtalind.“ í útlínuletri sem fyllist undir bendli, tenglar, samskiptaupplýsingar og lína um höfundarrétt og vefsmiðju (sjá SPEC.md).
 
-## Myndir og tákn
+## Hreyfing
 
-- **Ljósmyndir Guðnýjar eru aðalatriðið.** Forsíða og jurtasíður opna á stórri mynd í fullri breidd efnis, hlutföll 3:2 (landslag) eða 4:5 (planta). Aldrei rúnuð horn, aldrei texti ofan á mynd.
-- Hverri mynd fylgir myndatexti í `--l-smatt`: hvað sést, staður (byggðarlag) og mánuður.
-- Smámyndir í listum: 4:3, 96px eða 120px breiðar.
-- Tákn aðeins þar sem orð duga ekki (spila hljóð, valmynd í síma): einföld línutákn, 1,5px strik, í `--blek`. Engin emoji.
+- **Þegar síða opnast:**
+  - Myndir renna inn með `clip-path`.
+  - Fyrirsagnir koma fram úr móðu og stafabilið dregst saman.
+  - Texti rennur upp.
+- **Stöðug hreyfing:**
+  - Myndir súma mjög hægt.
+  - Gljái fer yfir stóru mánaðartöluna.
+  - Hringmerki („Tínsludagatal · Júlí · Sólmánuður“) snýst.
+  - Jurtaborðinn rennur.
+- **Við skrun:** fletir renna mjúklega inn með `animation-timeline: view()`. Í vöfrum sem styðja það ekki birtist efnið strax.
+- **Kornáferð:** fín filmukornáferð (SVG-suð) liggur yfir dökkum flötum og myndum.
+- **`prefers-reduced-motion: reduce`** stöðvar alla hreyfingu og felur myndbönd, svo kyrrmynd birtist í staðinn. Þetta er skylda.
+- Allt er í CSS. Engin hreyfing má krefjast JavaScript eða fela efni ef hún keyrir ekki: grunnstaðan er alltaf sýnileg og hreyfingin byrjar þaðan.
+
+## Myndir og myndbönd
+
+- **Ljósmyndir Guðnýjar eru aðalatriðið.** Forsíðan opnar á tveimur hálfum flötum með mynd eða myndbandi. Grænni slæðu er lagt yfir vinstri flötinn og kremlitaðri yfir þann hægri, svo fyrirsögnin lesist yfir báðum.
+- **Myndbönd** í bakgrunni eru án hljóðs, spilast í lykkju (`autoplay muted loop playsinline`) og hafa kyrrmynd (`poster`). Hvert myndband er undir 3 MB, í WebM og MP4.
+- Hverri mynd á jurtasíðu fylgir myndatexti: hvað sést, staður (byggðarlag) og mánuður.
+- Smámyndir í listum eru 4:3. Jurtaspjöld og jurtasíður eru 4:5.
+- Bráðabirgðamyndir á hönnunarfletinum eru af Wikimedia Commons, CC0 eða í almenningseigu, svo engar kvaðir fylgja þeim. Á vefnum sjálfum koma myndir Guðnýjar í þeirra stað.
+- Tákn eru aðeins notuð þar sem orð duga ekki (hljóð, upptaka). Þau eru einföld form og engin emoji.
