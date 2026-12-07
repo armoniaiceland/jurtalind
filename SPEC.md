@@ -623,10 +623,9 @@ jurtalind/
 | `DB` | D1 | `jurtalind-db` |
 | `MEDIA` | R2 | `jurtalind-media` |
 | `AI` | Workers AI | valfrjálst, talgreining |
-| `ENVIRONMENT=dev` | .dev.vars | staðbundið; `production` í wrangler.jsonc |
+| `ENVIRONMENT` | var | `production` í wrangler.jsonc, `dev` í .dev.vars |
 | `ADMIN_LYKILORD_HASH` | secret | PBKDF2-hash lykilorðsins (kafli 3) |
 | `SESSION_LYKILL` | secret | lykill til að undirrita innskráningarkökuna |
-
 | `TURNSTILE_SECRET` | secret | áfangi 3 |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
