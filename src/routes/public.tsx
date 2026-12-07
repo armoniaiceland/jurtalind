@@ -53,8 +53,8 @@ function Flotur(props: { mynd: Mynd | undefined; hlid: 'vinstri' | 'haegri' }) {
     <div class={`hlid ${props.hlid}`}>
       <img src={v.poster} alt={props.hlid === 'vinstri' ? v.alt : ''} />
       <video class="myndband" autoplay muted loop playsinline poster={v.poster} aria-hidden="true">
-        <source src={v.webm} type="video/webm" />
         <source src={v.mp4} type="video/mp4" />
+        <source src={v.webm} type="video/webm" />
       </video>
     </div>
   )
