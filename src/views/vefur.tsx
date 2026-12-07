@@ -31,8 +31,10 @@ function Leitarreitur(props: { class?: string; id: string }) {
   return (
     <form class={`haus-leit ${props.class ?? ''}`} action="/leit" method="get" role="search">
       <label class="visually-hidden" for={props.id}>{vefur.leit.reitur}</label>
+      <button type="submit" aria-label={vefur.leit.hnappur}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      </button>
       <input id={props.id} type="search" name="q" placeholder={vefur.leit.titill} maxlength={100} />
-      <button type="submit" class="visually-hidden">{vefur.leit.hnappur}</button>
     </form>
   )
 }

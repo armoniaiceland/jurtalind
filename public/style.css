@@ -136,12 +136,16 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
   .haus .haus-leit.adal { display: none; }
 }
 .haus .innri > nav.adal { margin-left: auto; }
-.haus-leit { display: flex; }
-.haus-leit input[type="search"] { width: 200px; min-height: 40px; padding: 6px 12px; background: var(--mosi-dokkur); color: var(--krem); border: 1px solid var(--strik-dokkt); }
-.haus-leit input[type="search"]::placeholder { color: var(--ljos); }
-.haus-leit input[type="search"]:focus { background: var(--krem); color: var(--blek); }
+.haus-leit { display: flex; align-items: center; gap: var(--b-1); border-bottom: 1px solid var(--strik-dokkt); transition: border-color .25s; }
+.haus .haus-leit.adal { margin: 0 0 0 var(--b-1); align-self: center; }
+.haus-leit:focus-within { border-bottom-color: var(--sitrona); }
+.haus-leit button { display: flex; align-items: center; padding: var(--b-1) 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.haus-leit input[type="search"] { width: 120px; min-height: 0; padding: var(--b-1) 0; font-size: var(--l-vidmot); background: transparent; color: inherit; border: 0; outline: 0; box-shadow: none; }
+.haus-leit input[type="search"]::placeholder { color: inherit; opacity: .8; }
+.haus-leit input[type="search"]:focus { background: transparent; outline: 0; box-shadow: none; }
+.haus-leit input[type="search"]::-webkit-search-cancel-button { filter: invert(1); }
 .valmynd-simi-innri .haus-leit { margin-bottom: var(--b-2); }
-.valmynd-simi-innri .haus-leit input[type="search"] { width: 100%; }
+.valmynd-simi-innri .haus-leit input[type="search"] { width: 100%; font-size: 16px; }
 .leitarform { display: flex; gap: var(--b-1); max-width: 640px; margin: var(--b-3) 0; }
 .leitarform input[type="search"] { flex: 1 1 auto; }
 .leitarnidurstodur { padding-top: 0; }
