@@ -445,7 +445,7 @@ Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 - **Hljóð:** Chrome og Android taka upp `audio/webm;codecs=opus`, Safari og iOS `audio/mp4`. Vista eins og það kemur og geyma `mime`. `<audio>` með `<source type>`.
 - Alt-texti er skyldureitur við myndaupphleðslu (má vera stuttur).
 - **Myndir annarra:** leyfðar eru myndir í almenningseigu, CC0, CC BY og CC BY-SA (t.d. af Wikimedia Commons). Höfundur, leyfi og slóð á upprunann eru skráð í `myndir` og birt undir myndinni („Mynd: höfundur · leyfi“) og á `/myndaheimildir`. Myndir Guðnýjar koma smám saman í þeirra stað.
-- **Grunnefni Jurtabókarinnar:** `data/nytjajurtir.json` geymir íslenskar nytjajurtir (texti og tínslutími). `scripts/flytja-inn.mjs <myndamappa> --local|--remote` setur þær í D1 sem birtar síður og myndirnar í R2 (`myndir/2026/12/nytjajurt-<slug>.webp`). Skriftan snertir ekki tegund sem er þegar til, svo breytingar í admin glatast ekki.
+- **Grunnefni Jurtabókarinnar:** `data/nytjajurtir.json` geymir íslenskar nytjajurtir (texti og tínslutími). `scripts/flytja-inn.mjs <myndamappa> --local|--remote` setur þær í D1 sem birtar síður og myndirnar í R2 (`myndir/2026/12/nytjajurt-<slug>.webp`). Skriftan snertir ekki tegund sem er þegar til, svo breytingar í admin glatast ekki, nema hvað tegund án forsíðumyndar fær mynd ef hún er komin.
 
 ---
 

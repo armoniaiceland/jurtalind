@@ -4,7 +4,8 @@
 // <myndamappa> inniheldur {slug}.webp, {slug}-600.webp og myndir.json
 // (slug → titill, slod, leyfi, leyfi_slod, hofundur, breidd, haed).
 // Skriftan er endurkeyranleg: tegund sem er þegar til (sama slug) er ekki snert,
-// svo breytingar í admin glatast ekki.
+// svo breytingar í admin glatast ekki. Eina undantekningin: vanti hana forsíðumynd
+// og mynd er komin í möppuna, fær hún myndina.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
@@ -49,7 +50,7 @@ for (const t of tegundir) {
   const leit = leitartexti([t.heiti, t.latneskt_heiti, t.onnur_heiti].filter(Boolean).join(' '))
   const mynd = key ? `(SELECT id FROM myndir WHERE r2_key = ${q(key)})` : 'NULL'
   sql.push(
-    `INSERT INTO tegundir (slug, riki, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO NOTHING;`,
+    `INSERT INTO tegundir (slug, riki, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO UPDATE SET forsidumynd_id = excluded.forsidumynd_id WHERE tegundir.forsidumynd_id IS NULL AND excluded.forsidumynd_id IS NOT NULL;`,
   )
   for (const n of t.nytjar) {
     sql.push(`INSERT OR IGNORE INTO nytjar (tegund_id, nytjar) SELECT id, ${q(n)} FROM tegundir WHERE slug = ${q(t.slug)} AND created_at >= ${q(nuna)};`)
