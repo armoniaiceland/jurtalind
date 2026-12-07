@@ -12,6 +12,7 @@
 Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima. Sérstaðan er Guðný sjálf: hennar myndir, rödd, tilraunir og árstíðirnar á Suðurlandi. Með tímanum verður vefurinn líka yfirgripsmikil, leitarhæf skrá yfir nytjajurtir og sveppi Íslands.
 
 - **Nafn:** Jurtalind. Merkið er orðmerki án undirtitils (sjá DESIGN.md). Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
+- **Síðufótur:** samskiptaupplýsingar (Armonia ehf, armonia@armonia.is sem `mailto:`-tengill), „© {ár} Armonia ehf. Allur réttur áskilinn.“ og „Vefur smíðaður af vefsmidja.is“ með tengli á https://vefsmidja.is. Textinn er í `src/i18n/is.ts`.
 - **Lén:** jurtalind.is. Óskráð hjá ISNIC 5. desember 2026, en á eftir að skrá það. Nafnið hefur enga sérstafi, svo eitt lén nægir.
 - **Erlent nafn:** kemur síðar, sjá kafla 4a. herbora.is var skoðað og er líka óskráð, en ekkert hefur verið ákveðið.
 - **Fyrsta færslan:** „Manstu lyktina af blóðbergi?“ Ein mynd, rödd Guðnýjar í hálfa mínútu og spurningin „Hvert ferðu í huganum þegar þú finnur þessa lykt?“
