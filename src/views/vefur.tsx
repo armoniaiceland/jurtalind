@@ -1,0 +1,141 @@
+import type { Child } from 'hono/jsx'
+import { raw } from 'hono/html'
+import { manudirStutt, vefur } from '../i18n/is'
+import { md } from '../lib/markdown'
+import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
+import { Merki } from './merki'
+
+export type SidaLykill = keyof typeof vefur.sidur | 'forsida'
+
+const valmynd: [keyof typeof vefur.sidur, string][] = [
+  ['jurtir', '/jurtir'],
+  ['uppskriftir', '/uppskriftir'],
+  ['greinar', '/greinar'],
+  ['grasakarfan', '/grasakarfan'],
+  ['um', '/um'],
+]
+
+function Valmynd(props: { virk?: SidaLykill; class?: string }) {
+  return (
+    <nav class={`vidmot ${props.class ?? ''}`}>
+      {valmynd.map(([k, slod]) => (
+        <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>
+          {vefur.sidur[k]}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+/**
+ * Rammi opinbera vefsins. `breyta` er slóðin sem „Breyta“ í síðufæti vísar á (t.d. á
+ * ritstjórnarform greinarinnar). Hún er sú sama fyrir alla gesti, svo síðan má vera í
+ * skyndiminni; innskráningin sjálf er á /admin.
+ */
+export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLykill; breyta?: string; t: Textar; children: Child }) {
+  const titill = props.titill ? `${props.titill} · ${vefur.nafn}` : vefur.nafn
+  return (
+    <html lang="is">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{titill}</title>
+        {props.lysing && <meta name="description" content={props.lysing} />}
+        <link rel="stylesheet" href="/style.css" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="alternate" type="application/rss+xml" title={vefur.sidur.grasakarfan} href="/grasakarfan/rss.xml" />
+      </head>
+      <body>
+        <a class="skip vidmot" href="#efni">{vefur.farAdEfni}</a>
+        <header class="haus">
+          <div class="innri">
+            <Merki />
+            <Valmynd virk={props.virk} class="adal" />
+            <details class="valmynd-simi">
+              <summary class="vidmot">{vefur.valmynd}</summary>
+              <Valmynd virk={props.virk} />
+            </details>
+          </div>
+        </header>
+        <main id="efni">{props.children}</main>
+        <Fotur t={props.t} breyta={props.breyta ?? '/admin'} />
+      </body>
+    </html>
+  )
+}
+
+function Fotur(props: { t: Textar; breyta: string }) {
+  const f = vefur.fotur
+  const ar = new Date().getFullYear()
+  return (
+    <footer class="fotur korn">
+      <div class="innri">
+        <p class="fyrirsogn utlina" aria-hidden="true">Jurtalind.</p>
+        <div class="dalkar">
+          <p class="inngangur">{props.t('fotur.lysing')}</p>
+          <Valmynd class="fotur-valmynd" />
+          <div>
+            <p class="vidmot">{f.samband}</p>
+            <ul class="smatt">
+              <li>{f.fyrirtaeki}</li>
+              <li>
+                <a class="tengill" href={`mailto:${f.netfang}`}>{f.netfang}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="nedst smatt">
+          <span>{f.hofundarrettur(ar)}</span>
+          <span>
+            {f.smidad} <a class="tengill" href={f.vefsmidjaSlod}>{f.vefsmidja}</a>
+          </span>
+          <a class="tengill breyta" href={props.breyta} rel="nofollow">{f.breyta}</a>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+// --- Smáeiningar ----------------------------------------------------------
+
+export function Md(props: { texti: string | null | undefined; class?: string }) {
+  if (!props.texti) return null
+  return <div class={props.class ?? 'meginmal'}>{raw(md(props.texti))}</div>
+}
+
+export function MyndTag(props: { mynd: Mynd | null | undefined; litil?: boolean; class?: string; lazy?: boolean }) {
+  const m = props.mynd
+  if (!m) return null
+  const key = props.litil && m.r2_key_litil ? m.r2_key_litil : m.r2_key
+  return (
+    <img
+      class={props.class}
+      src={myndSlod(key)}
+      alt={m.alt}
+      width={props.litil ? undefined : m.breidd ?? undefined}
+      height={props.litil ? undefined : m.haed ?? undefined}
+      loading={props.lazy === false ? undefined : 'lazy'}
+      decoding="async"
+    />
+  )
+}
+
+/** Tínsluræma: 12 reitir, tínslutími í mosa, núverandi mánuður í sítrónu. */
+export function Tinsla(props: { fra: number | null; til: number | null }) {
+  const { fra, til } = props
+  if (!fra || !til) return null
+  const nu = new Date().getMonth() + 1
+  const iTinslu = (m: number) => (fra <= til ? m >= fra && m <= til : m >= fra || m <= til)
+  return (
+    <div class="tinsla" role="img" aria-label={`${manudirStutt[fra - 1]}–${manudirStutt[til - 1]}`}>
+      {manudirStutt.map((n, i) => (
+        <span class={iTinslu(i + 1) ? (i + 1 === nu ? 'ja nu' : 'ja') : ''}>{n.slice(0, 1).toUpperCase()}</span>
+      ))}
+    </div>
+  )
+}
+
+export function iTinsluNuna(fra: number | null, til: number | null, m = new Date().getMonth() + 1) {
+  if (!fra || !til) return false
+  return fra <= til ? m >= fra && m <= til : m >= fra || m <= til
+}

@@ -1,0 +1,5 @@
+# Afritaðu í .dev.vars (sem er í .gitignore) og settu inn eigin gildi.
+# Hash lykilorðsins: npm run lykilord -- "lykilorðið þitt"
+ADMIN_LYKILORD_HASH=
+# Handahófskenndur lykill: node -e "console.log(crypto.randomBytes(32).toString('base64url'))"
+SESSION_LYKILL=

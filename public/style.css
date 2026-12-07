@@ -1,0 +1,353 @@
+/* Jurtalind: stílar. Fylgir DESIGN.md (Herbaria-stíll). Hrá gildi eru aðeins í :root. */
+
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 700; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-display: swap; src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 400; font-style: italic; font-display: swap; src: url("/fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --mosi: #1A4D2E;
+  --mosi-dokkur: #143D24;
+  --krem: #F2EADA;
+  --krem-2: #EDE4CC;
+  --strik: #D9CDB2;
+  --blek: #1C1612;
+  --blek-2: #5E5446;
+  --ljos: #B9CBBE;
+  --sitrona: #C8D400;
+  --sitrona-ljos: #DCE84A;
+  --rau: #B83A1A;
+  --varud-ljos: #F6EEDF;
+  --hvitt: #FFFFFF;
+
+  --letur-grotesk: "Schibsted Grotesk", system-ui, sans-serif;
+  --letur-serif: "Source Serif 4", Georgia, serif;
+
+  --l-risi: 108px;
+  --l-1: 88px;
+  --l-2: 72px;
+  --l-3: 30px;
+  --l-inngangur: 20px;
+  --l-meginmal: 17px;
+  --l-vidmot: 15px;
+  --l-smatt: 14px;
+
+  --b-1: 8px;
+  --b-2: 16px;
+  --b-3: 24px;
+  --b-4: 32px;
+  --b-5: 48px;
+  --b-6: 72px;
+  --b-7: 96px;
+  --spassia: 60px;
+  --breidd: 1280px;
+  --texti-breidd: 68ch;
+  --reitur: 48px;
+
+  --strik-dokkt: color-mix(in srgb, var(--krem) 18%, transparent);
+  --slaeda-graen: color-mix(in srgb, var(--mosi-dokkur) 70%, transparent);
+  --slaeda-krem: color-mix(in srgb, var(--krem) 75%, transparent);
+  --mjukt: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --l-risi: 56px;
+    --l-1: 48px;
+    --l-2: 34px;
+    --l-3: 22px;
+    --l-inngangur: 19px;
+    --spassia: 16px;
+    --b-6: 32px;
+    --b-7: 44px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--blek);
+  font-family: var(--letur-serif);
+  font-size: var(--l-meginmal);
+  line-height: 1.6;
+}
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mosi); outline-offset: 2px; }
+.dokkt :focus-visible, .haus :focus-visible, .fotur :focus-visible { outline-color: var(--sitrona); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip { position: absolute; left: var(--b-2); top: -100px; background: var(--sitrona); color: var(--blek); padding: var(--b-1) var(--b-2); z-index: 10; }
+.skip:focus { top: var(--b-1); }
+
+/* --- Letur ------------------------------------------------------------- */
+.fyrirsogn, h1, h2, h3 {
+  font-family: var(--letur-grotesk);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1;
+  margin: 0;
+}
+h1 { font-size: var(--l-1); }
+h2 { font-size: var(--l-2); }
+h3 { font-size: var(--l-3); line-height: 1.1; }
+.risi { font-size: var(--l-risi); }
+.inngangur { font-size: var(--l-inngangur); line-height: 1.55; font-style: italic; }
+.vidmot { font-family: var(--letur-grotesk); font-size: var(--l-vidmot); font-weight: 500; line-height: 1.4; }
+.smatt { font-family: var(--letur-grotesk); font-size: var(--l-smatt); line-height: 1.4; }
+.latina { font-style: italic; font-family: var(--letur-serif); font-weight: 400; letter-spacing: 0; }
+.midi { font-family: var(--letur-grotesk); font-size: var(--l-vidmot); font-weight: 500; color: var(--rau); margin: 0 0 var(--b-2); }
+.dokkt .midi { color: var(--sitrona); }
+
+/* --- Flatir ------------------------------------------------------------ */
+.innri { max-width: var(--breidd); margin: 0 auto; padding: 0 var(--spassia); }
+.flotur { padding: var(--b-7) 0; }
+.dokkt { background: var(--mosi); color: var(--krem); }
+.dokkt .aukatexti { color: var(--ljos); }
+.ljost-2 { background: var(--krem-2); }
+.aukatexti { color: var(--blek-2); }
+.kafli { display: grid; grid-template-columns: 280px 1fr; gap: var(--b-5); border-top: 1px solid var(--strik); padding-top: var(--b-4); }
+.dokkt .kafli { border-color: var(--strik-dokkt); }
+@media (max-width: 760px) { .kafli { grid-template-columns: 1fr; gap: var(--b-3); } }
+
+/* --- Haus og merki ---------------------------------------------------- */
+.haus { background: var(--mosi); color: var(--krem); }
+.haus .innri { display: flex; align-items: center; justify-content: space-between; gap: var(--b-3); padding-top: 18px; padding-bottom: 18px; }
+.haus nav { display: flex; gap: var(--b-4); }
+.haus nav a { text-decoration: none; padding: var(--b-1) 0; }
+.haus nav a[aria-current="page"] { color: var(--sitrona); box-shadow: inset 0 -2px 0 var(--sitrona); }
+.valmynd-simi { display: none; }
+@media (max-width: 900px) {
+  .haus nav.adal { display: none; }
+  .valmynd-simi { display: block; position: relative; }
+  .valmynd-simi summary { cursor: pointer; list-style: none; padding: var(--b-1) 0; }
+  .valmynd-simi summary::-webkit-details-marker { display: none; }
+  .valmynd-simi nav { position: absolute; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--mosi-dokkur); padding: var(--b-2) var(--b-3); min-width: 220px; z-index: 5; }
+}
+
+.merki { display: flex; align-items: baseline; text-decoration: none; color: var(--krem); }
+.merki .ord { font-family: var(--letur-grotesk); font-size: var(--l-3); line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+.merki .i { position: relative; display: inline-block; }
+.merki .dr { position: absolute; left: 50%; top: -3px; width: 8px; height: 11px; transform: translateX(-50%); transform-origin: 50% 100%; fill: var(--sitrona);
+  animation: dropIn 1.1s cubic-bezier(.3,0,.3,1) .3s both, drip 7s ease-in-out 3s infinite, glow 3.5s ease-in-out 1.6s infinite; }
+.merki .rip { position: absolute; left: 50%; top: 6px; width: 10px; height: 4px; border: 1.5px solid var(--sitrona); border-radius: 50%;
+  transform: translateX(-50%) scale(0); opacity: 0; pointer-events: none; animation: ripple 1s ease-out .85s both; }
+.merki:hover .dr { animation: dropIn .9s cubic-bezier(.3,0,.3,1) both; }
+.merki:hover .rip { animation: ripple 1s ease-out .4s both; }
+
+/* --- Takkar og tenglar --------------------------------------------- */
+.takki {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--b-1);
+  min-height: var(--reitur); padding: 0 var(--b-3);
+  background: var(--sitrona); color: var(--blek); border: 0; border-radius: 0;
+  font-family: var(--letur-grotesk); font-size: var(--l-vidmot); font-weight: 500; text-decoration: none; cursor: pointer;
+  transition: transform .3s, background .3s;
+}
+.takki:hover { background: var(--sitrona-ljos); transform: translateY(-2px); }
+.takki.auka { background: transparent; color: inherit; border: 1px solid currentColor; }
+.takki.auka:hover { background: transparent; }
+.takki.haetta { background: transparent; color: var(--rau); border: 1px solid var(--rau); }
+.tengill { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .4s; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.tengill:hover { background-size: 100% 1px; }
+
+/* --- Forsíða: tvískipt hetja ------------------------------------------- */
+.hetja { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; height: 78vh; max-height: 820px; overflow: hidden; }
+.hetja .hlid { position: relative; overflow: hidden; background: var(--mosi-dokkur); }
+.hetja .hlid.haegri { background: var(--krem-2); }
+.hetja .hlid img, .hetja .hlid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hetja .hlid.vinstri img, .hetja .hlid.vinstri video { object-position: 12% 50%; }
+.hetja .hlid.haegri img, .hetja .hlid.haegri video { object-position: 100% 50%; }
+.hetja .hlid.vinstri::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--slaeda-graen)); }
+.hetja .hlid.haegri::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, var(--slaeda-krem)); }
+.hetja .hlid.vinstri { animation: revealDown 1.3s cubic-bezier(.86,0,.07,1) both; }
+.hetja .hlid.haegri { animation: revealUp 1.3s cubic-bezier(.86,0,.07,1) both; }
+.hetja .hlid img { animation: kenburns 26s ease-in-out 1s infinite alternate; transform-origin: 60% 40%; }
+.hetja .titill { position: absolute; inset: auto 0 var(--b-7) 0; z-index: 2; padding: 0 var(--spassia); display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+.hetja .titill { font-size: var(--l-risi); margin: 0; }
+.hetja .titill span { display: block; }
+.hetja .titill .a { color: var(--krem); text-align: right; padding-right: var(--b-3); animation: windUp 1.2s var(--mjukt) .7s both; }
+.hetja .titill .b { color: var(--mosi); padding-left: var(--b-3); animation: windUp 1.2s var(--mjukt) .95s both; }
+.hetja-stika { background: var(--mosi); color: var(--krem); }
+.hetja-stika .innri { display: flex; justify-content: space-between; align-items: center; gap: var(--b-4); padding-top: var(--b-4); padding-bottom: var(--b-4); }
+.hetja-stika .inngangur { max-width: 52ch; margin: 0; animation: fadeUp 1s var(--mjukt) 1.3s both; }
+@media (max-width: 760px) {
+  .hetja { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .hetja .hlid { aspect-ratio: 4 / 3; }
+  .hetja .titill { position: static; grid-template-columns: 1fr; padding: var(--b-3) var(--spassia); background: var(--mosi); }
+  .hetja .titill .a, .hetja .titill .b { text-align: left; padding: 0; color: var(--krem); }
+  .hetja-stika .innri { flex-direction: column; align-items: flex-start; }
+}
+
+.korn { position: relative; }
+.korn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Jurtaborði ---------------------------------------------------------- */
+.bordi { overflow: hidden; background: var(--mosi-dokkur); color: var(--krem); border-block: 1px solid var(--strik-dokkt); }
+.bordi .renna { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.bordi:hover .renna { animation-play-state: paused; }
+.bordi span { display: flex; align-items: baseline; gap: 18px; padding: 22px 26px; white-space: nowrap; font-family: var(--letur-grotesk); font-weight: 700; font-size: var(--l-3); letter-spacing: -.02em; }
+.bordi i { font-family: var(--letur-serif); font-weight: 400; font-size: var(--l-inngangur); color: var(--ljos); letter-spacing: 0; }
+
+/* --- Spjöld og listar ---------------------------------------------- */
+.spjold { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--b-4); }
+@media (max-width: 900px) { .spjold { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .spjold { grid-template-columns: 1fr; } }
+.spjald { display: block; text-decoration: none; }
+.spjald .mynd { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mosi-dokkur); }
+.spjald.breitt .mynd { aspect-ratio: 4 / 3; }
+.spjald img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--mjukt), filter .6s; }
+.spjald:hover img { transform: scale(1.08); filter: saturate(1.15); }
+.spjald h3 { margin-top: var(--b-2); transition: color .3s; }
+.spjald:hover h3 { color: var(--mosi); }
+.spjald p { margin: var(--b-1) 0 0; }
+.spjold > .spjald:nth-child(3n+2) { margin-top: var(--b-6); }
+@media (max-width: 900px) { .spjold > .spjald:nth-child(3n+2) { margin-top: 0; } }
+
+.listi { list-style: none; margin: 0; padding: 0; }
+.listi > li { border-bottom: 1px solid var(--strik); }
+.dokkt .listi > li { border-color: var(--strik-dokkt); }
+.listi a.rod { display: grid; grid-template-columns: 160px 1fr; gap: var(--b-3); align-items: center; padding: var(--b-2) 0; text-decoration: none; transition: padding .35s var(--mjukt), box-shadow .35s; }
+.listi a.rod:hover { padding-left: var(--b-2); box-shadow: inset 3px 0 0 var(--sitrona); }
+.listi a.rod .smamynd { aspect-ratio: 4 / 3; overflow: hidden; background: var(--strik); }
+.listi a.rod .smamynd img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 560px) { .listi a.rod { grid-template-columns: 96px 1fr; gap: var(--b-2); } }
+
+/* --- Greinar og efnissíður ------------------------------------------ */
+.efnishaus { padding: var(--b-7) 0 var(--b-6); }
+.efnishaus h1 { max-width: 14ch; }
+.efnishaus .inngangur { max-width: 52ch; margin: var(--b-3) 0 0; }
+.adalmynd { margin: 0 auto; max-width: var(--breidd); padding: 0 var(--spassia); }
+.adalmynd img { width: 100%; max-height: 720px; object-fit: cover; animation: revealDown 1.3s cubic-bezier(.86,0,.07,1) both; }
+.adalmynd figcaption { margin-top: var(--b-1); }
+.meginmal { max-width: var(--texti-breidd); }
+.meginmal h2 { font-size: var(--l-3); margin: var(--b-5) 0 var(--b-2); }
+.meginmal h3 { font-size: var(--l-inngangur); margin: var(--b-4) 0 var(--b-1); }
+.meginmal a { color: var(--mosi); }
+.meginmal blockquote { margin: var(--b-4) 0; padding-left: var(--b-3); border-left: 3px solid var(--mosi); font-style: italic; font-size: var(--l-inngangur); }
+.varud { background: var(--varud-ljos); border-left: 3px solid var(--rau); padding: var(--b-2) var(--b-3); margin: var(--b-4) 0; max-width: var(--texti-breidd); }
+.varud > :first-child { margin-top: 0; }
+.varud > :last-child { margin-bottom: 0; }
+.eiginleikar { display: grid; grid-template-columns: 180px 1fr; gap: var(--b-1) var(--b-3); margin: var(--b-3) 0; }
+.eiginleikar dt { font-family: var(--letur-grotesk); font-weight: 500; font-size: var(--l-vidmot); }
+.eiginleikar dd { margin: 0; }
+
+.tinsla { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; max-width: 440px; }
+.tinsla span { height: 30px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 3px; font-family: var(--letur-grotesk); font-size: 12px; background: var(--strik); color: var(--blek-2); }
+.tinsla span.ja { background: var(--mosi); color: var(--krem); }
+.tinsla span.nu { background: var(--sitrona); color: var(--blek); font-weight: 700; animation: pulse 2.4s infinite; }
+
+/* --- Síðufótur ---------------------------------------------------------- */
+.fotur { background: var(--mosi); color: var(--krem); padding: var(--b-7) 0 var(--b-4); }
+.fotur .utlina { font-size: var(--l-1); color: transparent; -webkit-text-stroke: 1.5px var(--krem);
+  background: linear-gradient(var(--krem), var(--krem)) no-repeat 0 100% / 0 100%; -webkit-background-clip: text; background-clip: text; transition: background-size .9s var(--mjukt); }
+.fotur .utlina:hover { background-size: 100% 100%; }
+.fotur .dalkar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--b-5); margin-top: var(--b-5); }
+.fotur ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-1); }
+.fotur a { text-decoration: none; }
+.fotur .nedst { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-6); padding-top: var(--b-3); border-top: 1px solid var(--strik-dokkt); color: var(--ljos); }
+.fotur .breyta { color: var(--sitrona); }
+.fotur nav { display: flex; flex-direction: column; gap: var(--b-1); }
+@media (max-width: 760px) { .fotur .dalkar { grid-template-columns: 1fr; gap: var(--b-4); } }
+
+/* --- Hreyfing ------------------------------------------------------------ */
+@keyframes revealDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes revealUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
+@keyframes windUp { from { letter-spacing: .32em; opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sitrona) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes dropIn {
+  0% { transform: translate(-50%, -70px) scale(.8, 1.2); opacity: 0; }
+  45% { transform: translate(-50%, 0) scale(.8, 1.2); opacity: 1; }
+  55% { transform: translate(-50%, 2px) scale(1.35, .7); }
+  70% { transform: translate(-50%, -7px) scale(.9, 1.1); }
+  85% { transform: translate(-50%, 0) scale(1.1, .9); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+@keyframes drip { 0%, 88%, 100% { transform: translate(-50%, 0) scale(1); } 92% { transform: translate(-50%, 1px) scale(1.25, .8); } 96% { transform: translate(-50%, -3px) scale(.92, 1.08); } }
+@keyframes ripple { 0% { transform: translateX(-50%) scale(.2); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateX(-50%) scale(3.2); opacity: 0; } }
+@keyframes glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 5px var(--sitrona)); } }
+
+@supports (animation-timeline: view()) {
+  .renna-inn { animation: fadeUp linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .myndband { display: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =========================================================================
+   Admin. Sími fyrst: 44px+ snertifletir, 16px+ letur í reitum, ekkert sem
+   veltur á sveimbendli.
+   ========================================================================= */
+.admin { background: var(--krem); }
+.admin .haus .innri { padding-top: 12px; padding-bottom: 12px; }
+.admin main { padding: var(--b-4) 0 var(--b-7); }
+.admin h1 { font-size: var(--l-3); margin-bottom: var(--b-3); }
+.admin h2 { font-size: var(--l-inngangur); margin: var(--b-5) 0 var(--b-2); }
+.admin .innri { max-width: 880px; }
+.admin-valmynd { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-3); }
+.admin-valmynd a { text-decoration: none; padding: 10px 0; }
+.admin-valmynd a[aria-current="page"] { color: var(--sitrona); }
+
+.flytihnappar { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--b-1); }
+.flytihnappar .takki { min-height: 56px; }
+.flytihnappar .takki.adal { grid-column: 1 / -1; min-height: 72px; font-size: var(--l-inngangur); }
+
+.tafla { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--strik); }
+.tafla li { border-bottom: 1px solid var(--strik); }
+.tafla a { display: flex; justify-content: space-between; align-items: center; gap: var(--b-2); min-height: 56px; padding: var(--b-1) 0; text-decoration: none; }
+.stada-merki { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--blek-2); white-space: nowrap; }
+.stada-merki.drog { color: var(--rau); }
+
+.form { display: grid; gap: var(--b-3); }
+.reitur { display: grid; gap: 6px; }
+.reitur > label, .reitur > legend, .reitur > .merki-reits { font-family: var(--letur-grotesk); font-size: var(--l-vidmot); font-weight: 500; }
+.reitur .hjalp { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--blek-2); }
+.reitur .villa { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--rau); }
+fieldset.reitur { border: 0; margin: 0; padding: 0; }
+input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="search"], select, textarea {
+  width: 100%; min-height: var(--reitur); padding: 10px 12px;
+  font-family: var(--letur-grotesk); font-size: 16px; color: var(--blek);
+  background: var(--krem); border: 1px solid var(--blek); border-radius: 0;
+}
+textarea { font-family: var(--letur-serif); font-size: var(--l-meginmal); line-height: 1.55; min-height: 140px; resize: vertical; }
+textarea.md { min-height: 260px; }
+input:focus, select:focus, textarea:focus { background: var(--hvitt); outline: 2px solid var(--mosi); outline-offset: 0; box-shadow: inset 0 -3px 0 var(--sitrona); }
+.gatreitir { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-3); }
+.gatreitir label { display: inline-flex; align-items: center; gap: var(--b-1); min-height: 44px; font-family: var(--letur-grotesk); font-size: var(--l-vidmot); }
+.gatreitir input { width: 22px; height: 22px; accent-color: var(--mosi); }
+.tvidalka { display: grid; grid-template-columns: 1fr 1fr; gap: var(--b-2); }
+@media (max-width: 560px) { .tvidalka { grid-template-columns: 1fr; } }
+.vista-stika { position: sticky; bottom: 0; display: flex; gap: var(--b-1); flex-wrap: wrap; padding: var(--b-2) 0; background: var(--krem); border-top: 1px solid var(--strik); }
+.vista-stika .takki { flex: 1 1 auto; }
+
+.myndreitur { display: grid; gap: var(--b-1); padding: var(--b-2); border: 1px dashed var(--mosi); background: var(--krem-2); }
+.myndreitur .forskodun { max-width: 240px; aspect-ratio: 4 / 3; object-fit: cover; background: var(--strik); }
+.myndreitur .forskodun[hidden] { display: none; }
+.myndreitur .stada-upphledslu { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--blek-2); min-height: 1.4em; }
+.myndreitur input[type="file"] { font-family: var(--letur-grotesk); font-size: 16px; min-height: 44px; }
+
+.skilabod { padding: var(--b-2) var(--b-3); margin-bottom: var(--b-3); background: var(--mosi); color: var(--krem); font-family: var(--letur-grotesk); }
+.skilabod.villa { background: var(--varud-ljos); color: var(--blek); border-left: 3px solid var(--rau); }
+
+.myndasafn { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--b-3); }
+.myndasafn figure { margin: 0; display: grid; gap: var(--b-1); }
+.myndasafn img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--strik); }
+
+.innskraning { min-height: 100vh; display: grid; place-items: center; background: var(--mosi); color: var(--krem); padding: var(--b-3); }
+.innskraning form { width: min(100%, 380px); display: grid; gap: var(--b-3); }
+.innskraning input { background: var(--krem); }
+.innskraning .villa { color: var(--sitrona); font-family: var(--letur-grotesk); }

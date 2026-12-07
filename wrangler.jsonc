@@ -1,0 +1,33 @@
+{
+  // Jurtalind: einn Worker (Hono). Sjá SPEC.md, kafla 2 og 9.
+  // Ekkert hér er tengt Cloudflare enn. Þróun fer fram staðbundið (`npm run dev`).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jurtalind",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jurtalind-db",
+      // Staðgengill. Raunverulegt auðkenni kemur þegar D1 er búið til (verk 11).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "jurtalind-media"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "dev"
+  }
+  // Leyndarmál (í .dev.vars staðbundið, `wrangler secret put` í framleiðslu):
+  //   ADMIN_LYKILORD_HASH  PBKDF2-hash lykilorðsins, búið til með `npm run lykilord`
+  //   SESSION_LYKILL       handahófskenndur lykill (32+ bæti) til að undirrita innskráningarkökuna
+}

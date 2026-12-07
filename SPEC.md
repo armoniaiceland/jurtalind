@@ -54,7 +54,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 | Myndir og hljóð | **R2** (`MEDIA`) |
 | Kyrrstæðar skrár | Workers Static Assets (CSS, letur og lítið JS fyrir admin, kort og spjall) |
 | Hönnun | Sjá [DESIGN.md](DESIGN.md): litir, letur, bil og einingar sem CSS-breytur í `public/style.css`. Letrið er hýst á vefnum sjálfum. |
-| Innskráning | **Cloudflare Access** (Zero Trust) fyrir framan `/admin*` og `/api*` |
+| Innskráning | **Lykilorð** og undirrituð kaka, smíðað í Workernum sjálfum (sjá kafla 3) |
 | Markdown | `marked` með hráu HTML óvirku. Úttak hreinsað. |
 | Talgreining (valfrjálst) | Whisper-líkan í Workers AI (`AI`) fyrir drög að texta með hljóðklippum |
 | Ruslpóstsvörn (áfangi 3) | Cloudflare Turnstile |
@@ -72,14 +72,19 @@ Vafri ──► Worker (Hono)
             ├─ /                 opinberar síður (SSR úr D1)
             ├─ /m/<key>          myndir og hljóð úr R2 (löng skyndiminnisgeymsla)
             ├─ /admin/*          ritstjórnarviðmót  ┐
-            └─ /api/*            JSON-API            ┘ varið af Cloudflare Access
+            └─ /api/*            JSON-API            ┘ varið með lykilorði og köku
           D1 (efni) · R2 (miðlar) · Workers AI (valfrjálst) · spjalllíkan (áfangi 3)
 ```
 
 ### Innskráning
-- Cloudflare Access application á `<lén>/admin*` og `<lén>/api*`. Innskráning með kóða í tölvupósti (One-time PIN), aðgangur aðeins fyrir netföng Guðnýjar og Stefáns.
-- Workerinn **staðfestir líka** `Cf-Access-Jwt-Assertion` hausinn í middleware (t.d. með `jose`) gegn `https://<team>.cloudflareaccess.com/cdn-cgi/access/certs` og athugar `aud`. Treystir aldrei bara því að Access sé fyrir framan.
-- Í staðbundinni þróun: framhjáhlaup aðeins ef `ENVIRONMENT === "dev"`. Má aldrei virka í framleiðslu.
+- Hlekkurinn **„Breyta“** neðst í síðufæti vísar á admin. Á efnissíðum vísar hann beint á ritstjórnarform þeirrar síðu (t.d. `/admin/greinar/3`). Slóðin er sú sama fyrir alla gesti, svo síðan má vera í skyndiminni.
+- Óinnskráðir sem opna `/admin*` eru sendir á `/admin/innskraning?aftur=…`. `aftur` má aðeins vera slóð innan `/admin` (engin opin áframsending). `/api*` skilar `401`.
+- **Eitt sameiginlegt lykilorð** fyrir Guðnýju og Stefán (ákveðið 7. desember 2026 í stað Cloudflare Access). Aðeins PBKDF2-hash þess er geymt, sem leyndarmálið `ADMIN_LYKILORD_HASH` (SHA-256, 100.000 ítranir, búið til með `npm run lykilord -- "…"`). Lykilorðið er að minnsta kosti 12 stafir.
+- Eftir innskráningu fær vafrinn kökuna `jl_seta`: gildistími + HMAC-SHA256 undirritun með leyndarmálinu `SESSION_LYKILL`. `HttpOnly`, `Secure`, `SameSite=Strict`, gildir í 30 daga. Undirritunin nær líka yfir lykilorðs-hashið, svo þegar lykilorðinu er breytt falla allar eldri kökur úr gildi.
+- **Hraðatakmörkun:** misheppnaðar tilraunir eru skráðar í `innskraningar` eftir IP-tölu. Eftir 10 tilraunir á 15 mínútum er svarað með `429`.
+- **CSRF:** auk `SameSite=Strict` hafnar middleware öllum `POST`/`PUT`/`DELETE` á `/admin` og `/api` sem koma með `Origin` (eða `Sec-Fetch-Site`) frá öðrum vef.
+- Ef leyndarmálin vantar er innskráning óvirk (lokast, opnast ekki). Staðbundið eru þau í `.dev.vars` (sjá `.dev.vars.example`).
+- Ef seinna þarf aðskilda aðganga eða tveggja þrepa innskráningu má setja Cloudflare Access fyrir framan `/admin*` án þess að breyta kóðanum.
 
 ### Skyndiminni
 - Opinberar síður: `Cache-Control: public, max-age=60`. Breytingar sjást innan mínútu.
@@ -250,6 +255,28 @@ CREATE TABLE innsendingar (
   created_at         TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
 
+-- Fastur texti vefsins sem Guðný getur breytt í admin (fyrirsagnir, inngangar, um-texti, síðufótur).
+-- Sjálfgefin gildi og listi yfir lykla eru í src/i18n/is.ts. Röð hér gildir í stað sjálfgefna gildisins.
+CREATE TABLE textar (
+  lykill      TEXT PRIMARY KEY,          -- "forsida.titill_a"
+  gildi       TEXT NOT NULL,
+  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
+-- Myndir vefsins sem hægt er að skipta út í admin (t.d. myndirnar efst á forsíðunni).
+-- Lyklarnir eru skilgreindir í src/i18n/is.ts. Engin röð = sjálfgefin mynd úr public/.
+CREATE TABLE vefmyndir (
+  lykill      TEXT PRIMARY KEY,          -- "forsida.vinstri"
+  mynd_id     INTEGER NOT NULL REFERENCES myndir(id) ON DELETE CASCADE,
+  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
+-- Misheppnaðar innskráningar, til að takmarka ágiskanir (kafli 3). Raðir eldri en sólarhrings eru hreinsaðar.
+CREATE TABLE innskraningar (
+  ip    TEXT NOT NULL,
+  timi  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
 CREATE INDEX idx_tegundir_stada     ON tegundir(stada, riki);
 CREATE INDEX idx_tegundir_leit      ON tegundir(leit);
 CREATE INDEX idx_uppskriftir_stada  ON uppskriftir(stada, tegund);
@@ -257,6 +284,7 @@ CREATE INDEX idx_dagbok_dags        ON dagbok(dags DESC);
 CREATE INDEX idx_greinar_stada      ON greinar(stada, flokkur);
 CREATE INDEX idx_spil_stada         ON spil(stada);
 CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, tegund, created_at);
+CREATE INDEX idx_innskraningar      ON innskraningar(ip, timi);
 ```
 
 `updated_at` er uppfært í kóðanum við hverja vistun (ekki með trigger). Sama á við um `tegundir.leit`.
@@ -381,7 +409,12 @@ CREATE TABLE thydingar (
 Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 
 ### Admin (`/admin`, varið)
-- **Yfirlit:** stór hnappur „+ Dagbók“ efst, síðan listar yfir tegundir, uppskriftir, greinar, spil og drög
+- **Formin eru venjuleg HTML-form** sem senda `POST` beint á `/admin/<gerð>/ny` og `/admin/<gerð>/:id` (og `/:id/eyda`). Ein skilgreining á hverja efnisgerð (`src/lib/efni.ts`) stýrir reitunum, zod-staðfestingunni og SQL-inu. JS þarf aðeins til að hlaða upp myndum.
+- **Yfirlit:** stór hnappur „+ Dagbók“ efst, hnappar fyrir nýja grein, tegund, uppskrift og spil, síðan listar yfir greinar, tegundir, uppskriftir, dagbók og spil með stöðu (drög/birt)
+- **Textar vefsins** (`/admin/textar`): fyrirsagnir og inngangar forsíðu, um-síðan, inngangar listasíðna og lýsing í síðufæti. Tómur reitur = sjálfgefni textinn úr `src/i18n/is.ts`.
+- **Myndir vefsins** (`/admin/vefmyndir`): myndirnar tvær efst á forsíðunni og mynd á um-síðu. Án valinnar myndar birtist sjálfgefna myndbandið.
+- **Myndasafn** (`/admin/myndasafn`): allar myndir, breyta lýsingu (alt), eyða (líka úr R2) og hlaða upp nýrri. Í hverju myndareit er hægt að velja mynd úr safninu eða hlaða upp nýrri.
+- **Slóðir (slug)** eru búnar til úr heitinu ef reiturinn er tómur. Ef slóðin er tekin bætist `-2`, `-3` … við.
 - **„+ Dagbók“ á að virka á 30 sekúndum úti á túni:** opnar myndavél (`<input type="file" accept="image/*" capture="environment">`), dagsetning í dag forvalin, staður man síðasta gildi, tveggja línu texti, valfrjáls tegund, Vista
 - **Tegund:** stutt form fyrir skráningu (heiti, latneskt heiti, önnur heiti, ætt, ríki, nytjar, stutt lýsing) og hnappurinn „Gera að fullri síðu“ sem opnar alla reitina
 - **Uppskrift og grein:** form með föstum reitum (sjá skema), Markdown-reitir með forskoðun, val á tengdum tegundum, myndaupphleðsla og röðun, staða drög/birt
@@ -393,9 +426,8 @@ Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 - **Hannað fyrir síma fyrst:** 44px snertifletir, 16px letur í reitum, engar sveimbendlavirkni (hover) sem eitthvað veltur á
 
 ### API (`/api`, varið, JSON)
-- `GET/POST /api/tegundir`, `GET/PUT/DELETE /api/tegundir/:id`
-- Sama mynstur fyrir `uppskriftir`, `greinar`, `dagbok`, `spil`, `hljod`, (áfangi 2) `notkun`, `sidur` og (áfangi 3) `innsendingar`
-- `POST /api/myndir`: multipart með fullri mynd og smámynd (báðar þegar minnkaðar í vafranum), skilar `{id, url}`
+Aðeins það sem formin geta ekki gert sjálf. Efnið sjálft er vistað með formunum í admin (sjá að ofan), svo CRUD-API fyrir hverja töflu er ekki smíðað nema þörf komi upp.
+- `POST /api/myndir`: multipart með fullri mynd og smámynd (báðar þegar minnkaðar í vafranum), `alt`, `breidd` og `haed`. Þjónninn les fyrstu bætin og tekur aðeins við WebP eða JPEG (≤ 6 MB / ≤ 1 MB). Skilar `{id, url, litil}`
 - `DELETE /api/myndir/:id`: eyðir líka úr R2
 - `POST /api/hljod`, `POST /api/hljod/:id/texti` (Whisper)
 - (Áfangi 2) `POST /api/tegundir/innflutningur`: CSV, skilar yfirliti yfir nýjar, breyttar og hafnaðar raðir áður en vistað er
@@ -410,8 +442,8 @@ Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 
 ## 6. Myndir og hljóð
 
-- **Myndir eru minnkaðar í vafranum** áður en þær eru sendar upp: lengsta hlið að hámarki 2000px, WebP í ~0,82 gæðum, auk smámyndar ~600px. Lesa EXIF-snúning (`createImageBitmap` með `imageOrientation: 'from-image'`). Vista breidd og hæð. Minnkunin hendir EXIF-gögnum, þar með GPS-hnitum.
-- **R2-lyklar:** `myndir/YYYY/MM/<uuid>.webp`, `hljod/YYYY/MM/<uuid>.<ext>`. Aldrei endurnýttir.
+- **Myndir eru minnkaðar í vafranum** áður en þær eru sendar upp: lengsta hlið að hámarki 2000px, WebP í ~0,82 gæðum, auk smámyndar ~600px. Safari (iPhone) getur ekki búið til WebP úr canvas, svo þar er notað JPEG í ~0,85 gæðum. Lesa EXIF-snúning (`createImageBitmap` með `imageOrientation: 'from-image'`). Vista breidd og hæð. Minnkunin hendir EXIF-gögnum, þar með GPS-hnitum.
+- **R2-lyklar:** `myndir/YYYY/MM/<uuid>.webp` (eða `.jpg`), smámynd `<uuid>-600.webp`, `hljod/YYYY/MM/<uuid>.<ext>`. Aldrei endurnýttir.
 - **Hljóð:** Chrome og Android taka upp `audio/webm;codecs=opus`, Safari og iOS `audio/mp4`. Vista eins og það kemur og geyma `mime`. `<audio>` með `<source type>`.
 - Alt-texti er skyldureitur við myndaupphleðslu (má vera stuttur).
 
@@ -549,13 +581,17 @@ jurtalind/
 ├─ CLAUDE.md
 ├─ DESIGN.md             # hönnunarkerfið
 ├─ wrangler.jsonc
+├─ scripts/lykilord.mjs  # býr til ADMIN_LYKILORD_HASH
 ├─ migrations/
 │  ├─ 0001_init.sql
 │  └─ 0002_greining.sql   # áfangi 2
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
-│  ├─ middleware/auth.ts  # Access JWT staðfesting
+│  ├─ middleware/auth.ts  # innskráningarkaka, CSRF-vörn
+│  ├─ lib/lykilord.ts     # PBKDF2 og HMAC (WebCrypto)
+│  ├─ lib/efni.ts         # efnisgerðir admin: reitir, staðfesting, SQL
+│  ├─ lib/vefur.ts        # textar og myndir vefsins
 │  ├─ routes/public.tsx
 │  ├─ routes/grasavis.tsx
 │  ├─ routes/skra.tsx     # skrá, greining, notkun (áfangi 2)
@@ -588,8 +624,8 @@ jurtalind/
 | `MEDIA` | R2 | `jurtalind-media` |
 | `AI` | Workers AI | valfrjálst, talgreining |
 | `ASSETS` | Static Assets | `public/` |
-| `ACCESS_TEAM_DOMAIN` | var | `<team>.cloudflareaccess.com` |
-| `ACCESS_AUD` | var | AUD-tag Access application |
+| `ADMIN_LYKILORD_HASH` | secret | PBKDF2-hash lykilorðsins (kafli 3) |
+| `SESSION_LYKILL` | secret | lykill til að undirrita innskráningarkökuna |
 | `ENVIRONMENT` | var | `dev` eða `production` |
 | `TURNSTILE_SECRET` | secret | áfangi 3 |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
@@ -601,15 +637,15 @@ jurtalind/
 **Áfangi 1: opnun** (eins og upprunalega planið, en skemað byggt á tegundaskrá)
 1. Setja upp verkefnið: Hono + TypeScript + Wrangler, `wrangler.jsonc` með bindings, vitest
 2. `migrations/0001_init.sql` eins og í kafla 4, keyra staðbundið
-3. Auth-middleware (Access JWT) með dev-framhjáhlaupi og prófum
-4. API: CRUD fyrir tegundir, uppskriftir, greinar, dagbók og spil með zod-staðfestingu
+3. Innskráning með lykilorði, kaka, hraðatakmörkun og CSRF-vörn, með prófum
+4. Admin-form fyrir tegundir, uppskriftir, greinar, dagbók og spil með zod-staðfestingu, auk texta og mynda vefsins
 5. Myndaupphleðsla: `POST /api/myndir` + myndminnkun í `admin.js` + `/m/*`
 6. Admin-viðmót: yfirlit, „+ Dagbók“ flæðið, tegundarform, uppskriftaform, greinaform, spilaform
 7. Opinberar síður: forsíða, Jurtabókin, uppskriftir, greinar, Grasakarfan, um, RSS, sitemap
 8. Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu
 9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. Vikulegt afrit í R2
-11. Setja í loftið: D1 og R2 í Cloudflare, Access application, lén
+11. Setja í loftið: D1 og R2 í Cloudflare, leyndarmálin `ADMIN_LYKILORD_HASH` og `SESSION_LYKILL`, lén
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
@@ -635,7 +671,6 @@ jurtalind/
 - Hver skráir jurtalind.is, og hvenær? (Gott að gera það fljótt.)
 - Hönnun: stefnan er komin í DESIGN.md (Herbaria-stíll: dökkgrænir og kremlitaðir fletir, sítrónugul áhersla, hreyfing í CSS, myndband á forsíðu). Merkið er valið (orðmerki með dropa sem fellur í i-ið). Endanlegar ljósmyndir og myndbönd Guðnýjar vantar enn.
 - Fullt nafn Guðnýjar á um-síðunni og í síðufæti?
-- Hver eru netföngin sem fá aðgang að admin?
 - Erlent nafn og lén fyrir ensku útgáfuna (sjá 4a). Ákveðið síðar.
 - Hvaða flokkar eiga Greinar að hafa? Flokkarnir í skemanu eru tillaga. Er bloggið Grasakarfan, eða þarf flokkinn `pistill` í Greinum (eða hvort tveggja)?
 - Hvaða tíu jurtir fara í fyrsta stokkinn? Eru fyrstu þrjár jurtirnar (blóðberg, vallhumall, brenninetla) þar á meðal?

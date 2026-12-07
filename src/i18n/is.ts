@@ -1,0 +1,260 @@
+// Allur fastur texti viðmótsins (sjá SPEC.md, kafla 4a).
+//
+// `breytanlegirTextar` eru textar sem Guðný getur breytt í admin („Textar vefsins“).
+// Gildin hér eru sjálfgefin. Ef röð er til í töflunni `textar` gildir hún í staðinn.
+
+export const manudir = [
+  'Janúar', 'Febrúar', 'Mars', 'Apríl', 'Maí', 'Júní',
+  'Júlí', 'Ágúst', 'September', 'Október', 'Nóvember', 'Desember',
+] as const
+export const manudirStutt = ['jan', 'feb', 'mar', 'apr', 'maí', 'jún', 'júl', 'ágú', 'sep', 'okt', 'nóv', 'des'] as const
+
+export const valkostir = {
+  riki: { jurt: 'Jurt', sveppur: 'Sveppur' },
+  stada: { drog: 'Drög', birt: 'Birt' },
+  flokkur: {
+    grasafraedi: 'Grasafræði',
+    busvaedi: 'Búsvæði',
+    arstidir: 'Árstíðir',
+    sveppir: 'Sveppir',
+    saga: 'Saga',
+    thjodtru: 'Þjóðtrú',
+    pistill: 'Pistill',
+    annad: 'Annað',
+  },
+  uppskriftartegund: {
+    te: 'Te',
+    krydd: 'Krydd',
+    olia: 'Olía',
+    smyrsl: 'Smyrsl',
+    bad: 'Bað',
+    drykkur: 'Drykkur',
+    annad: 'Annað',
+  },
+  nytjar: {
+    te: 'Te',
+    matur: 'Matur',
+    krydd: 'Krydd',
+    laekningar: 'Hefðbundin notkun',
+    litun: 'Litun',
+    fodur: 'Fóður',
+    bad: 'Bað',
+    annad: 'Annað',
+  },
+} as const
+
+export type Valkostir = keyof typeof valkostir
+
+export const vefur = {
+  nafn: 'Jurtalind',
+  forsidaMerki: 'Jurtalind, forsíða',
+  farAdEfni: 'Fara beint í efni',
+  valmynd: 'Valmynd',
+  sidur: {
+    jurtir: 'Jurtabókin',
+    uppskriftir: 'Uppskriftir',
+    greinar: 'Greinar',
+    grasakarfan: 'Grasakarfan',
+    um: 'Um',
+  },
+  lesaMeira: 'Lesa meira',
+  allar: {
+    greinar: 'Allar greinar',
+    jurtir: 'Öll Jurtabókin',
+    uppskriftir: 'Allar uppskriftir',
+    grasakarfan: 'Öll Grasakarfan',
+  },
+  ekkertEnn: 'Hér er ekkert komið enn.',
+  tinsla: 'Tínslutími',
+  tinslaNuna: 'Í tínslu núna',
+  varud: 'Varúð:',
+  aett: 'Ætt',
+  nytjar: 'Nytjar',
+  onnurHeiti: 'Önnur heiti',
+  einkenni: 'Einkenni',
+  busvaedi: 'Búsvæði',
+  frodleikur: 'Fróðleikur',
+  heimildir: 'Heimildir',
+  hraefni: 'Hráefni',
+  adferd: 'Aðferð',
+  vinnubok: 'Úr vinnubókinni',
+  tengdarTegundir: 'Tegundir',
+  tengdarUppskriftir: 'Uppskriftir með þessari tegund',
+  fannstEkki: 'Síðan fannst ekki',
+  fannstEkkiTexti: 'Kannski hefur hún verið færð eða er ekki tilbúin enn.',
+  aForsidu: 'Á forsíðu',
+  // Síðufótur (SPEC.md, kafli 1)
+  fotur: {
+    samband: 'Samband',
+    fyrirtaeki: 'Armonia ehf',
+    netfang: 'armonia@armonia.is',
+    hofundarrettur: (ar: number) => `© ${ar} Armonia ehf. Allur réttur áskilinn.`,
+    smidad: 'Vefur smíðaður af',
+    vefsmidja: 'vefsmidja.is',
+    vefsmidjaSlod: 'https://vefsmidja.is',
+    breyta: 'Breyta',
+  },
+} as const
+
+/** Textar sem hægt er að breyta í admin. Röðin hér er röðin í forminu. */
+export const breytanlegirTextar = [
+  { lykill: 'forsida.titill_a', hopur: 'Forsíða', merki: 'Fyrirsögn, fyrri hluti', sjalfgefid: 'Það sem' },
+  { lykill: 'forsida.titill_b', hopur: 'Forsíða', merki: 'Fyrirsögn, seinni hluti', sjalfgefid: 'landið gefur' },
+  {
+    lykill: 'forsida.inngangur', hopur: 'Forsíða', merki: 'Inngangur undir myndunum', langur: true,
+    sjalfgefid: 'Jurtir og sveppir Íslands, tíndir á göngu og prófaðir heima. Myndir, rödd og tilraunir úr sveitinni á Suðurlandi.',
+  },
+  { lykill: 'forsida.hnappur', hopur: 'Forsíða', merki: 'Texti á aðalhnappi', sjalfgefid: 'Skoða Jurtabókina' },
+  { lykill: 'forsida.greinar_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir greinum', sjalfgefid: 'Nýjar greinar' },
+  { lykill: 'forsida.karfan_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasakörfunni', sjalfgefid: 'Úr Grasakörfunni' },
+  { lykill: 'forsida.jurtir_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir jurtum', sjalfgefid: 'Í tínslu núna' },
+  { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
+  {
+    lykill: 'um.inngangur', hopur: 'Um-síðan', merki: 'Inngangur', langur: true,
+    sjalfgefid: 'Persónulegur jurtavefur þar sem þú kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima.',
+  },
+  {
+    lykill: 'um.meginmal', hopur: 'Um-síðan', merki: 'Meginmál', md: true,
+    sjalfgefid: 'Guðný Lára er grasafræðingur og heldur námskeið á [armonia.is](https://armonia.is).',
+  },
+  { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Ein síða á hverja jurt og svepp: einkenni, búsvæði, tínslutími og hvað ber að varast.' },
+  { lykill: 'sidur.uppskriftir_inngangur', hopur: 'Inngangar síðna', merki: 'Uppskriftir', langur: true, sjalfgefid: 'Te, kryddsalt, olíur, smyrsl og baðvörur úr því sem landið gefur.' },
+  { lykill: 'sidur.greinar_inngangur', hopur: 'Inngangar síðna', merki: 'Greinar', langur: true, sjalfgefid: 'Lengri greinar um grasafræði og náttúru: búsvæði, árstíðir, sveppi, sögu og þjóðtrú.' },
+  { lykill: 'sidur.grasakarfan_inngangur', hopur: 'Inngangar síðna', merki: 'Grasakarfan', langur: true, sjalfgefid: 'Árstíðabundin dagbók: stuttar færslur með mynd, dagsetningu og stað.' },
+  { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasafræðings.' },
+] as const satisfies readonly {
+  lykill: string
+  hopur: string
+  merki: string
+  sjalfgefid: string
+  langur?: boolean
+  md?: boolean
+}[]
+
+export type TextaLykill = (typeof breytanlegirTextar)[number]['lykill']
+
+/** Myndir vefsins sem hægt er að skipta út í admin. Án myndar gildir `sjalfgefid` úr public/. */
+export const vefmyndaRaufar = [
+  { lykill: 'forsida.vinstri', merki: 'Forsíða, vinstri flötur', sjalfgefid: 'myndband' },
+  { lykill: 'forsida.haegri', merki: 'Forsíða, hægri flötur', sjalfgefid: 'myndband' },
+  { lykill: 'um.mynd', merki: 'Um-síðan', sjalfgefid: null },
+] as const
+
+export type VefmyndaLykill = (typeof vefmyndaRaufar)[number]['lykill']
+
+export const sjalfgefidMyndband = {
+  poster: '/myndir/gras-poster.jpg',
+  webm: '/myndir/gras.webm',
+  mp4: '/myndir/gras.mp4',
+  alt: 'Fíflar og gras bærast í golu',
+}
+
+export const admin = {
+  titill: 'Ritstjórn',
+  innskraning: {
+    titill: 'Innskráning',
+    lykilord: 'Lykilorð',
+    hnappur: 'Skrá inn',
+    rangt: 'Rangt lykilorð.',
+    ofMargar: 'Of margar tilraunir. Reyndu aftur eftir korter.',
+    ekkiUppsett: 'Innskráning hefur ekki verið sett upp (ADMIN_LYKILORD_HASH og SESSION_LYKILL vantar).',
+    utskra: 'Skrá út',
+    aftur: 'Aftur á vefinn',
+  },
+  valmynd: {
+    yfirlit: 'Yfirlit',
+    textar: 'Textar vefsins',
+    vefmyndir: 'Myndir vefsins',
+    myndasafn: 'Myndasafn',
+    skodaVef: 'Skoða vefinn',
+  },
+  yfirlit: {
+    nyDagbok: '+ Dagbók',
+    drog: 'Drög',
+    engin: 'Ekkert enn.',
+    nytt: (heiti: string) => `+ ${heiti}`,
+  },
+  gerdir: {
+    greinar: { eintala: 'Grein', fleirtala: 'Greinar', ny: 'Ný grein' },
+    tegundir: { eintala: 'Tegund', fleirtala: 'Tegundir', ny: 'Ný tegund' },
+    uppskriftir: { eintala: 'Uppskrift', fleirtala: 'Uppskriftir', ny: 'Ný uppskrift' },
+    dagbok: { eintala: 'Dagbókarfærsla', fleirtala: 'Grasakarfan', ny: 'Ný færsla í Grasakörfuna' },
+    spil: { eintala: 'Spil', fleirtala: 'Grasavís-spil', ny: 'Nýtt spil' },
+  },
+  reitir: {
+    titill: 'Titill',
+    slug: 'Slóð',
+    flokkur: 'Flokkur',
+    forsidumynd_id: 'Aðalmynd',
+    mynd_id: 'Mynd',
+    inngangur_md: 'Inngangur',
+    meginmal_md: 'Meginmál',
+    heimildir_md: 'Heimildir',
+    stada: 'Staða',
+    heiti: 'Heiti',
+    latneskt_heiti: 'Latneskt heiti',
+    riki: 'Jurt eða sveppur',
+    onnur_heiti: 'Önnur heiti (kommuaðskilin)',
+    aett: 'Ætt',
+    stutt_lysing: 'Stutt lýsing (ein til tvær setningar)',
+    tinsla_fra: 'Tínsla frá',
+    tinsla_til: 'Tínsla til',
+    sida: 'Full síða í Jurtabókinni',
+    einkenni_md: 'Einkenni',
+    busvaedi_md: 'Búsvæði',
+    varast_md: 'Varast (líkar tegundir, eituráhrif)',
+    frodleikur_md: 'Fróðleikur og þjóðtrú',
+    tegund: 'Tegund uppskriftar',
+    hraefni_md: 'Hráefni',
+    adferd_md: 'Aðferð',
+    vinnubok_md: 'Úr vinnubókinni',
+    dags: 'Dagsetning',
+    stadur: 'Staður (byggðarlag, aldrei nákvæm hnit)',
+    texti_md: 'Texti',
+    tegund_id: 'Tegund',
+    thema: 'Þema',
+    sjon: 'Sjón (það sem sést á jurtinni)',
+    heilraedi: 'Heilræði',
+    spurning: 'Spurning jurtarinnar',
+    tegundir: 'Tengdar tegundir',
+    nytjar: 'Nytjar',
+  },
+  form: {
+    vista: 'Vista',
+    vistaOgBirta: 'Vista og birta',
+    eyda: 'Eyða',
+    eydaSpurning: 'Viltu örugglega eyða þessu? Það er ekki hægt að afturkalla.',
+    haettaVid: 'Hætta við',
+    skodaASidu: 'Skoða á vefnum',
+    vistad: 'Vistað.',
+    eytt: 'Eytt.',
+    villur: 'Lagaðu reitina sem eru merktir hér fyrir neðan.',
+    skylda: 'Þennan reit þarf að fylla út.',
+    ogilt: 'Ógilt gildi.',
+    ofLangt: 'Of langt.',
+    slugTekid: 'Þessi slóð er þegar í notkun. Veldu aðra.',
+    slugHjalp: 'Slóðin á vefnum. Búin til sjálfkrafa úr heitinu ef hún er tóm.',
+    mdHjalp: 'Markdown: **feitt**, *skáletrað*, [tengill](https://…), auð lína milli efnisgreina.',
+    ekkertValid: '— ekkert valið —',
+    tilBaka: 'Til baka',
+    ekkiHaegtAdEyda: 'Ekki hægt að eyða: annað efni vísar í þetta (t.d. spil sem tilheyrir tegundinni).',
+  },
+  mynd: {
+    engin: 'Engin mynd',
+    velja: 'Velja úr myndasafni',
+    ny: 'Hlaða upp nýrri mynd',
+    alt: 'Lýsing myndar (fyrir skjálesara)',
+    altFyrst: 'Skrifaðu stutta lýsingu á myndinni fyrst.',
+    minnka: 'Minnka mynd…',
+    hleda: 'Hleð upp…',
+    tilbuin: 'Myndin er komin inn. Mundu að vista.',
+    villa: 'Ekki tókst að hlaða myndinni upp.',
+    jsVantar: 'Kveiktu á JavaScript til að hlaða upp myndum (þær eru minnkaðar í símanum áður en þær eru sendar).',
+    eydaSpurning: 'Eyða myndinni alls staðar þar sem hún er notuð?',
+    sjalfgefin: 'Sjálfgefið (myndband af grasi)',
+    engarMyndir: 'Engar myndir enn.',
+  },
+  textar: {
+    hjalp: 'Tómur reitur þýðir að sjálfgefni textinn birtist.',
+  },
+} as const
