@@ -290,12 +290,27 @@ CREATE INDEX idx_innsendingar_stada ON innsendingar(stada, tegund, created_at);
 
 `uppskriftir.tegund` er tegund uppskriftar (te, krydd …), ekki tegund í tegundaskránni. Nafnið helst óbreytt.
 
+### Gamlar jurtabækur
+
+```sql
+-- migrations/0004_baekur.sql
+CREATE TABLE bokasidur (
+  bok    TEXT NOT NULL,     -- slug bókarinnar, t.d. "grasnytjar"
+  sida   INTEGER NOT NULL,  -- blaðsíðunúmer í PDF-skránni
+  texti  TEXT NOT NULL,     -- ljóslesinn texti
+  leit   TEXT NOT NULL,     -- normaliseraður texti (bokaleitartexti: án sérstafa, z = s)
+  PRIMARY KEY (bok, sida)
+);
+```
+
+Bækurnar sjálfar (heiti, höfundur, lýsing, slóðir) eru fastar í `src/lib/baekur.ts` og `src/i18n/is.ts`. PDF-skrárnar frá Bækur.is (Landsbókasafn Íslands – Háskólabókasafn, almenningseign) eru línulegar (`qpdf --linearize`) svo vafrinn opni stakar síður án þess að sækja alla skrána. Þær eru of stórar fyrir git og eru settar beint í R2 undir `vefur/skjol/` (sjá `scripts/flytja-inn-baekur.mjs`). Textinn er ljóslesinn með Tesseract: *Grasnytjar* með fraktúrlíkani (`Fraktur+isl`), *Íslenzk grasafræði* með íslensku líkani. Leitin notar `LIKE` á `leit` og krefst allra orðanna.
+
 ### Viðbætur í áfanga 2
 
 Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt. (`0002_access.sql` fjarlægði töfluna `innskraningar`, sem var notuð í stuttan tíma fyrir lykilorðsinnskráningu.)
 
 ```sql
--- migrations/0004_greining.sql
+-- migrations/0005_greining.sql
 
 -- Leitarhæf einkenni fyrir greiningu ("Hvaða jurt er þetta?"). Eitt svið getur haft mörg gildi.
 CREATE TABLE eiginleikar (
@@ -388,6 +403,8 @@ CREATE TABLE thydingar (
 | `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. | 1 |
 | `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
 | `/um` | Um Guðnýju: texti úr inngangi ritgerðarinnar og portrett (`public/myndir/gudny-lara.webp`, af retreatsiceland.com) sem Guðný getur skipt út í admin; tenglar á armonia.is og retreatsiceland.com | 1 |
+| `/baekur?q=` | Gamlar jurtabækur: *Grasnytjar* (1783) og *Íslenzk grasafræði* (1830) með titilsíðu, lýsingu, niðurhali og leit í báðum bókum | 1 |
+| `/baekur/:slug?q=` | Ein bók: upplýsingar, niðurhal, tengill á Bækur.is og leit í bókinni. Hver niðurstaða vísar á síðuna í PDF-skránni (`#page=N`) | 1 |
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
@@ -597,11 +614,14 @@ jurtalind/
 ├─ data/nytjajurtir.json
 ├─ scripts/flytja-inn-efni.mjs # grunnefni uppskrifta, greina og Grasakörfunnar
 ├─ data/efni.json
+├─ scripts/flytja-inn-baekur.mjs # texti gömlu jurtabókanna í D1
+├─ data/baekur/            # ljóslesinn texti hverrar síðu (JSON)
 ├─ migrations/
 │  ├─ 0001_init.sql
 │  ├─ 0002_access.sql
 │  ├─ 0003_myndir_hofundur.sql
-│  └─ 0004_greining.sql   # áfangi 2
+│  ├─ 0004_baekur.sql     # texti gömlu jurtabókanna (bokasidur)
+│  └─ 0005_greining.sql   # áfangi 2
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
@@ -665,7 +685,7 @@ jurtalind/
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
-13. `0004_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
+13. `0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
 14. Nytjajurtaskráin (`/skra`) með textaleit og síum
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu

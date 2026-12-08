@@ -47,10 +47,10 @@ function fjoldi(hey: string, ord: string): number {
 }
 
 /** Stutt brot úr textanum í kringum fyrsta leitarorðið sem finnst, með orðin merkt. */
-export function utdrattur(texti: string, ord: string[], lengd = 32): Hluti[] {
+export function utdrattur(texti: string, ord: string[], lengd = 32, normalisera: (s: string) => string = leitartexti): Hluti[] {
   const ordin = texti.split(' ').filter(Boolean)
   if (!ordin.length) return []
-  const norm = ordin.map((o) => leitartexti(o).replace(/ /g, ''))
+  const norm = ordin.map((o) => normalisera(o).replace(/ /g, ''))
   const passar = (i: number) => ord.some((o) => norm[i].includes(o))
   const fyrsta = Math.max(0, norm.findIndex((_, i) => passar(i)))
   const byrjun = Math.max(0, fyrsta - 8)

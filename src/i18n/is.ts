@@ -75,6 +75,7 @@ export const vefur = {
     ekkert: (q: string) => `Ekkert fannst við „${q}“.`,
     abending: 'Prófaðu annað orð eða styttra, til dæmis heiti jurtar.',
     flokkar: { jurtir: 'Jurt', uppskriftir: 'Uppskrift', greinar: 'Grein', grasakarfan: 'Grasakarfan' },
+    baekur: (q: string) => `Leita að „${q}“ í gömlu jurtabókunum`,
   },
   grasavis: {
     draga: 'Dragðu spil',
@@ -85,6 +86,51 @@ export const vefur = {
     jurtabok: (heiti: string) => `${heiti} í Jurtabókinni`,
     engin: 'Spilin eru ekki tilbúin enn. Komdu aftur fljótlega.',
     titill: (heiti: string, thema: string) => `${heiti} · ${thema}`,
+  },
+  baekur: {
+    titill: 'Gamlar jurtabækur',
+    inngangur:
+      'Tvær elstu íslensku bækurnar um jurtir, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim. Skannaðar af Landsbókasafni Íslands – Háskólabókasafni.',
+    leitReitur: 'Leita í bókunum',
+    leitReiturBok: (titill: string) => `Leita í ${titill}`,
+    leitHnappur: 'Leita',
+    abending:
+      'Leitað er í ljóslesnum texta, svo stafsetningin er gömul og sum orð hafa lesist rangt. Prófaðu gömul orð og orðhluta, t.d. „urt“, „blóðberg“, „seyði“ eða „smyrsl“. Z og s eru jöfn.',
+    fjoldi: (n: number, fleiri: boolean) => `${fleiri ? 'Yfir ' : ''}${n} ${n % 10 === 1 && n % 100 !== 11 ? 'síða' : 'síður'}`,
+    ekkert: (q: string) => `Ekkert fannst við „${q}“.`,
+    sida: (n: number) => `Síða ${n}`,
+    opnaSidu: 'Opna síðuna í PDF',
+    lesa: 'Lesa og leita',
+    saekja: (mb: number) => `Sækja PDF (${mb} MB)`,
+    baekurIs: 'Á Bækur.is',
+    sidurFjoldi: (n: number) => `${n} síður`,
+    allar: 'Allar gömlu bækurnar',
+    titilsida: (titill: string) => `Titilsíða ${titill}`,
+    heimild:
+      'Skönnun: Landsbókasafn Íslands – Háskólabókasafn (baekur.is). Bækurnar eru í almenningseign. Textinn er ljóslesinn og getur innihaldið villur.',
+    stor: 'Skrárnar eru stórar. Síðutenglarnir í leitinni opna PDF-skrána á réttri síðu.',
+    grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
+    jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
+    um: {
+      grasnytjar: {
+        titill: 'Grasnytjar',
+        fulltHeiti: 'Gras-nytiar eda Gagn þat, sem hverr buandi madr getr haft af þeim ósánum villi-jurtum, sem vaxa í land-eign hanns, handa fáfródum búendum og grid-mönnum á Íslandi',
+        hofundur: 'Björn Halldórsson í Sauðlauksdal',
+        ar: '1783',
+        utgafa: 'Skrifað 1781. Prentað í Kaupmannahöfn 1783 af August Friderich Stein.',
+        lysing:
+          'Hagnýt handbók séra Björns Halldórssonar í Sauðlauksdal (1724–1794) um það hvað bændur og vinnufólk geti haft af villijurtum til matar, litunar, sútunar, fóðurs og lækninga. Prentuð með gotnesku letri (fraktúr).',
+      },
+      'islenzk-grasafraedi': {
+        titill: 'Íslenzk grasafræði',
+        fulltHeiti: 'Íslenzk grasafræði',
+        hofundur: 'Oddur Jónsson Hjaltalín',
+        ar: '1830',
+        utgafa: 'Útgefin að tilhlutun Hins íslenzka bókmentafélags. Kaupmannahöfn, í prentsmiðju N. G. F. Kristensens ekkju, 1830.',
+        lysing:
+          'Fyrsta íslenska flóran, eftir Odd Jónsson Hjaltalín (1782–1840), lækni í Bjarnarhöfn. Inngangur að grasafræði, lýsingar á íslenskum plöntum með gömlum heitum og nytjum þeirra til matar, litunar og lækninga.',
+      },
+    },
   },
   tinsla: 'Tínslutími',
   tinslaNuna: 'Í tínslu núna',

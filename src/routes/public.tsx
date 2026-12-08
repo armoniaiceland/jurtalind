@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { manudir, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
+import { baekur, finnaBok, leitaIBokum, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
 import { Adalmynd, iTinsluNuna, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
@@ -414,6 +415,11 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 </ul>
               </section>
             )}
+            <p>
+              <a class="tengill vidmot" href={`/baekur?q=${encodeURIComponent(j.heiti)}`}>
+                {vefur.baekur.jurtILeit(j.heiti)} →
+              </a>
+            </p>
           </div>
         </div>
       </article>
@@ -686,6 +692,162 @@ opinbert.get('/grasavis/:slug', async (c) => {
   )
 })
 
+// --- Gamlar jurtabækur ------------------------------------------------------------
+
+function Bokaleit(props: { q: string; bok?: BokSlug; merki: string }) {
+  const B = vefur.baekur
+  return (
+    <form class="leitarform" action={props.bok ? `/baekur/${props.bok}` : '/baekur'} method="get" role="search">
+      <label class="visually-hidden" for="bok-q">{props.merki}</label>
+      <input id="bok-q" type="search" name="q" value={props.q} placeholder={props.merki} maxlength={MEST_LEITARORD} />
+      <button class="takki" type="submit">{B.leitHnappur}</button>
+    </form>
+  )
+}
+
+function Bokarnidurstodur(props: { q: string; svar: Awaited<ReturnType<typeof leitaIBokum>>; synaBok: boolean }) {
+  const B = vefur.baekur
+  const { nidurstodur, fleiri } = props.svar
+  if (!props.q) return null
+  if (!nidurstodur.length)
+    return (
+      <div class="bokaleit-svar">
+        <p class="inngangur">{B.ekkert(props.q)}</p>
+        <p class="aukatexti">{B.abending}</p>
+      </div>
+    )
+  return (
+    <div class="bokaleit-svar">
+      <p class="vidmot aukatexti">{B.fjoldi(nidurstodur.length, fleiri)}</p>
+      <ul class="listi leitarlisti bokaleit-listi">
+        {nidurstodur.map((n) => {
+          const bok = finnaBok(n.bok)!
+          return (
+            <li>
+              <a class="rod" href={`${bok.pdf}#page=${n.sida}`}>
+                <div>
+                  <p class="smatt aukatexti vidmot">
+                    {props.synaBok ? `${B.um[n.bok].titill} · ` : ''}
+                    {B.sida(n.sida)}
+                  </p>
+                  <p class="utdrattur">{n.utdrattur.map((h) => (h.merkt ? <mark>{h.texti}</mark> : h.texti))}</p>
+                </div>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
+  const B = vefur.baekur
+  const bok = finnaBok(props.slug)!
+  const um = B.um[props.slug]
+  const mynd = <img src={bok.titilsida.slod} alt={B.titilsida(um.titill)} width={bok.titilsida.breidd} height={bok.titilsida.haed} loading="lazy" />
+  return (
+    <article class="bok">
+      <div class="bok-kapa">{props.tengill ? <a href={`/baekur/${bok.slug}`}>{mynd}</a> : mynd}</div>
+      <div class="bok-um">
+        <p class="midi">
+          {um.hofundur} · {um.ar}
+        </p>
+        {props.tengill ? (
+          <h2>
+            <a href={`/baekur/${bok.slug}`}>{um.titill}</a>
+          </h2>
+        ) : (
+          <h1>{um.titill}</h1>
+        )}
+        {um.fulltHeiti !== um.titill && <p class="bok-fullt-heiti">{um.fulltHeiti}</p>}
+        <p>{um.lysing}</p>
+        <p class="smatt aukatexti">
+          {um.utgafa} {B.sidurFjoldi(bok.sidur)}.
+        </p>
+        <div class="bok-takkar">
+          {props.tengill && (
+            <a class="takki" href={`/baekur/${bok.slug}`}>
+              {B.lesa}
+            </a>
+          )}
+          <a class={props.tengill ? 'takki auka' : 'takki'} href={bok.pdf}>
+            {B.saekja(bok.mb)}
+          </a>
+          <a class="tengill vidmot" href={bok.baekurIs}>
+            {B.baekurIs} →
+          </a>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+opinbert.get('/baekur', async (c) => {
+  const db = c.env.DB
+  const B = vefur.baekur
+  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  const [t, svar] = await Promise.all([saekjaTexta(db), leitaIBokum(db, q)])
+  return c.html(
+    <Rammi t={t} titill={q ? `${B.titill}: ${q}` : B.titill} lysing={B.inngangur}>
+      <section class="efnishaus">
+        <div class="innri">
+          <h1>{B.titill}</h1>
+          <p class="inngangur">{B.inngangur}</p>
+          <Bokaleit q={q} merki={B.leitReitur} />
+          <Bokarnidurstodur q={q} svar={svar} synaBok />
+        </div>
+      </section>
+      <section class="flotur">
+        <div class="innri baekur">
+          {baekur.map((b) => (
+            <Bokarspjald slug={b.slug} tengill />
+          ))}
+          <p class="smatt aukatexti">{B.heimild}</p>
+          <p>
+            <a class="tengill vidmot" href="/greinar/grasnytjar-og-islenzk-grasafraedi-tvaer-gamlar-jurtabaekur">
+              {B.grein} →
+            </a>
+          </p>
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+opinbert.get('/baekur/:slug', async (c) => {
+  const db = c.env.DB
+  const B = vefur.baekur
+  const bok = finnaBok(c.req.param('slug'))
+  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  const [t, svar] = await Promise.all([saekjaTexta(db), bok ? leitaIBokum(db, q, bok.slug) : null])
+  if (!bok || !svar) return ekkiFundid(c, t)
+  const um = B.um[bok.slug]
+  return c.html(
+    <Rammi t={t} titill={q ? `${um.titill}: ${q}` : `${um.titill} (${um.ar})`} lysing={um.lysing}>
+      <section class="flotur bok-svid">
+        <div class="innri">
+          <p class="vidmot">
+            <a class="tengill" href="/baekur">
+              ← {B.allar}
+            </a>
+          </p>
+          <Bokarspjald slug={bok.slug} />
+        </div>
+      </section>
+      <section class="flotur ljost-2">
+        <div class="innri">
+          <h2 class="bokaleit-titill">{B.leitReiturBok(um.titill)}</h2>
+          <Bokaleit q={q} bok={bok.slug} merki={B.leitReiturBok(um.titill)} />
+          {q ? <Bokarnidurstodur q={q} svar={svar} synaBok={false} /> : <p class="aukatexti">{B.abending}</p>}
+          <p class="smatt aukatexti">{B.stor}</p>
+          <p class="smatt aukatexti">{B.heimild}</p>
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
 // --- Leit --------------------------------------------------------------------
 
 /** Allt birt efni sem leitarskjöl. */
@@ -734,6 +896,13 @@ opinbert.get('/leit', async (c) => {
           </form>
           <p class="inngangur">{q ? (nidurstodur.length ? L.fjoldi(nidurstodur.length, q) : L.ekkert(q)) : L.inngangur}</p>
           {q && !nidurstodur.length && <p class="aukatexti">{L.abending}</p>}
+          {q && (
+            <p>
+              <a class="tengill vidmot" href={`/baekur?q=${encodeURIComponent(q)}`}>
+                {L.baekur(q)} →
+              </a>
+            </p>
+          )}
         </div>
       </section>
       {nidurstodur.length > 0 && (
