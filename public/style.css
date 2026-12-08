@@ -219,6 +219,8 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
   .hetja .hlid.vinstri::after { background: linear-gradient(to bottom, transparent 35%, var(--slaeda-graen) 100%); }
   .hetja .titill { inset: auto 0 var(--b-5) 0; grid-template-columns: 1fr; }
   .hetja .titill .a, .hetja .titill .b { text-align: left; padding: 0; color: var(--krem); }
+  /* Stafabilið má ekki breytast hér: þá brotnar fyrirsögnin í fleiri línur og hoppar niður. */
+  .hetja .titill .a, .hetja .titill .b { animation-name: blurUpp; }
   .hetja-stika .innri { flex-direction: column; align-items: flex-start; }
 }
 
@@ -354,6 +356,7 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 @keyframes revealUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.18) translate(-2%, -1.5%); } }
 @keyframes windUp { from { letter-spacing: .32em; opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes blurUpp { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes snua { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
 @keyframes hringsnuningur { to { transform: rotate(360deg); } }
