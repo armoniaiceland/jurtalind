@@ -66,7 +66,12 @@ export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLyki
             <Valmynd virk={props.virk} class="adal" />
             <Leitarreitur class="adal" id="haus-leit" />
             <details class="valmynd-simi">
-              <summary class="vidmot">{vefur.valmynd}</summary>
+              <summary aria-label={vefur.valmynd}>
+                <svg class="hamborgari" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                  <path class="opna" d="M3 6h18M3 12h18M3 18h18" />
+                  <path class="loka" d="M5 5l14 14M19 5 5 19" />
+                </svg>
+              </summary>
               <div class="valmynd-simi-innri">
                 <Leitarreitur id="haus-leit-simi" />
                 <Valmynd virk={props.virk} />

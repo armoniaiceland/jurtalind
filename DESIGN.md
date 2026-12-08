@@ -70,7 +70,7 @@ Stóra mánaðartalan („07“) á dagatalinu og í mánaðarkafla forsíðunna
 - **Aðaltakki:** `--sitrona` bakgrunnur, `--blek` texti, Grotesk 500, hæð 48px, 0 horn. Lyftist 2px undir bendli.
 - **Aukatakki:** gegnsær, 1px rammi í lit textans.
 - **Tenglar:** 1px undirstrik sem fyllist frá vinstri undir bendli.
-- **Valmynd:** textatenglar í `--krem` á `--mosi`. Virk síða er í `--sitrona` með 2px undirstriki. Í síma: „Valmynd“ sem opnar lista (`<details>`, virkar án JS).
+- **Valmynd:** textatenglar í `--krem` á `--mosi`. Virk síða er í `--sitrona` með 2px undirstriki. Undir 900px: hamborgaratákn (☰, verður ✕ þegar opið) sem opnar lista yfir alla breiddina (`<details>`, virkar án JS). Skjálesarar heyra „Valmynd“.
 - **Merkimiðar yfir fyrirsögnum:** venjulegur texti (ekki hástafir), t.d. „§ II — Jurtabókin“ eða „Júlí · Sólmánuður“. Litur er `--sitrona` á dökkum grunni og `--rau` á ljósum.
 - **Reitir í formum:** hæð 48px, 1px `--blek`-rammi, 0 horn. Við fókus fá þeir hvítan grunn, `--sitrona`-línu neðst og 2px `--mosi`-útlínu.
 - **Fókus (öllum):** sýnileg útlína, aldrei fjarlægð.
@@ -100,7 +100,7 @@ Stóra mánaðartalan („07“) á dagatalinu og í mánaðarkafla forsíðunna
 
 ## Myndir og myndbönd
 
-- **Ljósmyndir Guðnýjar eru aðalatriðið.** Forsíðan opnar á tveimur hálfum flötum með mynd eða myndbandi. Grænni slæðu er lagt yfir vinstri flötinn og kremlitaðri yfir þann hægri, svo fyrirsögnin lesist yfir báðum.
+- **Ljósmyndir Guðnýjar eru aðalatriðið.** Forsíðan opnar á tveimur hálfum flötum með mynd eða myndbandi. Grænni slæðu er lagt yfir vinstri flötinn og kremlitaðri yfir þann hægri, svo fyrirsögnin lesist yfir báðum. Undir 900px er aðeins einn flötur (myndbandið eða vinstri myndin), um 78% af skjáhæðinni, með fyrirsögnina ofan á í `--krem` og slæðu sem dökknar niður á við.
 - **Myndbönd** í bakgrunni eru án hljóðs, spilast í lykkju (`autoplay muted loop playsinline`) og hafa kyrrmynd (`poster`). Hvert myndband er undir 3 MB, í WebM og MP4.
 - Hverri mynd á jurtasíðu fylgir myndatexti: hvað sést, staður (byggðarlag) og mánuður.
 - Smámyndir í listum eru 4:3. Jurtaspjöld og jurtasíður eru 4:5.
