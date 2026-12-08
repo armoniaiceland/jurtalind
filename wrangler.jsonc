@@ -30,5 +30,7 @@
     { "pattern": "jurtalind.is", "custom_domain": true },
     { "pattern": "www.jurtalind.is", "custom_domain": true }
   ],
+  // Vikulegt afrit af D1 í R2: sunnudaga kl. 03:17 (UTC). Sjá src/lib/afrit.ts.
+  "triggers": { "crons": ["17 3 * * 0"] },
   "observability": { "enabled": true }
 }

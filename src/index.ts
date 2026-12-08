@@ -7,6 +7,8 @@ import { kyrrt, KYRRAR_SLODIR } from './routes/kyrrt'
 import { midlar } from './routes/media'
 import { ekkiFundid, opinbert } from './routes/public'
 import { saekjaTexta } from './lib/vefur'
+import { takaAfrit } from './lib/afrit'
+import type { Env } from './env'
 
 const app = new Hono<AppEnv>()
 
@@ -58,4 +60,10 @@ app.route('/', opinbert)
 
 app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))
 
-export default app
+export default {
+  fetch: app.fetch,
+  // Vikulegt afrit af D1 í R2 (SPEC.md, kafli 8; tímasetningin er í wrangler.jsonc).
+  async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(takaAfrit(env.DB, env.MEDIA).then((lykill) => console.log(`Afrit vistað: ${lykill}`)))
+  },
+} satisfies ExportedHandler<Env>
