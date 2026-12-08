@@ -15,7 +15,9 @@
 //   4b. Æ les það sem oe eða e: boedi → bædi, eti → æti.
 //   5. Grasnytjar prenta samsett orð með bandstriki (lif⸗syki, saud⸗fe). Þau eru sameinuð
 //      (lifsyki, saudfe) nema seinni hlutinn byrji á stórum staf (Stein-Pilz) eða tölustaf.
-//   6. Ruslstafir inni í orðum (< > | $ # @ { } \ ° _) eru skipt út fyrir líklegan staf eða fjarlægðir.
+//   6. Önnur tákn sem ljóslesturinn býr til (sjá TAKN hér fyrir neðan): ů ã õ → ú á ó, ꝛ → r,
+//      hávísar → tölur, $ → 3 og € → c og £ → g í Íslenzkri grasafræði, stök = { } # % » « fjarlægð.
+//   7. Ruslstafir inni í orðum (< > | $ # @ { } \ ° _) eru skipt út fyrir líklegan staf eða fjarlægðir.
 // Gamla stafsetningin heldur sér (siálf, urt, optaz); aðeins lestrarvillur eru lagaðar.
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -29,7 +31,29 @@ const STAFIR = { 'î': 'í', 'ê': 'é', 'û': 'ú', 'ô': 'ó', 'â': 'á', 'ì
 const RUSL = { '>': ['k', 'c', 'ck', 'h', 'b', ''], '<': ['k', 'c', ''], '|': ['l', 'í', 'i', 't', ''], '$': ['s', ''], '#': [''], '@': ['a', ''], '{': [''], '}': [''], '\\': [''], '°': [''], '_': [''] }
 const STAFUR = /[\p{L}]/u
 
+const TAKN_ALLT = { 'ů': 'ú', 'ũ': 'ú', 'ã': 'á', 'õ': 'ó', 'ĩ': 'í', 'ÿ': 'ý', 'ë': 'e', 'ꝛ': 'r', 'ł': 'l', 'ʒ': 'z', 'ↄ': 'c', 'ꝝ': '', '¶': '', '•': '', '«': '', '»': '', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '＋': '+', '{': '', '}': '', '#': '' }
+
+function takn(t, bok) {
+  t = t.replace(/[ůũãõĩÿëꝛłʒↄꝝ¶•«»⁰¹²³⁴⁵⁶⁷⁸⁹＋{}#]/g, (c) => TAKN_ALLT[c])
+  if (bok === 'islenzk-grasafraedi') {
+    // = er orðskipting við línulok sem las sem =: „Bik=. arblöðin“ → „Bikarblöðin“
+    t = t.replace(/(\p{L})-?\s*=[.:;,]?\s+(?=\p{Ll})/gu, '$1').replace(/=/g, '').replace(/%/g, '')
+    t = t.replace(/\(\//g, '(').replace(/(\p{L})\/(?=\p{L})/gu, '$1 ')
+    t = t.replace(/\$/g, '3').replace(/€c?/g, 'c').replace(/£(?=\p{L})/gu, 'g').replace(/£/g, '').replace(/%(?=di\b)/g, '7')
+  } else {
+    t = t.replace(/œ/g, 'æ').replace(/Œ/g, 'Æ')             // œ er gamalt prentform af æ
+    t = t.replace(/(^|\s)&(?=\s)/g, '$1á')            // stakt & er „á“ (lifad & þessu lyngi)
+    t = t.replace(/(\p{L})·(?=\p{L})/gu, '$1-').replace(/·/g, '') // Tak·Lov → Tak-Lov
+    t = t.replace(/§(?=\p{L})/gu, '')
+  }
+  t = t.replace(/(^|\s)[=%$€£]+(?=\s|$)/gm, '$1')      // stök tákn
+  t = t.replace(/—{2,}/g, '—')                           // strikaraðir (efnisyfirlit)
+  t = t.replace(/(\S)\s*\/(?=\s)/g, '$1,').replace(/,,/g, ',') // skástrik gotneska letursins er komma
+  return t.replace(/[ \t]{2,}/g, ' ')
+}
+
 function grunnhreinsun(t, bok) {
+  t = takn(t, bok)
   // Grasnytjar: líkanið les æ sem „oe“ eða „ę“ (boendur → bændur, loekninga → lækninga).
   if (bok === 'grasnytjar') t = t.replace(/ę/g, 'æ').replace(/(\p{Ll})oe/gu, '$1æ').replace(/\boe(\p{Ll})/gu, 'æ$1')
   t = t.replace(/[îêûôâìèùòàÎÊÛÔÂﬀﬁﬂ]/g, (c) => STAFIR[c])
