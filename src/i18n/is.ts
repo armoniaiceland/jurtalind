@@ -185,6 +185,11 @@ export const breytanlegirTextar = [
     lykill: 'forsida.grasavis_texti', hopur: 'Forsíða', merki: 'Texti við Grasavís', langur: true,
     sjalfgefid: 'Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Jurtin sem kemur upp hefur heilræði og spurningu handa þér.',
   },
+  { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
+  {
+    lykill: 'forsida.baekur_texti', hopur: 'Forsíða', merki: 'Texti við gömlu bækurnar', langur: true,
+    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783 og Íslenzk grasafræði Odds Hjaltalíns frá 1830, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
+  },
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {
     lykill: 'um.inngangur', hopur: 'Um-síðan', merki: 'Inngangur', langur: true,

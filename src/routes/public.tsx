@@ -198,6 +198,32 @@ opinbert.get('/', async (c) => {
           </div>
         </div>
       </section>
+
+      <section class="flotur ljost-2 renna-inn">
+        <div class="innri kafli">
+          <div>
+            <p class="midi">§ V — {vefur.baekur.titill}</p>
+            <h2>{t('forsida.baekur_titill')}</h2>
+          </div>
+          <div>
+            <p class="inngangur">{t('forsida.baekur_texti')}</p>
+            <div class="forsida-baekur">
+              {baekur.map((b) => (
+                <a class="forsida-bok" href={`/baekur/${b.slug}`}>
+                  <img src={b.titilsida.slod} alt={vefur.baekur.titilsida(vefur.baekur.um[b.slug].titill)} width={b.titilsida.breidd} height={b.titilsida.haed} loading="lazy" />
+                  <span class="vidmot">
+                    {vefur.baekur.um[b.slug].titill} · {vefur.baekur.um[b.slug].ar}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <Bokaleit q="" merki={vefur.baekur.leitReitur} />
+            <p>
+              <a class="tengill vidmot" href="/baekur">{vefur.baekur.allar}</a>
+            </p>
+          </div>
+        </div>
+      </section>
     </Rammi>,
   )
 })

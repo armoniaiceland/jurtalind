@@ -335,11 +335,12 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
   display: flex; align-items: flex-end; justify-content: center;
   background: var(--mosi); color: var(--sitrona); border-color: var(--mosi-dokkur);
 }
-.spil-bakhlid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; }
+/* Myndin er hærri en spilið og fest neðst, svo dökka brúnin efst í myndinni sést ekki. */
+.spil-bakhlid img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 135%; object-fit: cover; object-position: 35% 100%; }
 /* Græn slæða neðst svo merkið lesist, og fín sítrónulína innan við brúnina. */
 .spil-bakhlid::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--slaeda-graen) 0%, transparent 60%); }
 .spil-bakhlid::after { content: ""; position: absolute; inset: var(--b-1); border: 1px solid var(--sitrona); pointer-events: none; }
-.spil-bakmerki { position: relative; font-family: var(--letur-grotesk); font-size: var(--l-3); font-weight: 700; margin-bottom: var(--b-4); }
+.spil-bakmerki { position: relative; font-family: var(--letur-grotesk); font-size: var(--l-3); font-weight: 700; margin-bottom: var(--b-4); padding: var(--b-1) var(--b-3); background: var(--mosi); color: var(--sitrona); border: 1px solid var(--sitrona); }
 /* Lokað spil (kynningarsíða, forsíða): bakhliðin snýr upp og er í flæði. */
 .spil-kort.lokad { animation: none; aspect-ratio: var(--spil-hlutfall); }
 .spil-kort.lokad .spil-bakhlid { transform: none; }
@@ -364,10 +365,15 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .stokkur-hnappur:hover .spil-kort { transform: rotate(0) translateY(-4px); }
 .forsida-stokkur { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--b-5); margin-top: var(--b-4); }
 .forsida-stokkur .stokkur-hnappur { max-width: calc(var(--spil-breidd) * .4); }
-.forsida-stokkur .spil-bakmerki { font-size: var(--l-vidmot); margin-bottom: var(--b-2); }
+.forsida-stokkur .spil-bakmerki { font-size: var(--l-vidmot); margin-bottom: var(--b-2); padding: var(--b-1) var(--b-2); }
 @media (max-width: 760px) { .forsida-stokkur { gap: var(--b-3); } .forsida-stokkur .stokkur-hnappur { max-width: calc(var(--spil-breidd) * .3); } }
 
 /* --- Gamlar jurtabækur ------------------------------------------------- */
+.forsida-baekur { display: flex; flex-wrap: wrap; gap: var(--b-4); margin: var(--b-3) 0 var(--b-4); }
+.forsida-bok { display: grid; gap: var(--b-1); width: calc(var(--spil-breidd) * .45); text-decoration: none; color: inherit; }
+.forsida-bok img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: top; border: 1px solid var(--strik); box-shadow: var(--b-1) var(--b-1) 0 var(--strik); transition: transform .4s var(--mjukt); }
+.forsida-bok:hover img { transform: translateY(-4px) rotate(-1deg); }
+@media (max-width: 760px) { .forsida-baekur { gap: var(--b-3); } .forsida-bok { width: calc(50% - var(--b-2)); } }
 .baekur { display: grid; gap: var(--b-6); }
 .bok { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--b-5); align-items: start; }
 .bok-kapa img { width: 100%; border: 1px solid var(--strik); box-shadow: var(--b-1) var(--b-1) 0 var(--krem-2); }
