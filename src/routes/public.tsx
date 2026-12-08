@@ -66,17 +66,15 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, dagbok, tegundir, spilFjoldi] = await Promise.all([
+  const [t, vm, greinar, tegundir, spilFjoldi] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
-    db.prepare("SELECT * FROM dagbok WHERE stada = 'birt' ORDER BY dags DESC, id DESC LIMIT 2").all<Rod>(),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
     db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
   ])
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
-    ...dagbok.results.map((r) => r.mynd_id),
   ])
   const bordi = tegundir.results.slice(0, 12)
 
@@ -139,25 +137,10 @@ opinbert.get('/', async (c) => {
 
       <Manadarkafli jurtir={tegundir.results as unknown as TinsluJurt[]} t={t} />
 
-      <section class="flotur ljost-2 renna-inn">
-        <div class="innri kafli">
-          <div>
-            <p class="midi">§ II — {vefur.sidur.grasakarfan}</p>
-            <h2>{t('forsida.karfan_titill')}</h2>
-          </div>
-          <div>
-            <DagbokListi radir={dagbok.results} myndir={myndir} />
-            <p>
-              <a class="tengill vidmot" href="/grasakarfan">{vefur.allar.grasakarfan}</a>
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ III — {vefur.sidur.grasavis}</p>
+            <p class="midi">§ II — {vefur.sidur.grasavis}</p>
             <h2>{t('forsida.grasavis_titill')}</h2>
           </div>
           <div>
@@ -170,7 +153,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ IV — {vefur.baekur.titill}</p>
+            <p class="midi">§ III — {vefur.baekur.titill}</p>
             <h2>{t('forsida.baekur_titill')}</h2>
           </div>
           <div>

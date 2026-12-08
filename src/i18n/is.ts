@@ -199,7 +199,6 @@ export const breytanlegirTextar = [
   },
   { lykill: 'forsida.hnappur', hopur: 'Forsíða', merki: 'Texti á aðalhnappi', sjalfgefid: 'Skoða Jurtabókina' },
   { lykill: 'forsida.greinar_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir greinum', sjalfgefid: 'Nýjar greinar' },
-  { lykill: 'forsida.karfan_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasakörfunni', sjalfgefid: 'Úr Grasakörfunni' },
   { lykill: 'forsida.jurtir_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir jurtum', sjalfgefid: 'Í tínslu núna' },
   {
     lykill: 'forsida.tinsla_virding', hopur: 'Forsíða', merki: 'Áminning undir jurtum í tínslu', langur: true,

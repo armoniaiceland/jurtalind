@@ -390,7 +390,7 @@ CREATE TABLE thydingar (
 ### Opinberar
 | Leið | Innihald | Áfangi |
 |---|---|---|
-| `/` | Forsíða: þrjár nýjustu greinar, mánaðarkafli tínsludagatalsins (sjá 6g), tvær nýjustu færslur úr Grasakörfunni , Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
+| `/` | Forsíða: þrjár nýjustu greinar, mánaðarkafli tínsludagatalsins (sjá 6g), Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
 | `/jurtir` | Jurtabókin: allar birtar tegundir með fulla síðu, sía eftir tínslumánuði | 1 |
 | `/jurtir/:slug` | Tegundarsíða (jurt eða sveppur) með myndasafni, raddklippu og uppskriftum. Tegund án fullrar síðu fær stutta síðu með því sem er til. | 1 |
 | `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` | 1 |
@@ -492,7 +492,7 @@ Hvert spil hefur:
 - Drátturinn er af handahófi og hver gestur dregur sitt eigið spil. Hnappurinn „Dragðu annað spil“ sendir slóð opna spilsins með (`fra`), svo sama spil kemur ekki strax aftur.
 - Tíu fyrstu spilin eru drög að texta úr jurtunum tíu í ritgerðinni (`spil` í `data/efni.json`, flutt inn með `scripts/flytja-inn-efni.mjs`). Guðný fer yfir þau og breytir í admin.
 - Spil án eigin myndar sýnir forsíðumynd tegundarinnar, með tilvísun í höfund ef hún er ekki Guðnýjar.
-- Á `/grasavis` og forsíðunni (§ III) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
+- Á `/grasavis` og forsíðunni (§ II) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
 - Grasavís er í aðalvalmyndinni, milli Grasakörfunnar og Um.
 
 **Síðar (ekki í áfanga 1):**
