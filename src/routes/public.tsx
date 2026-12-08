@@ -9,7 +9,7 @@ import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vef
 import { islenskRod } from '../lib/texti'
 import { opidFyrirInnsendingum } from '../lib/samskipti'
 import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
-import { Athugasemdir } from '../views/samskipti'
+import { Athugasemdir, TaktuThatt } from '../views/samskipti'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -71,12 +71,15 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, tegundir, spilFjoldi] = await Promise.all([
+  const [t, vm, greinar, tegundir, spilFjoldi, svar] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
     db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
+    db
+      .prepare("SELECT id, nafn, spurning, svar_md, birt_at FROM spurningar WHERE stada = 'birt' AND svar_md IS NOT NULL ORDER BY birt_at DESC LIMIT 1")
+      .first<{ id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string }>(),
   ])
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
@@ -155,10 +158,12 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
+      <TaktuThatt merki={`§ III — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} />
+
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ III — {vefur.baekur.titill}</p>
+            <p class="midi">§ IV — {vefur.baekur.titill}</p>
             <h2>{t('forsida.baekur_titill')}</h2>
           </div>
           <div>

@@ -609,6 +609,7 @@ Hvert spil hefur:
 - **Ruslvörn:** falinn gildrureitur (`vefsida`; ef hann er fylltur út er látið sem allt hafi gengið vel en ekkert vistað), samþykkisreitur skylda, Cloudflare Turnstile staðfest á þjóninum, og takmörk: 10 innsendingar á klukkustund frá sömu IP-tölu og í mesta lagi 500 í bið. IP-talan er ekki vistuð, aðeins SHA-256 af henni og deginum í `innsendingatakmork`, og þeim röðum er eytt eftir sólarhring. Taflan fer ekki í afritið.
 - **Formin eru lokuð** (texti í stað forms, `POST` skilar 403) nema `TURNSTILE_SITEKEY` og `TURNSTILE_SECRET` séu sett, eða `ENVIRONMENT=dev`. Turnstile þarf JavaScript; án þess sér fólk skýringu. Annað á síðunum virkar án JS.
 - **Eyðing:** hver innsending fær tilviljanakenndan `eydingarlykil` (forskeyti `i`/`s`/`a` + 32 hex-stafir). Á þakkarsíðunni birtist slóðin `/eyda/:lykill`, því enginn póstur er sendur enn. Þar sér fólk það sem það sendi og getur eytt því.
+- **Á forsíðunni** er kaflinn „§ III — Taktu þátt“ (dökkur, með hringmerki sem snýst): breytanleg fyrirsögn og texti (`forsida.thatt_*`), hnappar á `/spurningar` og `/innsending` og nýjasta svar grasakonunnar ef það er til. Í síðufæti er dálkurinn „Taktu þátt“.
 - **Tilkynningar** til grasakonunnar eru ekki komnar; hún skoðar biðröðina í admin. Hljóð, myndir og kort koma síðar (verk 21 og 23).
 - Föstu textarnir eru í `vefur.samskipti`, `vefur.innsending`, `vefur.spurningar`, `vefur.athugasemdir` og `admin.samskipti`. Inngangar og persónuverndartextinn eru breytanlegir (`sidur.*`).
 

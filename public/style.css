@@ -604,3 +604,14 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .innsending-admin { display: grid; gap: var(--b-2); padding: var(--b-3) 0; border-bottom: 1px solid var(--strik); }
 .innsending-admin p { margin: 0; }
 .innsending-admin .flytihnappar .takki { min-height: var(--reitur); }
+
+/* „Taktu þátt“ á forsíðu */
+.taktu-thatt-merki { display: block; margin-top: var(--b-4); }
+.hringmerki .taktu-thatt-spurning { font-family: var(--letur-serif); font-style: italic; font-size: 64px; fill: var(--sitrona); }
+.taktu-thatt-hnappar { display: flex; flex-wrap: wrap; gap: var(--b-2); margin: var(--b-4) 0; }
+.taktu-thatt-svar { margin-top: var(--b-5); }
+.dokkt .svar-merki { color: var(--sitrona); }
+.dokkt .lesendalisti, .dokkt .lesendafaersla { border-color: var(--strik-dokkt); }
+.dokkt .lesendafaersla-haus { color: var(--ljos); }
+.dokkt .svar { background: var(--slaeda-graen-litil); border-color: var(--sitrona); }
+@media (max-width: 900px) { .taktu-thatt-merki { margin-top: var(--b-2); } }

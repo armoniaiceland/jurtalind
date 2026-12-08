@@ -160,3 +160,56 @@ export function Athugasemdir(props: {
     </section>
   )
 }
+
+/**
+ * „Taktu þátt“ á forsíðunni: hringmerki sem snýst, hnappar á /spurningar og /innsending og
+ * nýjasta svar grasakonunnar ef það er til.
+ */
+export function TaktuThatt(props: {
+  merki: string
+  titill: string
+  texti: string
+  svar?: { id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string } | null
+}) {
+  const T = vefur.taktuThatt
+  const s = props.svar
+  return (
+    <section class="flotur dokkt korn renna-inn taktu-thatt">
+      <div class="innri kafli">
+        <div>
+          <p class="midi">{props.merki}</p>
+          <h2>{props.titill}</h2>
+          <svg class="hringmerki taktu-thatt-merki" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="hringur-thatt" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+            </defs>
+            <g class="hringmerki-texti">
+              <text textLength="485" lengthAdjust="spacing">
+                <textPath href="#hringur-thatt">{T.hringur.toUpperCase()}</textPath>
+              </text>
+            </g>
+            <text class="taktu-thatt-spurning" x="100" y="100" text-anchor="middle" dominant-baseline="central">?</text>
+          </svg>
+        </div>
+        <div>
+          <p class="inngangur">{props.texti}</p>
+          <div class="taktu-thatt-hnappar">
+            <a class="takki" href="/spurningar">{T.spyrja}</a>
+            <a class="takki auka" href="/innsending">{T.segjaFra}</a>
+          </div>
+          {s && (
+            <div class="taktu-thatt-svar">
+              <p class="vidmot svar-merki">{T.nyjastaSvar}</p>
+              <ol class="lesendalisti">
+                <Lesendafaersla f={{ id: s.id, nafn: s.nafn, texti: s.spurning, svar_md: s.svar_md, dags: s.birt_at }} yfirskrift={vefur.spurningar.spyr(s.nafn || S.nafnlaust)} />
+              </ol>
+              <p>
+                <a class="tengill vidmot" href="/spurningar">{`${T.fleiriSvor} →`}</a>
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

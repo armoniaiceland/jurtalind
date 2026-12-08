@@ -195,6 +195,14 @@ export const vefur = {
     aJurtasidu: 'Spurt og svarað',
     spyrjaUm: 'Spyrðu grasakonuna um þessa jurt',
   },
+  taktuThatt: {
+    titill: 'Taktu þátt',
+    hringur: 'Spurðu grasakonuna · Segðu frá · ',
+    spyrja: 'Spyrja grasakonuna',
+    segjaFra: 'Segja frá minningu eða fundi',
+    nyjastaSvar: 'Nýjasta svarið',
+    fleiriSvor: 'Fleiri spurningar og svör',
+  },
   athugasemdir: {
     titill: 'Athugasemdir',
     ekkertEnn: 'Engar athugasemdir enn.',
@@ -333,6 +341,11 @@ export const breytanlegirTextar = [
   {
     lykill: 'forsida.grasavis_texti', hopur: 'Forsíða', merki: 'Texti við Grasavís', langur: true,
     sjalfgefid: 'Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Jurtin sem kemur upp hefur heilræði og spurningu handa þér.',
+  },
+  { lykill: 'forsida.thatt_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir „Taktu þátt“', sjalfgefid: 'Spurðu grasakonuna' },
+  {
+    lykill: 'forsida.thatt_texti', hopur: 'Forsíða', merki: 'Texti við „Taktu þátt“', langur: true,
+    sjalfgefid: 'Ertu með spurningu um jurt, tínslu eða gamlan fróðleik? Sendu hana inn og grasakonan svarar. Áttu minningu tengda jurt, eða sástu jurt í blóma? Segðu frá. Allt er lesið yfir áður en það birtist.',
   },
   { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
   {
