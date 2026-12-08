@@ -2,8 +2,8 @@ import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { manudir, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
-import { baekur, finnaBok, leitaIBokum, type BokSlug } from '../lib/baekur'
-import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
+import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
+import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
@@ -701,7 +701,7 @@ function Bokarnidurstodur(props: { q: string; svar: Awaited<ReturnType<typeof le
           const bok = finnaBok(n.bok)!
           return (
             <li>
-              <a class="rod" href={`${bok.pdf}#page=${n.sida}`}>
+              <a class="rod" href={`/baekur/${bok.slug}/s/${n.sida}?q=${encodeURIComponent(props.q)}#m`}>
                 <div>
                   <p class="smatt aukatexti vidmot">
                     {props.synaBok ? `${B.um[n.bok].titill} · ` : ''}
@@ -743,14 +743,23 @@ function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
           {um.utgafa} {B.sidurFjoldi(bok.sidur)}.
         </p>
         <div class="bok-takkar">
-          {props.tengill && (
-            <a class="takki" href={`/baekur/${bok.slug}`}>
-              {B.lesa}
+          <a class="takki" href={`/baekur/${bok.slug}/texti`}>
+            {B.lesaTexta}
+          </a>
+          {props.tengill ? (
+            <>
+              <a class="takki auka" href={`/baekur/${bok.slug}`}>
+                {B.lesa}
+              </a>
+              <a class="tengill vidmot" href={bok.pdf}>
+                {B.saekjaTengill(bok.mb)}
+              </a>
+            </>
+          ) : (
+            <a class="takki auka" href={bok.pdf}>
+              {B.saekja(bok.mb)}
             </a>
           )}
-          <a class={props.tengill ? 'takki auka' : 'takki'} href={bok.pdf}>
-            {B.saekja(bok.mb)}
-          </a>
           <a class="tengill vidmot" href={bok.baekurIs}>
             {B.baekurIs} →
           </a>
@@ -819,6 +828,131 @@ opinbert.get('/baekur/:slug', async (c) => {
           {q ? <Bokarnidurstodur q={q} svar={svar} synaBok={false} /> : <p class="aukatexti">{B.abending}</p>}
           <p class="smatt aukatexti">{B.stor}</p>
           <p class="smatt aukatexti">{B.heimild}</p>
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+/** Málsgreinar einnar síðu, með leitarorð merkt. Fyrsta merkta orðið fær id="m" svo tengill geti hoppað þangað. */
+function Bokartexti(props: { texti: string; ord: string[]; merki?: { fyrst: boolean } }) {
+  const m = props.merki ?? { fyrst: true }
+  const hluti = (h: Hluti) => {
+    if (!h.merkt) return h.texti
+    if (!m.fyrst) return <mark>{h.texti}</mark>
+    m.fyrst = false
+    return <mark id="m">{h.texti}</mark>
+  }
+  return (
+    <>
+      {props.texti.split('\n\n').map((mg) => (
+        <p>{merkja(mg, props.ord, bokaleitartexti).map(hluti)}</p>
+      ))}
+    </>
+  )
+}
+
+function Siduflakk(props: { bok: Bok; sida: number; q: string; bara_form?: boolean }) {
+  const B = vefur.baekur
+  const { bok, sida, q } = props
+  const slod = (n: number) => `/baekur/${bok.slug}/s/${n}${q ? `?q=${encodeURIComponent(q)}` : ''}`
+  return (
+    <nav class="siduflakk vidmot" aria-label={B.sidaAf(sida, bok.sidur)}>
+      {!props.bara_form && (sida > 1 ? <a class="tengill" href={slod(sida - 1)} rel="prev">{B.fyrri}</a> : <span />)}
+      <form action={`/baekur/${bok.slug}/${props.bara_form ? 'texti' : 's'}`} method="get">
+        <label for={`sida-${sida}`}>{B.faraASidu}</label>
+        <input id={`sida-${sida}`} type="number" name="sida" min={1} max={bok.sidur} value={String(sida)} inputmode="numeric" />
+        {q && <input type="hidden" name="q" value={q} />}
+        <button class="takki auka" type="submit">{B.fara}</button>
+      </form>
+      {!props.bara_form && (sida < bok.sidur ? <a class="tengill" href={slod(sida + 1)} rel="next">{B.naesta}</a> : <span />)}
+    </nav>
+  )
+}
+
+/** Eyðublaðið „Fara á síðu“ sendir ?sida=N hingað; virkar án JavaScript. */
+opinbert.get('/baekur/:slug/s', async (c) => {
+  const bok = finnaBok(c.req.param('slug'))
+  if (!bok) return ekkiFundid(c, await saekjaTexta(c.env.DB))
+  const n = Math.min(bok.sidur, Math.max(1, Number.parseInt(c.req.query('sida') ?? '1', 10) || 1))
+  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  return c.redirect(`/baekur/${bok.slug}/s/${n}${q ? `?q=${encodeURIComponent(q)}` : ''}`, 303)
+})
+
+opinbert.get('/baekur/:slug/s/:sida', async (c) => {
+  const db = c.env.DB
+  const B = vefur.baekur
+  const bok = finnaBok(c.req.param('slug'))
+  const sida = Number(c.req.param('sida'))
+  if (!bok || !Number.isInteger(sida) || sida < 1 || sida > bok.sidur) return ekkiFundid(c, await saekjaTexta(db))
+  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  const [t, texti] = await Promise.all([saekjaTexta(db), saekjaBokarsidu(db, bok.slug, sida)])
+  const um = B.um[bok.slug]
+  return c.html(
+    <Rammi t={t} titill={`${um.titill} (${um.ar}), ${B.sida(sida).toLowerCase()}`} lysing={um.lysing} virk="baekur">
+      <section class="flotur bok-lestur">
+        <div class="innri">
+          <p class="vidmot bok-lestur-slod">
+            <a class="tengill" href={`/baekur/${bok.slug}`}>← {um.titill}</a>
+            {q && <a class="tengill" href={`/baekur/${bok.slug}?q=${encodeURIComponent(q)}`}>{B.afturILeit(q)}</a>}
+          </p>
+          <p class="midi">{um.hofundur} · {um.ar}</p>
+          <h1 class="bok-lestur-titill">{um.titill}</h1>
+          <p class="vidmot aukatexti">{B.sidaAf(sida, bok.sidur)}</p>
+          <Siduflakk bok={bok} sida={sida} q={q} />
+          <article class="bokartexti" lang="is">
+            {texti?.trim() ? <Bokartexti texti={texti} ord={bokaleitarord(q)} /> : <p class="aukatexti">{B.audSida}</p>}
+          </article>
+          <Siduflakk bok={bok} sida={sida} q={q} />
+          <p class="bok-lestur-tenglar vidmot">
+            <a class="tengill" href={`${bok.pdf}#page=${sida}`}>{B.opnaSidu}</a>
+            <a class="tengill" href={`/baekur/${bok.slug}/texti#s-${sida}`}>{B.allurTextinn}</a>
+          </p>
+          <p class="smatt aukatexti">{B.textiAbending}</p>
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+opinbert.get('/baekur/:slug/texti', async (c) => {
+  const db = c.env.DB
+  const B = vefur.baekur
+  const bok = finnaBok(c.req.param('slug'))
+  if (!bok) return ekkiFundid(c, await saekjaTexta(db))
+  // „Fara á síðu“ án JavaScript: ?sida=N vísar á akkeri síðunnar í textanum.
+  const sidaQ = c.req.query('sida')
+  if (sidaQ !== undefined) {
+    const n = Math.min(bok.sidur, Math.max(1, Number.parseInt(sidaQ, 10) || 1))
+    return c.redirect(`/baekur/${bok.slug}/texti#s-${n}`, 303)
+  }
+  const [t, sidur] = await Promise.all([saekjaTexta(db), saekjaBokartexta(db, bok.slug)])
+  const textar = new Map(sidur.map((s) => [s.sida, s.texti]))
+  const um = B.um[bok.slug]
+  return c.html(
+    <Rammi t={t} titill={B.textiTitill(um.titill)} lysing={um.lysing} virk="baekur">
+      <section class="flotur bok-lestur">
+        <div class="innri">
+          <p class="vidmot bok-lestur-slod">
+            <a class="tengill" href={`/baekur/${bok.slug}`}>← {um.titill}</a>
+          </p>
+          <p class="midi">{um.hofundur} · {um.ar}</p>
+          <h1 class="bok-lestur-titill">{um.titill}</h1>
+          <p class="inngangur">{B.textiInngangur(bok.sidur)}</p>
+          <p class="smatt aukatexti">{B.textiAbending}</p>
+          <Siduflakk bok={bok} sida={1} q="" bara_form />
+          <div class="bokartexti" lang="is">
+            {/* Allar síður bókarinnar, líka auðar, svo akkerið #s-N sé alltaf til. */}
+            {Array.from({ length: bok.sidur }, (_, i) => ({ sida: i + 1, texti: textar.get(i + 1) ?? '' })).map((s) => (
+                <section class="bokarsida" id={`s-${s.sida}`} aria-label={B.sida(s.sida)}>
+                  <p class="bokarsida-nr vidmot">
+                    <a href={`/baekur/${bok.slug}/s/${s.sida}`}>{B.sida(s.sida)}</a>
+                    <a href={`${bok.pdf}#page=${s.sida}`}>{B.pdf}</a>
+                  </p>
+                  {s.texti.trim() ? <Bokartexti texti={s.texti} ord={[]} /> : <p class="aukatexti">{B.audSida}</p>}
+                </section>
+            ))}
+          </div>
         </div>
       </section>
     </Rammi>,

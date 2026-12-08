@@ -303,7 +303,7 @@ CREATE TABLE bokasidur (
 );
 ```
 
-Bækurnar sjálfar (heiti, höfundur, lýsing, slóðir) eru fastar í `src/lib/baekur.ts` og `src/i18n/is.ts`. PDF-skrárnar frá Bækur.is (Landsbókasafn Íslands – Háskólabókasafn, almenningseign) eru línulegar (`qpdf --linearize`) svo vafrinn opni stakar síður án þess að sækja alla skrána. Þær eru of stórar fyrir git og eru settar beint í R2 undir `vefur/skjol/` (sjá `scripts/flytja-inn-baekur.mjs`). Textinn er ljóslesinn með Tesseract: *Grasnytjar* með fraktúrlíkani (`Fraktur+isl`), *Íslenzk grasafræði* með íslensku líkani. Leitin notar `LIKE` á `leit` og krefst allra orðanna.
+Bækurnar sjálfar (heiti, höfundur, lýsing, slóðir) eru fastar í `src/lib/baekur.ts` og `src/i18n/is.ts`. PDF-skrárnar frá Bækur.is (Landsbókasafn Íslands – Háskólabókasafn, almenningseign) eru línulegar (`qpdf --linearize`) svo vafrinn opni stakar síður án þess að sækja alla skrána. Þær eru of stórar fyrir git og eru settar beint í R2 undir `vefur/skjol/` (sjá `scripts/flytja-inn-baekur.mjs`). Textinn er ljóslesinn með Tesseract: *Grasnytjar* með fraktúrlíkani (`Fraktur+isl`), *Íslenzk grasafræði* með íslensku líkani. Í `texti` haldast málsgreinar (auð lína á milli), línur innan málsgreinar eru sameinaðar og orð sem skiptust milli lína sett saman; langa s-ið (ſ) er gert að venjulegu s. Leitin notar `LIKE` á `leit` og krefst allra orðanna.
 
 ### Viðbætur í áfanga 2
 
@@ -404,7 +404,9 @@ CREATE TABLE thydingar (
 | `/grasavis/:slug` | Spilið sjálft. Venjuleg skyndiminnisgeymsla og hægt að deila slóðinni. | 1 |
 | `/um` | Um Guðnýju: texti úr inngangi ritgerðarinnar og portrett (`public/myndir/gudny-lara.webp`, af retreatsiceland.com) sem Guðný getur skipt út í admin; tenglar á armonia.is og retreatsiceland.com | 1 |
 | `/baekur?q=` | Gamlar jurtabækur: *Grasnytjar* (1783) og *Íslenzk grasafræði* (1830) með titilsíðu, lýsingu, niðurhali og leit í báðum bókum | 1 |
-| `/baekur/:slug?q=` | Ein bók: upplýsingar, niðurhal, tengill á Bækur.is og leit í bókinni. Hver niðurstaða vísar á síðuna í PDF-skránni (`#page=N`) | 1 |
+| `/baekur/:slug?q=` | Ein bók: upplýsingar, niðurhal, tengill á Bækur.is og leit í bókinni. Hver niðurstaða vísar á síðuna í textaútgáfunni (`/baekur/:slug/s/N?q=…#m`) | 1 |
+| `/baekur/:slug/s/:sida?q=` | Ein síða bókarinnar sem texti, með leitarorðin merkt (fyrsta merkið hefur `id="m"`), fyrri og næstu síðu, „Fara á síðu“ (`/baekur/:slug/s?sida=N` vísar áfram) og tengla á síðuna í PDF og í heildartextanum | 1 |
+| `/baekur/:slug/texti` | Öll bókin sem texti á einni síðu, með akkeri `#s-N` fyrir hverja síðu; `?sida=N` vísar á akkerið | 1 |
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |

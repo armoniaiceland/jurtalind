@@ -75,6 +75,28 @@ export function utdrattur(texti: string, ord: string[], lengd = 32, normalisera:
   }, [])
 }
 
+/** Allur textinn í hlutum, með hvert orð sem inniheldur leitarorð merkt. Bil og línuskil haldast. */
+export function merkja(texti: string, ord: string[], normalisera: (s: string) => string = leitartexti): Hluti[] {
+  if (!ord.length) return texti ? [{ texti, merkt: false }] : []
+  const hlutar: Hluti[] = []
+  const baeta = (t: string, merkt: boolean) => {
+    if (!t) return
+    const s = hlutar[hlutar.length - 1]
+    if (s && s.merkt === merkt && !merkt) s.texti += t
+    else hlutar.push({ texti: t, merkt })
+  }
+  for (const bitur of texti.split(/(\s+)/)) {
+    const n = normalisera(bitur).replace(/ /g, '')
+    if (n && ord.some((o) => n.includes(o))) {
+      const [, fyrir, ord_, eftir] = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su.exec(bitur)!
+      baeta(fyrir, false)
+      baeta(ord_, true)
+      baeta(eftir, false)
+    } else baeta(bitur, false)
+  }
+  return hlutar
+}
+
 /** Raðar skjölum eftir vægi. Öll leitarorðin verða að finnast einhvers staðar í skjalinu. */
 export function leita(skjol: Skjal[], q: string, mest = 60): Nidurstada[] {
   const ord = leitarord(q)

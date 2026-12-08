@@ -429,6 +429,24 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .forsida-bok:hover img { transform: translateY(-4px) rotate(-1deg); }
 @media (max-width: 760px) { .forsida-baekur { gap: var(--b-3); } .forsida-bok { width: calc(50% - var(--b-2)); } }
 .baekur { display: grid; gap: var(--b-6); }
+/* --- Lestur gömlu bókanna (texti síðu fyrir síðu og öll bókin) --- */
+.bok-lestur-slod { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-4); margin: 0 0 var(--b-4); }
+.bok-lestur-titill { font-size: var(--l-2); margin: 0 0 var(--b-1); }
+.siduflakk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--b-2); max-width: var(--texti-breidd); margin: var(--b-4) 0; padding: var(--b-2) 0; border-block: 1px solid var(--strik); }
+.siduflakk form { display: flex; align-items: center; gap: var(--b-1); }
+.siduflakk input[type="number"] { width: 6em; }
+.bokartexti { max-width: var(--texti-breidd); }
+.bokartexti p { margin: 0 0 var(--b-2); hyphens: auto; overflow-wrap: anywhere; }
+.bokartexti mark { background: color-mix(in srgb, var(--sitrona) 45%, transparent); color: inherit; padding: 0 2px; }
+.bokartexti mark#m, .bokarsida { scroll-margin-top: var(--b-4); }
+.bokarsida { border-top: 1px solid var(--strik); padding-top: var(--b-2); margin-top: var(--b-4); }
+.bokarsida-nr { display: flex; gap: var(--b-3); margin: 0 0 var(--b-2); font-size: var(--l-smatt); color: var(--blek-2); }
+.bokarsida-nr a { color: inherit; }
+.bok-lestur-tenglar { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-4); }
+@media (max-width: 560px) {
+  .siduflakk form { order: 3; width: 100%; }
+}
+
 .bok { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--b-5); align-items: start; }
 .bok-kapa img { width: 100%; border: 1px solid var(--strik); box-shadow: var(--b-1) var(--b-1) 0 var(--krem-2); }
 .bok h1, .bok h2 { margin: 0 0 var(--b-2); }

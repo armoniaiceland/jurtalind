@@ -47,11 +47,28 @@ export function bokaleitartexti(s: string): string {
   return leitartexti(s.replace(/ſ/g, 's')).replace(/z/g, 's')
 }
 
+/** Leitarorð gamalla bóka, normaliseruð eins og `leit`-dálkurinn. */
+export function bokaleitarord(q: string): string[] {
+  return [...new Set(leitarord(q).map((o) => bokaleitartexti(o)).filter((o) => o.length >= 2))].slice(0, 6)
+}
+
+/** Texti einnar síðu, eða null ef síðan er ekki til. */
+export async function saekjaBokarsidu(db: D1Database, bok: BokSlug, sida: number): Promise<string | null> {
+  const r = await db.prepare('SELECT texti FROM bokasidur WHERE bok = ? AND sida = ?').bind(bok, sida).first<{ texti: string }>()
+  return r?.texti ?? null
+}
+
+/** Allar síður bókarinnar í röð. */
+export async function saekjaBokartexta(db: D1Database, bok: BokSlug): Promise<{ sida: number; texti: string }[]> {
+  const { results } = await db.prepare('SELECT sida, texti FROM bokasidur WHERE bok = ? ORDER BY sida').bind(bok).all<{ sida: number; texti: string }>()
+  return results
+}
+
 export type BokarNidurstada = { bok: BokSlug; sida: number; utdrattur: Hluti[] }
 
 /** Síður sem innihalda öll leitarorðin, í blaðsíðuröð. `bok` takmarkar leitina við eina bók. */
 export async function leitaIBokum(db: D1Database, q: string, bok?: BokSlug, mest = 100): Promise<{ ord: string[]; nidurstodur: BokarNidurstada[]; fleiri: boolean }> {
-  const ord = [...new Set(leitarord(q).map((o) => bokaleitartexti(o)).filter((o) => o.length >= 2))].slice(0, 6)
+  const ord = bokaleitarord(q)
   if (!ord.length) return { ord, nidurstodur: [], fleiri: false }
   const skilyrdi = ord.map(() => 'leit LIKE ?').join(' AND ')
   const breytur: (string | number)[] = ord.map((o) => `%${o}%`)
