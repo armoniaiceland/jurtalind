@@ -120,6 +120,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
             {f.smidad} <a class="tengill" href={f.vefsmidjaSlod}>{f.vefsmidja}</a>
           </span>
           <a class="tengill" href="/myndaheimildir">{f.myndaheimildir}</a>
+          <a class="tengill" href="/s">{f.gottAdVita}</a>
           <a class="tengill" href="/personuvernd">{f.personuvernd}</a>
           <a class="tengill breyta" href={props.breyta} rel="nofollow">{f.breyta}</a>
         </div>

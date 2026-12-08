@@ -10,6 +10,7 @@ import { islenskRod } from '../lib/texti'
 import { opidFyrirInnsendingum } from '../lib/samskipti'
 import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
 import { Athugasemdir, TaktuThatt } from '../views/samskipti'
+import { birtarSidur } from './sidur'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -71,7 +72,7 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, tegundir, spilFjoldi, svar] = await Promise.all([
+  const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
@@ -80,6 +81,7 @@ opinbert.get('/', async (c) => {
     db
       .prepare("SELECT id, nafn, spurning, svar_md, birt_at FROM spurningar WHERE stada = 'birt' AND svar_md IS NOT NULL ORDER BY birt_at DESC LIMIT 1")
       .first<{ id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string }>(),
+    birtarSidur(db),
   ])
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
@@ -143,7 +145,7 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <Manadarkafli jurtir={tegundir.results as unknown as TinsluJurt[]} t={t} />
+      <Manadarkafli jurtir={tegundir.results as unknown as TinsluJurt[]} t={t} tinslusida={upplysingasidur.has('tinsla')} />
 
       <section class="flotur renna-inn">
         <div class="innri kafli">
@@ -362,12 +364,13 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt, lesendur, aths] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths, upplysingasidur] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
     saekjaLesendurJurtar(db, j.id),
     saekjaAthugasemdir(db, 'tegund', j.id),
+    birtarSidur(db),
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
@@ -401,6 +404,11 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 <p><strong class="vidmot">{vefur.varud}</strong></p>
                 <Md texti={j.varast_md} class="" />
               </div>
+            )}
+            {j.riki === 'sveppur' && upplysingasidur.has('sveppir-varud') && (
+              <p class="vidmot">
+                <a class="tengill" href="/s/sveppir-varud">{`${vefur.upplysingar.sveppavarud} →`}</a>
+              </p>
             )}
             {j.einkenni_md && (<section class="meginmal"><h2>{vefur.einkenni}</h2><Md texti={j.einkenni_md} /></section>)}
             {j.busvaedi_md && (<section class="meginmal"><h2>{vefur.busvaedi}</h2><Md texti={j.busvaedi_md} /></section>)}

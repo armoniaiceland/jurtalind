@@ -30,7 +30,7 @@ function naestiTinslumanudur(jurtir: TinsluJurt[], m: number) {
   return null
 }
 
-export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?: number }) {
+export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?: number; tinslusida?: boolean }) {
   const { jurtir, t } = props
   const m = props.manudur ?? new Date().getMonth() + 1
   const heiti = manudir[m - 1]
@@ -108,6 +108,11 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
             </>
           )}
           <p class="manudur-virding">{t('forsida.tinsla_virding')}</p>
+          {props.tinslusida && (
+            <p>
+              <a class="tengill vidmot" href="/s/tinsla">{`${vefur.upplysingar.tinsla} →`}</a>
+            </p>
+          )}
           <p>
             <a class="tengill vidmot" href="/jurtir">{vefur.allar.jurtir}</a>
           </p>

@@ -7,6 +7,7 @@ import { manudir, valkostir, vefur } from '../i18n/is'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Rammi, Tinsla } from '../views/vefur'
+import { birtarSidur } from './sidur'
 
 export const skra = new Hono<AppEnv>()
 
@@ -103,10 +104,11 @@ function slod(s: Sia, breyta: Partial<Sia>): string {
 skra.get('/skra', async (c) => {
   const db = c.env.DB
   const s = lesaSiu((k) => c.req.query(k))
-  const [t, radir, aettir] = await Promise.all([
+  const [t, radir, aettir, upplysingasidur] = await Promise.all([
     saekjaTexta(db),
     saekjaSkra(db, s),
     db.prepare("SELECT DISTINCT aett FROM tegundir WHERE stada = 'birt' AND aett IS NOT NULL AND aett != ''").all<{ aett: string }>(),
+    birtarSidur(db),
   ])
   const aettalisti = aettir.results.map((r) => r.aett).sort(islenskRod)
   const S = vefur.skra
@@ -175,7 +177,17 @@ skra.get('/skra', async (c) => {
       {radir.length > 0 && (
         <section class="flotur skra">
           <div class="innri">
-            {sveppir && <p class="varud">{S.sveppavarud}</p>}
+            {sveppir && (
+              <p class="varud">
+                {S.sveppavarud}
+                {upplysingasidur.has('sveppir-varud') && (
+                  <>
+                    {' '}
+                    <a class="tengill" href="/s/sveppir-varud">{`${vefur.upplysingar.sveppavarud} →`}</a>
+                  </>
+                )}
+              </p>
+            )}
             <ul class="skralisti">
               {synd.map((r) => (
                 <li>

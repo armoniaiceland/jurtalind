@@ -420,7 +420,8 @@ CREATE TABLE thydingar (
 | `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
 | `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
-| `/s/:slug` | Upplýsingasíður (`sidur`) | 2 |
+| `/s` | „Gott að vita“: listi yfir birtar upplýsingasíður (tengill í síðufæti) | 2 (komið) |
+| `/s/:slug` | Upplýsingasíða (`sidur`). Fastar slóðir: `tinsla`, `sveppir-varud`, `fyrirvari`. Forsíðan (tínslukaflinn), `/skra` og síður sveppa vísa á þær aðeins þegar þær eru birtar. | 2 (komið) |
 | `/kort` | Kortið (JS) og sami listi sem venjuleg síða eftir landshlutum og mánuðum (án JS) | 3 |
 | `/innsending` | `GET` form og samþykktar minningar og fundir, `POST` innsending. `?jurt=slug` velur jurtina. Sjá 6h. | 3 (texti kominn) |
 | `/spurningar` | „Spurðu grasakonuna“: `GET` form og svaraðar spurningar, `POST` spurning. Sjá 6h. | 3 (komið) |
@@ -658,7 +659,8 @@ jurtalind/
 │  ├─ 0003_myndir_hofundur.sql
 │  ├─ 0004_baekur.sql     # texti gömlu jurtabókanna (bokasidur)
 │  ├─ 0005_greining.sql   # áfangi 2
-│  └─ 0006_samskipti.sql  # spurningar, athugasemdir, takmörk (6h)
+│  ├─ 0006_samskipti.sql  # spurningar, athugasemdir, takmörk (6h)
+│  └─ 0007_sidur_drog.sql # drög að upplýsingasíðunum (tinsla, sveppir-varud, fyrirvari)
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
@@ -725,7 +727,7 @@ jurtalind/
 **Áfangi 2: skráin og leiðsögn**
 13. ~~`0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin~~ (gert 8. desember 2026, sjá 6b)
 14. ~~Nytjajurtaskráin (`/skra`) með textaleit og síum~~ (gert 8. desember 2026, sjá 6b)
-15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
+15. ~~Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu~~ (gert 8. desember 2026: `/s`, `/s/:slug`, efnisgerðin „Upplýsingasíður“ í admin og drög að þremur síðum í `0007_sidur_drog.sql`)
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu
 17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
 18. Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu

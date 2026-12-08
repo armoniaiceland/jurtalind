@@ -29,7 +29,7 @@ export type Reitur = {
 }
 
 export type Efnisgerd = {
-  lykill: 'greinar' | 'tegundir' | 'uppskriftir' | 'dagbok' | 'spil'
+  lykill: 'greinar' | 'tegundir' | 'uppskriftir' | 'dagbok' | 'spil' | 'sidur'
   tafla: string
   /** Dálkur sem er notaður sem heiti í listum. */
   titill: string
@@ -157,6 +157,24 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
     hefurBirtAt: false,
     rodun: 'updated_at DESC',
     opinberSlod: (r) => `/grasavis/${r.slug}`,
+  },
+  // Upplýsingasíður (SPEC.md, verk 15). Slóðirnar tinsla, sveppir-varud og fyrirvari eru
+  // notaðar annars staðar á vefnum, svo þeim ætti ekki að breyta.
+  sidur: {
+    lykill: 'sidur',
+    tafla: 'sidur',
+    titill: 'titill',
+    slugUr: 'titill',
+    reitir: [
+      { nafn: 'titill', gerd: 'texti', skylda: true, hamark: 200 },
+      { nafn: 'slug', gerd: 'slug' },
+      { nafn: 'meginmal_md', gerd: 'md' },
+      { nafn: 'stada', gerd: 'stada' },
+    ],
+    hefurUpdatedAt: true,
+    hefurBirtAt: false,
+    rodun: 'rod, titill COLLATE NOCASE',
+    opinberSlod: (r) => `/s/${r.slug}`,
   },
 }
 
