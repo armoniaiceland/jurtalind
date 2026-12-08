@@ -22,6 +22,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { skiptaOrdum } from './ordaskipti.mjs'
+import { dIEthBok } from './eth.mjs'
 
 const BAEKUR = ['grasnytjar', 'islenzk-grasafraedi']
 const vista = process.argv.includes('--vista')
@@ -179,6 +180,8 @@ console.log(`${Object.keys(profork).length} prófarkalesnar síður í Grasnytju
 
 // Orðaskipti grasakonunnar, síðast, svo þau nái líka til prófarkalesnu síðnanna.
 baekur.grasnytjar = baekur.grasnytjar.map(skiptaOrdum)
+// d → ð þar sem það á við (Íslenzk grasafræði notar ð nú þegar).
+baekur.grasnytjar = dIEthBok(baekur.grasnytjar)
 
 const alls = [...breytingar.values()].reduce((a, n) => a + n, 0)
 console.log(`${alls} leiðréttingar, ${breytingar.size} ólíkar`)
