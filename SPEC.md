@@ -699,7 +699,7 @@ jurtalind/
 | `ACCESS_TEAM_DOMAIN` | var | `<team>.cloudflareaccess.com` |
 | `ACCESS_AUD` | var | AUD-tag Access application |
 | `ACCESS_NETFONG` | var | kommuaðskilin netföng sem fá aðgang |
-| `TURNSTILE_SITEKEY` | var | Turnstile-græja fyrir form lesenda (6h). Án hennar og leyndarmálsins eru formin lokuð. |
+| `TURNSTILE_SITEKEY` | secret | Turnstile-græjan „jurtalind.is“ fyrir form lesenda (6h), sett sem secret á workerinn svo hún sé utan git. Án hennar og leyndarmálsins eru formin lokuð. |
 | `TURNSTILE_SECRET` | secret | staðfesting Turnstile á þjóninum (6h) |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
