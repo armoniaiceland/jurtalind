@@ -1,6 +1,6 @@
 # Jurtalind
 
-Íslenskur jurtavefur Guðnýjar Láru (grasafræðingur). Stefán smíðar vefinn og bakendann.
+Íslenskur jurtavefur Guðnýjar Láru (grasakona). Stefán smíðar vefinn og bakendann.
 
 **Lestu [SPEC.md](SPEC.md) áður en þú byrjar.** Þar eru hugmyndin, tæknistakkurinn, gagnalíkanið, leiðirnar og röð verkanna (kafli 10).
 

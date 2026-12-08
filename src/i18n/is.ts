@@ -235,7 +235,7 @@ export const breytanlegirTextar = [
   { lykill: 'sidur.greinar_inngangur', hopur: 'Inngangar síðna', merki: 'Greinar', langur: true, sjalfgefid: 'Lengri greinar um grasafræði og náttúru: búsvæði, árstíðir, sveppi, sögu og þjóðtrú.' },
   { lykill: 'sidur.grasavis_inngangur', hopur: 'Inngangar síðna', merki: 'Grasavís', langur: true, sjalfgefid: 'Jurtaspil úr íslenskri náttúru. Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Heilræðið sprettur af einhverju sem sést á jurtinni sjálfri, svo þú lærir að þekkja hana um leið.' },
   { lykill: 'sidur.grasakarfan_inngangur', hopur: 'Inngangar síðna', merki: 'Grasakarfan', langur: true, sjalfgefid: 'Árstíðabundin dagbók: stuttar færslur með mynd, dagsetningu og stað.' },
-  { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasafræðings.' },
+  { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasakonu.' },
 ] as const satisfies readonly {
   lykill: string
   hopur: string
