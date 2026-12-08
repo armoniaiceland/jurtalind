@@ -1,10 +1,12 @@
 import { Hono, type Context } from 'hono'
+import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
 import { manudir, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
 import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
+import { islenskRod } from '../lib/texti'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -206,12 +208,13 @@ function dagsetning(iso: string): string {
 
 // --- Listasíður -------------------------------------------------------------
 
-function ListaHaus(props: { titill: string; inngangur: string }) {
+function ListaHaus(props: { titill: string; inngangur: string; children?: Child }) {
   return (
     <section class="efnishaus">
       <div class="innri">
         <h1>{props.titill}</h1>
         <p class="inngangur">{props.inngangur}</p>
+        {props.children}
       </div>
     </section>
   )
@@ -304,14 +307,20 @@ function TegundaTenglar(props: { radir: Rod[] }) {
 
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r] = await Promise.all([
+  const [t, r, alls] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1 ORDER BY heiti").all<Rod>(),
+    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
+    db.prepare("SELECT COUNT(*) AS n FROM tegundir WHERE stada = 'birt'").first<{ n: number }>(),
   ])
+  r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
   const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
   return c.html(
     <Rammi t={t} titill={vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
-      <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')} />
+      <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')}>
+        <p class="vidmot">
+          <a class="tengill" href="/skra">{`${vefur.skra.ollSkrain(alls?.n ?? 0)} →`}</a>
+        </p>
+      </ListaHaus>
       <section class="flotur">
         <div class="innri">
           {r.results.length === 0 ? <p class="aukatexti">{vefur.ekkertEnn}</p> : (

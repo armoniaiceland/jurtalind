@@ -511,7 +511,7 @@ Hvert spil hefur:
 
 ## 6b. Tegundaskrá, leit og greining (áfangi 2)
 
-**Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu.
+**Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu. Síurnar eru venjulegt `GET`-form (`src/routes/skra.tsx`): leit að heiti (öll orðin í `tegundir.leit`), nytjar, tínslumánuður (bilið á tegundinni eða í `tinsla`, líka yfir áramót), ætt (listi úr birtum tegundum) og ríki. Ógild gildi í slóðinni eru hunsuð. Hver lína sýnir líka tínsluræmuna; 100 tegundir á síðu (`?bls=`). Ef sveppur er á listanum birtist sveppavarúðin efst. Röðunin er íslensk stafrófsröð (`islenskRod` í `src/lib/texti.ts`, því Workers hefur ekki íslensk röðunargögn); Jurtabókin raðar eins. Skráin er ekki í valmyndinni heldur tengd efst í Jurtabókinni („Öll nytjajurtaskráin (N)“). Engin tegund er merkt eitruð enn, því skemað hefur ekki reit fyrir það; varúðin er í `varast_md` á tegundarsíðunni.
 
 **Textaleit** fer fram í `tegundir.leit`, sem er heiti, latneskt heiti og önnur heiti í lágstöfum og án sérstafa: á→a, ð→d, é→e, í→i, ó→o, ú→u, ý→y, þ→th, æ→ae, ö→o. Sama umbreyting er gerð á leitarorðinu, svo „blodberg“ finnur „Blóðberg“. Byrjað er á `LIKE '%…%'`. Ef það verður of hægt er skipt yfir í FTS5 með sama normaliseraða texta.
 
@@ -697,7 +697,7 @@ jurtalind/
 
 **Áfangi 2: skráin og leiðsögn**
 13. ~~`0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin~~ (gert 8. desember 2026, sjá 6b)
-14. Nytjajurtaskráin (`/skra`) með textaleit og síum
+14. ~~Nytjajurtaskráin (`/skra`) með textaleit og síum~~ (gert 8. desember 2026, sjá 6b)
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu
 17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
