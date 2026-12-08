@@ -102,3 +102,36 @@ describe('admin', () => {
     expect(r.status).toBe(400)
   })
 })
+
+describe('innflutningur tegundaskrár', () => {
+  it('sýnir yfirlit án þess að vista, vistar svo og escape-ar notendatexta', async () => {
+    const csv = 'Heiti;Latneskt heiti;Nytjar\nInnflutt <b>jurt</b>;Innfluttia testis;te\n'
+    const form = new FormData()
+    form.append('skra', new File([csv], 'skra.csv', { type: 'text/csv' }))
+    const { 'Content-Type': _, ...an } = await hausar()
+    const r = await fetchW('/admin/tegundir/innflutningur', { method: 'POST', headers: an, body: form })
+    expect(r.status).toBe(200)
+    const html = await r.text()
+    expect(html).toContain('Innflutt &lt;b&gt;jurt&lt;/b&gt;')
+    expect(html).toContain('Vista 1 nýjar og 0 breyttar')
+    expect(await env.DB.prepare("SELECT 1 FROM tegundir WHERE latneskt_heiti = 'Innfluttia testis'").first()).toBeNull()
+
+    const v = await fetchW('/admin/tegundir/innflutningur/vista', { method: 'POST', headers: await hausar(), body: new URLSearchParams({ texti: csv }).toString() })
+    expect(v.status).toBe(200)
+    expect(await v.text()).toContain('Vistað: 1 nýjar og 0 breyttar')
+    expect(await env.DB.prepare("SELECT stada FROM tegundir WHERE latneskt_heiti = 'Innfluttia testis'").first()).toEqual({ stada: 'drog' })
+  })
+
+  it('krefst innskráningar og sama uppruna', async () => {
+    expect((await fetchW('/admin/tegundir/innflutningur')).status).toBe(403)
+    const r = await fetchW('/admin/tegundir/innflutningur/vista', { method: 'POST', headers: { ...(await hausar()), Origin: 'https://vondur.is' }, body: 'texti=Heiti%0Ax' })
+    expect(r.status).toBe(403)
+  })
+
+  it('býður sýnidæmi og tengil af tegundalistanum', async () => {
+    const r = await fetchW('/admin/tegundir/innflutningur/synidaemi.csv', { headers: await hausar() })
+    expect(r.headers.get('Content-Type')).toContain('text/csv')
+    expect(await r.text()).toContain('Heiti;Latneskt heiti')
+    expect(await (await fetchW('/admin/tegundir', { headers: await hausar() })).text()).toContain('/admin/tegundir/innflutningur')
+  })
+})

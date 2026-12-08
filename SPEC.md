@@ -448,7 +448,7 @@ Aðeins það sem formin geta ekki gert sjálf. Efnið sjálft er vistað með f
 - `POST /api/myndir`: multipart með fullri mynd og smámynd (báðar þegar minnkaðar í vafranum), `alt`, `breidd` og `haed`. Þjónninn les fyrstu bætin og tekur aðeins við WebP eða JPEG (≤ 6 MB / ≤ 1 MB). Skilar `{id, url, litil}`
 - `DELETE /api/myndir/:id`: eyðir líka úr R2
 - `POST /api/hljod`, `POST /api/hljod/:id/texti` (Whisper)
-- (Áfangi 2) `POST /api/tegundir/innflutningur`: CSV, skilar yfirliti yfir nýjar, breyttar og hafnaðar raðir áður en vistað er
+- CSV-innflutningur tegundaskrárinnar er venjulegt admin-form en ekki API (sjá 6b).
 
 Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 
@@ -518,6 +518,8 @@ Hvert spil hefur:
 **Leit á öllum vefnum** (`/leit`, `src/lib/leit.ts`) notar sömu normaliseringu. Allt birt efni er sótt og borið saman í kóða: öll leitarorðin verða að finnast, titill vegur mest, þá latnesk og önnur heiti, síðan meginmál. Hver niðurstaða sýnir stuttan útdrátt með leitarorðin merkt. Heimildaskrár greina eru ekki með. Þetta dugar meðan efnið er nokkur hundruð færslur. Síðar má færa það í FTS5.
 
 **Upphafslistinn** kemur sem CSV-skrá (heiti, latneskt heiti, önnur heiti, ætt, ríki, nytjar, stutt lýsing) sem er flutt inn í admin. Síðan eru viðbætur og leiðréttingar gerðar í admin. Listinn kemur frá Guðnýju eða traustri heimild sem hún velur. Hann er ekki búinn til sjálfvirkt.
+
+**Innflutningurinn** (`/admin/tegundir/innflutningur`, `src/lib/innflutningur.ts`) virkar án JS og í síma: hlaða upp skrá eða líma textann, sjá yfirlit og vista svo. Skiltáknið (semíkomma, komma eða dálkhlé) er fundið úr fyrstu línunni; dálkaheiti má skrifa með eða án sérstafa ("Latneskt heiti" = `latneskt_heiti`) og óþekktir dálkar eru hunsaðir. Röð er pöruð við tegund eftir latneska heitinu (án sérstafa og hástafa) ef það er í röðinni, annars eftir íslenska heitinu. Yfirlitið sýnir nýjar tegundir, breyttar (gamalt → nýtt gildi hvers reits), fjölda óbreyttra og hafnaðar raðir með ástæðu (heiti vantar, óþekktar nytjar, ógilt ríki, of langur texti, sama tegund tvisvar, slóð tekin). Tómur reitur breytir aldrei gildi sem fyrir er. Nýjar tegundir fara inn sem drög án síðu. Nytjar eru lyklarnir eða heitin úr `valkostir.nytjar`; ef dálkurinn er fylltur út kemur hann í stað nytjanna sem fyrir eru. Við vistun er áætlunin reiknuð aftur úr textanum og allt vistað í einni færslu (`db.batch`). Hámark 1 MB og 5000 raðir.
 
 **Greining** (`/greina`): `GET`-form með gátreitum fyrir hvert svið í `eiginleikar` (blómlitur, blaðgerð, hæð, búsvæði, blómgunarmánuður, og fyrir sveppi hattlitur og fanir). Niðurstöður raðast eftir því hve mörg valin einkenni passa, svo ein röng ágiskun útilokar ekki rétta tegund. Hver niðurstaða sýnir mynd og „berðu saman við“ líkar tegundir úr `varast_md`.
 
@@ -694,7 +696,7 @@ jurtalind/
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
-13. `0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin
+13. ~~`0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin~~ (gert 8. desember 2026, sjá 6b)
 14. Nytjajurtaskráin (`/skra`) með textaleit og síum
 15. Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu
 16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu

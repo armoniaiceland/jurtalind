@@ -3,6 +3,7 @@ import type { AppEnv } from '../env'
 import { admin, breytanlegirTextar, valkostir, vefmyndaRaufar } from '../i18n/is'
 import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
+import { aetlun, framkvaema, heitiNytja, MEST_BAETI, type Aetlun, type Hofnun } from '../lib/innflutningur'
 import { krefjastInnskraningar } from '../middleware/auth'
 import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '../views/admin'
 import { eydaMynd } from './api'
@@ -243,6 +244,183 @@ adminApp.post('/myndasafn/:id/eyda', async (c) => {
   return c.redirect('/admin/myndasafn?s=eytt', 303)
 })
 
+// --- Innflutningur tegundaskrár úr CSV (SPEC.md, 6b) ------------------------
+
+const inn = admin.innflutningur
+const SYNIDAEMI =
+  'Heiti;Latneskt heiti;Önnur heiti;Ætt;Ríki;Nytjar;Stutt lýsing\r\n' +
+  'Blóðberg;Thymus praecox subsp. arcticus;Brúðberg;Varablómaætt (Lamiaceae);jurt;te, krydd;Lágvaxinn ilmandi smárunni á melum og í mólendi.\r\n' +
+  'Lerkisveppur;Suillus grevillei;;Pípusveppaætt (Suillaceae);sveppur;matur;Vex með lerki.\r\n'
+
+function astaeda(h: Hofnun): string {
+  switch (h.tegund) {
+    case 'heitiVantar':
+      return inn.astaedur.heitiVantar
+    case 'ogiltRiki':
+      return inn.astaedur.ogiltRiki(h.gildi)
+    case 'othekktarNytjar':
+      return inn.astaedur.othekktarNytjar(h.gildi.join(', '))
+    case 'ofLangt':
+      return inn.astaedur.ofLangt(admin.reitir[h.dalkur])
+    case 'tvitekid':
+      return inn.astaedur.tvitekid(h.lina)
+    case 'slodTekin':
+      return inn.astaedur.slodTekin(h.slod)
+  }
+}
+
+function Innflutningsform(props: { villa?: string; texti?: string }) {
+  return (
+    <AdminRammi titill={inn.titill} virk="tegundir" villa={props.villa}>
+      <p>
+        <a class="tengill vidmot" href="/admin/tegundir">{`← ${admin.gerdir.tegundir.fleirtala}`}</a>
+      </p>
+      <h1>{inn.titill}</h1>
+      <div class="innflutningur-hjalp">
+        <p>{inn.inngangur}</p>
+        <p>{inn.dalkar}</p>
+        <p>{inn.nytjarHjalp(Object.values(valkostir.nytjar).join(', '))}</p>
+        <p>{inn.tomirReitir}</p>
+        <p>
+          <a class="tengill vidmot" href="/admin/tegundir/innflutningur/synidaemi.csv" download>{inn.synidaemi}</a>
+        </p>
+      </div>
+      <form class="form" method="post" action="/admin/tegundir/innflutningur" enctype="multipart/form-data">
+        <div class="reitur">
+          <label for="r-skra">{inn.skra}</label>
+          <input id="r-skra" type="file" name="skra" accept=".csv,.tsv,.txt,text/csv,text/plain" />
+        </div>
+        <div class="reitur">
+          <label for="r-texti">{inn.eda}</label>
+          <textarea id="r-texti" name="texti" class="md" spellcheck={false}>{props.texti ?? ''}</textarea>
+        </div>
+        <div class="vista-stika">
+          <button class="takki" type="submit">{inn.forskoda}</button>
+        </div>
+      </form>
+    </AdminRammi>
+  )
+}
+
+function Yfirlit(props: { a: Aetlun; texti: string }) {
+  const { a } = props
+  const merki = (d: string) => admin.reitir[d as keyof typeof admin.reitir] ?? d
+  return (
+    <AdminRammi titill={inn.yfirlit} virk="tegundir">
+      <p>
+        <a class="tengill vidmot" href="/admin/tegundir/innflutningur">{`← ${inn.byrjaAftur}`}</a>
+      </p>
+      <h1>{inn.yfirlit}</h1>
+      {a.hunsadirDalkar.length > 0 && <p class="skilabod villa">{inn.hunsadir(a.hunsadirDalkar.join(', '))}</p>}
+      <ul class="innflutningur-tolur">
+        <li>{inn.nyjar(a.nyjar.length)}</li>
+        <li>{inn.breyttar(a.breyttar.length)}</li>
+        <li>{inn.obreyttar(a.obreyttar)}</li>
+        <li>{inn.hafnadar(a.hafnadar.length)}</li>
+      </ul>
+      {a.nyjar.length + a.breyttar.length > 0 ? (
+        <form method="post" action="/admin/tegundir/innflutningur/vista">
+          <input type="hidden" name="texti" value={props.texti} />
+          <button class="takki" type="submit">{inn.vista(a.nyjar.length, a.breyttar.length)}</button>
+        </form>
+      ) : (
+        <p class="aukatexti">{inn.ekkertAdVista}</p>
+      )}
+      {a.hafnadar.length > 0 && (
+        <section>
+          <h2>{inn.hafnadar(a.hafnadar.length)}</h2>
+          <ul class="innflutningur-listi">
+            {a.hafnadar.map((h) => (
+              <li>
+                <span class="innflutningur-lina">{inn.lina(h.lina)}</span> <strong>{h.heiti || inn.tomt}</strong>
+                <span class="innflutningur-astaeda">{astaeda(h.astaeda)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {a.nyjar.length > 0 && (
+        <section>
+          <h2>{inn.nyjar(a.nyjar.length)}</h2>
+          <ul class="innflutningur-listi">
+            {a.nyjar.map((n) => (
+              <li>
+                <span class="innflutningur-lina">{inn.lina(n.lina)}</span> <strong>{n.gildi.heiti}</strong>
+                {n.gildi.latneskt_heiti && <em> {n.gildi.latneskt_heiti}</em>}
+                {n.gildi.nytjar?.length ? <span class="innflutningur-astaeda">{`${admin.reitir.nytjar}: ${heitiNytja(n.gildi.nytjar)}`}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {a.breyttar.length > 0 && (
+        <section>
+          <h2>{inn.breyttar(a.breyttar.length)}</h2>
+          <ul class="innflutningur-listi">
+            {a.breyttar.map((b) => (
+              <li>
+                <span class="innflutningur-lina">{inn.lina(b.lina)}</span>{' '}
+                <a class="tengill" href={`/admin/tegundir/${b.id}`}>{b.heiti}</a>
+                <dl class="innflutningur-breytingar">
+                  {b.breytingar.map((x) => (
+                    <>
+                      <dt>{merki(x.dalkur)}</dt>
+                      <dd>
+                        <del>{x.gamalt || inn.tomt}</del> → <ins>{x.nytt}</ins>
+                      </dd>
+                    </>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </AdminRammi>
+  )
+}
+
+/** CSV-textinn úr skránni eða textareitnum; `null` ef skráin er yfir hámarki. */
+async function lesaInnflutningstexta(c: Context<AppEnv>): Promise<string | null> {
+  const form = await c.req.parseBody()
+  const skra = form.skra
+  if (skra instanceof File && skra.size > 0) return skra.size > MEST_BAETI ? null : await skra.text()
+  return typeof form.texti === 'string' ? form.texti : ''
+}
+
+adminApp.get('/tegundir/innflutningur', (c) => c.html(<Innflutningsform />))
+
+adminApp.get('/tegundir/innflutningur/synidaemi.csv', (c) => {
+  c.header('Content-Type', 'text/csv; charset=utf-8')
+  c.header('Content-Disposition', 'attachment; filename="tegundaskra-synidaemi.csv"')
+  return c.body('\uFEFF' + SYNIDAEMI)
+})
+
+adminApp.post('/tegundir/innflutningur', async (c) => {
+  const texti = await lesaInnflutningstexta(c)
+  if (texti === null) return c.html(<Innflutningsform villa={inn.villur.ofStort} />, 400)
+  const a = await aetlun(c.env.DB, texti)
+  if ('villa' in a) return c.html(<Innflutningsform villa={inn.villur[a.villa]} texti={a.villa === 'ofStort' ? '' : texti} />, 400)
+  return c.html(<Yfirlit a={a} texti={texti} />)
+})
+
+adminApp.post('/tegundir/innflutningur/vista', async (c) => {
+  const texti = await lesaInnflutningstexta(c)
+  if (texti === null) return c.html(<Innflutningsform villa={inn.villur.ofStort} />, 400)
+  // Áætlunin er reiknuð aftur á vistunartíma; yfirlitið sjálft er aldrei tekið trúanlegt.
+  const a = await aetlun(c.env.DB, texti)
+  if ('villa' in a) return c.html(<Innflutningsform villa={inn.villur[a.villa]} />, 400)
+  const { nyjar, breyttar } = await framkvaema(c.env.DB, a)
+  return c.html(
+    <AdminRammi titill={inn.titill} virk="tegundir" skilabod={inn.vistad(nyjar, breyttar)}>
+      <p>
+        <a class="takki" href="/admin/tegundir">{admin.gerdir.tegundir.fleirtala}</a>{' '}
+        <a class="takki auka" href="/admin/tegundir/innflutningur">{inn.byrjaAftur}</a>
+      </p>
+    </AdminRammi>,
+  )
+})
+
 // --- Efni: greinar, tegundir, uppskriftir, dagbók, spil ----------------------
 
 adminApp.get('/:gerd', async (c) => {
@@ -254,6 +432,12 @@ adminApp.get('/:gerd', async (c) => {
       <h1>{admin.gerdir[g.lykill].fleirtala}</h1>
       <p>
         <a class="takki" href={`/admin/${g.lykill}/ny`}>{admin.yfirlit.nytt(admin.gerdir[g.lykill].eintala)}</a>
+        {g.lykill === 'tegundir' && (
+          <>
+            {' '}
+            <a class="takki auka" href="/admin/tegundir/innflutningur">{admin.innflutningur.tengill}</a>
+          </>
+        )}
       </p>
       <Rodalisti g={g} radir={r.results} />
     </AdminRammi>,
