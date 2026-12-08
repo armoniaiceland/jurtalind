@@ -125,7 +125,7 @@ export const vefur = {
     lesa: 'Lesa og leita',
     saekja: (mb: number) => `Sækja PDF (${mb} MB)`,
     baekurIs: 'Á Bækur.is',
-    sidurFjoldi: (n: number) => `${n} síður`,
+    sidurFjoldi: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'síða' : 'síður'}`,
     allar: 'Allar gömlu bækurnar',
     titilsida: (titill: string) => `Titilsíða ${titill}`,
     heimild:
