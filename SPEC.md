@@ -390,7 +390,7 @@ CREATE TABLE thydingar (
 ### Opinberar
 | Leið | Innihald | Áfangi |
 |---|---|---|
-| `/` | Forsíða: þrjár nýjustu greinar, tegundir í tínslu núna (eftir mánuði), tvær nýjustu færslur úr Grasakörfunni og Grasavís með hnappnum „Dragðu jurt dagsins“ | 1 |
+| `/` | Forsíða: þrjár nýjustu greinar, tegundir í tínslu núna (eftir mánuði), tvær nýjustu færslur úr Grasakörfunni , Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
 | `/jurtir` | Jurtabókin: allar birtar tegundir með fulla síðu, sía eftir tínslumánuði | 1 |
 | `/jurtir/:slug` | Tegundarsíða (jurt eða sveppur) með myndasafni, raddklippu og uppskriftum. Tegund án fullrar síðu fær stutta síðu með því sem er til. | 1 |
 | `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` | 1 |
