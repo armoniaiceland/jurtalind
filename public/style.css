@@ -343,7 +343,7 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .fotur .utlina { font-size: var(--l-1); color: transparent; -webkit-text-stroke: 1.5px var(--krem);
   background: linear-gradient(var(--krem), var(--krem)) no-repeat 0 100% / 0 100%; -webkit-background-clip: text; background-clip: text; transition: background-size .9s var(--mjukt); }
 .fotur .utlina:hover { background-size: 100% 100%; }
-.fotur .dalkar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--b-5); margin-top: var(--b-5); }
+.fotur .dalkar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--b-5); margin-top: var(--b-5); }
 .fotur ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-1); }
 .fotur a { text-decoration: none; }
 .fotur .nedst { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-6); padding-top: var(--b-3); border-top: 1px solid var(--strik-dokkt); color: var(--ljos); }
@@ -501,7 +501,7 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .reitur .hjalp { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--blek-2); }
 .reitur .villa { font-family: var(--letur-grotesk); font-size: var(--l-smatt); color: var(--rau); }
 fieldset.reitur { border: 0; margin: 0; padding: 0; }
-input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="search"], select, textarea {
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], input[type="search"], select, textarea {
   width: 100%; min-height: var(--reitur); padding: 10px 12px;
   font-family: var(--letur-grotesk); font-size: 16px; color: var(--blek);
   background: var(--krem); border: 1px solid var(--blek); border-radius: 0;
@@ -571,3 +571,36 @@ input:focus, select:focus, textarea:focus { background: var(--hvitt); outline: 2
 .myndasafn figure { margin: 0; display: grid; gap: var(--b-1); }
 .myndasafn img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--strik); }
 
+
+/* Samskipti við lesendur (SPEC.md, 6h) */
+.gildra { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.gatreitur { display: inline-flex; align-items: flex-start; gap: var(--b-1); min-height: 44px; font-family: var(--letur-grotesk); font-size: var(--l-vidmot); }
+.gatreitur input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--mosi); }
+.villa-reitur input, .villa-reitur textarea, .villa-reitur select { border-color: var(--rau); }
+.form > .hjalp, .form > .villa { font-family: var(--letur-grotesk); font-size: var(--l-smatt); margin: 0; }
+.form > .hjalp { color: var(--blek-2); }
+.form > .villa { color: var(--rau); }
+.tvo-svaedi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--b-6); align-items: start; }
+.tvo-svaedi h2 { margin-top: 0; font-size: var(--l-3); }
+@media (max-width: 900px) { .tvo-svaedi { grid-template-columns: minmax(0, 1fr); gap: var(--b-5); } }
+.lesendaform { max-width: var(--texti-breidd); }
+.lesendasida-mjo { max-width: var(--texti-breidd); }
+.lesendalisti { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--strik); }
+.lesendafaersla { padding: var(--b-3) 0; border-bottom: 1px solid var(--strik); }
+.lesendafaersla-haus { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--b-1); margin: 0 0 var(--b-1); color: var(--blek-2); font-size: var(--l-smatt); }
+.lesendatexti { white-space: pre-line; overflow-wrap: anywhere; margin: 0; }
+blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(--strik); margin: var(--b-2) 0 var(--b-3); }
+.lesendafaersla-jurt { margin: var(--b-1) 0 0; font-size: var(--l-smatt); }
+.svar { margin-top: var(--b-2); padding: var(--b-2) var(--b-3); background: var(--krem-2); border-left: 3px solid var(--mosi); }
+.svar .meginmal > :first-child { margin-top: 0; }
+.svar .meginmal > :last-child { margin-bottom: 0; }
+.svar-merki { margin: 0 0 var(--b-1); font-size: var(--l-smatt); font-weight: 500; color: var(--mosi); }
+.athugasemdir { margin-top: var(--b-6); }
+.eydingarslod { overflow-wrap: anywhere; font-family: var(--letur-grotesk); font-size: var(--l-smatt); padding: var(--b-2); background: var(--krem-2); }
+
+/* Frá lesendum (admin) */
+.innsendingar-hluti { margin-top: var(--b-5); }
+.innsendingar-hluti details { margin-top: var(--b-3); }
+.innsending-admin { display: grid; gap: var(--b-2); padding: var(--b-3) 0; border-bottom: 1px solid var(--strik); }
+.innsending-admin p { margin: 0; }
+.innsending-admin .flytihnappar .takki { min-height: var(--reitur); }

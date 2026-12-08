@@ -7,6 +7,7 @@ import { kyrrt, KYRRAR_SLODIR } from './routes/kyrrt'
 import { midlar } from './routes/media'
 import { ekkiFundid, opinbert } from './routes/public'
 import { skra } from './routes/skra'
+import { samskipti } from './routes/samskipti'
 import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
 import type { Env } from './env'
@@ -18,7 +19,9 @@ const CSP = [
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
   "style-src 'self'",
-  "script-src 'self'",
+  // Turnstile (ruslvörn á formum lesenda, SPEC.md 6h) kemur frá challenges.cloudflare.com.
+  "script-src 'self' https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
   "font-src 'self'",
   "connect-src 'self'",
   "object-src 'none'",
@@ -58,6 +61,7 @@ for (const slod of KYRRAR_SLODIR) app.get(slod, (c) => kyrrt.fetch(c.req.raw, c.
 app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /admin\nDisallow: /api\n'))
 
 app.route('/', skra)
+app.route('/', samskipti)
 app.route('/', opinbert)
 
 app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))

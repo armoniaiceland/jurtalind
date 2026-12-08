@@ -92,6 +92,11 @@ Vafri ──► Worker (Hono)
 - **Undantekningar** með `Cache-Control: no-store`: `/grasavis/draga`, `/leikur` (ný spurning í hvert sinn) og `/spjall`.
 - Miðlar á `/m/*`: `Cache-Control: public, max-age=31536000, immutable`. R2-lyklar breytast aldrei, ný skrá fær nýjan lykil.
 
+
+### Samskipti við lesendur (áfangi 3)
+
+`migrations/0006_samskipti.sql` bætir við `spurningar` (birt aðeins með `svar_md`), `athugasemdir` (`efni` = grein, uppskrift eða tegund og `efni_id`, án erlends lykils) og `innsendingatakmork` (SHA-256 af IP-tölu og degi, eytt eftir sólarhring). Báðar töflurnar hafa sömu dálka og `innsendingar` fyrir stöðu, samþykki og `eydingarlykill`, auk `birt_at`. Sjá 6h.
+
 ---
 
 ## 4. Gagnalíkan (D1)
@@ -417,9 +422,11 @@ CREATE TABLE thydingar (
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
 | `/s/:slug` | Upplýsingasíður (`sidur`) | 2 |
 | `/kort` | Kortið (JS) og sami listi sem venjuleg síða eftir landshlutum og mánuðum (án JS) | 3 |
-| `/innsending` | `GET` form, `POST` innsending (minning eða fundur) | 3 |
-| `/eyda/:eydingarlykill` | Sá sem sendi inn getur eytt sinni innsendingu (eyðir líka úr R2) | 3 |
-| `/personuvernd` | Persónuverndarsíða | 3 |
+| `/innsending` | `GET` form og samþykktar minningar og fundir, `POST` innsending. `?jurt=slug` velur jurtina. Sjá 6h. | 3 (texti kominn) |
+| `/spurningar` | „Spurðu grasakonuna“: `GET` form og svaraðar spurningar, `POST` spurning. Sjá 6h. | 3 (komið) |
+| `/athugasemd` | `POST` athugasemd við grein, uppskrift eða tegund (formið er neðst á þeim síðum) | 3 (komið) |
+| `/eyda/:eydingarlykill` | Sá sem sendi inn sér og getur eytt sinni innsendingu, spurningu eða athugasemd. `no-store`, `noindex`. (Eyðir líka úr R2 þegar hljóð og myndir koma.) | 3 (komið) |
+| `/personuvernd` | Persónuverndarsíða (breytanlegur texti `sidur.personuvernd`) | 3 (komið) |
 | `/spjall` | Spurningaform (`POST`) sem skilar svarsíðu. `no-store`. | 3 |
 | `/m/*` | Miðlar úr R2 | 1 |
 | `/sitemap.xml`, `/robots.txt` | | 1 |
@@ -440,7 +447,7 @@ Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 - **Hljóð:** taka upp beint í vafranum (MediaRecorder) eða hlaða upp skrá. Valfrjálst: „Búa til texta“ (Workers AI Whisper) sem býr til drög sem Guðný les yfir. Íslenska talgreiningin verður ekki fullkomin.
 - **(Áfangi 2) Eiginleikar, notkun og síður:** gátreitir fyrir eiginleika á tegundarforminu, form fyrir notkun (varúð og heimild eru skylda, grunnur valinn og EMA-slóð valfrjáls), form fyrir upplýsingasíður
 - **(Áfangi 2) CSV-innflutningur** fyrir tegundaskrána (sjá 6b)
-- **(Áfangi 3) Innsendingar:** biðröð með spilara, mynd, texta og reit á korti. Samþykkja, hafna, laga texta eða leiðrétta tegund.
+- **(Áfangi 3) Frá lesendum** (`/admin/innsendingar`, komið fyrir texta): biðröð fyrir spurningar, minningar og fundi og athugasemdir. Laga texta og nafn, leiðrétta tegund, skrifa svar (Markdown), birta, hafna eða eyða alveg. Spurning er aðeins birt með svari. Nýlega afgreitt er í felliglugga undir hverjum hluta. Yfirlitið segir hve mikið bíður. Síðar bætist við spilari, mynd og reitur á korti.
 - **Hannað fyrir síma fyrst:** 44px snertifletir, 16px letur í reitum, engar sveimbendlavirkni (hover) sem eitthvað veltur á
 
 ### API (`/api`, varið, JSON)
@@ -453,6 +460,7 @@ Aðeins það sem formin geta ekki gert sjálf. Efnið sjálft er vistað með f
 Inntak staðfest með `zod` (eða `@hono/zod-validator`).
 
 ### Innsendingar almennings (áfangi 3)
+- Textahlutinn er kominn (sjá 6h). Eftir er:
 - `POST /innsending` (ekki undir `/api`, því það er opið): Turnstile-staðfesting, stærðarmörk (hljóð ≤ 90 sek / ≤ 5 MB, mynd ≤ 5 MB), samþykkisreitur skylda
 - Fundur: tegund, dagsetning, „í blóma“, punktur á korti (eða byggðarlag án JS). Punkturinn er námundaður í reit **í vafranum og aftur á þjóninum** áður en hann er vistaður. Nákvæm hnit eru aldrei vistuð.
 
@@ -590,6 +598,22 @@ Hvert spil hefur:
 
 ---
 
+## 6h. Samskipti við lesendur (áfangi 3, textahluti gerður 8. desember 2026)
+
+Þrjár leiðir fyrir lesendur, allar yfirfarnar af grasakonunni áður en nokkuð birtist. Ekkert spjallborð og engin notendaaðgangur: fámennt samfélag og efni um jurtir og heilsu þarf yfirferð.
+
+- **Minningar og fundir** (`/innsending`, tafla `innsendingar`): minning tengd jurt eða fundur (dagsetning, í blóma). Byggðarlag valfrjálst, aldrei nákvæmur staður. Netfang skylda (aldrei birt). Samþykkt birtist á `/innsending` og á síðu jurtarinnar.
+- **Spurðu grasakonuna** (`/spurningar`, tafla `spurningar`): spurning, valfrjáls jurt, nafn og netfang. Birtist aðeins með svari hennar (Markdown), á `/spurningar` og á síðu jurtarinnar („Spurt og svarað“).
+- **Athugasemdir** (`POST /athugasemd`, tafla `athugasemdir`): neðst á greinum, uppskriftum og tegundarsíðum. Aðeins við birt efni. Grasakonan getur svarað. Athugasemdum er eytt í kóða þegar efninu er eytt (`efni_id` hefur engan erlendan lykil).
+- **Allur texti lesenda** er venjulegur texti: escape-aður og línuskil haldast með CSS (`white-space: pre-line`). Aldrei Markdown.
+- **Ruslvörn:** falinn gildrureitur (`vefsida`; ef hann er fylltur út er látið sem allt hafi gengið vel en ekkert vistað), samþykkisreitur skylda, Cloudflare Turnstile staðfest á þjóninum, og takmörk: 10 innsendingar á klukkustund frá sömu IP-tölu og í mesta lagi 500 í bið. IP-talan er ekki vistuð, aðeins SHA-256 af henni og deginum í `innsendingatakmork`, og þeim röðum er eytt eftir sólarhring. Taflan fer ekki í afritið.
+- **Formin eru lokuð** (texti í stað forms, `POST` skilar 403) nema `TURNSTILE_SITEKEY` og `TURNSTILE_SECRET` séu sett, eða `ENVIRONMENT=dev`. Turnstile þarf JavaScript; án þess sér fólk skýringu. Annað á síðunum virkar án JS.
+- **Eyðing:** hver innsending fær tilviljanakenndan `eydingarlykil` (forskeyti `i`/`s`/`a` + 32 hex-stafir). Á þakkarsíðunni birtist slóðin `/eyda/:lykill`, því enginn póstur er sendur enn. Þar sér fólk það sem það sendi og getur eytt því.
+- **Tilkynningar** til grasakonunnar eru ekki komnar; hún skoðar biðröðina í admin. Hljóð, myndir og kort koma síðar (verk 21 og 23).
+- Föstu textarnir eru í `vefur.samskipti`, `vefur.innsending`, `vefur.spurningar`, `vefur.athugasemdir` og `admin.samskipti`. Inngangar og persónuverndartextinn eru breytanlegir (`sidur.*`).
+
+---
+
 ## 7. Öryggi og persónuvernd
 
 - Allur notendatexti (innsendingar og spjallspurningar) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown
@@ -632,7 +656,8 @@ jurtalind/
 │  ├─ 0002_access.sql
 │  ├─ 0003_myndir_hofundur.sql
 │  ├─ 0004_baekur.sql     # texti gömlu jurtabókanna (bokasidur)
-│  └─ 0005_greining.sql   # áfangi 2
+│  ├─ 0005_greining.sql   # áfangi 2
+│  └─ 0006_samskipti.sql  # spurningar, athugasemdir, takmörk (6h)
 ├─ src/
 │  ├─ index.ts            # Hono app, leiðir tengdar, scheduled handler
 │  ├─ env.ts              # Bindings-týpur
@@ -674,7 +699,8 @@ jurtalind/
 | `ACCESS_TEAM_DOMAIN` | var | `<team>.cloudflareaccess.com` |
 | `ACCESS_AUD` | var | AUD-tag Access application |
 | `ACCESS_NETFONG` | var | kommuaðskilin netföng sem fá aðgang |
-| `TURNSTILE_SECRET` | secret | áfangi 3 |
+| `TURNSTILE_SITEKEY` | var | Turnstile-græja fyrir form lesenda (6h). Án hennar og leyndarmálsins eru formin lokuð. |
+| `TURNSTILE_SECRET` | secret | staðfesting Turnstile á þjóninum (6h) |
 | spjalllíkan | secret/binding | áfangi 3, óákveðið |
 
 ---
@@ -706,8 +732,8 @@ jurtalind/
 20. Grasavís: þriggja spila lestur
 
 **Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)
-21. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir)
-22. Biðröð í admin, eyðingarslóð, persónuverndarsíða
+21. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir). Textahlutinn gerður 8. desember 2026 að ósk notandans, ásamt spurningum og athugasemdum (sjá 6h); upptaka og myndir eftir.
+22. ~~Biðröð í admin, eyðingarslóð, persónuverndarsíða~~ (gert 8. desember 2026 fyrir texta, sjá 6h)
 23. Kortið: fundir og blómgun, grófir reitir, listasíða án JS
 24. Spjallið: leit í efni vefsins, föst mörk, kostnaðarþak
 

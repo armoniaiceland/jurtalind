@@ -8,6 +8,9 @@ export type Env = {
   ACCESS_AUD?: string
   /** Kommuaðskilin netföng sem fá aðgang (auk reglunnar í Access sjálfu). */
   ACCESS_NETFONG?: string
+  /** Cloudflare Turnstile (ruslvörn á formum lesenda). Án þeirra eru formin lokuð í framleiðslu. */
+  TURNSTILE_SITEKEY?: string
+  TURNSTILE_SECRET?: string
 }
 
 export type AppEnv = { Bindings: Env }

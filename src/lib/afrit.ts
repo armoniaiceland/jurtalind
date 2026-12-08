@@ -6,7 +6,7 @@
 
 export const AFRIT_FORSKEYTI = 'afrit/'
 export const GEYMA = 12
-const SLEPPA = new Set(['bokasidur', 'd1_migrations'])
+const SLEPPA = new Set(['bokasidur', 'd1_migrations', 'innsendingatakmork'])
 const SIDA = 500
 
 export type Afrit = {

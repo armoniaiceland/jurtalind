@@ -7,6 +7,7 @@ import { aetlun, framkvaema, heitiNytja, MEST_BAETI, type Aetlun, type Hofnun } 
 import { krefjastInnskraningar } from '../middleware/auth'
 import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '../views/admin'
 import { eydaMynd } from './api'
+import { adminSamskipti, fjoldiIBid } from './admin-samskipti'
 
 export const adminApp = new Hono<AppEnv>()
 
@@ -31,6 +32,7 @@ function skilabodUrSlod(c: Context<AppEnv>) {
 
 adminApp.get('/', async (c) => {
   const db = c.env.DB
+  const bidur = fjoldiIBid(db)
   const listar = await Promise.all(
     Object.values(efnisgerdir).map(async (g) => {
       const r = await db.prepare(`SELECT id, ${g.titill} AS titill, stada FROM ${g.tafla} ORDER BY ${g.rodun} LIMIT 8`).all<{ id: number; titill: string; stada: string }>()
@@ -39,6 +41,11 @@ adminApp.get('/', async (c) => {
   )
   return c.html(
     <AdminRammi titill={admin.valmynd.yfirlit} virk="yfirlit" skilabod={skilabodUrSlod(c)}>
+      {(await bidur) > 0 && (
+        <p class="skilabod" role="status">
+          <a class="tengill" href="/admin/innsendingar">{`${admin.samskipti.bida(await bidur)} →`}</a>
+        </p>
+      )}
       <div class="flytihnappar">
         <a class="takki adal" href="/admin/dagbok/ny">{admin.yfirlit.nyDagbok}</a>
         <a class="takki auka" href="/admin/greinar/ny">{admin.yfirlit.nytt(admin.gerdir.greinar.eintala)}</a>
@@ -387,6 +394,10 @@ async function lesaInnflutningstexta(c: Context<AppEnv>): Promise<string | null>
   if (skra instanceof File && skra.size > 0) return skra.size > MEST_BAETI ? null : await skra.text()
   return typeof form.texti === 'string' ? form.texti : ''
 }
+
+// --- Frá lesendum (SPEC.md, 6h) ---------------------------------------------
+
+adminApp.route('/innsendingar', adminSamskipti)
 
 adminApp.get('/tegundir/innflutningur', (c) => c.html(<Innflutningsform />))
 

@@ -7,6 +7,9 @@ import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBo
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
 import { islenskRod } from '../lib/texti'
+import { opidFyrirInnsendingum } from '../lib/samskipti'
+import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
+import { Athugasemdir } from '../views/samskipti'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -256,9 +259,10 @@ opinbert.get('/greinar/:slug', async (c) => {
     db.prepare("SELECT * FROM greinar WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!g) return ekkiFundid(c, t)
-  const [myndir, teg] = await Promise.all([
+  const [myndir, teg, aths] = await Promise.all([
     myndirEftirId(db, [g.forsidumynd_id]),
     db.prepare("SELECT t.slug, t.heiti FROM grein_tegund gt JOIN tegundir t ON t.id = gt.tegund_id WHERE gt.grein_id = ? AND t.stada = 'birt' ORDER BY t.heiti").bind(g.id).all<Rod>(),
+    saekjaAthugasemdir(db, 'grein', g.id),
   ])
   return c.html(
     <Rammi t={t} titill={g.titill} virk="greinar" breyta={`/admin/greinar/${g.id}`}>
@@ -281,6 +285,7 @@ opinbert.get('/greinar/:slug', async (c) => {
               </section>
             )}
             <TegundaTenglar radir={teg.results} />
+            <Athugasemdir efni="grein" efniId={g.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
           </div>
         </div>
       </article>
@@ -352,10 +357,12 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
+    saekjaLesendurJurtar(db, j.id),
+    saekjaAthugasemdir(db, 'tegund', j.id),
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
@@ -406,6 +413,8 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 {vefur.baekur.jurtILeit(j.heiti)} →
               </a>
             </p>
+            <LesendurJurtar slug={j.slug} gogn={lesendur} />
+            <Athugasemdir efni="tegund" efniId={j.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
           </div>
         </div>
       </article>
@@ -449,9 +458,10 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
     db.prepare("SELECT * FROM uppskriftir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!u) return ekkiFundid(c, t)
-  const [myndir, teg] = await Promise.all([
+  const [myndir, teg, aths] = await Promise.all([
     myndirEftirId(db, [u.forsidumynd_id]),
     db.prepare("SELECT t.slug, t.heiti FROM uppskrift_tegund ut JOIN tegundir t ON t.id = ut.tegund_id WHERE ut.uppskrift_id = ? AND t.stada = 'birt' ORDER BY t.heiti").bind(u.id).all<Rod>(),
+    saekjaAthugasemdir(db, 'uppskrift', u.id),
   ])
   return c.html(
     <Rammi t={t} titill={u.titill} virk="uppskriftir" breyta={`/admin/uppskriftir/${u.id}`}>
@@ -470,6 +480,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
             {u.adferd_md && (<section class="meginmal"><h2>{vefur.adferd}</h2><Md texti={u.adferd_md} /></section>)}
             {u.vinnubok_md && (<section class="meginmal"><h2>{vefur.vinnubok}</h2><Md texti={u.vinnubok_md} /></section>)}
             <TegundaTenglar radir={teg.results} />
+            <Athugasemdir efni="uppskrift" efniId={u.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
           </div>
         </div>
       </article>

@@ -14,6 +14,8 @@ export default defineConfig(async () => {
             ACCESS_TEAM_DOMAIN: 'profun.cloudflareaccess.com',
             ACCESS_AUD: 'profun-aud',
             ACCESS_NETFONG: 'stefan@tolvuadstod.is, Vetrarkvold@gmail.com',
+            TURNSTILE_SITEKEY: 'profun-sitekey',
+            TURNSTILE_SECRET: 'profun-leyndarmal',
           },
         },
       }),

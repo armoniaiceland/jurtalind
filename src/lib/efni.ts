@@ -307,9 +307,14 @@ export async function vista(
   return rodId
 }
 
+const ATHUGASEMDAEFNI: Record<string, string> = { greinar: 'grein', uppskriftir: 'uppskrift', tegundir: 'tegund' }
+
 export async function eyda(db: D1Database, gerd: Efnisgerd, id: number): Promise<boolean> {
   try {
     await db.prepare(`DELETE FROM ${gerd.tafla} WHERE id = ?`).bind(id).run()
+    // Athugasemdir hafa ekki erlendan lykil (efni_id vísar í þrjár töflur), svo þeim er eytt hér.
+    const efni = ATHUGASEMDAEFNI[gerd.tafla]
+    if (efni) await db.prepare('DELETE FROM athugasemdir WHERE efni = ? AND efni_id = ?').bind(efni, id).run()
     return true
   } catch (e) {
     if (String(e).includes('FOREIGN KEY')) return false

@@ -97,6 +97,14 @@ function Fotur(props: { t: Textar; breyta: string }) {
           <p class="inngangur">{props.t('fotur.lysing')}</p>
           <Valmynd class="fotur-valmynd" />
           <div>
+            <p class="vidmot">{f.takaThatt}</p>
+            <ul class="smatt">
+              <li><a class="tengill" href="/spurningar">{f.spurdu}</a></li>
+              <li><a class="tengill" href="/innsending">{f.segduFra}</a></li>
+              <li><a class="tengill" href="/skra">{f.skra}</a></li>
+            </ul>
+          </div>
+          <div>
             <p class="vidmot">{f.samband}</p>
             <ul class="smatt">
               <li>{f.fyrirtaeki}</li>
@@ -112,6 +120,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
             {f.smidad} <a class="tengill" href={f.vefsmidjaSlod}>{f.vefsmidja}</a>
           </span>
           <a class="tengill" href="/myndaheimildir">{f.myndaheimildir}</a>
+          <a class="tengill" href="/personuvernd">{f.personuvernd}</a>
           <a class="tengill breyta" href={props.breyta} rel="nofollow">{f.breyta}</a>
         </div>
       </div>
