@@ -411,7 +411,7 @@ Efni í drögum skilar 404 á opinberum leiðum. Forskoðun er aðeins í admin.
 - **Formin eru venjuleg HTML-form** sem senda `POST` beint á `/admin/<gerð>/ny` og `/admin/<gerð>/:id` (og `/:id/eyda`). Ein skilgreining á hverja efnisgerð (`src/lib/efni.ts`) stýrir reitunum, zod-staðfestingunni og SQL-inu. JS þarf aðeins til að hlaða upp myndum.
 - **Yfirlit:** stór hnappur „+ Dagbók“ efst, hnappar fyrir nýja grein, tegund, uppskrift og spil, síðan listar yfir greinar, tegundir, uppskriftir, dagbók og spil með stöðu (drög/birt)
 - **Textar vefsins** (`/admin/textar`): fyrirsagnir og inngangar forsíðu, um-síðan, inngangar listasíðna og lýsing í síðufæti. Tómur reitur = sjálfgefni textinn úr `src/i18n/is.ts`.
-- **Myndir vefsins** (`/admin/vefmyndir`): myndirnar tvær efst á forsíðunni og mynd á um-síðu. Án valinnar myndar birtist sjálfgefna myndbandið.
+- **Myndir vefsins** (`/admin/vefmyndir`): myndirnar tvær efst á forsíðunni, mynd á um-síðu og ljósmynd á bakhlið Grasavís-spilanna (sjálfgefin: kyrrmynd forsíðumyndbandsins). Án valinnar myndar birtist sjálfgefna myndbandið.
 - **Myndasafn** (`/admin/myndasafn`): allar myndir, breyta lýsingu (alt), eyða (líka úr R2) og hlaða upp nýrri. Í hverju myndareit er hægt að velja mynd úr safninu eða hlaða upp nýrri.
 - **Slóðir (slug)** eru búnar til úr heitinu ef reiturinn er tómur. Ef slóðin er tekin bætist `-2`, `-3` … við.
 - **„+ Dagbók“ á að virka á 30 sekúndum úti á túni:** opnar myndavél (`<input type="file" accept="image/*" capture="environment">`), dagsetning í dag forvalin, staður man síðasta gildi, tveggja línu texti, valfrjáls tegund, Vista

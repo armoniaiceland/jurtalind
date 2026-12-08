@@ -176,6 +176,7 @@ export const vefmyndaRaufar = [
   { lykill: 'forsida.vinstri', merki: 'Forsíða, vinstri flötur', sjalfgefid: 'myndband' },
   { lykill: 'forsida.haegri', merki: 'Forsíða, hægri flötur', sjalfgefid: 'myndband' },
   { lykill: 'um.mynd', merki: 'Um-síðan', sjalfgefid: 'gudny' },
+  { lykill: 'grasavis.bakhlid', merki: 'Bakhlið Grasavís-spilanna', sjalfgefid: 'bakhlid' },
 ] as const
 
 export type VefmyndaLykill = (typeof vefmyndaRaufar)[number]['lykill']
@@ -186,6 +187,9 @@ export const sjalfgefidMyndband = {
   mp4: '/myndir/gras.mp4',
   alt: 'Fíflar og gras bærast í golu',
 }
+
+/** Sjálfgefin ljósmynd á bakhlið Grasavís-spilanna (kyrrmynd úr forsíðumyndbandinu). */
+export const sjalfgefinBakhlid = { slod: '/myndir/gras-poster.jpg' }
 
 /** Sjálfgefin mynd á Um-síðunni ef engin er valin í admin. */
 export const sjalfgefinUmMynd = {
@@ -296,6 +300,7 @@ export const admin = {
     eydaSpurning: 'Eyða myndinni alls staðar þar sem hún er notuð?',
     sjalfgefin: 'Sjálfgefið (myndband af grasi)',
     sjalfgefinUm: 'Sjálfgefið (mynd af Guðnýju)',
+    sjalfgefinBakhlid: 'Sjálfgefið (blóm í grasi)',
     engarMyndir: 'Engar myndir enn.',
   },
   textar: {

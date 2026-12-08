@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { manudir, sjalfgefidMyndband, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
+import { manudir, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
 import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
@@ -193,7 +193,7 @@ opinbert.get('/', async (c) => {
           </div>
           <div>
             <p class="inngangur">{t('forsida.grasavis_texti')}</p>
-            {spilFjoldi?.n ? <Dragaform texti={vefur.grasavis.dragaDagsins} stokkur class="drag-stokkur forsida-stokkur" /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
+            {spilFjoldi?.n ? <Dragaform texti={vefur.grasavis.dragaDagsins} stokkur class="drag-stokkur forsida-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
           </div>
         </div>
       </section>
@@ -556,7 +556,7 @@ opinbert.get('/um', async (c) => {
 // --- Grasavís -----------------------------------------------------------------
 
 /** Dráttarhnappur. Virkar án JS: POST og 303 á spilið. `fra` útilokar spilið sem er opið. */
-function Dragaform(props: { texti: string; fra?: string; stokkur?: boolean; class?: string }) {
+function Dragaform(props: { texti: string; fra?: string; stokkur?: boolean; class?: string; bakmynd?: Mynd }) {
   return (
     <form method="post" action="/grasavis/draga" class={`dragaform ${props.class ?? ''}`}>
       {props.fra && <input type="hidden" name="fra" value={props.fra} />}
@@ -564,7 +564,7 @@ function Dragaform(props: { texti: string; fra?: string; stokkur?: boolean; clas
       {props.stokkur && (
         <button type="submit" class="stokkur-hnappur" tabindex={-1} aria-hidden="true">
           <div class="spil-kort lokad">
-            <Bakhlid />
+            <Bakhlid mynd={props.bakmynd} />
           </div>
         </button>
       )}
@@ -575,10 +575,12 @@ function Dragaform(props: { texti: string; fra?: string; stokkur?: boolean; clas
   )
 }
 
-/** Bakhlið spils: sama munstur á öllum spilum. */
-function Bakhlid() {
+/** Bakhlið spils: ljósmynd (valin í admin, annars sjálfgefin) undir grænni slæðu, sama á öllum spilum. */
+function Bakhlid(props: { mynd?: Mynd }) {
+  const m = props.mynd
   return (
     <div class="spil-hlid spil-bakhlid" aria-hidden="true">
+      {m ? <MyndTag mynd={m} litil lazy={false} /> : <img src={sjalfgefinBakhlid.slod} alt="" />}
       <span class="spil-bakmerki">{vefur.sidur.grasavis}</span>
     </div>
   )
@@ -586,7 +588,11 @@ function Bakhlid() {
 
 opinbert.get('/grasavis', async (c) => {
   const db = c.env.DB
-  const [t, fjoldi] = await Promise.all([saekjaTexta(db), db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>()])
+  const [t, vm, fjoldi] = await Promise.all([
+    saekjaTexta(db),
+    saekjaVefmyndir(db),
+    db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
+  ])
   return c.html(
     <Rammi t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
       <section class="efnishaus">
@@ -597,7 +603,7 @@ opinbert.get('/grasavis', async (c) => {
       </section>
       <section class="flotur grasavis-svid">
         <div class="innri">
-          {fjoldi?.n ? <Dragaform texti={vefur.grasavis.draga} stokkur class="drag-stokkur" /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
+          {fjoldi?.n ? <Dragaform texti={vefur.grasavis.draga} stokkur class="drag-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
         </div>
       </section>
     </Rammi>,
@@ -617,8 +623,9 @@ opinbert.post('/grasavis/draga', async (c) => {
 
 opinbert.get('/grasavis/:slug', async (c) => {
   const db = c.env.DB
-  const [t, s] = await Promise.all([
+  const [t, vm, s] = await Promise.all([
     saekjaTexta(db),
+    saekjaVefmyndir(db),
     db
       .prepare(
         `SELECT s.*, t.slug AS tegund_slug, t.heiti, t.latneskt_heiti, t.sida, t.stada AS tegund_stada, t.forsidumynd_id
@@ -657,7 +664,7 @@ opinbert.get('/grasavis/:slug', async (c) => {
                   <p class="spil-spurning">{s.spurning}</p>
                 </div>
               </div>
-              <Bakhlid />
+              <Bakhlid mynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} />
             </article>
           </div>
           <div class="spil-takkar">

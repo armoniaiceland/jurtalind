@@ -150,7 +150,7 @@ adminApp.get('/vefmyndir', async (c) => {
             merki={r.merki}
             valin={valdar.get(r.lykill) ?? ''}
             myndir={ctx.myndir}
-            sjalfgefid={r.sjalfgefid === 'myndband' ? admin.mynd.sjalfgefin : r.sjalfgefid === 'gudny' ? admin.mynd.sjalfgefinUm : admin.mynd.engin}
+            sjalfgefid={r.sjalfgefid === 'myndband' ? admin.mynd.sjalfgefin : r.sjalfgefid === 'gudny' ? admin.mynd.sjalfgefinUm : r.sjalfgefid === 'bakhlid' ? admin.mynd.sjalfgefinBakhlid : admin.mynd.engin}
           />
         ))}
         <div class="vista-stika">
