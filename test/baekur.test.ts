@@ -10,6 +10,7 @@ describe('bokaleitartexti', () => {
   it('jafnar z og s, langt s og sérstafi', () => {
     expect(bokaleitartexti('Íslenzk GRASAFRÆÐI')).toBe('islensk grasafraedi')
     expect(bokaleitartexti('ſem vaxa')).toBe('sem vaxa')
+    expect(bokaleitartexti('sjálf')).toBe(bokaleitartexti('siálf'))
   })
 })
 

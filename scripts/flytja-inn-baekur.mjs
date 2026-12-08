@@ -28,6 +28,7 @@ const leit = (s) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
     .replace(/z/g, 's')
+    .replace(/j/g, 'i')
 
 const q = (v) => `'${String(v).replace(/'/g, "''")}'`
 const dir = mkdtempSync(join(tmpdir(), 'jurtalind-baekur-'))

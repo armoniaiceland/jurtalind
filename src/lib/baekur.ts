@@ -40,11 +40,11 @@ export function finnaBok(slug: string) {
 }
 
 /**
- * Leitartexti gamalla bóka: eins og í öðrum leitum, en z verður s („íslenzk“ = „íslensk“)
- * og langa s-ið (ſ) úr fraktúrletri verður venjulegt s.
+ * Leitartexti gamalla bóka: eins og í öðrum leitum, en z verður s („íslenzk“ = „íslensk“),
+ * j verður i (Grasnytjar rita „siálf“ og „miög“) og langa s-ið (ſ) úr fraktúrletri verður venjulegt s.
  */
 export function bokaleitartexti(s: string): string {
-  return leitartexti(s.replace(/ſ/g, 's')).replace(/z/g, 's')
+  return leitartexti(s.replace(/ſ/g, 's')).replace(/z/g, 's').replace(/j/g, 'i')
 }
 
 /** Leitarorð gamalla bóka, normaliseruð eins og `leit`-dálkurinn. */
