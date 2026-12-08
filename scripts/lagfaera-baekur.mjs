@@ -13,7 +13,9 @@
 //   4. Þ og þ eru ekki til í þýska gotneska letrinu sem líkanið þekkir, svo það les P, p, J eða D:
 //      Pessi → Þessi, paͤ → þá. Þ-myndin er tekin ef hún finnst og er algengari.
 //   4b. Æ les það sem oe eða e: boedi → bædi, eti → æti.
-//   5. Ruslstafir inni í orðum (< > | $ # @ { } \ ° _) eru skipt út fyrir líklegan staf eða fjarlægðir.
+//   5. Grasnytjar prenta samsett orð með bandstriki (lif⸗syki, saud⸗fe). Þau eru sameinuð
+//      (lifsyki, saudfe) nema seinni hlutinn byrji á stórum staf (Stein-Pilz) eða tölustaf.
+//   6. Ruslstafir inni í orðum (< > | $ # @ { } \ ° _) eru skipt út fyrir líklegan staf eða fjarlægðir.
 // Gamla stafsetningin heldur sér (siálf, urt, optaz); aðeins lestrarvillur eru lagaðar.
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -139,6 +141,11 @@ for (let umferd = 0; umferd < 2; umferd++) {
   const thOrd = new Set(baekur.grasnytjar.flatMap((s) => s.split(/\s+/).map(kjarni).filter((o) => o.startsWith('þ'))))
   for (const b of BAEKUR) baekur[b] = baekur[b].map((s) => s.split(/(\s+)/).map((t) => (/\s/.test(t) ? t : lagaOrd(t, b, thOrd))).join(''))
 }
+
+// Samsett orð í Grasnytjum (eftir aðrar leiðréttingar, svo báðir hlutar séu réttir).
+let sameinud = 0
+baekur.grasnytjar = baekur.grasnytjar.map((s) => s.replace(/(\p{Ll})-(?=\p{Ll})/gu, (_, a) => (sameinud++, a)))
+console.log(`${sameinud} samsett orð sameinuð í Grasnytjum`)
 
 const alls = [...breytingar.values()].reduce((a, n) => a + n, 0)
 console.log(`${alls} leiðréttingar, ${breytingar.size} ólíkar`)

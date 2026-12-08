@@ -11,6 +11,7 @@ describe('bokaleitartexti', () => {
     expect(bokaleitartexti('Íslenzk GRASAFRÆÐI')).toBe('islensk grasafraedi')
     expect(bokaleitartexti('ſem vaxa')).toBe('sem vaxa')
     expect(bokaleitartexti('sjálf')).toBe(bokaleitartexti('siálf'))
+    expect(bokaleitartexti('fóðr-urt')).toBe('fodrurt')
   })
 })
 

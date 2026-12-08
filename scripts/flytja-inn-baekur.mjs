@@ -21,6 +21,7 @@ const umritun = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ý: 'y', ö: 'o',
 const leit = (s) =>
   s
     .replace(/ſ/g, 's')
+    .replace(/(\p{L})-(?=\p{L})/gu, '$1')
     .toLowerCase()
     .replace(/[áéíóúýöæþð]/g, (c) => umritun[c])
     .normalize('NFKD')
