@@ -76,6 +76,7 @@ export const vefur = {
     uppskriftir: 'Uppskriftir',
     greinar: 'Greinar',
     grasakarfan: 'Grasakarfan',
+    baekur: 'Gömlu bækurnar',
     grasavis: 'Grasavís',
     um: 'Um',
   },

@@ -766,7 +766,7 @@ opinbert.get('/baekur', async (c) => {
   const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
   const [t, svar] = await Promise.all([saekjaTexta(db), leitaIBokum(db, q)])
   return c.html(
-    <Rammi t={t} titill={q ? `${B.titill}: ${q}` : B.titill} lysing={B.inngangur}>
+    <Rammi t={t} titill={q ? `${B.titill}: ${q}` : B.titill} lysing={B.inngangur} virk="baekur">
       <section class="efnishaus">
         <div class="innri">
           <h1>{B.titill}</h1>
@@ -801,7 +801,7 @@ opinbert.get('/baekur/:slug', async (c) => {
   if (!bok || !svar) return ekkiFundid(c, t)
   const um = B.um[bok.slug]
   return c.html(
-    <Rammi t={t} titill={q ? `${um.titill}: ${q}` : `${um.titill} (${um.ar})`} lysing={um.lysing}>
+    <Rammi t={t} titill={q ? `${um.titill}: ${q}` : `${um.titill} (${um.ar})`} lysing={um.lysing} virk="baekur">
       <section class="flotur bok-svid">
         <div class="innri">
           <p class="vidmot">
