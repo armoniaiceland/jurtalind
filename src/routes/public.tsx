@@ -5,7 +5,8 @@ import { escape } from '../lib/markdown'
 import { baekur, finnaBok, leitaIBokum, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, MEST_LEITARORD, type Skjal } from '../lib/leit'
 import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
-import { Adalmynd, iTinsluNuna, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
+import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
+import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
 export const opinbert = new Hono<AppEnv>()
 
@@ -73,11 +74,9 @@ opinbert.get('/', async (c) => {
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
     db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
   ])
-  const iTinslu = tegundir.results.filter((r) => iTinsluNuna(r.tinsla_fra, r.tinsla_til)).slice(0, 6)
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
     ...dagbok.results.map((r) => r.mynd_id),
-    ...iTinslu.map((r) => r.forsidumynd_id),
   ])
   const bordi = tegundir.results.slice(0, 12)
 
@@ -138,43 +137,12 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <section class="flotur dokkt korn">
-        <div class="innri kafli">
-          <div>
-            <p class="midi">§ II — {manudir[new Date().getMonth()]}</p>
-            <h2>{t('forsida.jurtir_titill')}</h2>
-          </div>
-          <div>
-            {iTinslu.length === 0 ? (
-              <p class="aukatexti">{vefur.ekkertEnn}</p>
-            ) : (
-              <ul class="listi">
-                {iTinslu.map((r) => (
-                  <li>
-                    <a class="rod" href={`/jurtir/${r.slug}`}>
-                      <div class="smamynd">
-                        <MyndTag mynd={myndir.get(r.forsidumynd_id)} litil />
-                      </div>
-                      <div>
-                        <h3>{r.heiti}</h3>
-                        {r.latneskt_heiti && <p class="latina aukatexti">{r.latneskt_heiti}</p>}
-                      </div>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p>
-              <a class="tengill vidmot" href="/jurtir">{vefur.allar.jurtir}</a>
-            </p>
-          </div>
-        </div>
-      </section>
+      <Manadarkafli jurtir={tegundir.results as unknown as TinsluJurt[]} t={t} />
 
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ III — {vefur.sidur.grasakarfan}</p>
+            <p class="midi">§ II — {vefur.sidur.grasakarfan}</p>
             <h2>{t('forsida.karfan_titill')}</h2>
           </div>
           <div>
@@ -189,7 +157,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ IV — {vefur.sidur.grasavis}</p>
+            <p class="midi">§ III — {vefur.sidur.grasavis}</p>
             <h2>{t('forsida.grasavis_titill')}</h2>
           </div>
           <div>
@@ -202,7 +170,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ V — {vefur.baekur.titill}</p>
+            <p class="midi">§ IV — {vefur.baekur.titill}</p>
             <h2>{t('forsida.baekur_titill')}</h2>
           </div>
           <div>

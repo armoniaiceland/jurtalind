@@ -7,6 +7,11 @@ export const manudir = [
   'Janúar', 'Febrúar', 'Mars', 'Apríl', 'Maí', 'Júní',
   'Júlí', 'Ágúst', 'September', 'Október', 'Nóvember', 'Desember',
 ] as const
+/** Fornu mánaðaheitin, hvert parað við þann mánuð sem það nær yfir að mestu (Ýlir 20. nóv–19. des o.s.frv.). */
+export const fornirManudir = [
+  'Mörsugur', 'Þorri', 'Góa', 'Einmánuður', 'Harpa', 'Skerpla',
+  'Sólmánuður', 'Heyannir', 'Tvímánuður', 'Haustmánuður', 'Gormánuður', 'Ýlir',
+] as const
 export const manudirStutt = ['jan', 'feb', 'mar', 'apr', 'maí', 'jún', 'júl', 'ágú', 'sep', 'okt', 'nóv', 'des'] as const
 
 export const valkostir = {
@@ -45,8 +50,24 @@ export const valkostir = {
 
 export type Valkostir = keyof typeof valkostir
 
+const fjoldiOrd = ['', 'ein', 'tvær', 'þrjár', 'fjórar', 'fimm', 'sex', 'sjö', 'átta', 'níu', 'tíu',
+  'ellefu', 'tólf', 'þrettán', 'fjórtán', 'fimmtán', 'sextán', 'sautján', 'átján', 'nítján', 'tuttugu']
+
 export const vefur = {
   nafn: 'Jurtalind',
+  dagatal: {
+    hringur: (manudur: string, forn: string) => `Tínsludagatal · ${manudur} · ${forn} · `,
+    haegt: (manudur: string) => `Í ${manudur.toLowerCase()} er hægt að tína`,
+    hvild: (manudur: string) => `Í ${manudur.toLowerCase()} hvílist landið`,
+    fyrirsogn: (heiti: string, adrar: number) =>
+      adrar === 0 ? heiti : adrar === 1 ? `${heiti} og ein önnur` : `${heiti} og ${fjoldiOrd[adrar] ?? adrar} aðrar`,
+    naestaTinsla: (manudur: string) => `Tínslan hefst aftur í ${manudur.toLowerCase()}`,
+    undirtitill: 'Tínsludagatal Guðnýjar',
+    nr: (m: number, texti: string) => `Nr. ${String(m).padStart(2, '0')} — ${texti}`,
+    fyrstar: 'Fyrstar á vorin',
+    ar: 'Mánuðir ársins þar sem eitthvað er í tínslu',
+    bil: (fra: string, til: string) => (fra === til ? fra : `${fra}–${til}`),
+  },
   forsidaMerki: 'Jurtalind, forsíða',
   farAdEfni: 'Fara beint í efni',
   valmynd: 'Valmynd',
@@ -180,6 +201,10 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.greinar_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir greinum', sjalfgefid: 'Nýjar greinar' },
   { lykill: 'forsida.karfan_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasakörfunni', sjalfgefid: 'Úr Grasakörfunni' },
   { lykill: 'forsida.jurtir_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir jurtum', sjalfgefid: 'Í tínslu núna' },
+  {
+    lykill: 'forsida.tinsla_virding', hopur: 'Forsíða', merki: 'Áminning undir jurtum í tínslu', langur: true,
+    sjalfgefid: 'Tíndu aðeins þar sem nóg er af jurtinni og aldrei meira en þriðjung af hverri plöntu.',
+  },
   { lykill: 'forsida.grasavis_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasavís', sjalfgefid: 'Jurt dagsins' },
   {
     lykill: 'forsida.grasavis_texti', hopur: 'Forsíða', merki: 'Texti við Grasavís', langur: true,

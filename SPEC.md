@@ -390,7 +390,7 @@ CREATE TABLE thydingar (
 ### Opinberar
 | Leið | Innihald | Áfangi |
 |---|---|---|
-| `/` | Forsíða: þrjár nýjustu greinar, tegundir í tínslu núna (eftir mánuði), tvær nýjustu færslur úr Grasakörfunni , Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
+| `/` | Forsíða: þrjár nýjustu greinar, mánaðarkafli tínsludagatalsins (sjá 6g), tvær nýjustu færslur úr Grasakörfunni , Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
 | `/jurtir` | Jurtabókin: allar birtar tegundir með fulla síðu, sía eftir tínslumánuði | 1 |
 | `/jurtir/:slug` | Tegundarsíða (jurt eða sveppur) með myndasafni, raddklippu og uppskriftum. Tegund án fullrar síðu fær stutta síðu með því sem er til. | 1 |
 | `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` | 1 |
@@ -492,7 +492,7 @@ Hvert spil hefur:
 - Drátturinn er af handahófi og hver gestur dregur sitt eigið spil. Hnappurinn „Dragðu annað spil“ sendir slóð opna spilsins með (`fra`), svo sama spil kemur ekki strax aftur.
 - Tíu fyrstu spilin eru drög að texta úr jurtunum tíu í ritgerðinni (`spil` í `data/efni.json`, flutt inn með `scripts/flytja-inn-efni.mjs`). Guðný fer yfir þau og breytir í admin.
 - Spil án eigin myndar sýnir forsíðumynd tegundarinnar, með tilvísun í höfund ef hún er ekki Guðnýjar.
-- Á `/grasavis` og forsíðunni (§ IV) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
+- Á `/grasavis` og forsíðunni (§ III) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
 - Grasavís er í aðalvalmyndinni, milli Grasakörfunnar og Um.
 
 **Síðar (ekki í áfanga 1):**
@@ -575,7 +575,11 @@ Hvert spil hefur:
 - `/dagatal` sýnir árið í tólf mánuðum, með núverandi mánuð efst. `/dagatal/:manudur` sýnir einn mánuð: hvaða tegundir eru í tínslu, flokkaðar eftir hlutum (blöð, blóm, rætur, ber, fræ, sveppir), með mynd og tengli.
 - Gögnin koma úr `tinsla` ef tegundin hefur raðir þar, annars úr `tegundir.tinsla_fra`/`tinsla_til`. Bil getur farið yfir áramót (t.d. `fra = 10`, `til = 3`) og fyrirspurnin þarf að ráða við það.
 - Á tegundarsíðu birtist sama yfirlit sem lítil tólf mánaða ræma, ein lína á hvern hluta. Hún er gerð í HTML og CSS, án JavaScript.
-- Forsíðan („tegundir í tínslu núna“, áfangi 1) notar sömu fyrirspurn.
+- **Mánaðarkaflinn á forsíðunni** (gert 8. desember 2026, `src/views/dagatal.tsx`) er forsmekkur að dagatalinu. Hann les enn bara `tegundir.tinsla_fra`/`tinsla_til`, ekki `tinsla`, og ætti að nota sömu fyrirspurn og `/dagatal` þegar hún kemur.
+  - Vinstra megin: stór mánaðartala, hringmerki sem snýst („Tínsludagatal · Desember · Ýlir“), fyrirsögn („Mjaðurt og tvær aðrar“) og tólf mánaða ræma þar sem mánuðir með einhverri tínslu eru merktir og núverandi mánuður er í kassa.
+  - Hægra megin: allt að sex jurtir í tínslu með tínslubili. Jurtir sem byrja í mánuðinum koma fyrst, svo eftir heiti. Undir er áminning um tínslu af virðingu (breytanlegur texti `forsida.tinsla_virding`).
+  - Þegar ekkert er í tínslu (vetur) segir hann „Í desember hvílist landið“ og „Tínslan hefst aftur í apríl“, og listinn sýnir þær jurtir sem koma fyrstar.
+  - Fornu mánaðaheitin (`fornirManudir`) eru pöruð við þann mánuð sem þau ná mest yfir.
 - Tínslutími er miðaður við Suðurland. Þegar kortið kemur (áfangi 3) má bæta við „hvenær sést þetta í þínum landshluta“ út frá samþykktum fundum.
 - Hver mánaðarsíða minnir á tínslu af virðingu (tengill á upplýsingasíðuna `/s/tinsla`) og sveppasíður á varúðina.
 - Mánaðaheiti og heiti hluta eru í `src/i18n/is.ts`.

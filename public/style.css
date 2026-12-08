@@ -47,6 +47,8 @@
   --reitur: 48px;
   --spil-breidd: 440px;
   --spil-hlutfall: 5 / 8;
+  --l-manudur: 240px;
+  --hringmerki: 200px;
 
   --strik-dokkt: color-mix(in srgb, var(--krem) 18%, transparent);
   --slaeda-graen: color-mix(in srgb, var(--mosi-dokkur) 70%, transparent);
@@ -66,6 +68,8 @@
     --spassia: 16px;
     --b-6: 32px;
     --b-7: 44px;
+    --l-manudur: 136px;
+    --hringmerki: 120px;
   }
 }
 
@@ -217,6 +221,44 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* --- Mánaðarkaflinn á forsíðu (forsmekkur að tínsludagatalinu) ---------- */
+.manudur-grind { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.manudur-vinstri { padding-right: var(--b-6); border-right: 1px solid var(--strik-dokkt); }
+.manudur-haegri { padding-left: var(--b-6); padding-top: var(--b-7); }
+.manudur-toppur { display: flex; align-items: center; gap: var(--b-5); margin-bottom: var(--b-4); }
+.manudur-tala {
+  margin: 0; font-family: var(--letur-grotesk); font-weight: 700; font-size: var(--l-manudur); line-height: .85; letter-spacing: -.04em;
+  color: var(--sitrona); background: linear-gradient(100deg, var(--sitrona) 40%, var(--sitrona-ljos) 50%, var(--sitrona) 60%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gljai 7s linear infinite;
+}
+.hringmerki { width: var(--hringmerki); height: var(--hringmerki); flex: none; overflow: visible; }
+.hringmerki-texti { transform-origin: 100px 100px; animation: hringsnuningur 30s linear infinite; }
+.hringmerki text { font-family: var(--letur-grotesk); font-weight: 500; font-size: 15px; fill: var(--krem); }
+.hringmerki-dropi { fill: var(--sitrona); }
+.manudur-fyrirsogn { font-size: var(--l-2); margin: 0 0 var(--b-2); text-wrap: balance; }
+.manadaraemur { list-style: none; margin: var(--b-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--b-1); max-width: 660px; }
+.manadaraemur li { font-family: var(--letur-grotesk); font-size: var(--l-smatt); font-weight: 500; text-align: center; color: var(--ljos); padding: var(--b-1) 0; border-bottom: 3px solid var(--strik-dokkt); }
+.manadaraemur abbr { text-decoration: none; }
+.manadaraemur li.ja { color: var(--sitrona); border-color: var(--sitrona); }
+.manadaraemur li.nu { background: var(--sitrona); color: var(--blek); font-weight: 700; border-color: var(--sitrona); outline: var(--b-2) solid var(--slaeda-krem-litil); outline-offset: 0; animation: pulse 2.4s infinite; }
+.manudur-listi { list-style: none; margin: var(--b-2) 0 0; padding: 0; }
+.manudur-listi li { border-bottom: 1px solid var(--strik-dokkt); }
+.manudur-listi a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--b-2); padding: var(--b-2) 0; text-decoration: none; font-size: var(--l-inngangur); transition: padding .35s var(--mjukt), box-shadow .35s; }
+.manudur-listi a:hover { padding-left: var(--b-2); box-shadow: inset 3px 0 0 var(--sitrona); }
+.manudur-listi .latina { color: var(--ljos); }
+.manudur-bil { color: var(--sitrona); white-space: nowrap; }
+.manudur-virding { margin: var(--b-4) 0 var(--b-2); max-width: 46ch; color: var(--ljos); }
+@media (max-width: 900px) {
+  .manudur-grind { grid-template-columns: minmax(0, 1fr); }
+  .manudur-vinstri { padding-right: 0; border-right: 0; padding-bottom: var(--b-5); border-bottom: 1px solid var(--strik-dokkt); }
+  .manudur-haegri { padding-left: 0; padding-top: var(--b-5); }
+}
+@media (max-width: 560px) {
+  .manadaraemur { gap: 2px; }
+  .manadaraemur li.nu { outline-width: 4px; }
+  .manudur-listi a { flex-direction: column; gap: 0; }
+}
+
 /* --- Jurtaborði ---------------------------------------------------------- */
 .bordi { overflow: hidden; background: var(--mosi-dokkur); color: var(--krem); border-block: 1px solid var(--strik-dokkt); }
 .bordi .renna { display: flex; width: max-content; animation: marquee 45s linear infinite; }
@@ -307,6 +349,8 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 @keyframes windUp { from { letter-spacing: .32em; opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 @keyframes snua { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
+@keyframes hringsnuningur { to { transform: rotate(360deg); } }
+@keyframes gljai { from { background-position: 100% 0; } to { background-position: -200% 0; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sitrona) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
 @keyframes dropIn {
