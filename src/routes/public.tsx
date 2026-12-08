@@ -68,7 +68,7 @@ opinbert.get('/', async (c) => {
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
-    db.prepare("SELECT * FROM dagbok WHERE stada = 'birt' ORDER BY dags DESC, id DESC LIMIT 4").all<Rod>(),
+    db.prepare("SELECT * FROM dagbok WHERE stada = 'birt' ORDER BY dags DESC, id DESC LIMIT 2").all<Rod>(),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
     db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
   ])
