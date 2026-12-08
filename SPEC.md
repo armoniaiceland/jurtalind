@@ -605,7 +605,7 @@ Hvert spil hefur:
 - D1 Time Travel gefur endurheimt aftur í tímann (innbyggt)
 - **Vikulegur cron-Worker** (`scheduled` í `src/index.ts`, sunnudaga kl. 03:17 UTC, `triggers` í `wrangler.jsonc`) les allar töflur (`src/lib/afrit.ts`) og vistar gzip-þjappað JSON-afrit í R2 undir `afrit/YYYY-MM-DD.json.gz`, og geymir síðustu 12. `bokasidur` er sleppt, því bókatextinn er í git (`data/baekur/`), og `d1_migrations` líka. Myndir og hljóð eru í R2 og eru ekki í afritinu.
 - **Endurheimt:** sækja afritið með `npx wrangler r2 object get jurtalind-media/afrit/<dags>.json.gz --file afrit.json.gz --remote`, skoða það með `node scripts/endurheimta-afrit.mjs afrit.json.gz` og endurheimta með `--local` eða `--remote`. Allar töflur afritsins eru fyrst tæmdar og svo fylltar aftur (svo ON DELETE CASCADE eyði ekki nýinnsettum röðum).
-- Staðbundin prófun: `npx wrangler dev --local --test-scheduled` og `curl "localhost:8787/__scheduled?cron=17+3+*+*+0"`.
+- Staðbundin prófun: `npx wrangler dev --local --test-scheduled` og `curl "localhost:8787/__scheduled?cron=17+3+*+*+SUN"`.
 
 ---
 
