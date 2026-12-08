@@ -27,8 +27,12 @@ const STAFIR = { 'î': 'í', 'ê': 'é', 'û': 'ú', 'ô': 'ó', 'â': 'á', 'ì
 const RUSL = { '>': ['k', 'c', 'ck', 'h', 'b', ''], '<': ['k', 'c', ''], '|': ['l', 'í', 'i', 't', ''], '$': ['s', ''], '#': [''], '@': ['a', ''], '{': [''], '}': [''], '\\': [''], '°': [''], '_': [''] }
 const STAFUR = /[\p{L}]/u
 
-function grunnhreinsun(t) {
+function grunnhreinsun(t, bok) {
+  // Grasnytjar: líkanið les æ sem „oe“ eða „ę“ (boendur → bændur, loekninga → lækninga).
+  if (bok === 'grasnytjar') t = t.replace(/ę/g, 'æ').replace(/(\p{Ll})oe/gu, '$1æ').replace(/\boe(\p{Ll})/gu, 'æ$1')
   t = t.replace(/[îêûôâìèùòàÎÊÛÔÂﬀﬁﬂ]/g, (c) => STAFIR[c])
+  // Stök merki úr prentinu (> < |) sem standa ekki inni í orði; svo hreinsuð tvöföld bil.
+  t = t.replace(/(?<!\p{L})[<>|]+|[<>|]+(?!\p{L})/gu, '').replace(/[ \t]{2,}/g, ' ').replace(/ ([.,;:])/g, '$1')
   // orð= orð (skipt milli lína með tvöföldu bandstriki) og orð=orð
   t = t.replace(/(\p{L})\s?=\s(\p{Ll})/gu, '$1$2').replace(/(\p{L})=(\p{L})/gu, '$1-$2')
   return t
@@ -90,8 +94,22 @@ function rusl(ord) {
   return RUSL[a[i]].flatMap((r) => rusl([...a.slice(0, i), r, ...a.slice(i + 1)].join('')))
 }
 
+// Grasnytjar: p í byrjun orðs á undan sérhljóða, r, v eða j er þ (líkanið þekkir ekki þ).
+// Latnesk heiti (palustris, Pallidus) og raunveruleg p-orð halda sér.
+const P_ORD = /^(pening|prest|pipar|pund|pott|plant|part|pils|piltr|pilt|pr[ée]dik|pr[ée]nt|pínu|pína|páf|pás|pöd|pung)/
+const LATNESKT = /(us|um|is|ae|ia|ii|orum|ensis|ense|ata|atum|osa|osum|ica|icum|ina|inum|aria|stre|tre)$/
+function thornGrasnytjar(ord, thOrd) {
+  const m = /^([pP])([aeiouyáéíóúýæöœ][\p{L}]*|[rvj][\p{L}]+)$/u.exec(ord)
+  if (!m) return null
+  const lagt = m[2].toLowerCase()
+  if (P_ORD.test('p' + lagt) || LATNESKT.test(lagt) || ord.length > 12) return null
+  if (m[1] === 'p') return 'þ' + m[2]
+  // Stórt P: aðeins ef þ-myndin finnst með lágstaf í textanum.
+  return thOrd.has('þ' + lagt) ? 'Þ' + m[2] : null
+}
+
 const breytingar = new Map()
-function lagaOrd(tok) {
+function lagaOrd(tok, bok, thOrd) {
   const m = /^([^\p{L}]*)(.*?)([^\p{L}]*)$/su.exec(tok)
   let [, fyrir, ord, eftir] = m
   if (!ord || !STAFUR.test(ord)) return tok
@@ -101,21 +119,25 @@ function lagaOrd(tok) {
     const k = rusl(ord).filter(Boolean)
     ord = betra(ord, k) ?? k[k.length - 1]
   }
+  if (bok === 'grasnytjar') ord = thornGrasnytjar(ord, thOrd) ?? ord
   // Þ: vægari kröfur, því P í byrjun íslensks orðs er nær alltaf Þ í þessum lestri.
   ord = betra(ord, thorn(ord), 1, 1) ?? ord
-  if (ord.includes('f')) ord = betra(ord, fs(ord)) ?? ord
-  if (/[eE]/.test(ord)) ord = betra(ord, ae(ord)) ?? ord
+  // Stutt orð (fe, far) eru tvíræð og fá að vera.
+  if (ord.includes('f') && ord.length > 3) ord = betra(ord, fs(ord)) ?? ord
+  if (/[eE]/.test(ord) && !/^[þÞ]/.test(ord)) ord = betra(ord, ae(ord)) ?? ord
   // Þ og s saman (Pefsi → Þessi)
   if (/^[PJD]/.test(ord) && ord.includes('f')) ord = betra(ord, thorn(ord).flatMap((t) => [t, ...fs(t)])) ?? ord
   if (ord !== upph) breytingar.set(`${upph} → ${ord}`, (breytingar.get(`${upph} → ${ord}`) ?? 0) + 1)
   return fyrir + ord + eftir
 }
 
-for (const b of BAEKUR) baekur[b] = baekur[b].map(grunnhreinsun)
+for (const b of BAEKUR) baekur[b] = baekur[b].map((s) => grunnhreinsun(s, b))
 // Tvær umferðir: leiðrétt orð styrkja tíðnina í seinni umferð.
 for (let umferd = 0; umferd < 2; umferd++) {
   telja()
-  for (const b of BAEKUR) baekur[b] = baekur[b].map((s) => s.split(/(\s+)/).map((t) => (/\s/.test(t) ? t : lagaOrd(t))).join(''))
+  // Lágstafaorð með þ í Grasnytjum, eftir fyrri umferð (til að meta stórt P).
+  const thOrd = new Set(baekur.grasnytjar.flatMap((s) => s.split(/\s+/).map(kjarni).filter((o) => o.startsWith('þ'))))
+  for (const b of BAEKUR) baekur[b] = baekur[b].map((s) => s.split(/(\s+)/).map((t) => (/\s/.test(t) ? t : lagaOrd(t, b, thOrd))).join(''))
 }
 
 const alls = [...breytingar.values()].reduce((a, n) => a + n, 0)
