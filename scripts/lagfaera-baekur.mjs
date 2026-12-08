@@ -171,6 +171,11 @@ let sameinud = 0
 baekur.grasnytjar = baekur.grasnytjar.map((s) => s.replace(/(\p{Ll})-(?=\p{Ll})/gu, (_, a) => (sameinud++, a)))
 console.log(`${sameinud} samsett orð sameinuð í Grasnytjum`)
 
+// Prófarkalesnar síður (bornar saman við myndirnar) ganga framar sjálfvirku leiðréttingunum.
+const profork = JSON.parse(readFileSync('data/baekur/profarkalestur/grasnytjar.json', 'utf8'))
+for (const [sida, texti] of Object.entries(profork)) baekur.grasnytjar[Number(sida) - 1] = texti
+console.log(`${Object.keys(profork).length} prófarkalesnar síður í Grasnytjum`)
+
 const alls = [...breytingar.values()].reduce((a, n) => a + n, 0)
 console.log(`${alls} leiðréttingar, ${breytingar.size} ólíkar`)
 for (const [k, n] of [...breytingar].sort((a, b) => b[1] - a[1]).slice(0, Number(process.env.SYNA ?? 60))) console.log(String(n).padStart(5), k)

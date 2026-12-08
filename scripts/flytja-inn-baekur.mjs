@@ -17,13 +17,13 @@ if (hvar !== '--local' && hvar !== '--remote') {
 }
 
 // Sama normalisering og bokaleitartexti() í src/lib/baekur.ts.
-const umritun = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ý: 'y', ö: 'o', æ: 'ae', þ: 'th', ð: 'd' }
+const umritun = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ý: 'y', ö: 'o', ø: 'o', æ: 'ae', þ: 'th', ð: 'd' }
 const leit = (s) =>
   s
     .replace(/ſ/g, 's')
     .replace(/(\p{L})-(?=\p{L})/gu, '$1')
     .toLowerCase()
-    .replace(/[áéíóúýöæþð]/g, (c) => umritun[c])
+    .replace(/[áéíóúýöøæþð]/g, (c) => umritun[c])
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
