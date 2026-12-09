@@ -408,7 +408,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil, fundir] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
@@ -417,6 +417,9 @@ opinbert.get('/jurtir/:slug', async (c) => {
     birtarSidur(db),
     notkunTegundar(db, j.id),
     saekjaTinslu(db, j.id),
+    j.fela_a_korti
+      ? null
+      : db.prepare("SELECT count(*) AS n FROM innsendingar WHERE tegund = 'fundur' AND stada = 'birt' AND tegund_id = ?").bind(j.id).first<{ n: number }>(),
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
@@ -465,6 +468,14 @@ opinbert.get('/jurtir/:slug', async (c) => {
                       })}
                     </ul>
                     <a class="tengill vidmot smatt" href={`/dagatal/${new Date().getMonth() + 1}`}>{`${vefur.dagatal.sjaDagatal} →`}</a>
+                  </dd>
+                </>
+              )}
+              {(fundir?.n ?? 0) > 0 && (
+                <>
+                  <dt>{vefur.kort.titill}</dt>
+                  <dd>
+                    <a class="tengill vidmot" href={`/kort?tegund=${encodeURIComponent(j.slug)}`}>{`${vefur.kort.aJurtasidu(fundir!.n)} →`}</a>
                   </dd>
                 </>
               )}

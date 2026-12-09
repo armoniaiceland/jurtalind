@@ -5,7 +5,8 @@
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
-import { vefur } from '../i18n/is'
+import { landshlutar, vefur, type Landshluti } from '../i18n/is'
+import { landshlutiReits, reitHorn, reiturUrSmelli, SMELLIKORT } from '../lib/kort'
 import {
   dagsreitur,
   gerdUrLykli,
@@ -33,6 +34,7 @@ samskipti.use('*', sammaUppruni)
 const S = vefur.samskipti
 const I = vefur.innsending
 const Q = vefur.spurningar
+const KO = vefur.kort
 
 type Form = Record<string, string | File | (string | File)[]>
 type TegundVal = { id: number; slug: string; heiti: string }
@@ -90,7 +92,65 @@ const kvittun = (c: Context<AppEnv>, lykill: string) => c.redirect(`/eyda/${lyki
 
 // --- Minningar og fundir -------------------------------------------------------
 
-type InnsendingGildi = { tegund?: string; tegund_id?: string; texti?: string; byggdarlag?: string; dags_athugunar?: string; blomgun?: boolean; nafn?: string; netfang?: string }
+type InnsendingGildi = {
+  tegund?: string
+  tegund_id?: string
+  texti?: string
+  byggdarlag?: string
+  dags_athugunar?: string
+  blomgun?: boolean
+  nafn?: string
+  netfang?: string
+  /** 10 km reitur (SPEC 6d), valinn með smelli á kortið. */
+  reitur?: string
+  landshluti?: string
+}
+
+/** „Hvar fannstu hana?“: smellikort (virkar án JS: <input type="image">) og landshluti til vara. */
+function Stadarval(props: { g: InnsendingGildi; villur: Villur }) {
+  const { g } = props
+  const reitur = g.reitur && reitHorn(g.reitur) ? g.reitur : ''
+  const lh = reitur ? landshlutiReits(reitur) : null
+  return (
+    <fieldset class={`reitur stadarval${props.villur.reitur ? ' villa-reitur' : ''}`}>
+      <legend>{KO.hvar}</legend>
+      <p class="hjalp">{KO.hvarHjalp}</p>
+      <input type="hidden" name="reitur" value={reitur} />
+      <div class="smellikort">
+        <input
+          type="image"
+          name="kort"
+          src={`/kort.svg${reitur ? `?reitur=${reitur}` : ''}`}
+          width={SMELLIKORT.breidd}
+          height={SMELLIKORT.haed}
+          alt={KO.smellikortAlt}
+          formaction="/innsending/reitur#stadur"
+          formnovalidate
+        />
+      </div>
+      {props.villur.reitur && <p class="villa">{S.villur[props.villur.reitur]}</p>}
+      {lh && (
+        <p class="vidmot" role="status">
+          {KO.valinnReitur(landshlutar[lh])}{' '}
+          <button class="tengill-takki" type="submit" name="hreinsa_reit" value="1" formaction="/innsending/reitur#stadur" formnovalidate>
+            {KO.hreinsaReit}
+          </button>
+        </p>
+      )}
+      {!lh && (
+        <label class="landshluti-val">
+          <span>{KO.landshlutiVal}</span>
+          <select name="landshluti">
+            <option value="">{KO.enginnLandshluti}</option>
+            {(Object.entries(landshlutar) as [Landshluti, string][]).map(([k, v]) => (
+              <option value={k} selected={g.landshluti === k}>{v}</option>
+            ))}
+          </select>
+        </label>
+      )}
+    </fieldset>
+  )
+}
 
 function InnsendingForm(props: { tegundir: TegundVal[]; gildi: InnsendingGildi; villur: Villur; sitekey?: string }) {
   const { gildi: g, villur } = props
@@ -119,6 +179,9 @@ function InnsendingForm(props: { tegundir: TegundVal[]; gildi: InnsendingGildi; 
       <Formreitur id="i-texti" merki={I.texti} villa={villur.texti} hjalp={I.textiHjalp}>
         <textarea id="i-texti" name="texti" required maxlength={HAMARK.texti}>{g.texti ?? ''}</textarea>
       </Formreitur>
+      <div id="stadur">
+        <Stadarval g={g} villur={villur} />
+      </div>
       <Formreitur id="i-byggdarlag" merki={I.byggdarlag} villa={villur.byggdarlag}>
         <input id="i-byggdarlag" type="text" name="byggdarlag" value={g.byggdarlag ?? ''} maxlength={HAMARK.byggdarlag} />
       </Formreitur>
@@ -218,12 +281,8 @@ samskipti.get('/innsending', async (c) => {
   return innsendingSida(c, { tegund: c.req.query('tegund') ?? 'minning', tegund_id }, {})
 })
 
-samskipti.post('/innsending', async (c) => {
-  if (!opidFyrirInnsendingum(c.env)) return c.text(S.lokad, 403)
-  const db = c.env.DB
-  const form = (await c.req.parseBody()) as Form
-  const villur: Villur = {}
-  const g: InnsendingGildi = {
+function innsendingUrFormi(form: Form): InnsendingGildi {
+  return {
     tegund: hreinsa(form.tegund) === 'fundur' ? 'fundur' : 'minning',
     tegund_id: hreinsa(form.tegund_id),
     texti: hreinsa(form.texti),
@@ -232,7 +291,36 @@ samskipti.post('/innsending', async (c) => {
     blomgun: form.blomgun === '1',
     nafn: hreinsa(form.nafn).replace(/\s+/g, ' '),
     netfang: hreinsa(form.netfang),
+    reitur: hreinsa(form.reitur),
+    landshluti: hreinsa(form.landshluti),
   }
+}
+
+/** Smellt á kortið (eða „Taka reitinn út“): reiturinn reiknaður og formið sýnt aftur, ekkert vistað. */
+samskipti.post('/innsending/reitur', async (c) => {
+  const form = (await c.req.parseBody()) as Form
+  const g = innsendingUrFormi(form)
+  const villur: Villur = {}
+  if (form.hreinsa_reit === '1') g.reitur = ''
+  else {
+    const r = reiturUrSmelli(Number(form['kort.x']), Number(form['kort.y']))
+    if (r) g.reitur = r
+    else villur.reitur = 'iSjo'
+  }
+  c.header('Cache-Control', 'no-store')
+  return innsendingSida(c, g, villur)
+})
+
+samskipti.post('/innsending', async (c) => {
+  if (!opidFyrirInnsendingum(c.env)) return c.text(S.lokad, 403)
+  const db = c.env.DB
+  const form = (await c.req.parseBody()) as Form
+  const villur: Villur = {}
+  const g = innsendingUrFormi(form)
+  // Reitur aðeins ef hann er gildur; landshluti úr reitnum, annars valinn.
+  const reitur = g.tegund === 'fundur' && g.reitur && reitHorn(g.reitur) ? g.reitur : null
+  const landshluti =
+    g.tegund !== 'fundur' ? null : reitur ? landshlutiReits(reitur) : Object.hasOwn(landshlutar, g.landshluti ?? '') ? (g.landshluti as Landshluti) : null
   const tegund_id = await tegundUrFormi(db, g.tegund_id!, villur)
   const texti = textareitur(villur, 'texti', g.texti!, { skylda: true, hamark: HAMARK.texti })
   const byggdarlag = textareitur(villur, 'byggdarlag', g.byggdarlag!, { hamark: HAMARK.byggdarlag })
@@ -245,10 +333,10 @@ samskipti.post('/innsending', async (c) => {
   const lykill = nyrEydingarlykill('innsending')
   await db
     .prepare(
-      `INSERT INTO innsendingar (tegund, tegund_id, nafn, byggdarlag, texti, dags_athugunar, blomgun, netfang, samthykki_birting, samthykki_at, eydingarlykill)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
+      `INSERT INTO innsendingar (tegund, tegund_id, nafn, byggdarlag, texti, dags_athugunar, blomgun, netfang, samthykki_birting, samthykki_at, eydingarlykill, reitur, landshluti)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)`,
     )
-    .bind(g.tegund, tegund_id, nafn, byggdarlag, texti, dags, g.tegund === 'fundur' && g.blomgun ? 1 : 0, netfang, nuna(), lykill)
+    .bind(g.tegund, tegund_id, nafn, byggdarlag, texti, dags, g.tegund === 'fundur' && g.blomgun ? 1 : 0, netfang, nuna(), lykill, reitur, landshluti)
     .run()
   return kvittun(c, lykill)
 })

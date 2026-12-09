@@ -101,6 +101,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
             <ul class="smatt">
               <li><a class="tengill" href="/spurningar">{f.spurdu}</a></li>
               <li><a class="tengill" href="/innsending">{f.segduFra}</a></li>
+              <li><a class="tengill" href="/kort">{vefur.kort.titill}</a></li>
               <li><a class="tengill" href="/skra">{f.skra}</a></li>
             </ul>
           </div>

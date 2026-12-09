@@ -27,6 +27,20 @@ export const tinsluhlutar = {
 } as const
 export type Tinsluhluti = keyof typeof tinsluhlutar
 
+/** Landshlutar á kortinu (SPEC 6d), í röð réttsælis frá höfuðborgarsvæðinu. */
+export const landshlutar = {
+  hofudborgarsvaedi: 'Höfuðborgarsvæðið',
+  sudurnes: 'Suðurnes',
+  vesturland: 'Vesturland',
+  vestfirdir: 'Vestfirðir',
+  nordurland_vestra: 'Norðurland vestra',
+  nordurland_eystra: 'Norðurland eystra',
+  austurland: 'Austurland',
+  sudurland: 'Suðurland',
+  halendi: 'Hálendið',
+} as const
+export type Landshluti = keyof typeof landshlutar
+
 export const valkostir = {
   riki: { jurt: 'Jurt', sveppur: 'Sveppur' },
   stada: { drog: 'Drög', birt: 'Birt' },
@@ -221,6 +235,7 @@ export const vefur = {
       turnstile: 'Staðfestingin tókst ekki. Reyndu aftur.',
       takmork: 'Of margar innsendingar á stuttum tíma. Reyndu aftur síðar.',
       form: 'Lagaðu reitina sem eru merktir hér fyrir neðan.',
+      iSjo: 'Smelltu á landið, ekki í sjóinn.',
     },
     lokad: 'Ekki er hægt að senda inn eins og er.',
     jsVantar: 'Ruslvörnin á þessu formi þarf JavaScript. Kveiktu á því til að senda.',
@@ -289,6 +304,43 @@ export const vefur = {
     aJurtasidu: 'Hefðbundin notkun',
     tengill: 'Hefðbundin notkun jurta: leita eftir kvilla',
     engarFaerslur: 'Engar færslur enn.',
+  },
+  kort: {
+    titill: 'Kortið',
+    inngangur:
+      'Fundir lesenda á jurtum og blómgun þeirra, eftir landshlutum og mánuðum. Staðir eru námundaðir í 10 km reiti, svo enginn finnur nákvæman tínslustað.',
+    kortTitill: (n: number) => `Kort af Íslandi með ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'reit' : 'reitum'} þar sem fundir hafa verið skráðir`,
+    reiturMerki: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'fundur' : 'fundir'} í reitnum`,
+    sia: 'Sía',
+    tegund: 'Jurt',
+    allarTegundir: 'Allar jurtir',
+    manudur: 'Mánuður',
+    allirManudir: 'Allir mánuðir',
+    blomgun: 'Bara í blóma',
+    syna: 'Sýna',
+    hreinsa: 'Hreinsa',
+    fjoldi: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'fundur' : 'fundir'}`,
+    ekkert: 'Engir fundir passa við þetta enn.',
+    ekkertEnn: 'Engir fundir hafa verið birtir enn. Vertu fyrst til að skrá fund!',
+    smelltu: 'Smelltu á reit til að sjá fundina í honum.',
+    iReitnum: 'Í þessum reit',
+    allirReitir: 'Sýna allt landið',
+    eftirLandshlutum: 'Eftir landshlutum og mánuðum',
+    eftirLandshlutumHjalp: 'Fjöldi funda í hverjum mánuði. Með „Bara í blóma“ sést hvenær jurtin blómstrar í hverjum landshluta.',
+    landshluti: 'Landshluti',
+    samtals: 'Alls',
+    nyjustu: 'Nýjustu fundirnir',
+    skra: 'Skráðu fund',
+    skraTexti: 'Fannstu jurt eða sá hana blómstra? Skráðu fundinn og hjálpaðu öðrum að vita hvenær og hvar hún sést.',
+    aJurtasidu: (n: number) => `Sjá ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'fund' : 'fundi'} á kortinu`,
+    // Innsendingarformið
+    hvar: 'Hvar fannstu hana?',
+    hvarHjalp: 'Smelltu á kortið. Staðurinn er strax námundaður í 10 km reit; nákvæm staðsetning er aldrei vistuð.',
+    smellikortAlt: 'Kort af Íslandi. Smelltu þar sem þú fannst jurtina.',
+    valinnReitur: (landshluti: string) => `Valinn reitur í landshlutanum ${landshluti}.`,
+    hreinsaReit: 'Taka reitinn út',
+    landshlutiVal: 'Eða veldu landshluta',
+    enginnLandshluti: 'Veit ekki eða vil ekki segja',
   },
   leikur: {
     titill: 'Þekkirðu jurtina?',
@@ -528,6 +580,7 @@ export const breytanlegirTextar = [
       'Vefurinn notar engar vafrakökur til að fylgjast með þér, engar auglýsingar og enga greiningarþjónustu. Leitin, Grasavís, skráin og dagatalið vista ekkert um þig. Vefurinn er hýstur hjá Cloudflare, sem sér eins og allir hýsingaraðilar IP-tölu þína þegar þú sækir síðu.',
       '## Þegar þú sendir eitthvað inn',
       'Þegar þú sendir minningu, fund, spurningu eða athugasemd er vistað það sem þú skrifar í formið, nafn ef þú gefur það upp, netfang ef þú gefur það upp, hvenær þú sendir og hvenær þú samþykktir birtingu. Grasakonan les allt yfir áður en það birtist. Netfang er aldrei birt; það er aðeins notað ef grasakonan vill hafa samband við þig um það sem þú sendir.',
+      'Ef þú merkir fund á kortið er aðeins vistaður 10 km reitur og landshluti, aldrei nákvæm staðsetning. Kortið er teiknað á vefnum sjálfum, svo engin utanaðkomandi kortaþjónusta fær upplýsingar um þig.',
       'Til að verjast ruslpósti notar formið Cloudflare Turnstile, sem athugar hvort sendandinn sé manneskja. Til að takmarka fjölda innsendinga er geymdur dulkóðaður lykill sem er reiknaður út frá IP-tölu og dagsetningu (ekki IP-talan sjálf) í sólarhring.',
       'Ef þú segir frá öðru fólki, til dæmis látnum ættingja, skaltu gæta þess að það sé í lagi gagnvart þeim og fjölskyldu þeirra.',
       '## Að eyða því sem þú sendir',
@@ -623,6 +676,7 @@ export const admin = {
     tinsla_fra: 'Tínsla frá',
     tinsla_til: 'Tínsla til',
     sida: 'Full síða í Jurtabókinni',
+    fela_a_korti: 'Fela á korti (sjaldgæf eða friðuð tegund)',
     eiginleikar: 'Einkenni til greiningar',
     tinslaHlutar: 'Tínsla eftir hlutum',
     tinslaHlutarHjalp:

@@ -567,6 +567,15 @@ Hvert spil hefur:
 - Blómgunarskráningin („Hvenær blómstrar hjá þér?“) er hluti af kortinu: fundur með `blomgun = 1`. Yfirlit eftir landshlutum og mánuðum.
 - Kortið notar JavaScript. Sami listi er til sem venjuleg síða án JS. Kortagrunnurinn er sóttur frá utanaðkomandi þjónustu, svo hann þarf að vera í CSP og nefndur á persónuverndarsíðunni.
 - Sjaldgæfar eða friðaðar tegundir má fela af kortinu (fáni í kóða eða á tegund, ákveðið síðar).
+- **Útfærsla** (gert 9. desember 2026, ákvarðanir Stefáns: 10 km reitir, eigið SVG-kort, hak á tegund). Þetta leysir af hólmi tvö atriði hér að ofan: kortið þarf **ekki JavaScript** og **enga utanaðkomandi kortaþjónustu**.
+  - **Kortagrunnur:** útlína Íslands úr Natural Earth 1:10m (almenningseign), einfölduð í SVG-slóð í `src/lib/islandsutlina.ts` með `scripts/bua-til-islandskort.mjs` (npm-pakkarnir `world-atlas` og `topojson-client`, aðeins við smíði). Ofanvarpið er jafnhorna, lengdargráður kvarðaðar með cos(65°). Engin breyting á CSP.
+  - **Reitir** (`src/lib/kort.ts`): 0,1° breidd × 0,2° lengd (um 11 × 9,5 km), vistaðir sem `floor(breidd*10)_floor(lengd*5)`, t.d. `641_-110`. Nákvæm hnit eru aldrei vistuð.
+  - **Landshlutar** (`innsendingar.landshluti`, `0008_kort.sql`): níu, þar með talið Hálendið. Reiknaðir úr miðju reitsins með einföldum breiddar- og lengdarmörkum (ekki sveitarfélagamörkum), eða valdir í forminu ef ekki var smellt á kortið.
+  - **Innsending án JS:** í forminu er kortið `<input type="image">` í fastri stærð (340 px). Smellur sendir formið á `POST /innsending/reitur`, sem reiknar reitinn, athugar að smellt hafi verið á land og sýnir formið aftur með öllum gildum og völdum reit, án þess að vista. „Taka reitinn út“ hreinsar hann. Skjálesarar og lyklaborð nota landshlutavalið. Reitur og landshluti eru aðeins vistuð fyrir fundi.
+  - **`/kort`:** síur (jurt, mánuður, bara í blóma) eru GET-form. Kortið er inline SVG þar sem hver reitur með fundum er tengill á `?reitur=…` með lista funda í honum. Litur reits eftir fjölda (1, 2–4, 5+). Taflan „Eftir landshlutum og mánuðum“ telur fundi; með „Bara í blóma“ er hún blómgunaryfirlitið. Fundir án reits teljast í töflunni en sjást ekki á kortinu.
+  - `/kort.svg?reitur=` er smellikortið sjálfstætt (litir úr DESIGN.md skrifaðir inn, því SVG sem mynd les ekki CSS vefsins).
+  - **Faldar tegundir:** `tegundir.fela_a_korti` (hak í tegundarforminu). Fundir þeirra fara í biðröðina en birtast hvorki á kortinu né í síum, og jurtasíðan tengir ekki á kortið.
+  - Jurtasíða tengir á `/kort?tegund=slug` þegar birtir fundir eru til. Kortið er í síðufætinum undir „Taktu þátt“. Persónuverndartextinn nefnir reitina.
 
 ---
 
@@ -758,7 +767,7 @@ jurtalind/
 **Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)
 21. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir). Textahlutinn gerður 8. desember 2026 að ósk notandans, ásamt spurningum og athugasemdum (sjá 6h); upptaka og myndir eftir.
 22. ~~Biðröð í admin, eyðingarslóð, persónuverndarsíða~~ (gert 8. desember 2026 fyrir texta, sjá 6h)
-23. Kortið: fundir og blómgun, grófir reitir, listasíða án JS
+23. ~~Kortið: fundir og blómgun, grófir reitir, listasíða án JS~~ (gert 9. desember 2026, sjá 6d)
 24. Spjallið: leit í efni vefsins, föst mörk, kostnaðarþak
 
 ---
@@ -772,6 +781,6 @@ jurtalind/
 - Hvaða tíu jurtir fara í fyrsta stokkinn? Eru fyrstu þrjár jurtirnar (blóðberg, vallhumall, brenninetla) þar á meðal?
 - **Áfangaskipting:** er skiptingin í kafla 10 rétt, eða á eitthvað úr áfanga 2 eða 3 að vera með við opnun?
 - **Nytjajurtalistinn:** hvaðan kemur upphafslistinn og hver tekur hann saman? Hvaða nytjaflokkar og eiginleikar eiga að vera í föstu listunum?
-- **Kortið:** hversu stórir eiga reitirnir að vera (t.d. 5 eða 10 km)? Hvaða kortagrunnur? Á að fela sjaldgæfar eða friðaðar tegundir?
+- ~~**Kortið:** hversu stórir eiga reitirnir að vera (t.d. 5 eða 10 km)? Hvaða kortagrunnur? Á að fela sjaldgæfar eða friðaðar tegundir?~~ Svarað 9. desember 2026: 10 km, eigið SVG-kort, hak á tegund (sjá 6d).
 - ~~**Hefðbundin notkun:** hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta, sérstaklega ef vefurinn tengist námskeiðum á armonia.is?~~ Stefán kannaði það (9. desember 2026).
 - **Spjall:** hvaða líkan, hvað má það kosta á mánuði, og á það yfirhöfuð að koma ef efnið er ekki orðið nógu mikið?

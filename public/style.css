@@ -728,3 +728,38 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
   .lestur { grid-template-columns: minmax(0, 1fr); gap: var(--b-5); }
   .lestur .spil-nr-2, .lestur .spil-nr-3 { animation-delay: .2s; }
 }
+
+/* Kortið (/kort, SPEC.md 6d) */
+.kort-sia { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--b-2); margin-bottom: var(--b-2); }
+.kort-sia label:not(.gatreitur) { display: grid; gap: 4px; }
+.kort-grind { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--b-5); align-items: start; margin-top: var(--b-2); }
+.kort-mynd { margin: 0; }
+.islandskort { display: block; width: 100%; height: auto; }
+.kort-land { fill: var(--mosi); stroke: var(--mosi-dokkur); stroke-width: 1; }
+.kort-reitur { stroke: var(--mosi-dokkur); stroke-width: 1.5; transition: fill .2s; }
+.kort-reitur.stig-1 { fill: var(--ljos); }
+.kort-reitur.stig-2 { fill: var(--sitrona-ljos); }
+.kort-reitur.stig-3 { fill: var(--sitrona); }
+.kort-reitur.valinn { stroke: var(--krem); stroke-width: 3; }
+.islandskort a:hover .kort-reitur, .islandskort a:focus .kort-reitur { fill: var(--krem); }
+.islandskort a:focus { outline: none; }
+.kort-hlid h2 { margin-top: 0; font-size: var(--l-3); }
+.kort-fundir { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--strik); }
+.kort-fundir li { padding: var(--b-2) 0; border-bottom: 1px solid var(--strik); }
+.kort-fundir h3 { margin: 4px 0; font-size: var(--l-inngangur); }
+.kort-fundir p { margin: 0; }
+.tafla-rammi { overflow-x: auto; margin-top: var(--b-2); }
+.kort-tafla { border-collapse: collapse; width: 100%; min-width: 640px; font-size: var(--l-smatt); }
+.kort-tafla th, .kort-tafla td { padding: 6px 8px; border-bottom: 1px solid var(--strik); text-align: center; }
+.kort-tafla th[scope="row"] { text-align: left; font-weight: 500; white-space: nowrap; }
+.kort-tafla td.ja { background: var(--mosi); color: var(--krem); font-weight: 700; }
+.kort-tafla abbr { text-decoration: none; }
+.kort-skra { max-width: var(--texti-breidd); }
+/* Smellikortið í innsendingarforminu: föst stærð, svo smellurinn reiknist rétt. */
+.smellikort { overflow-x: auto; }
+.smellikort input[type="image"] { display: block; max-width: none; width: 340px; height: auto; border: 1px solid var(--strik); cursor: crosshair; }
+.stadarval { border: 0; padding: 0; margin: 0; display: grid; gap: var(--b-1); }
+.stadarval legend { font-family: var(--letur-grotesk); font-weight: 500; margin-bottom: 4px; }
+.landshluti-val { display: grid; gap: 4px; }
+.tengill-takki { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 900px) { .kort-grind { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }

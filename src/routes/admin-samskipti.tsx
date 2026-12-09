@@ -4,7 +4,7 @@
 
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { admin } from '../i18n/is'
+import { admin, landshlutar, type Landshluti } from '../i18n/is'
 import { HAMARK, nuna, TOFLUR, type Gerd } from '../lib/samskipti'
 import { islenskRod } from '../lib/texti'
 import { AdminRammi } from '../views/admin'
@@ -30,6 +30,8 @@ type Faersla = {
   byggdarlag?: string | null
   dags_athugunar?: string | null
   blomgun?: number
+  reitur?: string | null
+  landshluti?: string | null
   // athugasemdir
   efni?: string
   efni_id?: number
@@ -51,7 +53,7 @@ function velja(gerd: Gerd, skilyrdi: string): string {
     gerd === 'spurning'
       ? 'netfang, svar_md, tegund_id'
       : gerd === 'innsending'
-        ? 'netfang, tegund_id, tegund, byggdarlag, dags_athugunar, blomgun'
+        ? 'netfang, tegund_id, tegund, byggdarlag, dags_athugunar, blomgun, reitur, landshluti'
         : 'svar_md, efni, efni_id'
   return `SELECT id, nafn, ${TEXTADALKUR[gerd]} AS texti, stada, created_at, ${auka} FROM ${TOFLUR[gerd]} WHERE ${skilyrdi}`
 }
@@ -84,6 +86,7 @@ function FaerslaForm(props: { gerd: Gerd; f: Faersla; tegundir: Tegundir; efni?:
     gerd === 'innsending' ? (fundur ? A.fundur(f.dags_athugunar ? dagsetningStutt(f.dags_athugunar) : null) : A.minning) : null,
     fundur && f.blomgun ? A.iBloma : null,
     f.byggdarlag || null,
+    fundur && f.landshluti ? landshlutar[f.landshluti as Landshluti] : null,
   ].filter(Boolean)
   return (
     <article class="innsending-admin" id={k}>

@@ -91,6 +91,7 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
       { nafn: 'tinsla_fra', gerd: 'manudur' },
       { nafn: 'tinsla_til', gerd: 'manudur' },
       { nafn: 'sida', gerd: 'jaNei' },
+      { nafn: 'fela_a_korti', gerd: 'jaNei' },
       { nafn: 'inngangur_md', gerd: 'md' },
       { nafn: 'einkenni_md', gerd: 'md' },
       { nafn: 'busvaedi_md', gerd: 'md' },

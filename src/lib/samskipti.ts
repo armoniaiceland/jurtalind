@@ -90,7 +90,7 @@ export async function innanMarka(db: D1Database, ip: string | undefined): Promis
 
 // --- Reitir -------------------------------------------------------------------
 
-export type Villur = Record<string, 'skylda' | 'ofLangt' | 'ogilt'>
+export type Villur = Record<string, 'skylda' | 'ofLangt' | 'ogilt' | 'iSjo'>
 
 /** Hreinsar texta: fjarlægir stýristafi (nema línuskil), jafnar línuskil, sker bil af endum. */
 export function hreinsa(v: unknown): string {
