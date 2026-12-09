@@ -70,6 +70,41 @@ describe('Grasavís', () => {
       expect((await fetchW('/grasavis/ekki-til')).status).toBe(404)
     })
 
+    it('lestur: þarf þrjú birt spil', async () => {
+      expect((await fetchW('/grasavis/lestur', { method: 'POST' })).headers.get('Location')).toBe('/grasavis')
+      expect(await (await fetchW('/grasavis')).text()).not.toContain('action="/grasavis/lestur"')
+      await env.DB.prepare(
+        "INSERT INTO spil (slug, tegund_id, thema, sjon, heilraedi, spurning, stada) SELECT 'gv-c', id, 'Að sleppa', 'Fræ á vindi.', 'Slepptu takinu.', 'Hverju heldur þú í?', 'birt' FROM tegundir WHERE slug = 'gv-blodberg'",
+      ).run()
+      const r = await fetchW('/grasavis/lestur', { method: 'POST' })
+      expect(r.status).toBe(303)
+      expect(r.headers.get('Cache-Control')).toBe('no-store')
+      const slod = r.headers.get('Location')!
+      expect(slod).toMatch(/^\/grasavis\/lestur\/gv-[abc]\/gv-[abc]\/gv-[abc]$/)
+      expect(new Set(slod.split('/').slice(3)).size).toBe(3)
+      expect(await (await fetchW('/grasavis')).text()).toContain('action="/grasavis/lestur"')
+    })
+
+    it('lestrarsíðan sýnir spilin í röð slóðarinnar með stöðunum þremur', async () => {
+      const r = await fetchW('/grasavis/lestur/gv-c/gv-a/gv-b')
+      expect(r.status).toBe(200)
+      const h = await r.text()
+      expect(h).toContain('Hvað er að skjóta rótum?')
+      expect(h).toContain('Hverju má ég sleppa?')
+      expect(h.indexOf('Slepptu takinu.')).toBeLessThan(h.indexOf('Leyfðu litlu hlutunum'))
+      expect(h.indexOf('Leyfðu litlu hlutunum')).toBeLessThan(h.indexOf('Þú mátt taka pláss.'))
+      expect(h).toContain('&lt;b&gt;blóm&lt;/b&gt;')
+      expect(h.match(/<h1/g)).toHaveLength(1)
+      expect(h).toContain('href="/jurtir/gv-blodberg"')
+      expect(h).not.toContain('href="/jurtir/gv-hvonn"')
+    })
+
+    it('lestur með drögum, endurtekningu eða óþekktu spili er 404', async () => {
+      for (const s of ['gv-a/gv-b/gv-drog', 'gv-a/gv-a/gv-b', 'gv-a/gv-b/ekki-til']) {
+        expect((await fetchW(`/grasavis/lestur/${s}`)).status).toBe(404)
+      }
+    })
+
     it('forsíðan og kynningarsíðan hafa dráttarhnapp', async () => {
       for (const slod of ['/', '/grasavis']) {
         const h = await (await fetchW(slod)).text()

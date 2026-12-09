@@ -706,3 +706,25 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .leikur-nidurstada li.rangt { border-color: var(--rau); box-shadow: inset 3px 0 0 var(--rau); }
 .leikur-svar h2 { margin-top: var(--b-3); }
 @media (max-width: 900px) { .leikur-grind { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }
+
+/* Grasavís: þriggja spila lestur (SPEC.md 6a) */
+.lestur { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--b-4); align-items: start; }
+.lestur-stada { display: flex; align-items: center; gap: var(--b-1); margin: 0 0 var(--b-2); font-weight: 500; }
+.lestur-nr { display: inline-grid; place-items: center; width: var(--b-4); height: var(--b-4); flex: none; background: var(--mosi); color: var(--sitrona); font-weight: 700; }
+.lestur .spil-texti { padding: var(--b-2) var(--b-2) var(--b-3); }
+.lestur .spil-texti h2 { font-size: var(--l-inngangur); line-height: 1.15; margin: 0; font-family: var(--letur-grotesk); text-transform: none; letter-spacing: 0; color: var(--blek); }
+.lestur .spil-texti h3 { font-family: var(--letur-grotesk); font-size: var(--l-smatt); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--rau); margin: var(--b-2) 0 var(--b-1); }
+.lestur .spil-sjon { margin: var(--b-2) 0; padding: var(--b-1) 0; }
+.lestur .spil-spurning { font-size: var(--l-meginmal); }
+.lestur .spil-nr-2 { animation-delay: .7s; }
+.lestur .spil-nr-3 { animation-delay: 1.2s; }
+.lestur-tengill { text-align: center; margin: var(--b-2) 0 0; }
+.lestur-kynning { max-width: var(--spil-breidd); margin: var(--b-6) auto 0; padding-top: var(--b-4); border-top: 1px solid var(--strik); text-align: center; }
+.lestur-kynning h2 { margin-top: 0; font-size: var(--l-3); }
+.lestur-stodur { list-style: none; margin: var(--b-2) 0 var(--b-3); padding: 0; display: grid; gap: var(--b-1); counter-reset: stada; }
+.lestur-stodur li { counter-increment: stada; }
+.lestur-stodur li::before { content: counter(stada) ". "; color: var(--rau); font-weight: 700; }
+@media (max-width: 900px) {
+  .lestur { grid-template-columns: minmax(0, 1fr); gap: var(--b-5); }
+  .lestur .spil-nr-2, .lestur .spil-nr-3 { animation-delay: .2s; }
+}

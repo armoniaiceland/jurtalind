@@ -506,8 +506,14 @@ Hvert spil hefur:
 - Á `/grasavis` og forsíðunni (§ II) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
 - Grasavís er í aðalvalmyndinni, milli Grasakörfunnar og Um.
 
-**Síðar (ekki í áfanga 1):**
-- Þriggja spila lestur: *Hvað er að skjóta rótum? · Hvað þarf umönnun? · Hverju má ég sleppa?* Sama mynstur: `POST /grasavis/lestur` vísar á `/grasavis/lestur/:a/:b/:c`. Kallar ekki á breytingu á skemanu.
+**Þriggja spila lestur** (verk 20, gert 9. desember 2026):
+- *Hvað er að skjóta rótum? · Hvað þarf umönnun? · Hverju má ég sleppa?* `POST /grasavis/lestur` velur þrjú ólík birt spil og vísar (303) á `/grasavis/lestur/:a/:b/:c`. Slóðin er föst og má deila. Engin breyting á skemanu.
+- Lestrarsíðan sýnir spilin í röð slóðarinnar, hvert undir sinni spurningu (tölusett), með sama snúningi og stakt spil en hvert á eftir öðru. Með minnkaðri hreyfingu birtast þau strax. Í síma eru þau hvert undir öðru.
+- Slóð með drögum, óþekktu spili eða sama spilinu tvisvar er 404.
+- Hnappurinn „Dragðu þrjú spil“ er á `/grasavis` (birtist þegar þrjú spil eru birt) og á hverri spilasíðu. Á lestrarsíðunni eru „Nýr lestur“ og „Dragðu spil“.
+- Spilið er sameiginlegur hluti (`Spil` í `src/routes/public.tsx`) fyrir stakt spil og lestur.
+
+**Síðar:**
 - Prentaður jurtastokkur með lítilli bók og upplestri. Utan vefsins.
 
 **Ritstjórnaratriði fyrir Guðnýju:**
@@ -747,7 +753,7 @@ jurtalind/
 17. ~~Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.~~ (gert 9. desember 2026, sjá 6c; Claude skrifaði fyrstu 24 færslurnar upp úr ritgerð grasakonunnar)
 18. ~~Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu~~ (gert 9. desember 2026, sjá 6g). Tillaga að tínslu eftir hlutum fyrir allar 59 tegundirnar fylgir til yfirferðar.
 19. ~~Leikurinn (`/leikur`)~~ (gert 9. desember 2026, sjá 6e)
-20. Grasavís: þriggja spila lestur
+20. ~~Grasavís: þriggja spila lestur~~ (gert 9. desember 2026, sjá 6a)
 
 **Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)
 21. Opinbert innsendingarform með Turnstile, upptöku og samþykki (minningar og fundir). Textahlutinn gerður 8. desember 2026 að ósk notandans, ásamt spurningum og athugasemdum (sjá 6h); upptaka og myndir eftir.

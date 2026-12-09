@@ -353,6 +353,14 @@ export const vefur = {
     jurtabok: (heiti: string) => `${heiti} í Jurtabókinni`,
     engin: 'Spilin eru ekki tilbúin enn. Komdu aftur fljótlega.',
     titill: (heiti: string, thema: string) => `${heiti} · ${thema}`,
+    lestur: {
+      titill: 'Þriggja spila lestur',
+      inngangur: 'Þrjár jurtir, þrjár spurningar. Lestu spilin í röð og sjáðu hvað þau segja saman.',
+      kynning: 'Hugsaðu um það sem liggur þér á hjarta og dragðu þrjú spil. Hvert þeirra svarar sinni spurningu.',
+      stodur: ['Hvað er að skjóta rótum?', 'Hvað þarf umönnun?', 'Hverju má ég sleppa?'] as const,
+      draga: 'Dragðu þrjú spil',
+      nyr: 'Nýr lestur',
+    },
   },
   baekur: {
     titill: 'Gamlar jurtabækur',
