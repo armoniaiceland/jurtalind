@@ -1054,8 +1054,8 @@ function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
               {B.saekja(bok.mb)}
             </a>
           )}
-          <a class="tengill vidmot" href={bok.baekurIs}>
-            {B.baekurIs} →
+          <a class="tengill vidmot" href={bok.uppruni.slod}>
+            {B.uppruni[bok.uppruni.merki]} →
           </a>
         </div>
       </div>

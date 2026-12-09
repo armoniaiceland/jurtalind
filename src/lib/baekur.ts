@@ -1,4 +1,4 @@
-// Gamlar jurtabækur: Grasnytjar (1783) og Íslenzk grasafræði (1830).
+// Gamlar jurtabækur: Grasnytjar (1783), Íslenzk grasafræði (1830) og Flóra Íslands (1901).
 // PDF-skrárnar eru í R2 undir vefur/skjol/ (ekki í git, of stórar) og textinn í D1 (bokasidur).
 
 import { leitartexti } from './texti'
@@ -11,7 +11,8 @@ export type Bok = {
   mb: number
   sidur: number
   titilsida: { slod: string; breidd: number; haed: number; sida: number }
-  baekurIs: string
+  /** Hvar skönnunin er hýst: slóð og merki (`vefur.baekur.uppruni`). */
+  uppruni: { slod: string; merki: 'baekurIs' | 'archive' }
 }
 
 export const baekur = [
@@ -21,7 +22,7 @@ export const baekur = [
     mb: 91,
     sidur: 305,
     titilsida: { slod: '/myndir/titilsida-grasnytjar.webp', breidd: 629, haed: 944, sida: 6 },
-    baekurIs: 'https://baekur.is/bok/5a8eb85a-396f-4a31-90c0-0ba113c2c581/0/4/Grasnytjar',
+    uppruni: { slod: 'https://baekur.is/bok/5a8eb85a-396f-4a31-90c0-0ba113c2c581/0/4/Grasnytjar', merki: 'baekurIs' },
   },
   {
     slug: 'islenzk-grasafraedi',
@@ -29,7 +30,16 @@ export const baekur = [
     mb: 130,
     sidur: 391,
     titilsida: { slod: '/myndir/titilsida-islenzk-grasafraedi.webp', breidd: 627, haed: 1162, sida: 8 },
-    baekurIs: 'https://baekur.is/bok/b9c7166a-7f9a-4ab8-8a17-2b6114c8372c/0/6/Islensk',
+    uppruni: { slod: 'https://baekur.is/bok/b9c7166a-7f9a-4ab8-8a17-2b6114c8372c/0/6/Islensk', merki: 'baekurIs' },
+  },
+  {
+    slug: 'flora-islands',
+    pdf: '/skjol/flora-islands-1901.pdf',
+    mb: 18,
+    sidur: 316,
+    titilsida: { slod: '/myndir/titilsida-flora-islands.webp', breidd: 629, haed: 991, sida: 11 },
+    // Skönnun Wellcome Collection (Wellcome Library), hýst á archive.org.
+    uppruni: { slod: 'https://archive.org/details/b28093033', merki: 'archive' },
   },
 ] as const satisfies readonly Bok[]
 

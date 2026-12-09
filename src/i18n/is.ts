@@ -462,7 +462,7 @@ export const vefur = {
   baekur: {
     titill: 'Gamlar jurtabækur',
     inngangur:
-      'Tvær elstu íslensku bækurnar um jurtir, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim. Skannaðar af Landsbókasafni Íslands – Háskólabókasafni.',
+      'Elstu íslensku bækurnar um jurtir, í heild sinni: frá Grasnytjum 1783 til fyrstu íslensku flórunnar með greiningarlyklum 1901. Lestu þær, sæktu þær eða leitaðu í þeim.',
     leitReitur: 'Leita í bókunum',
     leitReiturBok: (titill: string) => `Leita í ${titill}`,
     leitHnappur: 'Leita',
@@ -489,12 +489,12 @@ export const vefur = {
     textiAbending:
       'Textinn er ljóslesinn úr skönnuðu bókinni og getur innihaldið villur, sérstaklega í Grasnytjum, sem eru prentaðar með gotnesku letri. Berðu saman við PDF-síðuna ef eitthvað er óljóst.',
     saekja: (mb: number) => `Sækja PDF (${mb} MB)`,
-    baekurIs: 'Á Bækur.is',
+    uppruni: { baekurIs: 'Á Bækur.is', archive: 'Á archive.org' },
     sidurFjoldi: (n: number) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'síða' : 'síður'}`,
     allar: 'Allar gömlu bækurnar',
     titilsida: (titill: string) => `Titilsíða ${titill}`,
     heimild:
-      'Skönnun: Landsbókasafn Íslands – Háskólabókasafn (baekur.is). Bækurnar eru í almenningseign. Textinn er ljóslesinn og getur innihaldið villur.',
+      'Bækurnar eru í almenningseign. Skönnun: Landsbókasafn Íslands – Háskólabókasafn (baekur.is) og Wellcome Collection (archive.org). Textinn er ljóslesinn og getur innihaldið villur.',
     stor: 'Leitarniðurstöðurnar opna textann á réttri síðu. Þaðan má líka opna síðuna sjálfa í PDF-skránni, sem er stór.',
     grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
@@ -516,6 +516,15 @@ export const vefur = {
         utgafa: 'Útgefin að tilhlutun Hins íslenzka bókmentafélags. Kaupmannahöfn, í prentsmiðju N. G. F. Kristensens ekkju, 1830.',
         lysing:
           'Fyrsta íslenska flóran, eftir Odd Jónsson Hjaltalín (1782–1840), lækni í Bjarnarhöfn. Inngangur að grasafræði, lýsingar á íslenskum plöntum með gömlum heitum og nytjum þeirra til matar, litunar og lækninga.',
+      },
+      'flora-islands': {
+        titill: 'Flóra Íslands',
+        fulltHeiti: 'Flóra Íslands',
+        hofundur: 'Stefán Stefánsson',
+        ar: '1901',
+        utgafa: 'Gefin út af Hinu íslenzka bókmenntafjelagi. Kaupmannahöfn, prentað hjá S. L. Möller, 1901.',
+        lysing:
+          'Flóra Stefáns Stefánssonar (1863–1921), kennara og síðar skólameistara á Möðruvöllum og Akureyri. Fyrsta heildstæða lýsing á villtum plöntum landsins sem samin var á íslensku, með greiningarlyklum, íslenskum heitum og vaxtarstöðum. Mörg plöntuheiti sem enn eru notuð koma þaðan. Hún var kennslubók og handbók grasafræðinga í hálfa öld.',
       },
     },
   },
@@ -591,7 +600,7 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
   {
     lykill: 'forsida.baekur_texti', hopur: 'Forsíða', merki: 'Texti við gömlu bækurnar', langur: true,
-    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783 og Íslenzk grasafræði Odds Hjaltalíns frá 1830, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
+    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830 og Flóra Íslands Stefáns Stefánssonar frá 1901, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
   },
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {
