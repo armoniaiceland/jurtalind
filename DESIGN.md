@@ -92,7 +92,9 @@ Stóra mánaðartalan („07“) á dagatalinu og í mánaðarkafla forsíðunna
   - Myndir súma mjög hægt.
   - Gljái fer yfir stóru mánaðartöluna.
   - Hringmerki („Tínsludagatal · Júlí · Sólmánuður“) snýst.
-  - Jurtaborðinn rennur.
+  - Jurtaborðinn rennur. Hann stöðvast þegar bent er á hann eða tengill í honum fær fókus, og hvert nafn er tengill á síðu tegundarinnar.
+  - Táknin á verkfæraspjöldunum anda: þau lyftast hægt um 3px á víxl.
+- **Verkfæraspjöldin** eru mosagræn með sítrónugulum táknum. Þegar bent er á spjald lyftist það, dekkri grænn flötur rís upp í það, sítrónulína teygir sig eftir botninum, táknið hallar sér og ör rennur inn. Við skrun koma spjöldin fram hvert á eftir öðru.
 - **Við skrun:** fletir renna mjúklega inn með `animation-timeline: view()`. Í vöfrum sem styðja það ekki birtist efnið strax.
 - **Kornáferð:** fín filmukornáferð (SVG-suð) liggur yfir dökkum flötum og myndum.
 - **`prefers-reduced-motion: reduce`** stöðvar alla hreyfingu og felur myndbönd, svo kyrrmynd birtist í staðinn. Þetta er skylda.

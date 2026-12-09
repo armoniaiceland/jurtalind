@@ -7,7 +7,7 @@ import { fornirManudir, manudir, manudirStutt, tinsluhlutar, vefur, type Tinsluh
 import { HLUTAR, iBili, manudirIBilum, saekjaTinslu, type Tinslubil } from '../lib/tinsla'
 import { islenskRod } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
-import { TinsluRaema } from '../views/dagatal'
+import { Manadaraemur, TinsluRaema } from '../views/dagatal'
 import { MyndTag, Rammi } from '../views/vefur'
 import { ekkiFundid, myndirEftirId } from './public'
 import { birtarSidur } from './sidur'
@@ -31,7 +31,8 @@ async function saekjaGogn(db: D1Database) {
     bilTegundar.set(b.tegund_id, [...(bilTegundar.get(b.tegund_id) ?? []), b])
   }
   const rodud = [...bilTegundar.keys()].map((id) => eftirId.get(id)!).sort((a, b) => islenskRod(a.heiti, b.heiti))
-  return { bil, eftirId, bilTegundar, rodud }
+  const tinslumanudir = new Set(Array.from({ length: 12 }, (_, i) => i + 1).filter((m) => bil.some((b) => eftirId.has(b.tegund_id) && iBili(b.fra, b.til, m))))
+  return { bil, eftirId, bilTegundar, rodud, tinslumanudir }
 }
 
 const slod = (t: Tegund) => (t.sida ? `/jurtir/${t.slug}` : `/skra?q=${encodeURIComponent(t.heiti)}`)
@@ -45,10 +46,11 @@ dagatal.get('/dagatal', async (c) => {
 
   return c.html(
     <Rammi t={t} titill={D.titill} virk="jurtir" breyta="/admin/tegundir">
-      <section class="efnishaus">
+      <section class="efnishaus dokkt korn">
         <div class="innri">
           <h1>{D.titill}</h1>
           <p class="inngangur">{D.inngangur}</p>
+          <Manadaraemur tinslumanudir={g.tinslumanudir} valinn={nu} slod={(n) => `/dagatal/${n}`} />
         </div>
       </section>
       <section class="flotur">
@@ -134,6 +136,7 @@ dagatal.get('/dagatal/:manudur{[0-9]+}', async (c) => {
           <p class="midi">{D.manudurMidi(fornirManudir[m - 1])}</p>
           <h1 class="risi">{heiti}</h1>
           <p class="inngangur">{D.fjoldi(fjoldi)}</p>
+          <Manadaraemur tinslumanudir={g.tinslumanudir} valinn={m} slod={(n) => `/dagatal/${n}`} />
         </div>
       </section>
       <nav class="flotur dagatal-flakk vidmot" aria-label={D.allirManudir}>

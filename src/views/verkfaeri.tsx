@@ -42,6 +42,7 @@ export function Verkfaerispjold(props: { atridi: Verkfaeri[]; merki: string; dok
             <Takn k={k} />
             <span class="verkfaeri-titill">{V[k].titill}</span>
             <span class="verkfaeri-lysing">{V[k].lysing}</span>
+            <span class="verkfaeri-or" aria-hidden="true">→</span>
           </a>
         </li>
       ))}

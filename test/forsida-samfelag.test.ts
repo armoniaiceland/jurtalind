@@ -40,3 +40,25 @@ describe('Samfélagið á forsíðunni', () => {
     expect(h).toContain('href="/kort?reitur=656_-91#reitur"')
   })
 })
+
+describe('Forsíðan: mánuðir og borði', () => {
+  it('smellt á mánuð sýnir hann í mánaðarkaflanum', async () => {
+    const h = await (await fetchW('/?manudur=7')).text()
+    expect(h).toContain('id="manudur"')
+    expect(h).toContain('href="/?manudur=8#manudur"')
+    expect(h).toMatch(/<li class="[a-z ]*nu[a-z ]*"><a href="[^"]*" aria-current="page" title="Júlí">/)
+  })
+
+  it('ógildur mánuður er hunsaður', async () => {
+    expect((await fetchW('/?manudur=13')).status).toBe(200)
+    expect((await fetchW('/?manudur=<x>')).status).toBe(200)
+  })
+
+  it('nöfnin í borðanum eru tenglar, afritið falið skjálesurum', async () => {
+    await env.DB.prepare('INSERT OR IGNORE INTO tegundir (id, slug, heiti, sida, stada, leit) VALUES (901, ?, ?, 1, ?, ?)').bind('vallhumall-b', 'Vallhumall', 'birt', 'vallhumall').run()
+    const h = await (await fetchW('/')).text()
+    expect(h).toContain('<nav class="bordi"')
+    expect(h).toContain('<a href="/jurtir/vallhumall-b">')
+    expect(h).toContain('<a href="/jurtir/vallhumall-b" aria-hidden="true" tabindex="-1">')
+  })
+})

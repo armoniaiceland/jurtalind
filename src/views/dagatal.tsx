@@ -39,7 +39,26 @@ function naestiTinslumanudur(jurtir: TinsluJurt[], m: number) {
   return null
 }
 
-export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?: number; tinslusida?: boolean }) {
+/**
+ * Tólf mánaða röð þar sem hver mánuður er tengill. Mánuðir með tínslu eru gulir og valinn
+ * mánuður fylltur. Notuð á forsíðunni og efst í tínsludagatalinu.
+ */
+export function Manadaraemur(props: { tinslumanudir: Set<number>; valinn?: number | null; slod: (manudur: number) => string }) {
+  return (
+    <ol class="manadaraemur" aria-label={d.ar}>
+      {manudir.map((n, i) => (
+        <li class={[props.tinslumanudir.has(i + 1) ? 'ja' : '', i + 1 === props.valinn ? 'nu' : ''].join(' ').trim() || undefined}>
+          <a href={props.slod(i + 1)} aria-current={i + 1 === props.valinn ? 'page' : undefined} title={n}>
+            <span aria-hidden="true">{n.slice(0, 1)}</span>
+            <span class="visually-hidden">{n}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?: number; tinslusida?: boolean; slod?: (manudur: number) => string }) {
   const { jurtir, t } = props
   const m = props.manudur ?? new Date().getMonth() + 1
   const heiti = manudir[m - 1]
@@ -56,7 +75,7 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
   )
 
   return (
-    <section class="flotur dokkt korn manudur">
+    <section class="flotur dokkt korn manudur" id="manudur">
       <div class="innri manudur-grind">
         <div class="manudur-vinstri">
           <div class="manudur-toppur">
@@ -82,16 +101,7 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
                 : vefur.ekkertEnn}
           </h2>
           <p class="aukatexti vidmot">{d.undirtitill}</p>
-          <ol class="manadaraemur" aria-label={d.ar}>
-            {manudir.map((n, i) => (
-              <li
-                class={[tinslumanudir.has(i + 1) ? 'ja' : '', i + 1 === m ? 'nu' : ''].join(' ').trim() || undefined}
-                aria-current={i + 1 === m ? 'date' : undefined}
-              >
-                <abbr title={n}>{n.slice(0, 1)}</abbr>
-              </li>
-            ))}
-          </ol>
+          <Manadaraemur tinslumanudir={tinslumanudir} valinn={m} slod={props.slod ?? ((n) => `/dagatal/${n}`)} />
         </div>
         <div class="manudur-haegri">
           {listi.length > 0 && (

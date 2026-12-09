@@ -109,7 +109,10 @@ opinbert.get('/', async (c) => {
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
   ])
-  const bordi = tegundir.results.slice(0, 12)
+  const bordi = tegundir.results.filter((r) => r.sida).slice(0, 12)
+  // Smellt á mánuð í mánaðaröðinni: kaflinn sýnir þann mánuð (án JavaScript).
+  const qm = Number(c.req.query('manudur'))
+  const valinnManudur = Number.isInteger(qm) && qm >= 1 && qm <= 12 ? qm : undefined
 
   return c.html(
     <Rammi t={t} virk="forsida" lysing={t('forsida.inngangur')}>
@@ -128,15 +131,17 @@ opinbert.get('/', async (c) => {
         </div>
       </div>
       {bordi.length > 0 && (
-        <div class="bordi" aria-hidden="true">
+        <nav class="bordi" aria-label={vefur.sidur.jurtir}>
           <div class="renna">
-            {[...bordi, ...bordi].map((r) => (
-              <span>
-                {r.heiti} {r.latneskt_heiti && <i>{r.latneskt_heiti}</i>}
-              </span>
-            ))}
+            {[0, 1].map((afrit) =>
+              bordi.map((r) => (
+                <a href={`/jurtir/${r.slug}`} aria-hidden={afrit ? 'true' : undefined} tabindex={afrit ? -1 : undefined}>
+                  {r.heiti} {r.latneskt_heiti && <i>{r.latneskt_heiti}</i>}
+                </a>
+              )),
+            )}
           </div>
-        </div>
+        </nav>
       )}
 
       <section class="flotur renna-inn">
@@ -180,7 +185,13 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <Manadarkafli jurtir={tinsluJurtir} t={t} tinslusida={upplysingasidur.has('tinsla')} />
+      <Manadarkafli
+        jurtir={tinsluJurtir}
+        t={t}
+        tinslusida={upplysingasidur.has('tinsla')}
+        manudur={valinnManudur}
+        slod={(n) => (n === new Date().getMonth() + 1 ? '/#manudur' : `/?manudur=${n}#manudur`)}
+      />
 
       <section class="flotur renna-inn">
         <div class="innri kafli">

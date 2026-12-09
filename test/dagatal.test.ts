@@ -29,9 +29,14 @@ describe('mánaðarkaflinn á forsíðu', () => {
 
   it('merkir tínslumánuði og núverandi mánuð í ræmunni', async () => {
     const h = await birta(1)
-    expect(h).toMatch(/<li class="nu" aria-current="date"><abbr title="Janúar">/)
-    expect(h).toMatch(/<li class="ja"><abbr title="Apríl">/)
-    expect(h).toMatch(/<li><abbr title="Mars">/)
+    expect(h).toMatch(/<li class="nu"><a href="\/dagatal\/1" aria-current="page" title="Janúar">/)
+    expect(h).toMatch(/<li class="ja"><a href="\/dagatal\/4" title="Apríl">/)
+    expect(h).toMatch(/<li><a href="\/dagatal\/3" title="Mars">/)
+  })
+
+  it('mánuðirnir eru tenglar sem sýna valinn mánuð', async () => {
+    const h = await birta(1)
+    expect(h).toContain('<span class="visually-hidden">Apríl</span>')
   })
 
   it('ein jurt, eða ein og ein önnur', async () => {
