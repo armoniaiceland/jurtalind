@@ -50,6 +50,43 @@ export const valkostir = {
 
 export type Valkostir = keyof typeof valkostir
 
+/**
+ * Leitarhæf einkenni fyrir greiningu (SPEC.md 6b, tafla `eiginleikar`). Gildin eru föst hér;
+ * lyklarnir eru vistaðir í gagnagrunninum. `riki` segir hvort sviðið á við jurtir eða sveppi.
+ */
+export const eiginleikaSvid = {
+  blomlitur: {
+    merki: 'Blómlitur', riki: 'jurt',
+    gildi: { hvitur: 'Hvítur', gulur: 'Gulur', raudur: 'Rauður', bleikur: 'Bleikur', fjolublar: 'Fjólublár', blar: 'Blár', graenn: 'Grænn', brunn: 'Brúnn' },
+  },
+  bladgerd: {
+    merki: 'Blöð', riki: 'jurt',
+    gildi: { heil: 'Heil og slétt', tennt: 'Tennt', sepott: 'Sepótt eða flipótt', samsett: 'Samsett eða fjöðruð', mjo: 'Mjó eða striklaga', nalar: 'Nálar eða hreistur' },
+  },
+  haed: {
+    merki: 'Hæð', riki: 'jurt',
+    gildi: { lag: 'Undir 10 cm', midlungs: '10–30 cm', ha: '30–100 cm', runni: 'Yfir 1 m (runni eða tré)' },
+  },
+  busvaedi: {
+    merki: 'Hvar vex hún?', riki: '',
+    gildi: { moi: 'Mói og lyng', melur: 'Melur og sandur', myri: 'Mýri og votlendi', lakur: 'Lækjarbakki og vatn', tun: 'Tún og graslendi', skogur: 'Skógur og kjarr', hraun: 'Hraun og klettar', fjoll: 'Fjöll og hálendi', fjara: 'Fjara', byggd: 'Garðar og röskuð svæði' },
+  },
+  blomgun_manudur: {
+    merki: 'Hvenær blómstrar hún?', riki: 'jurt',
+    gildi: { 4: 'Apríl', 5: 'Maí', 6: 'Júní', 7: 'Júlí', 8: 'Ágúst', 9: 'September' },
+  },
+  hattlitur: {
+    merki: 'Litur hattsins', riki: 'sveppur',
+    gildi: { hvitur: 'Hvítur', gulur: 'Gulur eða appelsínugulur', brunn: 'Brúnn', raudur: 'Rauður', grar: 'Grár', svartur: 'Svartur', graenn: 'Grænn' },
+  },
+  fanir: {
+    merki: 'Undir hattinum', riki: 'sveppur',
+    gildi: { fanir: 'Fanir', pipur: 'Pípur', gaddar: 'Gaddar', slett: 'Slétt eða hrukkótt' },
+  },
+} as const
+
+export type EiginleikaSvid = keyof typeof eiginleikaSvid
+
 const fjoldiOrd = ['', 'ein', 'tvær', 'þrjár', 'fjórar', 'fimm', 'sex', 'sjö', 'átta', 'níu', 'tíu',
   'ellefu', 'tólf', 'þrettán', 'fjórtán', 'fimmtán', 'sextán', 'sautján', 'átján', 'nítján', 'tuttugu']
 
@@ -201,6 +238,23 @@ export const vefur = {
     spyr: (nafn: string) => `${nafn} spyr`,
     aJurtasidu: 'Spurt og svarað',
     spyrjaUm: 'Spyrðu grasakonuna um þessa jurt',
+  },
+  greina: {
+    titill: 'Hvaða jurt er þetta?',
+    inngangur: 'Hakaðu við það sem þú sérð og fáðu þær tegundir sem passa best. Þú þarft ekki að fylla allt út, og ein röng ágiskun útilokar ekki rétta tegund.',
+    riki: 'Hvað fannstu?',
+    rikiKostir: { '': 'Allt', jurt: 'Jurt', sveppur: 'Svepp' },
+    leita: 'Sýna tegundir',
+    hreinsa: 'Byrja aftur',
+    veldu: 'Veldu að minnsta kosti eitt einkenni.',
+    ekkert: 'Engin tegund passar við það sem þú valdir. Prófaðu að taka eitthvað út.',
+    fjoldi: (n: number) => (n === 1 ? '1 tegund passar' : `${n} tegundir passa`),
+    passar: (x: number, y: number) => `Passar við ${x} af ${y}`,
+    berduSaman: 'Varast',
+    enginGogn: 'Einkenni hafa ekki verið skráð á tegundirnar enn. Greiningin verður virk þegar grasakonan hefur skráð þau.',
+    skrad: (n: number) => `Einkenni eru skráð á ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'tegund' : 'tegundir'}.`,
+    abending: 'Berðu alltaf saman við lýsinguna og myndina á síðu tegundarinnar.',
+    tengill: 'Hvaða jurt er þetta? Greindu eftir einkennum',
   },
   taktuThatt: {
     titill: 'Taktu þátt',
@@ -488,6 +542,8 @@ export const admin = {
     tinsla_fra: 'Tínsla frá',
     tinsla_til: 'Tínsla til',
     sida: 'Full síða í Jurtabókinni',
+    eiginleikar: 'Einkenni til greiningar',
+    eiginleikarHjalp: 'Notað í „Hvaða jurt er þetta?“. Hakaðu við allt sem á við; t.d. fleiri en einn lit ef blómin eru misjöfn.',
     einkenni_md: 'Einkenni',
     busvaedi_md: 'Búsvæði',
     varast_md: 'Varast (líkar tegundir, eituráhrif)',

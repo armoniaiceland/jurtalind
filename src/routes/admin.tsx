@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, breytanlegirTextar, valkostir, vefmyndaRaufar } from '../i18n/is'
+import { admin, breytanlegirTextar, eiginleikaSvid, valkostir, vefmyndaRaufar } from '../i18n/is'
 import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
 import { aetlun, framkvaema, heitiNytja, MEST_BAETI, type Aetlun, type Hofnun } from '../lib/innflutningur'
@@ -461,6 +461,7 @@ function EfnisForm(props: {
   gildi: Record<string, unknown>
   tegundir: string[]
   nytjar: string[]
+  eiginleikar: string[]
   villur: Record<string, string>
   ctx: FormSamhengi
   skilabod?: string
@@ -490,6 +491,20 @@ function EfnisForm(props: {
           <Reitur reitur={r} gildi={props.gildi[r.nafn]} villa={props.villur[r.nafn]} ctx={ctx} />
         ))}
         {g.nytjar && <Gatreitir nafn="nytjar" merki={admin.reitir.nytjar} kostir={Object.entries(valkostir.nytjar)} valdir={props.nytjar} />}
+        {g.eiginleikar && (
+          <details class="eiginleikar-admin" open={props.eiginleikar.length > 0}>
+            <summary class="vidmot">{`${admin.reitir.eiginleikar} (${props.eiginleikar.length})`}</summary>
+            <p class="hjalp">{admin.reitir.eiginleikarHjalp}</p>
+            {Object.entries(eiginleikaSvid).map(([svid, s]) => (
+              <Gatreitir
+                nafn="eiginleikar"
+                merki={s.riki === 'sveppur' ? `${s.merki} (${valkostir.riki.sveppur.toLowerCase()})` : s.merki}
+                kostir={Object.entries(s.gildi).map(([k, v]) => [`${svid}:${k}`, v])}
+                valdir={props.eiginleikar}
+              />
+            ))}
+          </details>
+        )}
         {g.tegundaTengsl && ctx.tegundir.length > 0 && (
           <Gatreitir nafn="tegundir" merki={admin.reitir.tegundir} kostir={ctx.tegundir.map((t) => [String(t.id), t.heiti])} valdir={props.tegundir} />
         )}
@@ -517,7 +532,7 @@ adminApp.get('/:gerd/ny', async (c) => {
     const s = await c.env.DB.prepare("SELECT stadur FROM dagbok WHERE stadur IS NOT NULL AND stadur != '' ORDER BY id DESC LIMIT 1").first<{ stadur: string }>()
     if (s) gildi.stadur = s.stadur
   }
-  return c.html(<EfnisForm g={g} id={null} gildi={gildi} tegundir={[]} nytjar={[]} villur={{}} ctx={await samhengi(c.env.DB)} />)
+  return c.html(<EfnisForm g={g} id={null} gildi={gildi} tegundir={[]} nytjar={[]} eiginleikar={[]} villur={{}} ctx={await samhengi(c.env.DB)} />)
 })
 
 adminApp.get('/:gerd/:id{[0-9]+}', async (c) => {
@@ -529,7 +544,7 @@ adminApp.get('/:gerd/:id{[0-9]+}', async (c) => {
   if (!rod) return c.notFound()
   const [tengsl, ctx] = await Promise.all([saekjaTengsl(db, g, id), samhengi(db)])
   return c.html(
-    <EfnisForm g={g} id={id} gildi={rod} tegundir={tengsl.tegundir.map(String)} nytjar={tengsl.nytjar} villur={{}} ctx={ctx} skilabod={skilabodUrSlod(c)} />,
+    <EfnisForm g={g} id={id} gildi={rod} tegundir={tengsl.tegundir.map(String)} nytjar={tengsl.nytjar} eiginleikar={tengsl.eiginleikar} villur={{}} ctx={ctx} skilabod={skilabodUrSlod(c)} />,
   )
 })
 
@@ -543,7 +558,7 @@ async function vistaEfni(c: Context<AppEnv>, g: Efnisgerd, id: number | null) {
       return v === undefined ? [] : Array.isArray(v) ? v : [v]
     }
     return c.html(
-      <EfnisForm g={g} id={id} gildi={form} tegundir={listi('tegundir')} nytjar={listi('nytjar')} villur={villur} ctx={await samhengi(db)} />,
+      <EfnisForm g={g} id={id} gildi={form} tegundir={listi('tegundir')} nytjar={listi('nytjar')} eiginleikar={listi('eiginleikar')} villur={villur} ctx={await samhengi(db)} />,
       400,
     )
   }

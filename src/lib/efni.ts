@@ -3,7 +3,7 @@
 // eingöngu héðan, aldrei frá notanda, svo óhætt er að setja þau inn í SQL.
 
 import { z } from 'zod'
-import { valkostir, type Valkostir } from '../i18n/is'
+import { eiginleikaSvid, valkostir, type Valkostir } from '../i18n/is'
 import { buaTilSlug, leitartexti } from './texti'
 
 export type Gerd =
@@ -39,6 +39,8 @@ export type Efnisgerd = {
   /** Tengitafla við tegundir (margval). */
   tegundaTengsl?: { tafla: string; dalkur: string }
   nytjar?: boolean
+  /** Leitarhæf einkenni í `eiginleikar` (greining, SPEC 6b). */
+  eiginleikar?: boolean
   hefurUpdatedAt: boolean
   hefurBirtAt: boolean
   rodun: string
@@ -94,6 +96,7 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
       { nafn: 'stada', gerd: 'stada' },
     ],
     nytjar: true,
+    eiginleikar: true,
     hefurUpdatedAt: true,
     hefurBirtAt: true,
     rodun: 'heiti COLLATE NOCASE',
@@ -223,7 +226,7 @@ function reitaSkema(r: Reitur): z.ZodTypeAny {
 export type Formgogn = Record<string, string | string[] | undefined>
 
 export type Nidurstada =
-  | { ok: true; gildi: Record<string, string | number | null>; tegundir: number[]; nytjar: string[] }
+  | { ok: true; gildi: Record<string, string | number | null>; tegundir: number[]; nytjar: string[]; eiginleikar: [string, string][] }
   | { ok: false; villur: Record<string, string> }
 
 export function stadfesta(gerd: Efnisgerd, gogn: Formgogn): Nidurstada {
@@ -252,7 +255,19 @@ export function stadfesta(gerd: Efnisgerd, gogn: Formgogn): Nidurstada {
   const tegundir = gerd.tegundaTengsl ? [...new Set(listi('tegundir').map(Number).filter((n) => Number.isInteger(n) && n > 0))] : []
   const leyfdarNytjar = Object.keys(valkostir.nytjar)
   const nytjar = gerd.nytjar ? [...new Set(listi('nytjar').filter((n) => leyfdarNytjar.includes(n)))] : []
-  return { ok: true, gildi, tegundir, nytjar }
+  const eiginleikar = gerd.eiginleikar ? lesaEiginleika(listi('eiginleikar')) : []
+  return { ok: true, gildi, tegundir, nytjar, eiginleikar }
+}
+
+/** Gildi úr formi á sniðinu `svid:gildi`; aðeins þekkt svið og gildi, hvert einu sinni. */
+export function lesaEiginleika(gildi: string[]): [string, string][] {
+  const ut = new Map<string, [string, string]>()
+  for (const v of gildi) {
+    const [svid, g] = v.split(':')
+    const s = eiginleikaSvid[svid as keyof typeof eiginleikaSvid]
+    if (s && g && Object.hasOwn(s.gildi, g)) ut.set(`${svid}:${g}`, [svid, g])
+  }
+  return [...ut.values()]
 }
 
 // --- Gagnagrunnur ---------------------------------------------------------
@@ -270,7 +285,10 @@ export async function saekjaTengsl(db: D1Database, gerd: Efnisgerd, id: number) 
   const nytjar = gerd.nytjar
     ? (await db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(id).all<{ nytjar: string }>()).results.map((r) => r.nytjar)
     : []
-  return { tegundir, nytjar }
+  const eiginleikar = gerd.eiginleikar
+    ? (await db.prepare('SELECT svid, gildi FROM eiginleikar WHERE tegund_id = ?').bind(id).all<{ svid: string; gildi: string }>()).results.map((r) => `${r.svid}:${r.gildi}`)
+    : []
+  return { tegundir, nytjar, eiginleikar }
 }
 
 export async function slugLaust(db: D1Database, gerd: Efnisgerd, slug: string, id: number | null) {
@@ -320,6 +338,10 @@ export async function vista(
   if (gerd.nytjar) {
     skipanir.push(db.prepare('DELETE FROM nytjar WHERE tegund_id = ?').bind(rodId))
     for (const ny of n.nytjar) skipanir.push(db.prepare('INSERT INTO nytjar (tegund_id, nytjar) VALUES (?, ?)').bind(rodId, ny))
+  }
+  if (gerd.eiginleikar) {
+    skipanir.push(db.prepare('DELETE FROM eiginleikar WHERE tegund_id = ?').bind(rodId))
+    for (const [svid, g] of n.eiginleikar) skipanir.push(db.prepare('INSERT INTO eiginleikar (tegund_id, svid, gildi) VALUES (?, ?, ?)').bind(rodId, svid, g))
   }
   if (skipanir.length) await db.batch(skipanir)
   return rodId

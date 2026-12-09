@@ -9,6 +9,7 @@ import { ekkiFundid, opinbert } from './routes/public'
 import { skra } from './routes/skra'
 import { samskipti } from './routes/samskipti'
 import { sidur } from './routes/sidur'
+import { greina } from './routes/greina'
 import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
 import type { Env } from './env'
@@ -64,6 +65,7 @@ app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /admin\nDisallow:
 app.route('/', skra)
 app.route('/', samskipti)
 app.route('/', sidur)
+app.route('/', greina)
 app.route('/', opinbert)
 
 app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))

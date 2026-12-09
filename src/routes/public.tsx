@@ -24,7 +24,7 @@ opinbert.use('*', async (c, next) => {
 type Rod = Record<string, any>
 
 /** Sækir myndir eftir id í einni fyrirspurn. */
-async function myndirEftirId(db: D1Database, ids: (number | null | undefined)[]): Promise<Map<number, Mynd>> {
+export async function myndirEftirId(db: D1Database, ids: (number | null | undefined)[]): Promise<Map<number, Mynd>> {
   const hrein = [...new Set(ids.filter((i): i is number => typeof i === 'number'))]
   if (!hrein.length) return new Map()
   const { results } = await db.prepare(`SELECT * FROM myndir WHERE id IN (${hrein.map(() => '?').join(',')})`).bind(...hrein).all<Mynd>()
@@ -319,10 +319,11 @@ function TegundaTenglar(props: { radir: Rod[] }) {
 
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r, alls] = await Promise.all([
+  const [t, r, alls, greinanlegar] = await Promise.all([
     saekjaTexta(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
     db.prepare("SELECT COUNT(*) AS n FROM tegundir WHERE stada = 'birt'").first<{ n: number }>(),
+    db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
   const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
@@ -331,6 +332,12 @@ opinbert.get('/jurtir', async (c) => {
       <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')}>
         <p class="vidmot">
           <a class="tengill" href="/skra">{`${vefur.skra.ollSkrain(alls?.n ?? 0)} →`}</a>
+          {(greinanlegar?.n ?? 0) > 0 && (
+            <>
+              <br />
+              <a class="tengill" href="/greina">{`${vefur.greina.tengill} →`}</a>
+            </>
+          )}
         </p>
       </ListaHaus>
       <section class="flotur">

@@ -415,7 +415,7 @@ CREATE TABLE thydingar (
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
-| `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika | 2 |
+| `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika (sjá 6b) | 2 (komið) |
 | `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
 | `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
 | `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
@@ -530,7 +530,7 @@ Hvert spil hefur:
 
 **Innflutningurinn** (`/admin/tegundir/innflutningur`, `src/lib/innflutningur.ts`) virkar án JS og í síma: hlaða upp skrá eða líma textann, sjá yfirlit og vista svo. Skiltáknið (semíkomma, komma eða dálkhlé) er fundið úr fyrstu línunni; dálkaheiti má skrifa með eða án sérstafa ("Latneskt heiti" = `latneskt_heiti`) og óþekktir dálkar eru hunsaðir. Röð er pöruð við tegund eftir latneska heitinu (án sérstafa og hástafa) ef það er í röðinni, annars eftir íslenska heitinu. Yfirlitið sýnir nýjar tegundir, breyttar (gamalt → nýtt gildi hvers reits), fjölda óbreyttra og hafnaðar raðir með ástæðu (heiti vantar, óþekktar nytjar, ógilt ríki, of langur texti, sama tegund tvisvar, slóð tekin). Tómur reitur breytir aldrei gildi sem fyrir er. Nýjar tegundir fara inn sem drög án síðu. Nytjar eru lyklarnir eða heitin úr `valkostir.nytjar`; ef dálkurinn er fylltur út kemur hann í stað nytjanna sem fyrir eru. Við vistun er áætlunin reiknuð aftur úr textanum og allt vistað í einni færslu (`db.batch`). Hámark 1 MB og 5000 raðir.
 
-**Greining** (`/greina`): `GET`-form með gátreitum fyrir hvert svið í `eiginleikar` (blómlitur, blaðgerð, hæð, búsvæði, blómgunarmánuður, og fyrir sveppi hattlitur og fanir). Niðurstöður raðast eftir því hve mörg valin einkenni passa, svo ein röng ágiskun útilokar ekki rétta tegund. Hver niðurstaða sýnir mynd og „berðu saman við“ líkar tegundir úr `varast_md`.
+**Greining** (`/greina`, `src/routes/greina.tsx`): `GET`-form með gátreitum fyrir hvert svið í `eiginleikar` (blómlitur, blaðgerð, hæð, búsvæði, blómgunarmánuður, og fyrir sveppi hattlitur og fanir) og vali um jurt eða svepp. Föstu gildin eru í `eiginleikaSvid` í `src/i18n/is.ts` (lyklarnir eru vistaðir). Niðurstöður raðast eftir því við hve mörg valin *svið* tegundin passar (tveir litir á sama sviði telja einu sinni), svo ein röng ágiskun útilokar ekki rétta tegund; síðan íslensk stafrófsröð, 30 efstu. Hver niðurstaða sýnir mynd, hvað passaði og upphaf `varast_md` sem venjulegan texta. Tegund án síðu vísar á skrána. Sveppavarúðin birtist ef sveppir koma við sögu. Tengill á greininguna birtist í Jurtabókinni þegar einkenni hafa verið skráð á einhverja tegund. Í tegundarforminu í admin eru gátreitirnir í felliglugga, „Einkenni til greiningar“.
 
 **Sveppir:** Á hverri sveppasíðu, í greiningu og í skránni stendur skýrt að **aldrei má borða svepp eftir greiningu á vef**. Eitraðar tegundir eru merktar sérstaklega.
 
@@ -728,7 +728,7 @@ jurtalind/
 13. ~~`0005_greining.sql`, `lib/leit.ts` og CSV-innflutningur í admin~~ (gert 8. desember 2026, sjá 6b)
 14. ~~Nytjajurtaskráin (`/skra`) með textaleit og síum~~ (gert 8. desember 2026, sjá 6b)
 15. ~~Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu~~ (gert 8. desember 2026: `/s`, `/s/:slug`, efnisgerðin „Upplýsingasíður“ í admin og drög að þremur síðum í `0007_sidur_drog.sql`)
-16. Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu
+16. ~~Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu~~ (gert 9. desember 2026, sjá 6b). Einkennin sjálf eru ekki skráð enn; grasakonan skráir þau í tegundarforminu.
 17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
 18. Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu
 19. Leikurinn (`/leikur`)
