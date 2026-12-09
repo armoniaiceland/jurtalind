@@ -547,7 +547,7 @@ Hvert spil hefur:
 
 ## 6c. Hefðbundin notkun (áfangi 2)
 
-**Heiti í viðmótinu** (9. desember 2026): „Hefðbundin notkun“ þótti villandi. Verkfærið heitir „Leita eftir kvillum“ (spjald, valmynd og `/notkun`), kaflinn á tegundarsíðu „Gömul ráð við kvillum“, nytjamerkið „Við kvillum“ og efnisgerðin í admin „Kvillar“. Lyklarnir (`notkun`, `laekningar`) eru óbreyttir.
+**Heiti í viðmótinu** (9. desember 2026): „Hefðbundin notkun“ þótti villandi. Verkfærið heitir „Leita eftir kvillum“ (spjald, valmynd og `/notkun`), kaflinn á tegundarsíðu „Gömul ráð við kvillum“, nytjamerkið „Við kvillum“ og efnisgerðin í admin „Kvillar“. Lyklarnir (`notkun`, `laekningar`) eru óbreyttir. **Samheiti í leitinni** (`src/lib/kvillar.ts`): fólk leitar að „magaverk“ eða „get ekki sofið“, en kvillarnir heita „Meltingartruflanir“ og „Svefnleysi“. Hvert leitarorð finnur því líka kvilla í gegnum hópa samheita, og fylliorð („verkur“, „í“, „get“, „ekki“) eru felld burt ef önnur orð eru í leitinni.
 
 - Gesturinn leitar að kvilla (`/notkun?q=kvef`) og fær lista yfir tegundir sem hafa **hefðbundið verið notaðar** við honum. Orðalagið er alltaf lýsing á hefð („hefur verið notaður við …“), aldrei ráðlegging („notaðu …“).
 - Hver færsla í `notkun` hefur **varúð og heimild sem skyldureiti**: meðganga og brjóstagjöf, börn, milliverkanir við lyf og líkar eitraðar tegundir.

@@ -5,6 +5,7 @@
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
 import { valkostir, vefur } from '../i18n/is'
+import { leitarord, samheiti } from '../lib/kvillar'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Md, Rammi } from '../views/vefur'
@@ -32,15 +33,23 @@ const VELJA = `SELECT n.id, n.kvilli, n.lysing_md, n.varud_md, n.heimild, n.grun
   FROM notkun n JOIN tegundir t ON t.id = n.tegund_id
   WHERE n.stada = 'birt' AND t.stada = 'birt'`
 
-/** Birtar færslur þar sem öll leitarorðin finnast í kvillanum eða heiti tegundarinnar. */
+/**
+ * Birtar færslur þar sem öll leitarorðin finnast í kvillanum eða heiti tegundarinnar.
+ * Orð má líka finna í gegnum samheiti (src/lib/kvillar.ts), t.d. „magaverkur“ → meltingartruflanir.
+ */
 export async function leitaNotkun(db: D1Database, q: string): Promise<Notkunarfaersla[]> {
-  const ord = leitartexti(q).split(' ').filter(Boolean).slice(0, MEST_ORD)
+  const ord = leitarord(leitartexti(q).split(' ').filter(Boolean)).slice(0, MEST_ORD)
   if (!ord.length) return []
-  const skilyrdi = ord.map((_, i) => ` AND (n.kvilli_leit LIKE ?${i + 1} OR t.leit LIKE ?${i + 1})`).join('')
-  const { results } = await db
-    .prepare(VELJA + skilyrdi)
-    .bind(...ord.map((o) => `%${o}%`))
-    .all<Notkunarfaersla>()
+  const gildi: string[] = []
+  const breyta = (v: string) => `?${gildi.push(`%${v}%`)}`
+  const skilyrdi = ord
+    .map((o) => {
+      const ord1 = breyta(o)
+      const auka = samheiti(o).map((k) => ` OR n.kvilli_leit LIKE ${breyta(k)}`).join('')
+      return ` AND (n.kvilli_leit LIKE ${ord1} OR t.leit LIKE ${ord1}${auka})`
+    })
+    .join('')
+  const { results } = await db.prepare(VELJA + skilyrdi).bind(...gildi).all<Notkunarfaersla>()
   return results.sort((a, b) => islenskRod(a.kvilli, b.kvilli) || islenskRod(a.heiti, b.heiti))
 }
 

@@ -62,3 +62,18 @@ describe('hefðbundin notkun', () => {
     expect(await html('/jurtir')).toContain('href="/notkun"')
   })
 })
+
+describe('samheiti í leitinni eftir kvillum', async () => {
+  const { samheiti, leitarord } = await import('../src/lib/kvillar')
+  it('tengir algeng orð við heiti kvillanna', () => {
+    expect(samheiti('magaverkur')).toContain('melting')
+    expect(samheiti('hausverkur')).toContain('hofudverk')
+    expect(samheiti('sofid')).toContain('svefnleys')
+    expect(samheiti('xyz')).toEqual([])
+  })
+  it('fellir burt fylliorð nema þau séu ein', () => {
+    expect(leitarord(['get', 'ekki', 'sofid'])).toEqual(['sofid'])
+    expect(leitarord(['verkur', 'i', 'maga'])).toEqual(['maga'])
+    expect(leitarord(['verkur'])).toEqual(['verkur'])
+  })
+})
