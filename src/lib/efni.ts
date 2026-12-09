@@ -3,7 +3,7 @@
 // eingöngu héðan, aldrei frá notanda, svo óhætt er að setja þau inn í SQL.
 
 import { z } from 'zod'
-import { eiginleikaSvid, valkostir, type Valkostir } from '../i18n/is'
+import { eiginleikaSvid, tinsluhlutar, valkostir, type Tinsluhluti, type Valkostir } from '../i18n/is'
 import { buaTilSlug, leitartexti } from './texti'
 
 export type Gerd =
@@ -42,6 +42,8 @@ export type Efnisgerd = {
   nytjar?: boolean
   /** Leitarhæf einkenni í `eiginleikar` (greining, SPEC 6b). */
   eiginleikar?: boolean
+  /** Tínslutími eftir hlutum í `tinsla` (tínsludagatalið, SPEC 6g). */
+  tinsla?: boolean
   hefurUpdatedAt: boolean
   hefurBirtAt: boolean
   rodun: string
@@ -98,6 +100,7 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
     ],
     nytjar: true,
     eiginleikar: true,
+    tinsla: true,
     hefurUpdatedAt: true,
     hefurBirtAt: true,
     rodun: 'heiti COLLATE NOCASE',
@@ -249,7 +252,7 @@ function reitaSkema(r: Reitur): z.ZodTypeAny {
 export type Formgogn = Record<string, string | string[] | undefined>
 
 export type Nidurstada =
-  | { ok: true; gildi: Record<string, string | number | null>; tegundir: number[]; nytjar: string[]; eiginleikar: [string, string][] }
+  | { ok: true; gildi: Record<string, string | number | null>; tegundir: number[]; nytjar: string[]; eiginleikar: [string, string][]; tinsla: Tinslurod[] }
   | { ok: false; villur: Record<string, string> }
 
 export function stadfesta(gerd: Efnisgerd, gogn: Formgogn): Nidurstada {
@@ -279,7 +282,36 @@ export function stadfesta(gerd: Efnisgerd, gogn: Formgogn): Nidurstada {
   const leyfdarNytjar = Object.keys(valkostir.nytjar)
   const nytjar = gerd.nytjar ? [...new Set(listi('nytjar').filter((n) => leyfdarNytjar.includes(n)))] : []
   const eiginleikar = gerd.eiginleikar ? lesaEiginleika(listi('eiginleikar')) : []
-  return { ok: true, gildi, tegundir, nytjar, eiginleikar }
+  const tinsla = gerd.tinsla ? lesaTinslu(gogn) : []
+  if (tinsla === null) return { ok: false, villur: { tinsla: 'ogilt' } }
+  return { ok: true, gildi, tegundir, nytjar, eiginleikar, tinsla }
+}
+
+export type Tinslurod = { hluti: Tinsluhluti; fra: number; til: number; athugasemd: string | null }
+
+/** Nafn reits í tínsluhluta formsins, t.d. `tinsla_blod_fra`. */
+export const tinsluReitur = (hluti: string, k: 'fra' | 'til' | 'ath') => `tinsla_${hluti}_${k}`
+
+/**
+ * Les tínslu eftir hlutum úr forminu. Hluti án mánaða er hunsaður; ef aðeins annar
+ * mánuðurinn er valinn er það villa (null), svo ekkert vistist hálft.
+ */
+export function lesaTinslu(gogn: Formgogn): Tinslurod[] | null {
+  const ein = (k: string) => {
+    const v = gogn[k]
+    return String((Array.isArray(v) ? v[v.length - 1] : v) ?? '').trim()
+  }
+  const ut: Tinslurod[] = []
+  for (const hluti of Object.keys(tinsluhlutar) as Tinsluhluti[]) {
+    const fra = Number(ein(tinsluReitur(hluti, 'fra')) || NaN)
+    const til = Number(ein(tinsluReitur(hluti, 'til')) || NaN)
+    const gild = (m: number) => Number.isInteger(m) && m >= 1 && m <= 12
+    if (!gild(fra) && !gild(til)) continue
+    if (!gild(fra) || !gild(til)) return null
+    const ath = ein(tinsluReitur(hluti, 'ath')).slice(0, 200)
+    ut.push({ hluti, fra, til, athugasemd: ath || null })
+  }
+  return ut
 }
 
 /** Gildi úr formi á sniðinu `svid:gildi`; aðeins þekkt svið og gildi, hvert einu sinni. */
@@ -311,7 +343,16 @@ export async function saekjaTengsl(db: D1Database, gerd: Efnisgerd, id: number) 
   const eiginleikar = gerd.eiginleikar
     ? (await db.prepare('SELECT svid, gildi FROM eiginleikar WHERE tegund_id = ?').bind(id).all<{ svid: string; gildi: string }>()).results.map((r) => `${r.svid}:${r.gildi}`)
     : []
-  return { tegundir, nytjar, eiginleikar }
+  const tinsla: Record<string, string> = {}
+  if (gerd.tinsla) {
+    const { results } = await db.prepare('SELECT hluti, fra, til, athugasemd FROM tinsla WHERE tegund_id = ?').bind(id).all<Tinslurod>()
+    for (const r of results) {
+      tinsla[tinsluReitur(r.hluti, 'fra')] = String(r.fra)
+      tinsla[tinsluReitur(r.hluti, 'til')] = String(r.til)
+      if (r.athugasemd) tinsla[tinsluReitur(r.hluti, 'ath')] = r.athugasemd
+    }
+  }
+  return { tegundir, nytjar, eiginleikar, tinsla }
 }
 
 export async function slugLaust(db: D1Database, gerd: Efnisgerd, slug: string, id: number | null) {
@@ -366,6 +407,12 @@ export async function vista(
   if (gerd.eiginleikar) {
     skipanir.push(db.prepare('DELETE FROM eiginleikar WHERE tegund_id = ?').bind(rodId))
     for (const [svid, g] of n.eiginleikar) skipanir.push(db.prepare('INSERT INTO eiginleikar (tegund_id, svid, gildi) VALUES (?, ?, ?)').bind(rodId, svid, g))
+  }
+  if (gerd.tinsla) {
+    skipanir.push(db.prepare('DELETE FROM tinsla WHERE tegund_id = ?').bind(rodId))
+    for (const r of n.tinsla) {
+      skipanir.push(db.prepare('INSERT INTO tinsla (tegund_id, hluti, fra, til, athugasemd) VALUES (?, ?, ?, ?, ?)').bind(rodId, r.hluti, r.fra, r.til, r.athugasemd))
+    }
   }
   if (skipanir.length) await db.batch(skipanir)
   return rodId

@@ -1,7 +1,7 @@
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
-import { manudir, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
+import { manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
 import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
@@ -12,8 +12,9 @@ import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './sams
 import { Athugasemdir, TaktuThatt } from '../views/samskipti'
 import { birtarSidur } from './sidur'
 import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
-import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
-import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
+import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
+import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
+import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
 
 export const opinbert = new Hono<AppEnv>()
 
@@ -73,7 +74,7 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur] = await Promise.all([
+  const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur, tinslubil] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
@@ -83,7 +84,16 @@ opinbert.get('/', async (c) => {
       .prepare("SELECT id, nafn, spurning, svar_md, birt_at FROM spurningar WHERE stada = 'birt' AND svar_md IS NOT NULL ORDER BY birt_at DESC LIMIT 1")
       .first<{ id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string }>(),
     birtarSidur(db),
+    saekjaTinslu(db),
   ])
+  const tinsluJurtir: TinsluJurt[] = tegundir.results
+    .map((r) => ({
+      slug: String(r.slug),
+      heiti: String(r.heiti),
+      latneskt_heiti: (r.latneskt_heiti as string | null) ?? null,
+      bil: tinslubil.filter((b) => b.tegund_id === r.id),
+    }))
+    .filter((j) => j.bil.length > 0)
   const myndir = await myndirEftirId(db, [
     ...greinar.results.map((r) => r.forsidumynd_id),
   ])
@@ -146,7 +156,7 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <Manadarkafli jurtir={tegundir.results as unknown as TinsluJurt[]} t={t} tinslusida={upplysingasidur.has('tinsla')} />
+      <Manadarkafli jurtir={tinsluJurtir} t={t} tinslusida={upplysingasidur.has('tinsla')} />
 
       <section class="flotur renna-inn">
         <div class="innri kafli">
@@ -320,12 +330,13 @@ function TegundaTenglar(props: { radir: Rod[] }) {
 
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r, alls, greinanlegar, notkunFjoldi] = await Promise.all([
+  const [t, r, alls, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
     saekjaTexta(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
     db.prepare("SELECT COUNT(*) AS n FROM tegundir WHERE stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
+    saekjaTinslu(db),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
   const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
@@ -346,6 +357,12 @@ opinbert.get('/jurtir', async (c) => {
               <a class="tengill" href="/notkun">{`${vefur.notkun.tengill} →`}</a>
             </>
           )}
+          {tinslubil.length > 0 && (
+            <>
+              <br />
+              <a class="tengill" href="/dagatal">{`${vefur.dagatal.titill} →`}</a>
+            </>
+          )}
         </p>
       </ListaHaus>
       <section class="flotur">
@@ -359,7 +376,13 @@ opinbert.get('/jurtir', async (c) => {
                     <div>
                       <h3>{x.heiti}</h3>
                       {x.latneskt_heiti && <p class="latina aukatexti">{x.latneskt_heiti}</p>}
-                      <Tinsla fra={x.tinsla_fra} til={x.tinsla_til} />
+                      {((bil) =>
+                        bil.length > 0 && (
+                          <TinsluRaema
+                            manudir={manudirIBilum(bil)}
+                            merki={bil.map((b) => vefur.dagatal.hlutiOgBil(tinsluhlutar[b.hluti], vefur.dagatal.bil(manudirStutt[b.fra - 1], manudirStutt[b.til - 1]))).join(', ')}
+                          />
+                        ))(tinslubil.filter((b) => b.tegund_id === x.id))}
                     </div>
                   </a>
                 </li>
@@ -379,7 +402,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
@@ -387,6 +410,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
     saekjaAthugasemdir(db, 'tegund', j.id),
     birtarSidur(db),
     notkunTegundar(db, j.id),
+    saekjaTinslu(db, j.id),
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
@@ -413,7 +437,31 @@ opinbert.get('/jurtir/:slug', async (c) => {
                   <dd>{nyt.results.map((n) => valkostir.nytjar[n.nytjar as keyof typeof valkostir.nytjar]).join(', ')}</dd>
                 </>
               )}
-              {j.tinsla_fra && (<><dt>{vefur.tinsla}</dt><dd><Tinsla fra={j.tinsla_fra} til={j.tinsla_til} /></dd></>)}
+              {tinslubil.length > 0 && (
+                <>
+                  <dt>{vefur.tinsla}</dt>
+                  <dd>
+                    <ul class="tinsla-hlutar">
+                      {tinslubil.map((b) => {
+                        const texti = vefur.dagatal.bil(manudirStutt[b.fra - 1], manudirStutt[b.til - 1])
+                        return (
+                          <li>
+                            <p class="vidmot smatt">
+                              {/* Einn hluti sem nær yfir alla jurtina þarf ekki heiti. */}
+                              {tinslubil.length > 1 || (b.hluti !== 'heil' && b.hluti !== 'sveppur')
+                                ? vefur.dagatal.hlutiOgBil(tinsluhlutar[b.hluti], texti)
+                                : texti}
+                              {b.athugasemd && <span class="aukatexti">{` · ${b.athugasemd}`}</span>}
+                            </p>
+                            <TinsluRaema manudir={manudirIBilum([b])} merki={`${tinsluhlutar[b.hluti]}: ${texti}`} />
+                          </li>
+                        )
+                      })}
+                    </ul>
+                    <a class="tengill vidmot smatt" href={`/dagatal/${new Date().getMonth() + 1}`}>{`${vefur.dagatal.sjaDagatal} →`}</a>
+                  </dd>
+                </>
+              )}
             </dl>
             {j.varast_md && (
               <div class="varud">

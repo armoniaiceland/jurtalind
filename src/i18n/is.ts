@@ -14,6 +14,19 @@ export const fornirManudir = [
 ] as const
 export const manudirStutt = ['jan', 'feb', 'mar', 'apr', 'maí', 'jún', 'júl', 'ágú', 'sep', 'okt', 'nóv', 'des'] as const
 
+/** Hlutar jurtar í tínsludagatalinu (SPEC 6g), í þeirri röð sem þeir birtast. */
+export const tinsluhlutar = {
+  blod: 'Blöð',
+  blom: 'Blóm',
+  stongull: 'Stönglar',
+  ber: 'Ber',
+  frae: 'Fræ',
+  rot: 'Rætur',
+  heil: 'Öll jurtin',
+  sveppur: 'Sveppir',
+} as const
+export type Tinsluhluti = keyof typeof tinsluhlutar
+
 export const valkostir = {
   riki: { jurt: 'Jurt', sveppur: 'Sveppur' },
   stada: { drog: 'Drög', birt: 'Birt' },
@@ -105,6 +118,25 @@ export const vefur = {
     fyrstar: 'Fyrstar á vorin',
     ar: 'Mánuðir ársins þar sem eitthvað er í tínslu',
     bil: (fra: string, til: string) => (fra === til ? fra : `${fra}–${til}`),
+    // Síðurnar /dagatal og /dagatal/:manudur
+    titill: 'Tínsludagatalið',
+    inngangur:
+      'Hvað er hægt að tína núna, og hvenær á að tína hverja jurt. Tínslutíminn er miðaður við Suðurland. Norðar og hærra yfir sjó byrjar allt nokkrum vikum seinna, og veðrið ræður alltaf mestu.',
+    manudirnir: 'Mánuð fyrir mánuð',
+    hverJurt: 'Hvenær á að tína hverja jurt',
+    fjoldi: (n: number) => (n === 0 ? 'Ekkert í tínslu' : `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'tegund' : 'tegundir'} í tínslu`),
+    ogFleiri: (n: number) => `og ${n} fleiri`,
+    nuna: 'Núna',
+    manudurMidi: (forn: string) => `${forn} · Tínsludagatalið`,
+    tomur: (manudur: string) => `Í ${manudur.toLowerCase()} hvílist landið og ekkert er skráð í tínslu.`,
+    byrjar: 'Byrjar',
+    endar: 'Síðasti mánuður',
+    fyrri: 'Fyrri mánuður',
+    naesti: 'Næsti mánuður',
+    allirManudir: 'Allir mánuðir',
+    aTegundarsidu: 'Tínslutími',
+    sjaDagatal: 'Tínsludagatalið',
+    hlutiOgBil: (hluti: string, bil: string) => `${hluti}: ${bil}`,
   },
   forsidaMerki: 'Jurtalind, forsíða',
   farAdEfni: 'Fara beint í efni',
@@ -563,6 +595,13 @@ export const admin = {
     tinsla_til: 'Tínsla til',
     sida: 'Full síða í Jurtabókinni',
     eiginleikar: 'Einkenni til greiningar',
+    tinslaHlutar: 'Tínsla eftir hlutum',
+    tinslaHlutarHjalp:
+      'Valfrjálst. Ef ekkert er skráð hér gildir tínslutíminn hér að ofan fyrir alla jurtina. Bil má fara yfir áramót, t.d. október til mars.',
+    tinslaFra: 'Frá',
+    tinslaTil: 'Til',
+    tinslaAth: 'Athugasemd (t.d. „fyrir blómgun“)',
+    tinslaVilla: 'Veldu bæði frá- og til-mánuð, eða hvorugan.',
     eiginleikarHjalp: 'Notað í „Hvaða jurt er þetta?“. Hakaðu við allt sem á við; t.d. fleiri en einn lit ef blómin eru misjöfn.',
     einkenni_md: 'Einkenni',
     busvaedi_md: 'Búsvæði',

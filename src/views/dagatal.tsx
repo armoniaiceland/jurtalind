@@ -2,15 +2,23 @@
 // Forsmekkur að tínsludagatalinu (/dagatal, SPEC 6g). Allt í HTML og CSS, án JavaScript.
 
 import { fornirManudir, manudir, manudirStutt, vefur } from '../i18n/is'
+import { iBili } from '../lib/tinsla'
 import type { Textar } from '../lib/vefur'
-import { iTinsluNuna } from './vefur'
 
+/** Jurt með öllum tínslubilum sínum (allir hlutar), sjá src/lib/tinsla.ts. */
 export type TinsluJurt = {
   slug: string
   heiti: string
   latneskt_heiti: string | null
-  tinsla_fra: number | null
-  tinsla_til: number | null
+  bil: { fra: number; til: number }[]
+}
+
+const erITinslu = (j: TinsluJurt, m: number) => j.bil.some((b) => iBili(b.fra, b.til, m))
+/** Mánuðir frá `m` þar til næsta bil jurtarinnar hefst (0 ef það hefst í `m`). */
+const tilByrjunar = (j: TinsluJurt, m: number) => Math.min(...j.bil.map((b) => (b.fra - m + 12) % 12))
+/** Bilið sem sýnt er: það sem nær yfir `m`, annars það sem hefst næst. */
+function synilegtBil(j: TinsluJurt, m: number) {
+  return j.bil.find((b) => iBili(b.fra, b.til, m)) ?? [...j.bil].sort((a, b) => ((a.fra - m + 12) % 12) - ((b.fra - m + 12) % 12))[0]
 }
 
 const d = vefur.dagatal
@@ -18,14 +26,15 @@ const MEST = 6
 
 /** Raðar jurtum svo þær sem byrja í mánuðinum `m` komi fyrst; annars helst röðin (eftir heiti). */
 function nyjarFyrst(jurtir: TinsluJurt[], m: number) {
-  return [...jurtir].sort((a, b) => Number(b.tinsla_fra === m) - Number(a.tinsla_fra === m))
+  const byrjar = (j: TinsluJurt) => Number(j.bil.some((b) => b.fra === m))
+  return [...jurtir].sort((a, b) => byrjar(b) - byrjar(a))
 }
 
 /** Fyrsti mánuður eftir `m` (í hring) þar sem einhver jurt er í tínslu, eða null. */
 function naestiTinslumanudur(jurtir: TinsluJurt[], m: number) {
   for (let i = 1; i <= 12; i++) {
     const n = ((m - 1 + i) % 12) + 1
-    if (jurtir.some((j) => iTinsluNuna(j.tinsla_fra, j.tinsla_til, n))) return n
+    if (jurtir.some((j) => erITinslu(j, n))) return n
   }
   return null
 }
@@ -34,16 +43,16 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
   const { jurtir, t } = props
   const m = props.manudur ?? new Date().getMonth() + 1
   const heiti = manudir[m - 1]
-  const iTinslu = nyjarFyrst(jurtir.filter((j) => iTinsluNuna(j.tinsla_fra, j.tinsla_til, m)), m)
+  const iTinslu = nyjarFyrst(jurtir.filter((j) => erITinslu(j, m)), m)
   const naesti = iTinslu.length === 0 ? naestiTinslumanudur(jurtir, m) : null
   const listi = iTinslu.length > 0
     ? iTinslu
     : jurtir
-        .filter((j) => j.tinsla_fra && j.tinsla_til)
+        .filter((j) => j.bil.length > 0)
         // Þær sem byrja fyrst eftir mánuðinn `m` koma fyrst.
-        .sort((a, b) => ((a.tinsla_fra! - m + 12) % 12) - ((b.tinsla_fra! - m + 12) % 12))
+        .sort((a, b) => tilByrjunar(a, m) - tilByrjunar(b, m))
   const tinslumanudir = new Set(
-    Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => jurtir.some((j) => iTinsluNuna(j.tinsla_fra, j.tinsla_til, n))),
+    Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => jurtir.some((j) => erITinslu(j, n))),
   )
 
   return (
@@ -99,7 +108,7 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
                         {j.latneskt_heiti && <> · <i class="latina">{j.latneskt_heiti}</i></>}
                       </span>
                       <span class="vidmot manudur-bil">
-                        {d.bil(manudirStutt[j.tinsla_fra! - 1], manudirStutt[j.tinsla_til! - 1])}
+                        {((b) => d.bil(manudirStutt[b.fra - 1], manudirStutt[b.til - 1]))(synilegtBil(j, m))}
                       </span>
                     </a>
                   </li>
@@ -114,10 +123,22 @@ export function Manadarkafli(props: { jurtir: TinsluJurt[]; t: Textar; manudur?:
             </p>
           )}
           <p>
-            <a class="tengill vidmot" href="/jurtir">{vefur.allar.jurtir}</a>
+            <a class="tengill vidmot" href={`/dagatal/${m}`}>{`${d.sjaDagatal} →`}</a>
           </p>
         </div>
       </div>
     </section>
+  )
+}
+
+/** Tólf mánaða ræma: merktir mánuðir eru í tínslu, núverandi mánuður sker sig úr. */
+export function TinsluRaema(props: { manudir: Set<number>; nu?: number; merki: string }) {
+  const nu = props.nu ?? new Date().getMonth() + 1
+  return (
+    <div class="tinsla" role="img" aria-label={props.merki}>
+      {manudirStutt.map((n, i) => (
+        <span class={props.manudir.has(i + 1) ? (i + 1 === nu ? 'ja nu' : 'ja') : undefined}>{n.slice(0, 1).toUpperCase()}</span>
+      ))}
+    </div>
   )
 }

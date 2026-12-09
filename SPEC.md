@@ -590,7 +590,13 @@ Hvert spil hefur:
 - `/dagatal` sýnir árið í tólf mánuðum, með núverandi mánuð efst. `/dagatal/:manudur` sýnir einn mánuð: hvaða tegundir eru í tínslu, flokkaðar eftir hlutum (blöð, blóm, rætur, ber, fræ, sveppir), með mynd og tengli.
 - Gögnin koma úr `tinsla` ef tegundin hefur raðir þar, annars úr `tegundir.tinsla_fra`/`tinsla_til`. Bil getur farið yfir áramót (t.d. `fra = 10`, `til = 3`) og fyrirspurnin þarf að ráða við það.
 - Á tegundarsíðu birtist sama yfirlit sem lítil tólf mánaða ræma, ein lína á hvern hluta. Hún er gerð í HTML og CSS, án JavaScript.
-- **Mánaðarkaflinn á forsíðunni** (gert 8. desember 2026, `src/views/dagatal.tsx`) er forsmekkur að dagatalinu. Hann les enn bara `tegundir.tinsla_fra`/`tinsla_til`, ekki `tinsla`, og ætti að nota sömu fyrirspurn og `/dagatal` þegar hún kemur.
+- **Útfærsla** (gert 9. desember 2026):
+  - `src/lib/tinsla.ts` (`saekjaTinslu`) er eina fyrirspurnin um tínslutíma. Hafi tegund raðir í `tinsla` gilda þær **í stað** `tinsla_fra`/`tinsla_til`; annars er bilið á tegundinni skráð sem hlutinn „Öll jurtin“ (`heil`), eða „Sveppir“ (`sveppur`) fyrir sveppi. Forsíðan, `/dagatal`, jurtasíður, `/jurtir` og `/skra` (líka mánaðarsían) nota allar sömu reglu.
+  - `src/routes/dagatal.tsx`: `/dagatal` sýnir mánuðina tólf sem reiti, núverandi mánuð fyrstan og merktan, með fjölda og fyrstu heitunum, og svo „Hvenær á að tína hverja jurt“: hverja tegund með hlutum, bilum og ræmu. `/dagatal/:manudur` (aðeins `1`–`12`, annað er 404) hefur flakk milli mánaða, flokka eftir hlutum með mynd, bili, merkjunum „Byrjar“ og „Síðasti mánuður“ og athugasemd, sveppavarúð og áminningu um tínslu af virðingu.
+  - Á jurtasíðu er ein ræma á hvern hluta (`TinsluRaema` í `src/views/dagatal.tsx`) og tengill á núverandi mánuð í dagatalinu. Ein lína fyrir alla jurtina er án heitis hlutans.
+  - Í tegundarforminu í admin er „Tínsla eftir hlutum“: frá- og til-mánuður og athugasemd fyrir hvern hluta. Hálfskráður hluti (bara annar mánuðurinn) er villa.
+  - Tillaga að tínslu eftir hlutum er í `data/tinsla-tillaga.json` og sett inn með `scripts/flytja-inn-tinslu.mjs`, sem sleppir tegundum sem hafa þegar tínslu eftir hlutum.
+- **Mánaðarkaflinn á forsíðunni** (gert 8. desember 2026, `src/views/dagatal.tsx`) er forsmekkur að dagatalinu og notar sömu gögn. Tengill neðst vísar á mánuðinn í dagatalinu.
   - Vinstra megin: stór mánaðartala, hringmerki sem snýst („Tínsludagatal · Desember · Ýlir“), fyrirsögn („Mjaðurt og tvær aðrar“) og tólf mánaða ræma þar sem mánuðir með einhverri tínslu eru merktir og núverandi mánuður er í kassa.
   - Hægra megin: allt að sex jurtir í tínslu með tínslubili. Jurtir sem byrja í mánuðinum koma fyrst, svo eftir heiti. Undir er áminning um tínslu af virðingu (breytanlegur texti `forsida.tinsla_virding`).
   - Þegar ekkert er í tínslu (vetur) segir hann „Í desember hvílist landið“ og „Tínslan hefst aftur í apríl“, og listinn sýnir þær jurtir sem koma fyrstar.
@@ -731,8 +737,8 @@ jurtalind/
 14. ~~Nytjajurtaskráin (`/skra`) með textaleit og síum~~ (gert 8. desember 2026, sjá 6b)
 15. ~~Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu~~ (gert 8. desember 2026: `/s`, `/s/:slug`, efnisgerðin „Upplýsingasíður“ í admin og drög að þremur síðum í `0007_sidur_drog.sql`)
 16. ~~Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu~~ (gert 9. desember 2026, sjá 6b). Tillaga að einkennum allra 59 tegundanna var sett inn til yfirferðar.
-17. ~~Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.~~ (gert 9. desember 2026, sjá 6c; færslurnar skrifar grasakonan)
-18. Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu
+17. ~~Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.~~ (gert 9. desember 2026, sjá 6c; Claude skrifaði fyrstu 24 færslurnar upp úr ritgerð grasakonunnar)
+18. ~~Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu~~ (gert 9. desember 2026, sjá 6g). Tillaga að tínslu eftir hlutum fyrir allar 59 tegundirnar fylgir til yfirferðar.
 19. Leikurinn (`/leikur`)
 20. Grasavís: þriggja spila lestur
 

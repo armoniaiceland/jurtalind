@@ -9,6 +9,7 @@ import { ekkiFundid, opinbert } from './routes/public'
 import { skra } from './routes/skra'
 import { samskipti } from './routes/samskipti'
 import { sidur } from './routes/sidur'
+import { dagatal } from './routes/dagatal'
 import { greina } from './routes/greina'
 import { notkun } from './routes/notkun'
 import { saekjaTexta } from './lib/vefur'
@@ -67,6 +68,7 @@ app.route('/', skra)
 app.route('/', samskipti)
 app.route('/', sidur)
 app.route('/', greina)
+app.route('/', dagatal)
 app.route('/', notkun)
 app.route('/', opinbert)
 

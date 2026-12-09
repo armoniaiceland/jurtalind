@@ -1,8 +1,9 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, breytanlegirTextar, eiginleikaSvid, valkostir, vefmyndaRaufar } from '../i18n/is'
-import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
+import { admin, breytanlegirTextar, eiginleikaSvid, manudir, tinsluhlutar, valkostir, vefmyndaRaufar } from '../i18n/is'
+import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, tinsluReitur, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
+import { HLUTAR } from '../lib/tinsla'
 import { aetlun, framkvaema, heitiNytja, MEST_BAETI, type Aetlun, type Hofnun } from '../lib/innflutningur'
 import { krefjastInnskraningar } from '../middleware/auth'
 import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '../views/admin'
@@ -455,6 +456,44 @@ adminApp.get('/:gerd', async (c) => {
   )
 })
 
+/** Tínslutími eftir hlutum (SPEC 6g): frá- og til-mánuður og athugasemd fyrir hvern hluta. */
+function TinsluReitir(props: { gildi: Record<string, unknown>; villa: boolean }) {
+  const skrad = HLUTAR.filter((h) => props.gildi[tinsluReitur(h, 'fra')])
+  const R = admin.reitir
+  const manadarval = (nafn: string, merki: string) => {
+    const gildi = String(props.gildi[nafn] ?? '')
+    return (
+      <label>
+        <span class="smatt">{merki}</span>
+        <select name={nafn}>
+          <option value="">–</option>
+          {manudir.map((m, i) => (
+            <option value={String(i + 1)} selected={gildi === String(i + 1)}>{m}</option>
+          ))}
+        </select>
+      </label>
+    )
+  }
+  return (
+    <details class="eiginleikar-admin tinsla-admin" open={skrad.length > 0 || props.villa}>
+      <summary class="vidmot">{`${R.tinslaHlutar} (${skrad.length})`}</summary>
+      <p class="hjalp">{R.tinslaHlutarHjalp}</p>
+      {props.villa && <p class="villa" role="alert">{R.tinslaVilla}</p>}
+      {HLUTAR.map((h) => (
+        <fieldset class="tinsla-hluti">
+          <legend>{tinsluhlutar[h]}</legend>
+          {manadarval(tinsluReitur(h, 'fra'), R.tinslaFra)}
+          {manadarval(tinsluReitur(h, 'til'), R.tinslaTil)}
+          <label class="tinsla-ath">
+            <span class="smatt">{R.tinslaAth}</span>
+            <input type="text" name={tinsluReitur(h, 'ath')} maxlength={200} value={String(props.gildi[tinsluReitur(h, 'ath')] ?? '')} />
+          </label>
+        </fieldset>
+      ))}
+    </details>
+  )
+}
+
 function EfnisForm(props: {
   g: Efnisgerd
   id: number | null
@@ -462,6 +501,8 @@ function EfnisForm(props: {
   tegundir: string[]
   nytjar: string[]
   eiginleikar: string[]
+  /** Reitir tínsluhluta, sjá tinsluReitur í src/lib/efni.ts. */
+  tinsla: Record<string, unknown>
   villur: Record<string, string>
   ctx: FormSamhengi
   skilabod?: string
@@ -505,6 +546,7 @@ function EfnisForm(props: {
             ))}
           </details>
         )}
+        {g.tinsla && <TinsluReitir gildi={props.tinsla} villa={!!props.villur.tinsla} />}
         {g.tegundaTengsl && ctx.tegundir.length > 0 && (
           <Gatreitir nafn="tegundir" merki={admin.reitir.tegundir} kostir={ctx.tegundir.map((t) => [String(t.id), t.heiti])} valdir={props.tegundir} />
         )}
@@ -532,7 +574,7 @@ adminApp.get('/:gerd/ny', async (c) => {
     const s = await c.env.DB.prepare("SELECT stadur FROM dagbok WHERE stadur IS NOT NULL AND stadur != '' ORDER BY id DESC LIMIT 1").first<{ stadur: string }>()
     if (s) gildi.stadur = s.stadur
   }
-  return c.html(<EfnisForm g={g} id={null} gildi={gildi} tegundir={[]} nytjar={[]} eiginleikar={[]} villur={{}} ctx={await samhengi(c.env.DB)} />)
+  return c.html(<EfnisForm g={g} id={null} gildi={gildi} tegundir={[]} nytjar={[]} eiginleikar={[]} tinsla={{}} villur={{}} ctx={await samhengi(c.env.DB)} />)
 })
 
 adminApp.get('/:gerd/:id{[0-9]+}', async (c) => {
@@ -544,7 +586,7 @@ adminApp.get('/:gerd/:id{[0-9]+}', async (c) => {
   if (!rod) return c.notFound()
   const [tengsl, ctx] = await Promise.all([saekjaTengsl(db, g, id), samhengi(db)])
   return c.html(
-    <EfnisForm g={g} id={id} gildi={rod} tegundir={tengsl.tegundir.map(String)} nytjar={tengsl.nytjar} eiginleikar={tengsl.eiginleikar} villur={{}} ctx={ctx} skilabod={skilabodUrSlod(c)} />,
+    <EfnisForm g={g} id={id} gildi={rod} tegundir={tengsl.tegundir.map(String)} nytjar={tengsl.nytjar} eiginleikar={tengsl.eiginleikar} tinsla={tengsl.tinsla} villur={{}} ctx={ctx} skilabod={skilabodUrSlod(c)} />,
   )
 })
 
@@ -558,7 +600,7 @@ async function vistaEfni(c: Context<AppEnv>, g: Efnisgerd, id: number | null) {
       return v === undefined ? [] : Array.isArray(v) ? v : [v]
     }
     return c.html(
-      <EfnisForm g={g} id={id} gildi={form} tegundir={listi('tegundir')} nytjar={listi('nytjar')} eiginleikar={listi('eiginleikar')} villur={villur} ctx={await samhengi(db)} />,
+      <EfnisForm g={g} id={id} gildi={form} tegundir={listi('tegundir')} nytjar={listi('nytjar')} eiginleikar={listi('eiginleikar')} tinsla={form} villur={villur} ctx={await samhengi(db)} />,
       400,
     )
   }

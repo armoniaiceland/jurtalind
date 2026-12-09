@@ -3,10 +3,12 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { manudir, valkostir, vefur } from '../i18n/is'
+import { manudir, manudirStutt, tinsluhlutar, valkostir, vefur } from '../i18n/is'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
-import { Rammi, Tinsla } from '../views/vefur'
+import { Rammi } from '../views/vefur'
+import { TinsluRaema } from '../views/dagatal'
+import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
 import { birtarSidur } from './sidur'
 
 export const skra = new Hono<AppEnv>()
@@ -20,6 +22,7 @@ type Riki = keyof typeof valkostir.riki
 export type Sia = { q: string; nytjar: Nytjalykill | ''; manudur: number | null; aett: string; riki: Riki | ''; bls: number }
 
 export type Skrarod = {
+  id: number
   slug: string
   heiti: string
   latneskt_heiti: string | null
@@ -61,15 +64,15 @@ export async function saekjaSkra(db: D1Database, s: Sia): Promise<Skrarod[]> {
   }
   if (s.nytjar) skilyrdi.push(`EXISTS (SELECT 1 FROM nytjar n WHERE n.tegund_id = t.id AND n.nytjar = ${b(s.nytjar)})`)
   if (s.manudur) {
-    // Tínsla eftir hlutum (taflan `tinsla`) gildir líka; annars bilið á tegundinni sjálfri.
+    // Tínsla eftir hlutum (taflan `tinsla`) gildir ef tegundin hefur hana; annars bilið á tegundinni sjálfri.
     const m = b(s.manudur)
-    skilyrdi.push(`(${iBili(m, 't.tinsla_fra', 't.tinsla_til')} OR EXISTS (SELECT 1 FROM tinsla h WHERE h.tegund_id = t.id AND ${iBili(m, 'h.fra', 'h.til')}))`)
+    skilyrdi.push(`((NOT EXISTS (SELECT 1 FROM tinsla x WHERE x.tegund_id = t.id) AND ${iBili(m, 't.tinsla_fra', 't.tinsla_til')}) OR EXISTS (SELECT 1 FROM tinsla h WHERE h.tegund_id = t.id AND ${iBili(m, 'h.fra', 'h.til')}))`)
   }
   if (s.aett) skilyrdi.push(`t.aett = ${b(s.aett)}`)
   if (s.riki) skilyrdi.push(`t.riki = ${b(s.riki)}`)
   const { results } = await db
     .prepare(
-      `SELECT t.slug, t.heiti, t.latneskt_heiti, t.aett, t.riki, t.sida, t.tinsla_fra, t.tinsla_til,
+      `SELECT t.id, t.slug, t.heiti, t.latneskt_heiti, t.aett, t.riki, t.sida, t.tinsla_fra, t.tinsla_til,
               (SELECT group_concat(nytjar) FROM nytjar n WHERE n.tegund_id = t.id) AS nytjar
        FROM tegundir t WHERE ${skilyrdi.join(' AND ')}`,
     )
@@ -104,11 +107,12 @@ function slod(s: Sia, breyta: Partial<Sia>): string {
 skra.get('/skra', async (c) => {
   const db = c.env.DB
   const s = lesaSiu((k) => c.req.query(k))
-  const [t, radir, aettir, upplysingasidur] = await Promise.all([
+  const [t, radir, aettir, upplysingasidur, tinslubil] = await Promise.all([
     saekjaTexta(db),
     saekjaSkra(db, s),
     db.prepare("SELECT DISTINCT aett FROM tegundir WHERE stada = 'birt' AND aett IS NOT NULL AND aett != ''").all<{ aett: string }>(),
     birtarSidur(db),
+    saekjaTinslu(db),
   ])
   const aettalisti = aettir.results.map((r) => r.aett).sort(islenskRod)
   const S = vefur.skra
@@ -198,7 +202,15 @@ skra.get('/skra', async (c) => {
                   </div>
                   <p class="skra-aett aukatexti">{r.aett ?? ''}</p>
                   <p class="skra-nytjar">{nytjaheiti(r.nytjar)}</p>
-                  <div class="skra-tinsla"><Tinsla fra={r.tinsla_fra} til={r.tinsla_til} /></div>
+                  <div class="skra-tinsla">
+                    {((bil) =>
+                      bil.length > 0 && (
+                        <TinsluRaema
+                          manudir={manudirIBilum(bil)}
+                          merki={bil.map((b) => vefur.dagatal.hlutiOgBil(tinsluhlutar[b.hluti], vefur.dagatal.bil(manudirStutt[b.fra - 1], manudirStutt[b.til - 1]))).join(', ')}
+                        />
+                      ))(tinslubil.filter((b) => b.tegund_id === r.id))}
+                  </div>
                 </li>
               ))}
             </ul>

@@ -44,7 +44,8 @@ describe('saekjaSkra', () => {
   })
 
   it('síar eftir tínslumánuði, líka yfir áramót og eftir hlutum jurtar', async () => {
-    expect(await heiti({ manudur: 7 })).toEqual(['Blóðberg', 'Ætihvönn'])
+    // Ætihvönn hefur tínslu eftir hlutum (bara fræ í sep–okt), og hún gildir í stað bilsins á tegundinni.
+    expect(await heiti({ manudur: 7 })).toEqual(['Blóðberg'])
     expect(await heiti({ manudur: 1 })).toEqual(['Arfi'])
     expect(await heiti({ manudur: 10 })).toEqual(['Ætihvönn']) // fræ í september–október
     expect(await heiti({ manudur: 8, q: 'suillus' })).toEqual(['Lerkisveppur'])

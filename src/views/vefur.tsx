@@ -186,22 +186,3 @@ export function Adalmynd(props: { mynd: Mynd | null | undefined }) {
   )
 }
 
-/** Tínsluræma: 12 reitir, tínslutími í mosa, núverandi mánuður í sítrónu. */
-export function Tinsla(props: { fra: number | null; til: number | null }) {
-  const { fra, til } = props
-  if (!fra || !til) return null
-  const nu = new Date().getMonth() + 1
-  const iTinslu = (m: number) => (fra <= til ? m >= fra && m <= til : m >= fra || m <= til)
-  return (
-    <div class="tinsla" role="img" aria-label={`${manudirStutt[fra - 1]}–${manudirStutt[til - 1]}`}>
-      {manudirStutt.map((n, i) => (
-        <span class={iTinslu(i + 1) ? (i + 1 === nu ? 'ja nu' : 'ja') : ''}>{n.slice(0, 1).toUpperCase()}</span>
-      ))}
-    </div>
-  )
-}
-
-export function iTinsluNuna(fra: number | null, til: number | null, m = new Date().getMonth() + 1) {
-  if (!fra || !til) return false
-  return fra <= til ? m >= fra && m <= til : m >= fra || m <= til
-}

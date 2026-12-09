@@ -3,7 +3,7 @@ import { Manadarkafli, type TinsluJurt } from '../src/views/dagatal'
 
 const t = ((k: string) => ({ 'forsida.jurtir_titill': 'Í tínslu núna', 'forsida.tinsla_virding': 'Tíndu af virðingu.' })[k] ?? k) as never
 const j = (heiti: string, fra: number, til: number): TinsluJurt =>
-  ({ slug: heiti.toLowerCase(), heiti, latneskt_heiti: null, tinsla_fra: fra, tinsla_til: til })
+  ({ slug: heiti.toLowerCase(), heiti, latneskt_heiti: null, bil: [{ fra, til }] })
 const jurtir = [j('Blóðberg', 6, 8), j('Kúmen', 8, 9), j('Marinkjarni', 4, 6), j('Mjaðurt', 7, 8), j('Vallhumall', 6, 9)]
 const birta = async (manudur: number, listi = jurtir) => String(await Manadarkafli({ jurtir: listi, t, manudur }))
 
