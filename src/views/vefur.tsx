@@ -16,7 +16,7 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['takaThatt', '/taktu-thatt'],
 ]
 
-/** Undirtenglar í símavalmyndinni. Kortið er undir „Taktu þátt“ þar, en líka spjald í Jurtabókinni. */
+/** Undirtenglar í símavalmyndinni. Kortið er undir „Samfélaginu“ þar, en líka spjald í Jurtabókinni. */
 const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, Verkfaeri[]>> = {
   jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort'),
   takaThatt: thatttakaVerkfaeri,
@@ -27,7 +27,7 @@ function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: [keyof typ
     <nav class={`vidmot ${props.class ?? ''}`}>
       {(props.atridi ?? valmynd).map(([k, slod]) => (
         <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>
-          {vefur.sidur[k]}
+          {vefur.valmyndarheiti[k] ?? vefur.sidur[k]}
         </a>
       ))}
     </nav>
@@ -40,7 +40,7 @@ function SimaValmynd(props: { virk?: SidaLykill }) {
     <nav class="vidmot">
       {[...valmynd, ['um', '/um'] as [keyof typeof vefur.sidur, string]].map(([k, slod]) => (
         <>
-          <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{vefur.sidur[k]}</a>
+          <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{vefur.valmyndarheiti[k] ?? vefur.sidur[k]}</a>
           {undirvalmynd[k] && (
             <ul class="undirvalmynd">
               {undirvalmynd[k]!.map((u) => (

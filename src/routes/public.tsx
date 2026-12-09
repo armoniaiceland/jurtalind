@@ -174,7 +174,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ III — {vefur.sidur.grasavis}</p>
+            <p class="midi">§ III — {vefur.valmyndarheiti.grasavis}</p>
             <h2>{t('forsida.grasavis_titill')}</h2>
           </div>
           <div>
@@ -389,7 +389,7 @@ opinbert.get('/taktu-thatt', async (c) => {
   const t = await saekjaTexta(c.env.DB)
   return c.html(
     <Rammi t={t} titill={vefur.sidur.takaThatt} virk="takaThatt" lysing={vefur.verkfaeri.takaThattInngangur}>
-      <ListaHaus titill={vefur.sidur.takaThatt} inngangur={vefur.verkfaeri.takaThattInngangur}>
+      <ListaHaus titill={vefur.sidur.samfelagFyrirsogn} inngangur={vefur.verkfaeri.takaThattInngangur}>
         <Verkfaerispjold merki={vefur.sidur.takaThatt} atridi={thatttakaVerkfaeri} />
       </ListaHaus>
     </Rammi>,
@@ -859,6 +859,7 @@ opinbert.get('/grasavis', async (c) => {
     <Rammi t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
       <section class="efnishaus">
         <div class="innri">
+          <p class="midi">{vefur.valmyndarheiti.grasavis}</p>
           <h1>{vefur.sidur.grasavis}</h1>
           <p class="inngangur">{t('sidur.grasavis_inngangur')}</p>
         </div>

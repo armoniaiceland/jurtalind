@@ -162,7 +162,7 @@ export function Athugasemdir(props: {
 }
 
 /**
- * „Taktu þátt“ á forsíðunni: hringmerki sem snýst, hnappar á /spurningar og /innsending og
+ * „Samfélagið“ á forsíðunni: hringmerki sem snýst, hnappar á /spurningar og /innsending og
  * nýjasta svar grasakonunnar ef það er til.
  */
 export function TaktuThatt(props: {

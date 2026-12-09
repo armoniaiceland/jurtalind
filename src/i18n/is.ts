@@ -166,9 +166,13 @@ export const vefur = {
     um: 'Um',
     skra: 'Nytjajurtaskráin',
     gottAdVita: 'Gott að vita',
-    takaThatt: 'Taktu þátt',
+    takaThatt: 'Samfélagið',
     efni: 'Greinar og uppskriftir',
+    /** Heiti síðunnar /taktu-thatt í fyrirsögn hennar. */
+    samfelagFyrirsogn: 'Jurtasamfélagið',
   },
+  /** Heiti í valmyndinni þar sem það er annað en heiti síðunnar. */
+  valmyndarheiti: { grasavis: 'Dragðu spil' } as Partial<Record<string, string>>,
   /** Spjöld efst í Jurtabókinni og á /taktu-thatt, og undirvalmyndin í síma. */
   verkfaeri: {
     jurtabokVerkfaeri: 'Verkfæri Jurtabókarinnar',
@@ -411,7 +415,7 @@ export const vefur = {
     tengill: 'Hvaða jurt er þetta? Greindu eftir einkennum',
   },
   taktuThatt: {
-    titill: 'Taktu þátt',
+    titill: 'Samfélagið',
     hringur: 'Spurðu grasakonuna · Segðu frá · ',
     spyrja: 'Spyrja grasakonuna',
     segjaFra: 'Segja frá minningu eða fundi',
@@ -537,7 +541,7 @@ export const vefur = {
     vefsmidjaSlod: 'https://vefsmidja.is',
     breyta: 'Breyta',
     myndaheimildir: 'Myndir og leyfi',
-    takaThatt: 'Taktu þátt',
+    takaThatt: 'Samfélagið',
     gottAdVita: 'Gott að vita',
     spurdu: 'Spurðu grasakonuna',
     segduFra: 'Minningar og fundir',
