@@ -84,6 +84,7 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
       { nafn: 'latneskt_heiti', gerd: 'texti', hamark: 200 },
       { nafn: 'slug', gerd: 'slug' },
       { nafn: 'riki', gerd: 'val', valkostir: 'riki', skylda: true },
+      { nafn: 'hopur', gerd: 'val', valkostir: 'hopur' },
       { nafn: 'onnur_heiti', gerd: 'texti', hamark: 500 },
       { nafn: 'aett', gerd: 'texti', hamark: 200 },
       { nafn: 'stutt_lysing', gerd: 'langur', hamark: 600 },
@@ -372,6 +373,7 @@ export async function vista(
   if (gerd.lykill === 'tegundir') {
     gildi.leit = leitartexti([gildi.heiti, gildi.latneskt_heiti, gildi.onnur_heiti].filter(Boolean).join(' '))
   }
+  if (gerd.lykill === 'tegundir' && !gildi.hopur) gildi.hopur = 'jurt'
   if (gerd.lykill === 'notkun') gildi.kvilli_leit = leitartexti(String(gildi.kvilli ?? ''))
   if (gerd.hefurUpdatedAt) gildi.updated_at = nuna()
   if (gerd.hefurBirtAt && gildi.stada === 'birt') {

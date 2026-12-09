@@ -356,15 +356,26 @@ opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
   const [t, r, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
+    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id, riki, hopur FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
     db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
     saekjaTinslu(db),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
-  const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
+  // Flokkar Jurtabókarinnar: sveppir eftir ríki, ber eftir tínslu hlutans „ber“, annað eftir `hopur`.
+  const berId = new Set(tinslubil.filter((b) => b.hluti === 'ber').map((b) => b.tegund_id))
+  const iFlokki = (x: Rod, f: string) =>
+    f === 'sveppur' ? x.riki === 'sveppur'
+    : f === 'ber' ? berId.has(x.id as number)
+    : x.riki !== 'sveppur' && x.hopur === f
+  const flokkar = (Object.keys(vefur.verkfaeri.flokkar) as (keyof typeof vefur.verkfaeri.flokkar)[])
+    .map((f) => ({ f, n: f === '' ? r.results.length : r.results.filter((x) => iFlokki(x, f)).length }))
+    .filter((x) => x.n > 0)
+  const valinn = flokkar.some((x) => x.f === c.req.query('flokkur')) ? (c.req.query('flokkur') as string) : ''
+  const listi = valinn ? r.results.filter((x) => iFlokki(x, valinn)) : r.results
+  const myndir = await myndirEftirId(db, listi.map((x) => x.forsidumynd_id))
   return c.html(
-    <Rammi t={t} titill={vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
+    <Rammi t={t} titill={valinn ? `${vefur.verkfaeri.flokkar[valinn as keyof typeof vefur.verkfaeri.flokkar]} · ${vefur.sidur.jurtir}` : vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
       <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')}>
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
@@ -376,11 +387,20 @@ opinbert.get('/jurtir', async (c) => {
             : true)}
         />
       </ListaHaus>
-      <section class="flotur">
+      <section class="flotur jurtabok" id="tegundir">
         <div class="innri">
-          {r.results.length === 0 ? <p class="aukatexti">{vefur.ekkertEnn}</p> : (
+          {flokkar.length > 2 && (
+            <nav class="flipar vidmot" aria-label={vefur.verkfaeri.flokkarMerki}>
+              {flokkar.map(({ f, n }) => (
+                <a href={f ? `/jurtir?flokkur=${f}#tegundir` : '/jurtir#tegundir'} aria-current={valinn === f ? 'page' : undefined}>
+                  {vefur.verkfaeri.flokkar[f]} <span class="fjoldi">{n}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+          {listi.length === 0 ? <p class="aukatexti">{r.results.length === 0 ? vefur.ekkertEnn : vefur.verkfaeri.ekkertIFlokki}</p> : (
             <ul class="listi">
-              {r.results.map((x) => (
+              {listi.map((x) => (
                 <li>
                   <a class="rod" href={`/jurtir/${x.slug}`}>
                     <div class="smamynd"><MyndTag mynd={myndir.get(x.forsidumynd_id)} litil /></div>

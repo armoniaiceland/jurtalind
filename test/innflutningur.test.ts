@@ -34,7 +34,7 @@ describe('aetlun og framkvaema', () => {
       [
         HAUS,
         'Blóðberg;Thymus praecox;Brúðberg;Varablómaætt;jurt;te, krydd;Ilmar.', // breytt: önnur heiti, nytjar, lýsing
-        'Vallhumall;Achillea millefolium;;Körfublómaætt;;Hefðbundin notkun;', // ný
+        'Vallhumall;Achillea millefolium;;Körfublómaætt;;Við kvillum;', // ný
         ';Engin heiti;;;;;', // hafnað: heiti vantar
         'Furðujurt;;;;;galdrar;', // hafnað: óþekktar nytjar
         'Lerkisveppur;;;;dýr;;', // hafnað: ríki

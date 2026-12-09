@@ -118,7 +118,8 @@
     "inngangur_md": "Fjallagrös eru tínd í raka, því þá losna þau auðveldar. Þau eru hreinsuð og þurrkuð og notuð í fjallagrasamjólk, grauta, brauð og te. Beiskjuna má minnka með því að leggja þau í bleyti.",
     "varast_md": null,
     "frodleikur_md": "Grasaferðir voru fastur liður í sveitum. Fólk fór saman á heiðar og lá úti við tínslu. Fjallagrös voru talin jafngilda mjöli að næringu og voru notuð við hósta og kvefi.",
-    "onnur_heiti": "Grös"
+    "onnur_heiti": "Grös",
+    "hopur": "flett"
   },
   {
     "slug": "hundasura",
@@ -339,7 +340,8 @@
     "inngangur_md": "Berin eru tínd síðsumars og á haustin og borðuð fersk, með skyri og rjóma, eða notuð í sultur, saft og bakstur. Berin og lyngið hafa verið notuð til litunar.",
     "varast_md": null,
     "frodleikur_md": null,
-    "onnur_heiti": "Bláberjalyng"
+    "onnur_heiti": "Bláberjalyng",
+    "hopur": "tre"
   },
   {
     "slug": "adalblaber",
@@ -359,7 +361,8 @@
     "inngangur_md": "Berin eru tínd síðsumars og eru talin bestu ber landsins. Þau eru borðuð fersk og notuð í sultur, saft og bakstur.",
     "varast_md": null,
     "frodleikur_md": null,
-    "onnur_heiti": "Aðalbláberjalyng"
+    "onnur_heiti": "Aðalbláberjalyng",
+    "hopur": "tre"
   },
   {
     "slug": "kraekilyng",
@@ -378,7 +381,8 @@
     "inngangur_md": "Krækiberin eru tínd á haustin og notuð í saft, hlaup og vín, eða borðuð með skyri. Saftin var notuð sem drykkur og litarefni.",
     "varast_md": null,
     "frodleikur_md": "Krækiberjasaft var vinsæl drykkjarvara og krækiber voru helsta uppspretta C-vítamíns víða um land.",
-    "onnur_heiti": "Krækiber, berjalyng"
+    "onnur_heiti": "Krækiber, berjalyng",
+    "hopur": "tre"
   },
   {
     "slug": "jardarber",
@@ -415,7 +419,8 @@
     "inngangur_md": "Berin eru tínd eftir fyrsta frost, þegar beiskjan minnkar, og notuð í hlaup, sultur og saft með eplum eða öðrum berjum.",
     "varast_md": "Hrá reyniber geta valdið magaóþægindum. Sjóðið þau eða frystið fyrir notkun.",
     "frodleikur_md": "Reynirinn var talinn heilagt tré í norrænni trú og tengdur Þór. Sú trú lifði lengi að ekki mætti höggva reyni.",
-    "onnur_heiti": "Reynir"
+    "onnur_heiti": "Reynir",
+    "hopur": "tre"
   },
   {
     "slug": "birki",
@@ -436,7 +441,8 @@
     "inngangur_md": "Ung blöð eru tínd á vorin og þurrkuð í te eða notuð í bað og baðsölt. Á vorin má tappa birkisafa af trjánum. Blöðin gefa gulan lit til ullarlitunar.",
     "varast_md": "Takið aðeins lítið af hverju tré og tappið ekki safa af ungum trjám.",
     "frodleikur_md": "Birkið var aðalefni í eldivið og kolagerð um aldir, og skógarnir eyddust að miklu leyti eftir landnám.",
-    "onnur_heiti": "Björk, ilmbjörk"
+    "onnur_heiti": "Björk, ilmbjörk",
+    "hopur": "tre"
   },
   {
     "slug": "fjalldrapi",
@@ -455,7 +461,8 @@
     "inngangur_md": "Fjalldrapi var notaður í eldivið og til að kveikja upp. Blöðin hafa verið notuð í te.",
     "varast_md": null,
     "frodleikur_md": null,
-    "onnur_heiti": "Hrís"
+    "onnur_heiti": "Hrís",
+    "hopur": "tre"
   },
   {
     "slug": "einir",
@@ -475,7 +482,8 @@
     "inngangur_md": "Þroskuð, blá berin eru tínd og notuð sem krydd á villibráð og lamb og í gin. Greinar voru notaðar til að reykja mat.",
     "varast_md": "Notið berin í litlu magni. Barnshafandi konur og fólk með nýrnasjúkdóma ætti að forðast eini.",
     "frodleikur_md": "Einir var brenndur til að hreinsa loft og var talinn vernda gegn illum öflum.",
-    "onnur_heiti": "Einiber"
+    "onnur_heiti": "Einiber",
+    "hopur": "tre"
   },
   {
     "slug": "gulvidir",
@@ -495,7 +503,8 @@
     "inngangur_md": "Sveigjanlegar greinar eru notaðar í körfugerð. Börkur og blöð gefa liti til ullarlitunar.",
     "varast_md": null,
     "frodleikur_md": null,
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "tre"
   },
   {
     "slug": "mjadurt",
@@ -758,7 +767,8 @@
     "inngangur_md": "Blöðin voru notuð til að lita ull svarta (sortu) og til sútunar. Þau voru einnig notuð í alþýðulækningum við þvagfærakvillum.",
     "varast_md": "Blöðin innihalda arbútín. Þau ætti ekki að nota lengi í senn, á meðgöngu eða handa börnum.",
     "frodleikur_md": "Nafnið kemur af því að lyngið var notað til sortulitunar.",
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "tre"
   },
   {
     "slug": "beitilyng",
@@ -778,7 +788,8 @@
     "inngangur_md": "Blómstrandi greinar eru tíndar og þurrkaðar í te og notaðar í bað. Lyngið gefur gulan lit til ullarlitunar.",
     "varast_md": null,
     "frodleikur_md": null,
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "tre"
   },
   {
     "slug": "burnirot",
@@ -1074,7 +1085,8 @@
     "inngangur_md": "Söl eru tínd á fjöru, þurrkuð og borðuð sem snakk, með smjöri eða í brauð og súpur.",
     "varast_md": "Tínið aðeins í hreinum sjó, fjarri frárennsli og höfnum.",
     "frodleikur_md": "Sölvafjörur voru verðmæt hlunnindi og söl voru verslunarvara, meðal annars í skiptum fyrir mjöl og fisk.",
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "thorungur"
   },
   {
     "slug": "fjorugros",
@@ -1092,7 +1104,8 @@
     "inngangur_md": "Fjörugrös eru þurrkuð og soðin í mjólk, sem hleypur þá í búðing.",
     "varast_md": "Tínið aðeins í hreinum sjó.",
     "frodleikur_md": null,
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "thorungur"
   },
   {
     "slug": "marinkjarni",
@@ -1110,7 +1123,8 @@
     "inngangur_md": "Blaðið og miðrifið eru borðuð fersk eða þurrkuð, í salöt og súpur.",
     "varast_md": "Tínið aðeins í hreinum sjó.",
     "frodleikur_md": null,
-    "onnur_heiti": "Bjöllumarinkjarni"
+    "onnur_heiti": "Bjöllumarinkjarni",
+    "hopur": "thorungur"
   },
   {
     "slug": "klofifa",
@@ -1220,7 +1234,8 @@
     "inngangur_md": "Klóþang er skorið við Breiðafjörð og unnið í þangmjöl á Reykhólum, sem er notað í fóður og áburð og mest flutt út. Fyrr á öldum var það notað í harðindum.",
     "varast_md": "Tínið þang aðeins í hreinum fjörum, fjarri skólpi og höfnum. Þang er ríkt af joði, svo borðið það í hófi.",
     "frodleikur_md": "Eggert Ólafsson og Bjarni Pálsson sögðu frá því í ferðabók sinni að þang hefði verið soðið í graut í hallærum. Í Færeyjum var það notað til litunar.",
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "thorungur"
   },
   {
     "slug": "boluthang",
@@ -1240,7 +1255,8 @@
     "inngangur_md": "Bóluþang var gefið búfé og borið á tún og kálgarða sem áburður. Það er líka notað í þangböð. Skerið þangið ofan við festuna svo það vaxi aftur.",
     "varast_md": "Tínið þang aðeins í hreinum fjörum, fjarri skólpi og höfnum. Þang er ríkt af joði, svo borðið það í hófi og ekki ef þið hafið skjaldkirtilssjúkdóm.",
     "frodleikur_md": null,
-    "onnur_heiti": "Blöðruþang"
+    "onnur_heiti": "Blöðruþang",
+    "hopur": "thorungur"
   },
   {
     "slug": "beltisthari",
@@ -1258,7 +1274,8 @@
     "inngangur_md": "Beltisþari er góður matþari. Hann er notaður í súpusoð eins og kombu í japanskri matargerð, í miso-súpu og þurrkaður sem snakk. Hann er bestur að vori og snemma sumars. Þurrkaður þari fær hvíta sæta húð, mannitól.",
     "varast_md": "Tínið þara aðeins í hreinum fjörum. Þari er mjög ríkur af joði, svo borðið hann í litlu magni.",
     "frodleikur_md": null,
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "thorungur"
   },
   {
     "slug": "hrossathari",
@@ -1277,7 +1294,8 @@
     "inngangur_md": "Hrossaþari var notaður í áburð og fyrr á tímum unninn til að fá pottösku og joð. Ungar blöðkur má nota í súpusoð eins og annan þara.",
     "varast_md": "Tínið þara aðeins í hreinum fjörum. Þari er mjög ríkur af joði, svo borðið hann í litlu magni.",
     "frodleikur_md": null,
-    "onnur_heiti": null
+    "onnur_heiti": null,
+    "hopur": "thorungur"
   },
   {
     "slug": "ilmreyr",

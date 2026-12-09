@@ -1,6 +1,7 @@
 // Flytur tegundir úr data/nytjajurtir.json (eða annarri skrá, t.d. data/sveppir.json) og myndir inn í D1 og R2.
 // Notkun: node scripts/flytja-inn.mjs <myndamappa> --local | --remote [gagnaskra.json]
-// Hver færsla má hafa `riki` ('jurt' eða 'sveppur', sjálfgefið 'jurt') og `sida` (sjálfgefið 1).
+// Hver færsla má hafa `riki` ('jurt' eða 'sveppur', sjálfgefið 'jurt'), `hopur` ('jurt', 'tre', 'thorungur'
+// eða 'flett', sjálfgefið 'jurt') og `sida` (sjálfgefið 1).
 //
 // <myndamappa> inniheldur {slug}.webp, {slug}-600.webp og myndir.json
 // (slug → titill, slod, leyfi, leyfi_slod, hofundur, breidd, haed).
@@ -52,7 +53,7 @@ for (const t of tegundir) {
   const leit = leitartexti([t.heiti, t.latneskt_heiti, t.onnur_heiti].filter(Boolean).join(' '))
   const mynd = key ? `(SELECT id FROM myndir WHERE r2_key = ${q(key)})` : 'NULL'
   sql.push(
-    `INSERT INTO tegundir (slug, riki, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, t.riki ?? 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, t.sida ?? 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO UPDATE SET forsidumynd_id = excluded.forsidumynd_id WHERE tegundir.forsidumynd_id IS NULL AND excluded.forsidumynd_id IS NOT NULL;`,
+    `INSERT INTO tegundir (slug, riki, hopur, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, t.riki ?? 'jurt', t.hopur ?? 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, t.sida ?? 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO UPDATE SET forsidumynd_id = excluded.forsidumynd_id WHERE tegundir.forsidumynd_id IS NULL AND excluded.forsidumynd_id IS NOT NULL;`,
   )
   for (const n of t.nytjar) {
     sql.push(`INSERT OR IGNORE INTO nytjar (tegund_id, nytjar) SELECT id, ${q(n)} FROM tegundir WHERE slug = ${q(t.slug)} AND created_at >= ${q(nuna)};`)

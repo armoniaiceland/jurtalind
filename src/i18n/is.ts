@@ -43,6 +43,7 @@ export type Landshluti = keyof typeof landshlutar
 
 export const valkostir = {
   riki: { jurt: 'Jurt', sveppur: 'Sveppur' },
+  hopur: { jurt: 'Jurt', tre: 'Tré, runni eða lyng', thorungur: 'Þang eða þari', flett: 'Flétta' },
   stada: { drog: 'Drög', birt: 'Birt' },
   flokkur: {
     grasafraedi: 'Grasafræði',
@@ -68,7 +69,7 @@ export const valkostir = {
     te: 'Te',
     matur: 'Matur',
     krydd: 'Krydd',
-    laekningar: 'Hefðbundin notkun',
+    laekningar: 'Við kvillum',
     litun: 'Litun',
     fodur: 'Fóður',
     bad: 'Bað',
@@ -173,7 +174,7 @@ export const vefur = {
     skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt.' },
     greina: { titill: 'Hvaða jurt er þetta?', lysing: 'Hakaðu við það sem þú sérð og fáðu líklegustu tegundirnar.' },
     dagatal: { titill: 'Tínsludagatalið', lysing: 'Hvað er í tínslu í hverjum mánuði, eftir hlutum jurtarinnar.' },
-    notkun: { titill: 'Hefðbundin notkun', lysing: 'Leitaðu eftir kvilla í gömlum hefðum, með varúð og heimildum.' },
+    notkun: { titill: 'Leita eftir kvillum', lysing: 'Hvaða jurtir voru notaðar við kvefi, svefnleysi eða meltingu? Með varúð og heimildum.' },
     kort: { titill: 'Kortið', lysing: 'Hvar jurtir og sveppir hafa fundist, og hvenær þær blómstra.' },
     leikur: { titill: 'Þekkirðu jurtina?', lysing: 'Leikur: ein mynd og fjögur heiti. Hvaða jurt er þetta?' },
     spurdu: { titill: 'Spurðu grasakonuna', lysing: 'Sendu spurningu um jurtir. Svörin birtast hér á vefnum.' },
@@ -181,6 +182,9 @@ export const vefur = {
     takaThattInngangur: 'Jurtalind verður til með lesendum. Spurðu grasakonuna, segðu frá því sem þú manst eða merktu á kortið hvar þú fannst jurt. Grasakonan les allt áður en það birtist.',
     jurtabokinSjalf: 'Allar jurtir',
     opnaJurtabokina: 'Opna Jurtabókina',
+    flokkar: { '': 'Allt', jurt: 'Jurtir', tre: 'Tré og lyng', ber: 'Ber', thorungur: 'Þang og þari', flett: 'Fléttur', sveppur: 'Sveppir' },
+    flokkarMerki: 'Sýna',
+    ekkertIFlokki: 'Engin tegund í þessum flokki enn.',
   },
   upplysingar: {
     inngangur: 'Leiðbeiningar og fyrirvarar sem gott er að hafa í huga áður en jurtir eru tíndar og notaðar.',
@@ -304,7 +308,7 @@ export const vefur = {
     spyrjaUm: 'Spyrðu grasakonuna um þessa jurt',
   },
   notkun: {
-    titill: 'Hefðbundin notkun',
+    titill: 'Leita eftir kvillum',
     inngangur: 'Hvaða jurtir hefur fólk notað við kvefi, svefnleysi eða meltingu? Hér er sagt frá hefðinni og heimildunum, með varúð við hverja færslu.',
     fyrirvari: 'Þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Leitaðu til læknis ef þú ert veik eða veikur, og spurðu lækni eða lyfjafræðing áður en þú notar jurtir ef þú tekur lyf, ert barnshafandi eða með barn á brjósti.',
     fyrirvariTengill: 'Lestu allan fyrirvarann',
@@ -317,8 +321,8 @@ export const vefur = {
     varud: 'Varúð',
     heimild: 'Heimild',
     ema: 'Einrit Lyfjastofnunar Evrópu (EMA)',
-    aJurtasidu: 'Hefðbundin notkun',
-    tengill: 'Hefðbundin notkun jurta: leita eftir kvilla',
+    aJurtasidu: 'Gömul ráð við kvillum',
+    tengill: 'Leita eftir kvillum',
     engarFaerslur: 'Engar færslur enn.',
   },
   kort: {
@@ -671,7 +675,7 @@ export const admin = {
     tegundir: { eintala: 'Tegund', fleirtala: 'Tegundir', ny: 'Ný tegund' },
     uppskriftir: { eintala: 'Uppskrift', fleirtala: 'Uppskriftir', ny: 'Ný uppskrift' },
     sidur: { eintala: 'Upplýsingasíða', fleirtala: 'Upplýsingasíður', ny: 'Ný upplýsingasíða' },
-    notkun: { eintala: 'Hefðbundin notkun', fleirtala: 'Hefðbundin notkun', ny: 'Ný færsla um notkun' },
+    notkun: { eintala: 'Kvilli', fleirtala: 'Kvillar', ny: 'Ný færsla um kvilla' },
     dagbok: { eintala: 'Dagbókarfærsla', fleirtala: 'Grasakarfan', ny: 'Ný færsla í Grasakörfuna' },
     spil: { eintala: 'Spil', fleirtala: 'Grasavís-spil', ny: 'Nýtt spil' },
   },
@@ -688,6 +692,7 @@ export const admin = {
     heiti: 'Heiti',
     latneskt_heiti: 'Latneskt heiti',
     riki: 'Jurt eða sveppur',
+    hopur: 'Flokkur í Jurtabókinni (á aðeins við jurtir)',
     onnur_heiti: 'Önnur heiti (kommuaðskilin)',
     aett: 'Ætt',
     stutt_lysing: 'Stutt lýsing (ein til tvær setningar)',
