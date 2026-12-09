@@ -1,0 +1,173 @@
+{
+  "_lysing": "Færslur um hefðbundna notkun (SPEC 6c). Claude skrifaði textann upp úr ritgerð grasakonunnar, Rætur þekkingar (2026), og heimildunum sem hún vísar í; grasakonan og Stefán fara yfir hann. Settar inn með scripts/flytja-inn-notkun.mjs, sem sleppir færslu ef sama tegund hefur þegar sama kvilla.",
+  "faerslur": [
+    {
+      "tegund": "blodberg",
+      "kvilli": "Hósti",
+      "lysing_md": "Blóðberg hefur lengi verið notað á Íslandi við hósta og kvefi, oftast sem te eða síróp. Björn Halldórsson og Oddur Hjaltalín nefna það báðir.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun garðablóðbergs (*Thymus vulgaris*) við hósta með slími. Íslenska blóðbergið er önnur tegund og þessi viðurkenning nær ekki beint til þess.",
+      "varud_md": "- Ekki nota blóðberg ef þú hefur **ofnæmi fyrir varablómaætt**.\n- **Meðganga og brjóstagjöf:** Öryggi í lækningaskömmtum hefur ekki verið staðfest.\n- **Ilmkjarnaolía er ekki te** og á ekki að taka inn.\n- Leitaðu læknis ef hósti varir lengur en viku, eða við **mæði, hita eða graftarkenndan uppgang**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2013). Community herbal monograph on Thymus vulgaris L. and Thymus zygis L., herba."
+    },
+    {
+      "tegund": "blodberg",
+      "kvilli": "Kvef",
+      "lysing_md": "Blóðbergste hefur verið drukkið við kvefi og sem vermandi drykkur á vetrum. Í íslenskum jurtabókum er það líka haft í síróp og jurtablöndur við kvefi.",
+      "varud_md": "- Ekki nota blóðberg ef þú hefur **ofnæmi fyrir varablómaætt**.\n- **Meðganga og brjóstagjöf:** Öryggi í lækningaskömmtum hefur ekki verið staðfest.\n- Leitaðu læknis ef kvef varir lengur en viku eða við **mæði eða háan hita**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn L. Jónsson (1977). Íslenskar lækninga- og drykkjarjurtir. — Anna Rósa Róbertsdóttir (2013). Icelandic Herbs and Their Medicinal Uses."
+    },
+    {
+      "tegund": "blodberg",
+      "kvilli": "Særindi í hálsi",
+      "lysing_md": "Kælt blóðbergste hefur verið notað sem munn- og hálsskol: skolað og spýtt út.",
+      "varud_md": "- Ekki nota blóðberg ef þú hefur **ofnæmi fyrir varablómaætt**.\n- Leitaðu læknis við **kyngingarerfiðleika, háan hita** eða ef særindin vara lengur en viku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Anna Rósa Róbertsdóttir (2013). Icelandic Herbs and Their Medicinal Uses."
+    },
+    {
+      "tegund": "burnirot",
+      "kvilli": "Þreyta og streita",
+      "lysing_md": "Burnirót hefur verið notuð sem styrkjandi jurt. Í gömlum íslenskum heimildum var hún einnig höfuðrót og verndargripur.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun rótarinnar til að draga tímabundið úr einkennum streitu, svo sem þreytu og orkuleysi. Sú viðurkenning byggist á langri notkunarsögu.",
+      "varud_md": "- **Ekki ráðlögð** á meðgöngu, við brjóstagjöf eða fyrir yngri en 18 ára.\n- **Þunglyndislyf:** Varúð við samhliða notkun; lýst hefur verið einkennum serótóníneitrunar.\n- **Geðhvörf, mikill kvíði eða svefnleysi:** Varúð.\n- **Önnur lyf:** Burnirót getur haft áhrif á niðurbrot lyfja, t.d. blóðþrýstingslyfja, warfaríns og fenýtóíns. Ráðfærðu þig við lækni.\n- Leitaðu læknis ef einkenni vara lengur en tvær vikur eða versna.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Guðrún Bjarnadóttir (2018). Grasnytjar á Íslandi: Þjóðtrú og saga. — European Medicines Agency, HMPC (2024). European Union herbal monograph on Rhodiola rosea L., rhizoma et radix. Revision 1."
+    },
+    {
+      "tegund": "fjallagros",
+      "kvilli": "Þurr hósti",
+      "lysing_md": "Fjallagrös hafa verið notuð á Íslandi við hósta og brjóstveiki öldum saman, meðal annars soðin í mjólk sem fjallagrasamjólk eða fjallagrasate.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun fjallagrasa við þurrum hósta. Slímefnin í grösunum leggjast yfir slímhúðina.",
+      "varud_md": "- **Ofnæmi** er eina frábendingin sem EMA tilgreinir.\n- **Meðganga og brjóstagjöf:** Öryggi lækninganotkunar hefur ekki verið staðfest.\n- **Börn:** Teið er ekki ráðlagt yngri en 12 ára sem lyf.\n- **Önnur lyf:** Slímefnin geta seinkað frásogi lyfja. Hafðu hálfa til eina klukkustund á milli.\n- Tíndu aðeins á hreinum stöðum.\n- Leitaðu læknis ef hósti varir lengur en viku, eða við **mæði, hita eða blóðugan uppgang**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — Hallgerður Gísladóttir (2000). Gömul læknisráð. Læknablaðið 86(4). — European Medicines Agency, HMPC (2014). European Union herbal monograph on Cetraria islandica (L.) Acharius s.l., thallus."
+    },
+    {
+      "tegund": "fjallagros",
+      "kvilli": "Særindi í hálsi",
+      "lysing_md": "EMA viðurkennir líka hefðbundna notkun fjallagrasa við ertingu í munni og hálsi. Í Evrópu eru fjallagrös seld í hálstöflum.",
+      "varud_md": "- **Ofnæmi** er eina frábendingin sem EMA tilgreinir.\n- **Börn:** Hálstöflur eru heimilar frá 6 ára aldri, te frá 12 ára aldri.\n- Leitaðu læknis við **kyngingarerfiðleika, háan hita** eða ef einkenni vara lengur en viku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2014). European Union herbal monograph on Cetraria islandica (L.) Acharius s.l., thallus."
+    },
+    {
+      "tegund": "fjallagros",
+      "kvilli": "Lystarleysi",
+      "lysing_md": "Fjallagrös eru beisk og hafa verið notuð til að örva matarlyst. EMA viðurkennir hefðbundna notkun við tímabundnu lystarleysi.",
+      "varud_md": "- **Börn:** Ekki ætlað yngri en 18 ára í þessum tilgangi.\n- **Önnur lyf:** Hafðu hálfa til eina klukkustund á milli.\n- Leitaðu læknis við **óútskýrt þyngdartap** eða ef lystarleysi varir.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2014). European Union herbal monograph on Cetraria islandica (L.) Acharius s.l., thallus."
+    },
+    {
+      "tegund": "tunfifill",
+      "kvilli": "Meltingartruflanir",
+      "lysing_md": "Túnfífill hefur verið notaður sem beiskjujurt fyrir meltingu og lifur. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun rótar og jurtar við vægum meltingartruflunum, svo sem seddutilfinningu, uppþembu og hægri meltingu.",
+      "varud_md": "- **Forðastu túnfífil sem lyf** ef þú hefur ofnæmi fyrir körfublómaætt, gallsteina, gallvegastíflu, lifrarsjúkdóm eða virkt maga- eða skeifugarnarsár.\n- **Meðganga og brjóstagjöf:** EMA mælir ekki með lækninganotkun.\n- **Börn yngri en 12 ára:** Ekki ráðlagt.\n- Leitaðu læknis ef einkenni vara lengur en tvær vikur.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2009). Community herbal monograph on Taraxacum officinale Weber ex Wigg., radix cum herba."
+    },
+    {
+      "tegund": "tunfifill",
+      "kvilli": "Lystarleysi",
+      "lysing_md": "Beiskjuefnin í túnfíflinum hafa verið notuð til að vekja matarlyst. EMA viðurkennir hefðbundna notkun við tímabundnu lystarleysi.",
+      "varud_md": "- **Forðastu túnfífil sem lyf** ef þú hefur ofnæmi fyrir körfublómaætt, gallsteina eða virkt magasár.\n- **Meðganga, brjóstagjöf og börn yngri en 12 ára:** Ekki ráðlagt.\n- Leitaðu læknis við **óútskýrt þyngdartap**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2009). Community herbal monograph on Taraxacum officinale Weber ex Wigg., radix cum herba."
+    },
+    {
+      "tegund": "tunfifill",
+      "kvilli": "Vægir þvagfærakvillar",
+      "lysing_md": "Túnfífill hefur verið notaður sem þvagaukandi jurt, meðal annars í „vatnslosandi te“ með birki og klóelftingu. EMA viðurkennir hefðbundna notkun til að auka þvagflæði og skola þvagfærin við vægum kvillum, með nægri vökvainntöku.",
+      "varud_md": "- **Kalíum:** Varúð við nýrnabilun, hjartabilun og sykursýki, og með lyfjum sem hækka kalíum (ACE-hemlum, angíótensínblokkum, kalíumsparandi þvagræsilyfjum).\n- Hentar ekki þeim sem eiga að takmarka vökva.\n- **Meðganga, brjóstagjöf og börn yngri en 12 ára:** Ekki ráðlagt.\n- Leitaðu læknis við **hita, sviða eða blóð í þvagi**, eða ef einkenni vara lengur en tvær vikur.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Anna Rósa Róbertsdóttir (2022). Lækningamáttur íslenskra jurta. — European Medicines Agency, HMPC (2009). Community herbal monograph on Taraxacum officinale Weber ex Wigg., radix cum herba."
+    },
+    {
+      "tegund": "vallhumall",
+      "kvilli": "Meltingarkrampar og lystarleysi",
+      "lysing_md": "Vallhumall hefur verið drukkinn sem heimate á Íslandi og notaður við magaverkjum og lystarleysi. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun við tímabundnu lystarleysi og vægum krampakenndum meltingaróþægindum.",
+      "varud_md": "- **Ofnæmi fyrir körfublómaætt:** Ekki nota vallhumal.\n- **Meðganga, brjóstagjöf og börn yngri en 12 ára:** EMA mælir ekki með notkun.\n- **Blóðþynningarlyf:** Ráðfærðu þig við lækni áður en þú notar sterka útdrætti.\n- **Ilmkjarnaolía** á ekki að taka inn.\n- Leitaðu læknis ef einkenni vara lengur en tvær vikur.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn L. Jónsson (1977). Íslenskar lækninga- og drykkjarjurtir. — European Medicines Agency, HMPC (2020). European Union herbal monograph on Achillea millefolium L., herba. Revision 1."
+    },
+    {
+      "tegund": "vallhumall",
+      "kvilli": "Tíðaverkir",
+      "lysing_md": "Vallhumall er gömul kvennajurt. EMA viðurkennir hefðbundna notkun við vægum tíðakrömpum.",
+      "varud_md": "- **Ofnæmi fyrir körfublómaætt:** Ekki nota vallhumal.\n- **Meðganga og brjóstagjöf:** Ekki ráðlagt.\n- Leitaðu læknis við **mikla verki**, óreglulegar blæðingar eða ef verkir vara lengur en viku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2020). European Union herbal monograph on Achillea millefolium L., herba. Revision 1."
+    },
+    {
+      "tegund": "vallhumall",
+      "kvilli": "Lítil sár",
+      "lysing_md": "Vallhumall er „sárajurt“ og var lagður við sár og hafður í smyrsl, meðal annars smjörsmyrsl. EMA viðurkennir hefðbundna notkun á lítil yfirborðssár, þar sem kælt te er notað til að væta hreina umbúð.",
+      "varud_md": "- **Ofnæmi fyrir körfublómaætt:** Ekki nota vallhumal.\n- Notaðu heimagerða útdrætti **aldrei í djúp eða sýkt sár**.\n- Leitaðu læknis ef sár sýnir merki um sýkingu (roða, hita, gröft) eða grær ekki á viku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Þórður Tómasson (1988). Þjóðhættir og þjóðtrú. — European Medicines Agency, HMPC (2020). European Union herbal monograph on Achillea millefolium L., herba. Revision 1."
+    },
+    {
+      "tegund": "aetihvonn",
+      "kvilli": "Vindgangur og uppþemba",
+      "lysing_md": "Björn Halldórsson segir hvannarrótina styrkja maga og eyða vindi, og Oddur Hjaltalín nefnir hana við lystarleysi og vindgangi. Í jurtabókum er hvönn einkum vermandi meltingarjurt.\n\nLyfjastofnun Evrópu hefur ekki gefið út einrit um notkun ætihvannar.",
+      "varud_md": "- **Sól:** Hvönn getur valdið ljóseitrun. Forðastu sólböð og ljósabekki meðan þú notar hana og berðu hana **aldrei** á húð áður en farið er í sól.\n- **Meðganga:** Ekki nota hvönn sem lyf. Gögn vantar um brjóstagjöf og börn.\n- **Blóðþynningarlyf og önnur lyf:** Ráðfærðu þig við lækni.\n- **Magasár eða bakflæði:** Hvönn getur aukið magasýru.\n- **Ilmkjarnaolía** er ekki ætluð til inntöku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2007). Reflection paper on the risks associated with furocoumarins contained in preparations of Angelica archangelica L."
+    },
+    {
+      "tegund": "aetihvonn",
+      "kvilli": "Hósti",
+      "lysing_md": "Hvannarrót var tuggin við hósta og tannverk samkvæmt Birni Halldórssyni, og í jurtabókum er hvönn talin slímlosandi við kvefi og hósta.",
+      "varud_md": "- **Sól:** Hvönn getur valdið ljóseitrun.\n- **Meðganga:** Ekki nota hvönn sem lyf.\n- **Blóðþynningarlyf og önnur lyf:** Ráðfærðu þig við lækni.\n- Leitaðu læknis ef hósti varir lengur en viku, eða við **mæði eða hita**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "adalblaber",
+      "kvilli": "Vægur niðurgangur",
+      "lysing_md": "Í evrópskri hefð eru þurrkuð aðalbláber notuð við vægum niðurgangi. Lyfjastofnun Evrópu (EMA) viðurkennir þá notkun á grundvelli langrar hefðar. Oddur Hjaltalín lýsir berjunum sem „barkandi“ og nefnir þau við lífsýki.",
+      "varud_md": "- Aðalbláber eru almennt vel þolin sem matur.\n- **Börn:** EMA miðar notkun þurrkaðra berja í lækningaskyni við 12 ára og eldri. Hjá börnum með niðurgang skiptir mestu að tryggja næga vökvun.\n- **Blóðþynningarlyf (warfarín):** Varúð við mikla neyslu.\n- Leitaðu læknis við **blóð í hægðum, hita, mikla kviðverki eða merki um ofþornun**, eða ef niðurgangur varir lengur en þrjá daga.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2015). European Union herbal monograph on Vaccinium myrtillus L., fructus recens og fructus siccus."
+    },
+    {
+      "tegund": "adalblaber",
+      "kvilli": "Bólga í munni",
+      "lysing_md": "Seyði af þurrkuðum aðalbláberjum hefur verið notað sem munnskol. EMA viðurkennir hefðbundna notkun við vægri bólgu í slímhúð munns.",
+      "varud_md": "- **Börn:** Frá 12 ára aldri.\n- Leitaðu læknis ef bólgan varir lengur en viku.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2015). European Union herbal monograph on Vaccinium myrtillus L., fructus recens og fructus siccus."
+    },
+    {
+      "tegund": "brenninetla",
+      "kvilli": "Vægir þvagfærakvillar",
+      "lysing_md": "Oddur Hjaltalín lýsir þvagleiðandi verkun brenninetlu. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun ofanjarðarhluta til að skola þvagfærin við vægum kvillum, með nægri vökvainntöku.",
+      "varud_md": "- Hentar ekki þeim sem eiga að **takmarka vökva**, t.d. vegna hjarta- eða nýrnasjúkdóms.\n- **Meðganga og brjóstagjöf:** Ekki ráðlögð vegna skorts á gögnum.\n- **Lyf:** Varúð samhliða þvagræsilyfjum, blóðþrýstingslyfjum og sykursýkislyfjum.\n- Leitaðu læknis við **hita, sviða við þvaglát, blóð í þvagi eða þvagteppu**, eða ef einkenni vara lengur en tvær vikur.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2025). European Union herbal monograph on Urtica dioica L.; Urtica urens L., herba og radix."
+    },
+    {
+      "tegund": "brenninetla",
+      "kvilli": "Liðverkir",
+      "lysing_md": "Í gömlum heimildum var stingandi netlu strokið yfir aflvana og auma útlimi. EMA viðurkennir hefðbundna notkun brenninetlute við vægum liðverkjum.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Ekki ráðlögð.\n- **Aukaverkanir:** ógleði, brjóstsviði og ofnæmi í húð. Fersk netla veldur sviða og roða.\n- Leitaðu læknis ef liðir eru **rauðir, heitir og bólgnir**, eða ef verkir vara lengur en fjórar vikur.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2025). European Union herbal monograph on Urtica dioica L.; Urtica urens L., herba og radix."
+    },
+    {
+      "tegund": "mjadurt",
+      "kvilli": "Kvef",
+      "lysing_md": "Björn Halldórsson lýsir mjaðjurt sem svitadrífandi, og te úr blöðum og blómum var drukkið. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun við kvefeinkennum.",
+      "varud_md": "- **Ofnæmi fyrir salisýlötum eða aspiríni:** Forðastu mjaðjurt.\n- **Meðganga, brjóstagjöf og yngri en 18 ára:** EMA mælir ekki með notkun.\n- **Blóðþynningarlyf:** Ráðfærðu þig við lækni.\n- **Magasár eða blæðing í meltingarvegi:** Leitaðu læknisráðs fyrst.\n- Leitaðu læknis ef kvef varir lengur en viku eða versnar, eða ef hiti fer yfir 39 °C.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — European Medicines Agency, HMPC (2011). Community herbal monograph on Filipendula ulmaria (L.) Maxim., herba og flos."
+    },
+    {
+      "tegund": "mjadurt",
+      "kvilli": "Liðverkir",
+      "lysing_md": "Mjaðjurt inniheldur salisýlöt, sömu efnaætt og aspirín var þróað út frá. EMA viðurkennir hefðbundna notkun við vægum liðverkjum.",
+      "varud_md": "- **Ofnæmi fyrir salisýlötum eða aspiríni:** Forðastu mjaðjurt.\n- **Meðganga, brjóstagjöf og yngri en 18 ára:** EMA mælir ekki með notkun.\n- **Blóðþynningarlyf:** Ráðfærðu þig við lækni.\n- **Alvarlegur lifrar- eða nýrnasjúkdómur:** Leitaðu læknisráðs fyrst.\n- Leitaðu læknis ef liður er **bólginn og heitur**.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2011). Community herbal monograph on Filipendula ulmaria (L.) Maxim., herba og flos."
+    },
+    {
+      "tegund": "gulvidir",
+      "kvilli": "Liðverkir",
+      "lysing_md": "Víðibörkur inniheldur salisín, sem aspirín á rætur að rekja til. Oddur Hjaltalín nefnir seyði og duft úr berki. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun víðibarkar við vægum liðverkjum.\n\nEinrit EMA á við tilteknar erlendar víðitegundir. Styrkur salisíns í íslenskum víði er óþekktur og heimagert víðite er ekki sambærilegt við staðlaðan börk.",
+      "varud_md": "- **Ekki nota** ef þú hefur ofnæmi fyrir salisýlötum, aspiríni eða öðrum bólgueyðandi gigtarlyfjum, eða astma sem þau valda.\n- **Ekki fyrir börn og ungmenni yngri en 18 ára** (Reye-heilkenni).\n- **Meðganga og brjóstagjöf:** Ekki ráðlagt.\n- **Ekki nota** við virkt magasár, alvarlega lifrar- eða nýrnabilun eða blæðingarsjúkdóma.\n- **Lyf:** Sérstök varúð með blóðþynningarlyfjum, blóðflöguhemjandi lyfjum, aspiríni og öðrum gigtarlyfjum.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC (2017). European Union herbal monograph on Salix [various species], cortex."
+    },
+    {
+      "tegund": "gulvidir",
+      "kvilli": "Höfuðverkur",
+      "lysing_md": "EMA viðurkennir hefðbundna notkun víðibarkar við höfuðverk. Einrit EMA á við tilteknar erlendar víðitegundir og styrkur í íslenskum víði er óþekktur.",
+      "varud_md": "- **Ekki nota** ef þú hefur ofnæmi fyrir salisýlötum eða aspiríni.\n- **Ekki fyrir yngri en 18 ára.**\n- **Meðganga og brjóstagjöf:** Ekki ráðlagt.\n- **Lyf:** Sérstök varúð með blóðþynningarlyfjum og gigtarlyfjum.\n- Leitaðu læknis við **skyndilegan, mjög slæman höfuðverk** eða höfuðverk með hita og stífum hnakka.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — European Medicines Agency, HMPC (2017). European Union herbal monograph on Salix [various species], cortex."
+    },
+    {
+      "tegund": "gulvidir",
+      "kvilli": "Hiti með kvefi",
+      "lysing_md": "Björn Halldórsson eignar víðivatni „kælandi“ áhrif. EMA viðurkennir hefðbundna notkun víðibarkar við hita sem fylgir kvefi.",
+      "varud_md": "- **Ekki fyrir börn og ungmenni yngri en 18 ára** (Reye-heilkenni).\n- **Ekki nota** ef þú hefur ofnæmi fyrir salisýlötum eða aspiríni.\n- **Meðganga og brjóstagjöf:** Ekki ráðlagt.\n- Leitaðu læknis ef hiti varir lengur en þrjá daga eða fer yfir 39 °C.",
+      "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — European Medicines Agency, HMPC (2017). European Union herbal monograph on Salix [various species], cortex."
+    }
+  ]
+}
