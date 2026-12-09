@@ -70,6 +70,13 @@ describe('samheiti í leitinni eftir kvillum', async () => {
     expect(samheiti('hausverkur')).toContain('hofudverk')
     expect(samheiti('sofid')).toContain('svefnleys')
     expect(samheiti('xyz')).toEqual([])
+    // almennir hópar (verkir, bólgur) gilda aðeins fremst í orði
+    expect(samheiti('magaverkur')).not.toContain('verk')
+    expect(samheiti('halsbolga')).not.toContain('lidverk')
+    expect(samheiti('verkir')).toContain('kramp')
+    // kvíði og kviður rugla ekki saman
+    expect(samheiti('kvidi')).toContain('taugaspenn')
+    expect(samheiti('kvidi')).not.toContain('melting')
   })
   it('fellir burt fylliorð nema þau séu ein', () => {
     expect(leitarord(['get', 'ekki', 'sofid'])).toEqual(['sofid'])

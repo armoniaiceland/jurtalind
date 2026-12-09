@@ -792,3 +792,4 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .flipar a[aria-current="page"] { color: var(--mosi); box-shadow: inset 0 -2px 0 var(--mosi); font-weight: 500; }
 .flipar .fjoldi { font-size: var(--l-smatt); color: var(--blek-2); }
 @media (max-width: 560px) { .flipar { gap: 0 var(--b-3); } }
+.notkun-algeng { margin: var(--b-2) 0 0; line-height: 2; font-size: var(--l-smatt); }

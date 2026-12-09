@@ -313,6 +313,11 @@ export const vefur = {
     fyrirvari: 'Þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Leitaðu til læknis ef þú ert veik eða veikur, og spurðu lækni eða lyfjafræðing áður en þú notar jurtir ef þú tekur lyf, ert barnshafandi eða með barn á brjósti.',
     fyrirvariTengill: 'Lestu allan fyrirvarann',
     leitReitur: 'Leita að kvilla',
+    leitarDaemi: 'T.d. magaverkur',
+    algengtMerki: 'Algeng leit:',
+    /** Tillögur í leitarreitnum (datalist) og algengar leitir undir honum; samheitin í src/lib/kvillar.ts sjá um að þær finni rétta kvilla. */
+    algeng: ['Magaverkur', 'Hausverkur', 'Kvef', 'Hósti', 'Hálsbólga', 'Svefnleysi', 'Stress', 'Verkir', 'Bólgur', 'Niðurgangur', 'Tíðaverkir', 'Þreyta'],
+    tillogur: ['Uppþemba', 'Vindgangur', 'Ógleði', 'Lystarleysi', 'Liðverkir', 'Bakverkur', 'Gigt', 'Kvíði', 'Blóðnasir', 'Blöðrubólga', 'Sár', 'Skrámur', 'Munnangur', 'Tannpína', 'Hiti', 'Flensa', 'Þreytt augu', 'Krampar'],
     leita: 'Leita',
     allir: 'Allir kvillar',
     ekkert: (q: string) => `Engin færsla fannst um „${q}“.`,

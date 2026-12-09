@@ -1,8 +1,10 @@
 // Samheiti í leitinni eftir kvillum (/notkun, SPEC.md 6c). Fólk leitar að „magaverk“ en
 // kvillarnir heita „Meltingartruflanir“ eða „Vindgangur og uppþemba“. Hver hópur tengir
 // algeng orð (byrjun orðs, á forminu sem leitartexti() skilar) við byrjanir í heiti kvillans.
-const hopar: { ord: string[]; kvillar: string[] }[] = [
-  { ord: ['maga', 'magi', 'kvid', 'bumb', 'melting', 'ogledi', 'brjostsvid', 'naglad'], kvillar: ['melting', 'vindgang', 'uppthemb', 'lystarleys', 'nidurgang'] },
+// `almennt`: hópurinn gildir aðeins ef orðið byrjar á lyklinum, svo „magaverkur“ eða „hálsbólga“
+// fái ekki alla verki eða bólgur.
+const hopar: { ord: string[]; kvillar: string[]; almennt?: boolean }[] = [
+  { ord: ['maga', 'magi', 'kvidverk', 'kvidur', 'kvidarh', 'bumb', 'melting', 'ogledi', 'brjostsvid', 'naglad'], kvillar: ['melting', 'vindgang', 'uppthemb', 'lystarleys', 'nidurgang'] },
   { ord: ['uppthemb', 'vindgang', 'loft', 'prump'], kvillar: ['vindgang', 'uppthemb', 'melting'] },
   { ord: ['nidurgang', 'skita', 'lausmag'], kvillar: ['nidurgang'] },
   { ord: ['lyst', 'matarlyst'], kvillar: ['lystarleys'] },
@@ -22,6 +24,10 @@ const hopar: { ord: string[]; kvillar: string[] }[] = [
   { ord: ['munn', 'tannhold', 'tann', 'frunsa', 'munnang'], kvillar: ['munn', 'bolga i munni'] },
   { ord: ['aug', 'sjon'], kvillar: ['augu'] },
   { ord: ['skyrbjug', 'c vitamin', 'vitamin'], kvillar: ['skyrbjug'] },
+  { ord: ['bolg', 'bjug', 'throt'], kvillar: ['bolga', 'saerindi', 'lidverk', 'munn'], almennt: true },
+  { ord: ['verk', 'kramp', 'pina', 'sars'], kvillar: ['verk', 'kramp'], almennt: true },
+  { ord: ['hud', 'exem', 'utbrot', 'klad'], kvillar: ['litil sar'] },
+  { ord: ['tannpin', 'tannverk'], kvillar: ['munn', 'bolga i munni'] },
 ]
 
 /** Orð sem segja lítið ein og sér; þau eru felld burt ef önnur orð eru í leitinni. */
@@ -37,7 +43,9 @@ export function leitarord(ord: string[]): string[] {
 export function samheiti(ord: string): string[] {
   const ut = new Set<string>()
   for (const h of hopar) {
-    if (h.ord.some((k) => ord.startsWith(k) || (ord.length >= 4 && k.startsWith(ord)))) h.kvillar.forEach((k) => ut.add(k))
+    const passar = (k: string) =>
+      ord.startsWith(k) || (!h.almennt && ((k.length >= 4 && ord.includes(k)) || (ord.length >= 4 && k.startsWith(ord))))
+    if (h.ord.some(passar)) h.kvillar.forEach((k) => ut.add(k))
   }
   ut.delete(ord)
   return [...ut]

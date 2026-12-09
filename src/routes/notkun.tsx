@@ -135,10 +135,22 @@ notkun.get('/notkun', async (c) => {
           <form class="notkun-leit vidmot" action="/notkun" method="get" role="search">
             <label for="notkun-q">{N.leitReitur}</label>
             <div>
-              <input id="notkun-q" type="search" name="q" value={q} maxlength={100} />
+              <input id="notkun-q" type="search" name="q" value={q} maxlength={100} list="notkun-tillogur" autocomplete="off" placeholder={N.leitarDaemi} />
               <button class="takki" type="submit">{N.leita}</button>
             </div>
+            <datalist id="notkun-tillogur">
+              {[...new Set([...N.algeng, ...N.tillogur, ...listi.map((k) => k.kvilli)])].map((v) => <option value={v} />)}
+            </datalist>
           </form>
+          <p class="notkun-algeng vidmot">
+            <span class="aukatexti">{N.algengtMerki}</span>{' '}
+            {N.algeng.map((v, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a class="tengill" href={`/notkun?q=${encodeURIComponent(v)}`}>{v}</a>
+              </>
+            ))}
+          </p>
         </div>
       </section>
       <section class="flotur notkun">
