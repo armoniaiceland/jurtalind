@@ -131,7 +131,19 @@ opinbert.get('/', async (c) => {
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ I — {vefur.sidur.greinar}</p>
+            <p class="midi">§ I — {vefur.sidur.jurtir}</p>
+            <h2>{t('forsida.jurtabok_titill')}</h2>
+            <p class="inngangur">{t('forsida.jurtabok_texti')}</p>
+            <p class="vidmot"><a class="tengill" href="/jurtir">{`${vefur.verkfaeri.opnaJurtabokina} →`}</a></p>
+          </div>
+          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={jurtabokarVerkfaeri} />
+        </div>
+      </section>
+
+      <section class="flotur renna-inn">
+        <div class="innri kafli">
+          <div>
+            <p class="midi">§ II — {vefur.sidur.greinar}</p>
             <h2>{t('forsida.greinar_titill')}</h2>
           </div>
           <div>
@@ -162,7 +174,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ II — {vefur.sidur.grasavis}</p>
+            <p class="midi">§ III — {vefur.sidur.grasavis}</p>
             <h2>{t('forsida.grasavis_titill')}</h2>
           </div>
           <div>
@@ -172,12 +184,12 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <TaktuThatt merki={`§ III — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} />
+      <TaktuThatt merki={`§ IV — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} />
 
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ IV — {vefur.baekur.titill}</p>
+            <p class="midi">§ V — {vefur.baekur.titill}</p>
             <h2>{t('forsida.baekur_titill')}</h2>
           </div>
           <div>

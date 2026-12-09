@@ -765,7 +765,8 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .tengill-takki { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 @media (max-width: 900px) { .kort-grind { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }
 
-/* --- Verkfæraspjöld (Jurtabókin, Taktu þátt) -------------------------- */
+/* --- Verkfæraspjöld (Jurtabókin, Taktu þátt, forsíðan) ---------------- */
+.kafli .verkfaeri { margin-top: 0; align-self: start; }
 .verkfaeri { list-style: none; margin: var(--b-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--b-2); }
 @media (max-width: 900px) { .verkfaeri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .verkfaeri-spjald { display: grid; grid-template-columns: auto 1fr; column-gap: var(--b-2); row-gap: var(--b-1); align-content: start; height: 100%; padding: var(--b-3); text-decoration: none; color: inherit; background: var(--krem-2); border: 1px solid var(--strik); transition: border-color .25s, background .25s; }

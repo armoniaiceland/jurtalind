@@ -180,6 +180,7 @@ export const vefur = {
     segduFra: { titill: 'Segðu frá', lysing: 'Deildu minningu, gömlu ráði eða fundi á jurt eða svepp.' },
     takaThattInngangur: 'Jurtalind verður til með lesendum. Spurðu grasakonuna, segðu frá því sem þú manst eða merktu á kortið hvar þú fannst jurt. Grasakonan les allt áður en það birtist.',
     jurtabokinSjalf: 'Allar jurtir',
+    opnaJurtabokina: 'Opna Jurtabókina',
   },
   upplysingar: {
     inngangur: 'Leiðbeiningar og fyrirvarar sem gott er að hafa í huga áður en jurtir eru tíndar og notaðar.',
@@ -540,6 +541,8 @@ export const breytanlegirTextar = [
     sjalfgefid: 'Jurtir og sveppir Íslands, tíndir á göngu og prófaðir heima. Myndir, rödd og tilraunir úr sveitinni á Suðurlandi.',
   },
   { lykill: 'forsida.hnappur', hopur: 'Forsíða', merki: 'Texti á aðalhnappi', sjalfgefid: 'Skoða Jurtabókina' },
+  { lykill: 'forsida.jurtabok_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Jurtabókinni', sjalfgefid: 'Kannaðu jurtirnar' },
+  { lykill: 'forsida.jurtabok_texti', hopur: 'Forsíða', merki: 'Texti við Jurtabókina', langur: true, sjalfgefid: 'Ein síða á hverja jurt og svepp, og verkfæri til að finna það sem þú leitar að: hvað er í tínslu núna, hvaða jurt þú fannst og hvað gamlar hefðir segja.' },
   { lykill: 'forsida.greinar_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir greinum', sjalfgefid: 'Nýjar greinar' },
   { lykill: 'forsida.jurtir_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir jurtum', sjalfgefid: 'Í tínslu núna' },
   {
