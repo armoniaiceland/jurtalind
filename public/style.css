@@ -616,6 +616,17 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .dokkt .lesendafaersla-haus { color: var(--ljos); }
 .dokkt .svar { background: var(--slaeda-graen-litil); border-color: var(--sitrona); }
 @media (max-width: 900px) { .taktu-thatt-merki { margin-top: var(--b-2); } }
+.samfelag-rod { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--b-5); margin-top: var(--b-6); padding-top: var(--b-5); border-top: 1px solid var(--strik-dokkt); }
+.samfelag-fyrirsogn { margin: 0 0 var(--b-2); font-size: var(--l-smatt); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--sitrona); }
+.samfelag-tomt { margin: 0 0 var(--b-2); color: var(--ljos); }
+.samfelag-dalkur .lesendalisti { margin-bottom: var(--b-2); }
+.samfelag-dalkur .lesendatexti { font-size: var(--l-smatt); }
+.samfelag-kort { max-width: 320px; margin-bottom: var(--b-2); }
+.dokkt .samfelag-kort .kort-land { fill: var(--mosi-dokkur); stroke: var(--strik-dokkt); }
+.samfelag-kort .kort-reitur { fill: var(--sitrona); stroke: var(--sitrona); stroke-width: 6; }
+.samfelag-dalkur .svar { padding: var(--b-2); }
+.samfelag-dalkur .svar .meginmal { font-size: var(--l-smatt); }
+@media (max-width: 900px) { .samfelag-rod { grid-template-columns: minmax(0, 1fr); gap: var(--b-4); } }
 
 /* Greining eftir einkennum (/greina) */
 .flotur.greina { padding-top: 0; }

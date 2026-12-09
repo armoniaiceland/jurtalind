@@ -6,6 +6,7 @@ import type { Child } from 'hono/jsx'
 import { vefur } from '../i18n/is'
 import type { Villur } from '../lib/samskipti'
 import { Md } from './vefur'
+import { Islandskort } from './kort'
 
 const S = vefur.samskipti
 
@@ -170,6 +171,8 @@ export function TaktuThatt(props: {
   titill: string
   texti: string
   svar?: { id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string } | null
+  minningar?: { id: number; nafn: string | null; byggdarlag: string | null; texti: string | null; created_at: string; slug: string | null; heiti: string | null }[]
+  fundir?: { reitir: Map<string, number>; fjoldi: number }
 }) {
   const T = vefur.taktuThatt
   const s = props.svar
@@ -197,19 +200,53 @@ export function TaktuThatt(props: {
             <a class="takki" href="/spurningar">{T.spyrja}</a>
             <a class="takki auka" href="/innsending">{T.segjaFra}</a>
           </div>
-          {s && (
-            <div class="taktu-thatt-svar">
-              <p class="vidmot svar-merki">{T.nyjastaSvar}</p>
-              <ol class="lesendalisti">
-                <Lesendafaersla f={{ id: s.id, nafn: s.nafn, texti: s.spurning, svar_md: s.svar_md, dags: s.birt_at }} yfirskrift={vefur.spurningar.spyr(s.nafn || S.nafnlaust)} />
-              </ol>
-              <p>
-                <a class="tengill vidmot" href="/spurningar">{`${T.fleiriSvor} →`}</a>
-              </p>
-            </div>
+        </div>
+      </div>
+      <div class="innri samfelag-rod">
+        <div class="samfelag-dalkur">
+          <h3 class="vidmot samfelag-fyrirsogn">{T.spurtOgSvarad}</h3>
+          {s ? (
+            <ol class="lesendalisti">
+              <Lesendafaersla f={{ id: s.id, nafn: s.nafn, texti: stytta(s.spurning, 220), svar_md: s.svar_md, dags: s.birt_at }} yfirskrift={vefur.spurningar.spyr(s.nafn || S.nafnlaust)} />
+            </ol>
+          ) : (
+            <p class="samfelag-tomt">{T.ekkertSvarEnn}</p>
           )}
+          <p class="vidmot"><a class="tengill" href="/spurningar">{`${s ? T.fleiriSvor : T.spyrja} →`}</a></p>
+        </div>
+        <div class="samfelag-dalkur">
+          <h3 class="vidmot samfelag-fyrirsogn">{T.fraLesendum}</h3>
+          {props.minningar?.length ? (
+            <ol class="lesendalisti">
+              {props.minningar.map((m) => (
+                <Lesendafaersla
+                  f={{ id: m.id, nafn: m.nafn, texti: stytta(m.texti ?? '', 220), dags: m.created_at }}
+                  yfirskrift={[m.nafn || S.nafnlaust, m.byggdarlag].filter(Boolean).join(' · ')}
+                  jurt={m.slug ? { slod: `/jurtir/${m.slug}`, heiti: m.heiti ?? m.slug } : null}
+                />
+              ))}
+            </ol>
+          ) : (
+            <p class="samfelag-tomt">{T.engarMinningarEnn}</p>
+          )}
+          <p class="vidmot"><a class="tengill" href="/innsending">{`${props.minningar?.length ? T.fleiriMinningar : T.segjaFraStutt} →`}</a></p>
+        </div>
+        <div class="samfelag-dalkur">
+          <h3 class="vidmot samfelag-fyrirsogn">{T.aKortinu}</h3>
+          <div class="samfelag-kort">
+            <Islandskort reitir={props.fundir?.reitir ?? new Map()} slod={(r) => `/kort?reitur=${r}#reitur`} />
+          </div>
+          <p class="samfelag-tomt">{props.fundir?.fjoldi ? T.fundirSkradir(props.fundir.fjoldi) : T.engirFundirEnn}</p>
+          <p class="vidmot"><a class="tengill" href={props.fundir?.fjoldi ? '/kort' : '/innsending'}>{`${props.fundir?.fjoldi ? T.skodaKortid : T.skraFund} →`}</a></p>
         </div>
       </div>
     </section>
   )
+}
+
+/** Styttir texta lesanda við orðaskil, með úrfellingarmerki. */
+function stytta(texti: string, hamark: number) {
+  if (texti.length <= hamark) return texti
+  const bil = texti.lastIndexOf(' ', hamark)
+  return `${texti.slice(0, bil > hamark * 0.6 ? bil : hamark).trimEnd()}…`
 }

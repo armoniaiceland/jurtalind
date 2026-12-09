@@ -11,6 +11,7 @@ import { islenskRod } from '../lib/texti'
 import { opidFyrirInnsendingum } from '../lib/samskipti'
 import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
 import { Athugasemdir, TaktuThatt } from '../views/samskipti'
+import { saekjaFundi } from './kort'
 import { birtarSidur } from './sidur'
 import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
 import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
@@ -75,7 +76,7 @@ function Myndband() {
 
 opinbert.get('/', async (c) => {
   const db = c.env.DB
-  const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur, tinslubil] = await Promise.all([
+  const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur, tinslubil, minningar, fundir] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
@@ -86,7 +87,17 @@ opinbert.get('/', async (c) => {
       .first<{ id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string }>(),
     birtarSidur(db),
     saekjaTinslu(db),
+    db
+      .prepare(
+        `SELECT i.id, i.nafn, i.byggdarlag, i.texti, i.created_at, t.slug, t.heiti
+         FROM innsendingar i LEFT JOIN tegundir t ON t.id = i.tegund_id AND t.stada = 'birt'
+         WHERE i.tegund = 'minning' AND i.stada = 'birt' AND i.texti IS NOT NULL ORDER BY i.created_at DESC LIMIT 2`,
+      )
+      .all<{ id: number; nafn: string | null; byggdarlag: string | null; texti: string | null; created_at: string; slug: string | null; heiti: string | null }>(),
+    saekjaFundi(db, { tegund: '', manudur: null, blomgun: false }),
   ])
+  const fundareitir = new Map<string, number>()
+  for (const f of fundir) if (f.reitur) fundareitir.set(f.reitur, (fundareitir.get(f.reitur) ?? 0) + 1)
   const tinsluJurtir: TinsluJurt[] = tegundir.results
     .map((r) => ({
       slug: String(r.slug),
@@ -184,7 +195,7 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <TaktuThatt merki={`§ IV — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} />
+      <TaktuThatt merki={`§ IV — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} minningar={minningar.results} fundir={{ reitir: fundareitir, fjoldi: fundir.length }} />
 
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
