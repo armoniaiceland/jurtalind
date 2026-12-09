@@ -687,3 +687,22 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 @media (max-width: 560px) {
   .dagatal-tegundir li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Leikurinn (/leikur, SPEC.md 6e) */
+.leikur-grind { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--b-5); align-items: start; }
+.leikur-mynd { margin: 0; }
+.leikur-mynd img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: cover; background: var(--strik); }
+.leikur-mynd figcaption { margin-top: var(--b-1); }
+.leikur-form fieldset { border: 0; margin: 0 0 var(--b-3); padding: 0; }
+.leikur-form legend { font-family: var(--letur-serif); font-size: var(--l-3); font-weight: 700; margin-bottom: var(--b-2); }
+.leikur-form .villa { color: var(--rau); }
+.leikur-kostir { display: grid; gap: var(--b-1); }
+.leikur-kostir label { display: flex; align-items: center; gap: var(--b-2); min-height: var(--reitur); padding: 0 var(--b-2); border: 1px solid var(--strik); font-size: var(--l-inngangur); cursor: pointer; }
+.leikur-kostir label:has(input:checked) { border-color: var(--mosi); box-shadow: inset 3px 0 0 var(--sitrona); }
+.leikur-kostir input { width: 22px; height: 22px; margin: 0; accent-color: var(--mosi); }
+.leikur-nidurstada { list-style: none; margin: 0 0 var(--b-2); padding: 0; display: grid; gap: var(--b-1); }
+.leikur-nidurstada li { padding: var(--b-1) var(--b-2); border: 1px solid var(--strik); }
+.leikur-nidurstada li.rett { background: var(--mosi); color: var(--krem); border-color: var(--mosi); }
+.leikur-nidurstada li.rangt { border-color: var(--rau); box-shadow: inset 3px 0 0 var(--rau); }
+.leikur-svar h2 { margin-top: var(--b-3); }
+@media (max-width: 900px) { .leikur-grind { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }

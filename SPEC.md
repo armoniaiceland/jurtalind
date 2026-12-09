@@ -570,6 +570,13 @@ Hvert spil hefur:
 - Án JavaScript: `GET /leikur` sýnir spurningu (formið ber auðkenni spurningarinnar), `POST /leikur` skilar svarsíðu með rétta svarinu, einu einkenni sem hefði hjálpað (úr `eiginleikar` eða `einkenni_md`), tengli á tegundarsíðuna og hnappnum „Næsta“.
 - Ekkert er vistað um leikmenn, engin stig og engar kökur. Sama regla og í Grasavís.
 - Ætir sveppir og eitraðar tegundir sem líkjast þeim koma ekki fyrir sem svarmöguleikar án varúðartexta. Leikurinn má ekki gefa til kynna að auðvelt sé að greina þá að.
+- **Útfærsla** (gert 9. desember 2026, `src/routes/leikur.tsx`):
+  - Heitir „Þekkirðu jurtina?“, því „Hvaða jurt er þetta?“ er greiningin (6b). Tengill úr Jurtabókinni þegar fjórar jurtir hafa mynd.
+  - Spurningar verða til úr birtum **jurtum** með síðu og forsíðumynd. **Sveppir eru alls ekki í leiknum**, og svarsíðan segir það. Tegund með `varast_md` sýnir varúðina á svarsíðunni.
+  - Fjórir kostir: rétta jurtin, ein úr sömu ætt ef til er og hinar af handahófi. `GET /leikur?fyrri=id` sleppir síðustu jurt.
+  - Alt-texti myndarinnar á spurningasíðunni er almennur („Jurtin sem á að þekkja“) svo hann gefi ekki svarið upp. Tilvísun í höfund og leyfi myndarinnar er á svarsíðunni.
+  - Formið ber `rett` og `kostir`. `POST /leikur` sannreynir að þau séu leikjurtir; annars er vísað á nýja spurningu (303). Ekkert valið gefur sömu spurningu aftur (400).
+  - Svarsíðan sýnir rétt/rangt í orðum, alla kostina með „rétt svar“ og „þitt val“, mest tvö einkenni úr `eiginleikar` þar sem rétta jurtin er ólík þeirri sem var valin (eða fyrstu setningu `einkenni_md`), tengil á tegundarsíðuna og „Næsta jurt“.
 
 ---
 
@@ -739,7 +746,7 @@ jurtalind/
 16. ~~Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu~~ (gert 9. desember 2026, sjá 6b). Tillaga að einkennum allra 59 tegundanna var sett inn til yfirferðar.
 17. ~~Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.~~ (gert 9. desember 2026, sjá 6c; Claude skrifaði fyrstu 24 færslurnar upp úr ritgerð grasakonunnar)
 18. ~~Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu~~ (gert 9. desember 2026, sjá 6g). Tillaga að tínslu eftir hlutum fyrir allar 59 tegundirnar fylgir til yfirferðar.
-19. Leikurinn (`/leikur`)
+19. ~~Leikurinn (`/leikur`)~~ (gert 9. desember 2026, sjá 6e)
 20. Grasavís: þriggja spila lestur
 
 **Áfangi 3: almenningur og spjall** (þegar fyrstu lesendurnir eru komnir)

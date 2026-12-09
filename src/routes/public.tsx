@@ -363,6 +363,12 @@ opinbert.get('/jurtir', async (c) => {
               <a class="tengill" href="/dagatal">{`${vefur.dagatal.titill} →`}</a>
             </>
           )}
+          {r.results.filter((x) => x.forsidumynd_id).length >= 4 && (
+            <>
+              <br />
+              <a class="tengill" href="/leikur">{`${vefur.leikur.tengill} →`}</a>
+            </>
+          )}
         </p>
       </ListaHaus>
       <section class="flotur">

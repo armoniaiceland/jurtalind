@@ -11,6 +11,7 @@ import { samskipti } from './routes/samskipti'
 import { sidur } from './routes/sidur'
 import { dagatal } from './routes/dagatal'
 import { greina } from './routes/greina'
+import { leikur } from './routes/leikur'
 import { notkun } from './routes/notkun'
 import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
@@ -69,6 +70,7 @@ app.route('/', samskipti)
 app.route('/', sidur)
 app.route('/', greina)
 app.route('/', dagatal)
+app.route('/', leikur)
 app.route('/', notkun)
 app.route('/', opinbert)
 
