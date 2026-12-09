@@ -548,7 +548,7 @@ Hvert spil hefur:
 - Aðrar heimildir sem Guðný getur stuðst við og vísað í: einrit WHO um lækningajurtir, NCCIH („Herbs at a Glance“), MedlinePlus og gagnagrunnur Memorial Sloan Kettering um milliverkanir við lyf.
 - Fyrirvari efst á hverri síðu: þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Textinn er á upplýsingasíðunni `/s/fyrirvari` og er sóttur þaðan.
 - Allur texti kemur frá Guðnýju og heimildum hennar. Ekkert er búið til sjálfvirkt eða af gervigreind.
-- Stefán hefur kannað reglurnar um fullyrðingar um lækningamátt jurta (staðfest 9. desember 2026), og síðan var sett í loftið.
+- Stefán hefur kannað reglurnar um fullyrðingar um lækningamátt jurta (staðfest 9. desember 2026).
 - **Útfærsla** (`src/routes/notkun.tsx`): efnisgerðin „Hefðbundin notkun“ í admin (tegund, kvilli, lýsing, varúð, heimild og grunnur eru skylda; EMA-slóð aðeins `https://`). `/notkun` sýnir fyrirvarann, leitarreit og lista yfir alla kvilla; leitin krefst allra orðanna í kvillanum eða heiti tegundarinnar, án sérstafa. Hver færsla sýnir grunn í orðum, lýsingu, varúð í varúðarkassa, heimild sem venjulegan texta og EMA-tengil. Á tegundarsíðu er kaflinn „Hefðbundin notkun“ með fyrirvaranum. Tengill á `/notkun` birtist í Jurtabókinni þegar fyrsta færslan er birt. Fyrirvarinn er fastur stuttur texti í `vefur.notkun.fyrirvari` með tengli á `/s/fyrirvari` þegar sú síða er birt.
 
 ---
@@ -753,5 +753,5 @@ jurtalind/
 - **Áfangaskipting:** er skiptingin í kafla 10 rétt, eða á eitthvað úr áfanga 2 eða 3 að vera með við opnun?
 - **Nytjajurtalistinn:** hvaðan kemur upphafslistinn og hver tekur hann saman? Hvaða nytjaflokkar og eiginleikar eiga að vera í föstu listunum?
 - **Kortið:** hversu stórir eiga reitirnir að vera (t.d. 5 eða 10 km)? Hvaða kortagrunnur? Á að fela sjaldgæfar eða friðaðar tegundir?
-- **Hefðbundin notkun:** hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta, sérstaklega ef vefurinn tengist námskeiðum á armonia.is?
+- ~~**Hefðbundin notkun:** hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta, sérstaklega ef vefurinn tengist námskeiðum á armonia.is?~~ Stefán kannaði það (9. desember 2026).
 - **Spjall:** hvaða líkan, hvað má það kosta á mánuði, og á það yfirhöfuð að koma ef efnið er ekki orðið nógu mikið?
