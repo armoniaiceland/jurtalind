@@ -1,5 +1,6 @@
-// Flytur nytjajurtir úr data/nytjajurtir.json (og myndir) inn í D1 og R2.
-// Notkun: node scripts/flytja-inn.mjs <myndamappa> --local | --remote
+// Flytur tegundir úr data/nytjajurtir.json (eða annarri skrá, t.d. data/sveppir.json) og myndir inn í D1 og R2.
+// Notkun: node scripts/flytja-inn.mjs <myndamappa> --local | --remote [gagnaskra.json]
+// Hver færsla má hafa `riki` ('jurt' eða 'sveppur', sjálfgefið 'jurt') og `sida` (sjálfgefið 1).
 //
 // <myndamappa> inniheldur {slug}.webp, {slug}-600.webp og myndir.json
 // (slug → titill, slod, leyfi, leyfi_slod, hofundur, breidd, haed).
@@ -11,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 
-const [mappa, hvar] = process.argv.slice(2)
+const [mappa, hvar, gogn = 'data/nytjajurtir.json'] = process.argv.slice(2)
 if (!mappa || (hvar !== '--local' && hvar !== '--remote')) {
   console.error('Notkun: node scripts/flytja-inn.mjs <myndamappa> --local | --remote')
   process.exit(1)
@@ -26,7 +27,7 @@ const leitartexti = (s) =>
 const q = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`)
 const nuna = new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 
-const tegundir = JSON.parse(readFileSync('data/nytjajurtir.json', 'utf8'))
+const tegundir = JSON.parse(readFileSync(gogn, 'utf8'))
 const myndir = existsSync(join(mappa, 'myndir.json')) ? JSON.parse(readFileSync(join(mappa, 'myndir.json'), 'utf8')) : {}
 
 const sql = []
@@ -36,8 +37,9 @@ for (const t of tegundir) {
   const litil = join(mappa, `${t.slug}-600.webp`)
   let key = null
   if (m && existsSync(stor) && existsSync(litil)) {
-    key = `myndir/2026/12/nytjajurt-${t.slug}.webp`
-    const keyLitil = `myndir/2026/12/nytjajurt-${t.slug}-600.webp`
+    const forskeyti = t.riki === 'sveppur' ? 'sveppur' : 'nytjajurt'
+    key = `myndir/2026/12/${forskeyti}-${t.slug}.webp`
+    const keyLitil = `myndir/2026/12/${forskeyti}-${t.slug}-600.webp`
     for (const [skra, k] of [[stor, key], [litil, keyLitil]]) {
       execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `jurtalind-media/${k}`, '--file', skra, '--content-type', 'image/webp', hvar], { stdio: ['ignore', 'ignore', 'inherit'] })
     }
@@ -50,7 +52,7 @@ for (const t of tegundir) {
   const leit = leitartexti([t.heiti, t.latneskt_heiti, t.onnur_heiti].filter(Boolean).join(' '))
   const mynd = key ? `(SELECT id FROM myndir WHERE r2_key = ${q(key)})` : 'NULL'
   sql.push(
-    `INSERT INTO tegundir (slug, riki, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO UPDATE SET forsidumynd_id = excluded.forsidumynd_id WHERE tegundir.forsidumynd_id IS NULL AND excluded.forsidumynd_id IS NOT NULL;`,
+    `INSERT INTO tegundir (slug, riki, heiti, latneskt_heiti, onnur_heiti, aett, leit, stutt_lysing, sida, inngangur_md, einkenni_md, busvaedi_md, tinsla_fra, tinsla_til, varast_md, frodleikur_md, forsidumynd_id, stada, birt_at, updated_at) VALUES (${[t.slug, t.riki ?? 'jurt', t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, leit, t.stutt_lysing, t.sida ?? 1, t.inngangur_md, t.einkenni_md, t.busvaedi_md, t.tinsla_fra, t.tinsla_til, t.varast_md, t.frodleikur_md].map(q).join(', ')}, ${mynd}, 'birt', ${q(nuna)}, ${q(nuna)}) ON CONFLICT(slug) DO UPDATE SET forsidumynd_id = excluded.forsidumynd_id WHERE tegundir.forsidumynd_id IS NULL AND excluded.forsidumynd_id IS NOT NULL;`,
   )
   for (const n of t.nytjar) {
     sql.push(`INSERT OR IGNORE INTO nytjar (tegund_id, nytjar) SELECT id, ${q(n)} FROM tegundir WHERE slug = ${q(t.slug)} AND created_at >= ${q(nuna)};`)

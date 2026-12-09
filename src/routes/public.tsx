@@ -428,7 +428,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
         <header class="efnishaus dokkt korn">
           <div class="innri">
             <p class="midi">{valkostir.riki[j.riki as 'jurt' | 'sveppur']}</p>
-            <h1 class="risi">{j.heiti}</h1>
+            <h1 class={j.heiti.length > 12 ? 'risi langt' : 'risi'}>{j.heiti}</h1>
             {j.latneskt_heiti && <p class="inngangur latina">{j.latneskt_heiti}</p>}
           </div>
         </header>

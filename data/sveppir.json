@@ -1,0 +1,243 @@
+[
+  {
+    "slug": "kualubbi",
+    "riki": "sveppur",
+    "heiti": "Kúalubbi",
+    "latneskt_heiti": "Leccinum scabrum",
+    "onnur_heiti": "Birkisveppur",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 10,
+    "stutt_lysing": "Algengasti matsveppur landsins. Pípusveppur með grábrúnan hatt sem vex með birki og fjalldrapa.",
+    "einkenni_md": "Hatturinn er grábrúnn, hvelfdur og getur orðið allt að 18 cm breiður. Undir honum eru ljósar pípur, ekki fanir. Stafurinn er ljós, langur og breikkar niður á við, alsettur dökkum eða svörtum flösum. Holdið er hvítt og mjúkt.",
+    "busvaedi_md": "Vex í samlífi við birki, einkum í ungum birkiskógum og kjarri, og líka með fjalldrapa í lyngmóum. Finnst víða um land.",
+    "inngangur_md": "Kúalubbi er sá matsveppur sem flestir Íslendingar tína. Hann er bragðmildur og góður steiktur á pönnu, í sósur og súpur, og hann má þurrka. Tínið unga og stinna sveppi, skerið stafinn neðst og athugið hvort maðkur sé kominn í holdið. Eldið sveppinn alltaf.",
+    "varast_md": "Maðkurinn kemst fljótt í kúalubba og stafurinn verður seigur og trefjakenndur með aldrinum, svo tínið unga sveppi og hreinsið vel. Lubbarnir eru margir og keimlíkir. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": "Íslenska heitið birkisveppur segir hvar hann er að finna: hann lifir í rótarsamlífi við birki og getur ekki án þess verið."
+  },
+  {
+    "slug": "lerkisveppur",
+    "riki": "sveppur",
+    "heiti": "Lerkisveppur",
+    "latneskt_heiti": "Suillus grevillei",
+    "onnur_heiti": "Lerkisúlungur",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Gullinbrúnn pípusveppur með kraga á stafnum sem vex aðeins undir lerki. Langmest nýtti matsveppur landsins.",
+    "einkenni_md": "Hatturinn er gullinbrúnn til rauðgulur, slímugur í vætu og allt að 12 cm breiður. Pípurnar eru gular og verða brúnleitar með aldrinum. Á ungum sveppum hylur himna pípurnar; hún rifnar og verður að kraga á stafnum. Holdið er gult.",
+    "busvaedi_md": "Lifir í samlífi við lerki og finnst því í lerkiskógum og lerkireitum, mest á Austur- og Norðurlandi. Hann fannst fyrst hér á landi árið 1935, eftir að farið var að gróðursetja lerki.",
+    "inngangur_md": "Lerkisveppur er bragðgóður og vinsæll matsveppur. Hann er góður steiktur, í sósur og súpur, og hann þurrkast vel. Gott er að fletta slímugu hýðinu af hattinum áður en hann er eldaður.",
+    "varast_md": "Tínið aðeins unga, stinna sveppi og borðið þá ekki hráa. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": "Lerkisveppurinn kom til landsins með lerkinu. Þar sem lerki er gróðursett kemur sveppurinn oft upp nokkrum árum síðar."
+  },
+  {
+    "slug": "furusveppur",
+    "riki": "sveppur",
+    "heiti": "Furusveppur",
+    "latneskt_heiti": "Suillus luteus",
+    "onnur_heiti": "Furusúlungur",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Brúnn, slímugur pípusveppur með kraga sem vex undir furu. Góður matsveppur ef hýðið er tekið af.",
+    "einkenni_md": "Hatturinn er brúnn eða appelsínubrúnn, mjög slímugur í vætu og allt að 12 cm breiður. Pípurnar eru gular og verða gulbrúnar. Himna hylur pípurnar á ungum sveppum og verður að greinilegum kraga á stuttum, sverum stafnum. Holdið er gult og ilmar af sítrónu.",
+    "busvaedi_md": "Lifir í samlífi við furu og finnst í furulundum og skógræktarreitum víða um land.",
+    "inngangur_md": "Furusveppur er góður matsveppur, steiktur eða í súpur og sósur. Flettið slímugu hýðinu af hattinum áður en hann er eldaður. Ungir, stinnir sveppir eru bestir.",
+    "varast_md": "Slímið í hýðinu getur valdið meltingartruflunum, svo takið það alltaf af. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "kongssveppur",
+    "riki": "sveppur",
+    "heiti": "Kóngssveppur",
+    "latneskt_heiti": "Boletus edulis",
+    "onnur_heiti": "Ætilubbi",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Eftirsóttasti pípusveppurinn til matar. Stór og þéttur með brúnan hatt, en ekki algengur hér á landi.",
+    "einkenni_md": "Hatturinn er brúnn og getur orðið allt að 20 cm breiður. Stafurinn er þykkur og breikkar lítillega niður á við. Pípurnar eru hvítar í fyrstu en verða gular og seigar. Holdið er hvítt og þétt og sveppurinn ilmar af deigi.",
+    "busvaedi_md": "Vex með ýmsum trjátegundum, upprunalega í gömlum birkiskógum. Hann finnst í öllum landshlutum en er ekki algengur.",
+    "inngangur_md": "Kóngssveppur er talinn bestur pípusveppa til matar. Hann er góður steiktur, í risotto og súpur, og hann er frábær þurrkaður. Skerið gular og seigar pípur af eldri sveppum áður en þeir eru eldaðir.",
+    "varast_md": "Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "kantarella",
+    "riki": "sveppur",
+    "heiti": "Kantarella",
+    "latneskt_heiti": "Cantharellus cibarius",
+    "onnur_heiti": null,
+    "aett": "Kantarelluætt (Cantharellaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Eggjagulur sveppur með rif undir hattinum og apríkósuilm. Sjaldgæfur hér á landi.",
+    "einkenni_md": "Allur sveppurinn er eggjagulur eða rauðgulur. Hatturinn er 2–5 cm, kúptur í fyrstu en síðar flatur eða trektlaga. Undir honum eru ekki eiginlegar fanir heldur lág, sljó rif sem renna niður á stafinn. Stafurinn er stuttur og holdið seigt. Sveppurinn ilmar af apríkósum.",
+    "busvaedi_md": "Vex í samlífi við tré í birkiskógum og kjarri, í lágu grasi og mosa. Hér finnst hann á Vesturlandi, Vestfjörðum og á miðju Norðurlandi. Hann fannst fyrst á Íslandi árið 1961.",
+    "inngangur_md": "Kantarella er eftirsóttur matsveppur, best steikt á pönnu í smjöri. Hún geymist vel þurrkuð.",
+    "varast_md": "Kantarellan er auðþekkt á rifjunum, en takið vel eftir að undir hattinum séu sljó rif en ekki þunnar, beinar fanir. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": "Kantarellan er eini rifjasveppurinn hér á landi sem hefur greinilegan hatt og staf."
+  },
+  {
+    "slug": "raudhetta",
+    "riki": "sveppur",
+    "heiti": "Rauðhetta",
+    "latneskt_heiti": "Leccinum versipelle",
+    "onnur_heiti": "Reyðilubbi",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lubbi með rauðgulan hatt sem vex með birki og fjalldrapa. Góður steiktur ferskur.",
+    "einkenni_md": "Hatturinn er rauður eða appelsínugulur, upplitast með aldrinum og getur orðið allt að 20 cm breiður. Hann er hálfkúlulaga og hattbarðið nær oft niður fyrir pípurnar. Stafurinn er langur og sver, hvítur með svörtum doppum, og dökknar þegar sveppurinn er tíndur og eldaður.",
+    "busvaedi_md": "Vex í samlífi við birki og fjalldrapa, í lágu og gisnu kjarri og lyngmóum.",
+    "inngangur_md": "Rauðhetta er eftirsóttur matsveppur. Best er að steikja hana ferska. Stafurinn verður dökkur við eldun en það skaðar ekki.",
+    "varast_md": "Rauðhetta getur stundum valdið ofnæmi. Hún líkist kúalubba og fleiri lubbum. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "dokklubbi",
+    "riki": "sveppur",
+    "heiti": "Dökklubbi",
+    "latneskt_heiti": "Leccinum variicolor",
+    "onnur_heiti": null,
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Dökkgrár lubbi, skyldur kúalubba, með þéttara hold sem geymist betur.",
+    "einkenni_md": "Hatturinn er hvelfdur, dökkgrár með svörtum flekkjum. Stafurinn er langur og sver, ljós gulbrúnn og kornóttur efst en með gráum eða svörtum flösum neðst. Holdið er þéttara en á kúalubba.",
+    "busvaedi_md": "Vex í samlífi við birki og fjalldrapa. Hann hefur einkum fundist á Norðurlandi eystra og á Héraði.",
+    "inngangur_md": "Dökklubbi er eftirsóttur matsveppur og notaður eins og kúalubbi. Holdið er þéttara og hann geymist lengur.",
+    "varast_md": "Lubbarnir eru margir og keimlíkir. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "ullserkur",
+    "riki": "sveppur",
+    "heiti": "Ullserkur",
+    "latneskt_heiti": "Coprinus comatus",
+    "onnur_heiti": "Ullblekill",
+    "aett": "Bleksveppaætt (Coprinaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Hár, hvítur fansveppur með eggjalaga hatt sem verður að svörtu bleki. Aðeins ungir sveppir eru borðaðir.",
+    "einkenni_md": "Hvítur eða gulhvítur, hár og grannur, allt að 15 cm á hæð. Hatturinn er langur og eggjalaga, alsettur ullarkenndum flögum. Stafurinn er holur. Fanirnar eru hvítar í fyrstu en dökkna, og hattbarðið leysist upp í svart blek innan frá brúninni.",
+    "busvaedi_md": "Algengur í túnum, görðum og röskuðu landi, oft í hópum.",
+    "inngangur_md": "Ullserkur er eftirsóttur matsveppur, en aðeins meðan hatturinn er lokaður og fanirnar alveg hvítar. Eldið hann sama dag og hann er tíndur, því hann verður að bleki á nokkrum klukkustundum.",
+    "varast_md": "Tínið ekki ullserk við fjölfarna vegi vegna mengunar. Hann líkist slöttblekli, sem veldur eitrun ef áfengis er neytt með honum, og sumir ráðleggja að drekka ekki áfengi með ullserk heldur. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "gorkula",
+    "riki": "sveppur",
+    "heiti": "Gorkúla",
+    "latneskt_heiti": "Bovista nigrescens",
+    "onnur_heiti": "Sortukúla, merarostur, kerlingareldur",
+    "aett": "Físisveppaætt (Lycoperdaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Hnöttóttur físisveppur í túnum. Ungur og alhvítur innan, þá kallaður merarostur, er hann ágætur matsveppur.",
+    "einkenni_md": "Hnöttóttur sveppur án hatts, stafs, fana eða pípna. Hann breytist eftir aldri: fyrst er hann hvítur og stinnur í gegn (merarostur), síðan grænleitur og grautarkenndur að innan (gorkúla) og loks dökkbrúnn og þurr, fullur af gródufti (kerlingareldur).",
+    "busvaedi_md": "Í túnum, görðum og graslendi.",
+    "inngangur_md": "Aðeins ungar gorkúlur, sem eru alhvítar og stinnar í gegn, eru borðaðar. Skerið hverja kúlu í tvennt áður en hún er elduð. Hún er góð skorin í sneiðar og steikt.",
+    "varast_md": "Skerið alltaf hverja kúlu í tvennt. Ef hún er ekki alhvít og jöfn í gegn, eða ef sést móta fyrir hatti eða staf inni í henni, á ekki að borða hana. Grænar og brúnar kúlur eru óætar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": "Í Grasnytjum (1783) varaði Björn Halldórsson við að borða sortukúlu."
+  },
+  {
+    "slug": "piparsveppur",
+    "riki": "sveppur",
+    "heiti": "Piparsveppur",
+    "latneskt_heiti": "Chalciporus piperatus",
+    "onnur_heiti": "Piparlingur, piparlubbi",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "krydd"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Lítill pípusveppur með brúnan hatt og rauðbrúnar pípur. Sterkt piparbragð gerir hann frekar að kryddi en mat.",
+    "einkenni_md": "Lítill pípusveppur. Hatturinn er ljósbrúnn, 2–9 cm. Pípurnar eru brúnar eða rauðbrúnar, sem greinir hann frá öðrum pípusveppum hér. Hann bragðast sterkt af pipar.",
+    "busvaedi_md": "Í skógum og kjarri.",
+    "inngangur_md": "Piparsveppur er ætur en með sterku piparbragði, sem dofnar mikið við eldun og geymslu. Hann er helst notaður í litlu magni sem krydd með öðrum sveppum.",
+    "varast_md": "Heimildir greinir á um hvort hann teljist matsveppur, og flestir sleppa honum. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "berserkjasveppur",
+    "riki": "sveppur",
+    "heiti": "Berserkjasveppur",
+    "latneskt_heiti": "Amanita muscaria",
+    "onnur_heiti": null,
+    "aett": "Reifasveppsætt (Amanitaceae)",
+    "nytjar": [],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "stutt_lysing": "EITRAÐUR. Rauður hattur með hvítum flekkjum. Má ekki borða.",
+    "einkenni_md": "Hatturinn er skærrauður eða rauðgulur með hvítum flekkjum, sem eru leifar af hulu sem umlukti unga sveppinn, og getur orðið mjög stór. Fanirnar eru hvítar. Stafurinn er beinn og hvítur, með hring ofarlega og hnúð neðst.",
+    "busvaedi_md": "Vex í skógum, kjarri og hrísmóum, með birki og fjalldrapa. Algengastur á Norðurlandi, til dæmis í Eyjafirði, Ásbyrgi og við Mývatn, en finnst líka í Heiðmörk og á Héraði.",
+    "inngangur_md": null,
+    "varast_md": "**Berserkjasveppur er eitraður og má ekki borða.** Hann inniheldur geðvirk efni. Jafnvel lítið magn veldur magakvillum, sljóleika, skapsveiflum og ofskynjunum, og eitrið er misjafnt eftir stað og árstíma. Ef grunur er um eitrun: hringið í Eitrunarmiðstöð Landspítala í síma 543 2222, eða í 112.",
+    "frodleikur_md": "Heitið vísar í þá gömlu sögn að berserkir hafi neytt sveppsins áður en þeir gengu berserksgang. Hún er fyrst skráð árið 1784 en þykir ólíkleg. Sveppurinn fannst ekki að ráði hér á landi fyrr en um miðja 20. öld."
+  },
+  {
+    "slug": "vidarkveif",
+    "riki": "sveppur",
+    "heiti": "Viðarkveif",
+    "latneskt_heiti": "Galerina marginata",
+    "onnur_heiti": null,
+    "aett": "Hymenogastraceae",
+    "nytjar": [],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "stutt_lysing": "BANVÆNN. Lítill brúnn fansveppur sem vex á rotnandi viði.",
+    "einkenni_md": "Lítill brúnn sveppur með fanir, sem vex í þyrpingum á rotnandi viði, trjábolum og viðarkurli. Hann er einn þeirra „litlu brúnu sveppa“ sem erfitt er að greina hver frá öðrum.",
+    "busvaedi_md": "Rotnandi viður. Hann hefur fundist í Kjarnaskógi við Akureyri, á viðarkurli í stígkanti.",
+    "inngangur_md": null,
+    "varast_md": "**Viðarkveif er banvæn.** Hún inniheldur amatoxín, sem skaðar lifur, nýru og meltingarveg, og um tvær matskeiðar geta verið banvænn skammtur. Einkennin koma oft ekki fram fyrr en mörgum klukkustundum eftir máltíð. Tínið aldrei litla brúna sveppi af viði til matar. Ef grunur er um eitrun: hringið strax í Eitrunarmiðstöð Landspítala í síma 543 2222, eða í 112.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "slottblekill",
+    "riki": "sveppur",
+    "heiti": "Slöttblekill",
+    "latneskt_heiti": "Coprinus atramentarius",
+    "onnur_heiti": null,
+    "aett": "Bleksveppaætt (Coprinaceae)",
+    "nytjar": [],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "stutt_lysing": "EITRAÐUR MEÐ ÁFENGI. Grábrúnn bleksveppur í túnum sem veldur eitrun ef áfengis er neytt.",
+    "einkenni_md": "Hatturinn er grábrúnn, 3–6 cm, með óreglulegum fellingum við brúnina og leysist upp í svart blek. Stafurinn er 8–18 cm, sama lit og hatturinn, og verður fljótt holur. Hann vex í þyrpingum.",
+    "busvaedi_md": "Í túnum, görðum og graslendi, oft í þyrpingum.",
+    "inngangur_md": null,
+    "varast_md": "**Borðið ekki slöttblekil.** Hann inniheldur kóprín, sem veldur eitrun ef áfengis er neytt, jafnvel nokkrum dögum eftir máltíð. Einkennin koma 5–10 mínútum eftir drykkju og vara í 2–3 klukkustundir: roði í andliti, ógleði, uppköst, vanlíðan og hraður hjartsláttur. Hann líkist ullserk. Ef grunur er um eitrun: hringið í Eitrunarmiðstöð Landspítala í síma 543 2222, eða í 112.",
+    "frodleikur_md": "Blek úr bleksveppum var fyrrum notað til að skrifa með, og latneska heitið atramentarius er dregið af latneska orðinu yfir blek."
+  }
+]

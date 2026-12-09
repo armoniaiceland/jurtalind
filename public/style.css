@@ -106,7 +106,8 @@ a { color: inherit; }
 h1 { font-size: var(--l-1); }
 h2 { font-size: var(--l-2); }
 h3 { font-size: var(--l-3); line-height: 1.1; }
-.risi { font-size: var(--l-risi); }
+.risi { font-size: var(--l-risi); overflow-wrap: break-word; }
+@media (max-width: 760px) { .risi.langt { font-size: var(--l-2); } }
 .inngangur { font-size: var(--l-inngangur); line-height: 1.55; font-style: italic; }
 .vidmot { font-family: var(--letur-grotesk); font-size: var(--l-vidmot); font-weight: 500; line-height: 1.4; }
 .smatt { font-family: var(--letur-grotesk); font-size: var(--l-smatt); line-height: 1.4; }
