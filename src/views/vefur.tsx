@@ -4,6 +4,7 @@ import { manudirStutt, vefur } from '../i18n/is'
 import { md } from '../lib/markdown'
 import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
 import { Merki } from './merki'
+import { jurtabokarVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
 
 export type SidaLykill = keyof typeof vefur.sidur | 'forsida'
 
@@ -13,16 +14,42 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['greinar', '/greinar'],
   ['baekur', '/baekur'],
   ['grasavis', '/grasavis'],
-  ['um', '/um'],
+  ['takaThatt', '/taktu-thatt'],
 ]
 
-function Valmynd(props: { virk?: SidaLykill; class?: string }) {
+/** Undirtenglar í símavalmyndinni. Kortið er undir „Taktu þátt“ þar, en líka spjald í Jurtabókinni. */
+const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, Verkfaeri[]>> = {
+  jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort'),
+  takaThatt: thatttakaVerkfaeri,
+}
+
+function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: [keyof typeof vefur.sidur, string][] }) {
   return (
     <nav class={`vidmot ${props.class ?? ''}`}>
-      {valmynd.map(([k, slod]) => (
+      {(props.atridi ?? valmynd).map(([k, slod]) => (
         <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>
           {vefur.sidur[k]}
         </a>
+      ))}
+    </nav>
+  )
+}
+
+/** Símavalmyndin: aðalatriðin með undirtenglum, svo „Um“. */
+function SimaValmynd(props: { virk?: SidaLykill }) {
+  return (
+    <nav class="vidmot">
+      {[...valmynd, ['um', '/um'] as [keyof typeof vefur.sidur, string]].map(([k, slod]) => (
+        <>
+          <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{vefur.sidur[k]}</a>
+          {undirvalmynd[k] && (
+            <ul class="undirvalmynd">
+              {undirvalmynd[k]!.map((u) => (
+                <li><a href={slodir[u]}>{vefur.verkfaeri[u].titill}</a></li>
+              ))}
+            </ul>
+          )}
+        </>
       ))}
     </nav>
   )
@@ -74,7 +101,7 @@ export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLyki
               </summary>
               <div class="valmynd-simi-innri">
                 <Leitarreitur id="haus-leit-simi" />
-                <Valmynd virk={props.virk} />
+                <SimaValmynd virk={props.virk} />
               </div>
             </details>
           </div>
@@ -95,9 +122,9 @@ function Fotur(props: { t: Textar; breyta: string }) {
         <p class="fyrirsogn utlina" aria-hidden="true">Jurtalind.</p>
         <div class="dalkar">
           <p class="inngangur">{props.t('fotur.lysing')}</p>
-          <Valmynd class="fotur-valmynd" />
+          <Valmynd class="fotur-valmynd" atridi={[...valmynd.filter(([k]) => k !== 'takaThatt'), ['um', '/um']]} />
           <div>
-            <p class="vidmot">{f.takaThatt}</p>
+            <p class="vidmot"><a href="/taktu-thatt">{f.takaThatt}</a></p>
             <ul class="smatt">
               <li><a class="tengill" href="/spurningar">{f.spurdu}</a></li>
               <li><a class="tengill" href="/innsending">{f.segduFra}</a></li>

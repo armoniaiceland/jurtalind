@@ -86,7 +86,18 @@ describe('/skra', () => {
     expect(html).toContain('Engin tegund passar')
   })
 
-  it('Jurtabókin vísar á skrána', async () => {
-    expect(await (await fetchW('/jurtir')).text()).toContain('Öll nytjajurtaskráin (5)')
+  it('Jurtabókin vísar á skrána með verkfæraspjaldi', async () => {
+    const h = await (await fetchW('/jurtir')).text()
+    expect(h).toContain('class="verkfaeri-spjald" href="/skra"')
+    expect(h).toContain('href="/kort"')
+  })
+
+  it('/taktu-thatt safnar saman þátttökunni og er í valmyndinni', async () => {
+    const r = await fetchW('/taktu-thatt')
+    expect(r.status).toBe(200)
+    const h = await r.text()
+    for (const s of ['/spurningar', '/innsending', '/kort']) expect(h).toContain(`class="verkfaeri-spjald" href="${s}"`)
+    expect(h).toContain('href="/taktu-thatt" aria-current="page"')
+    expect(h).toContain('class="undirvalmynd"')
   })
 })

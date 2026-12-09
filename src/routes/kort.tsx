@@ -114,7 +114,7 @@ kort.get('/kort', async (c) => {
   const siad = !!(s.tegund || s.manudur || s.blomgun)
 
   return c.html(
-    <Rammi t={t} titill={K.titill} virk="jurtir" lysing={K.inngangur}>
+    <Rammi t={t} titill={K.titill} virk="takaThatt" lysing={K.inngangur}>
       <section class="efnishaus">
         <div class="innri">
           <h1>{K.titill}</h1>

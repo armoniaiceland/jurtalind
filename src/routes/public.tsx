@@ -1,3 +1,4 @@
+import { jurtabokarVerkfaeri, thatttakaVerkfaeri, Verkfaerispjold } from '../views/verkfaeri'
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
@@ -328,12 +329,22 @@ function TegundaTenglar(props: { radir: Rod[] }) {
   )
 }
 
+opinbert.get('/taktu-thatt', async (c) => {
+  const t = await saekjaTexta(c.env.DB)
+  return c.html(
+    <Rammi t={t} titill={vefur.sidur.takaThatt} virk="takaThatt" lysing={vefur.verkfaeri.takaThattInngangur}>
+      <ListaHaus titill={vefur.sidur.takaThatt} inngangur={vefur.verkfaeri.takaThattInngangur}>
+        <Verkfaerispjold merki={vefur.sidur.takaThatt} atridi={thatttakaVerkfaeri} />
+      </ListaHaus>
+    </Rammi>,
+  )
+})
+
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r, alls, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
+  const [t, r, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
     saekjaTexta(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
-    db.prepare("SELECT COUNT(*) AS n FROM tegundir WHERE stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
     saekjaTinslu(db),
@@ -343,33 +354,15 @@ opinbert.get('/jurtir', async (c) => {
   return c.html(
     <Rammi t={t} titill={vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
       <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')}>
-        <p class="vidmot">
-          <a class="tengill" href="/skra">{`${vefur.skra.ollSkrain(alls?.n ?? 0)} →`}</a>
-          {(greinanlegar?.n ?? 0) > 0 && (
-            <>
-              <br />
-              <a class="tengill" href="/greina">{`${vefur.greina.tengill} →`}</a>
-            </>
-          )}
-          {(notkunFjoldi?.n ?? 0) > 0 && (
-            <>
-              <br />
-              <a class="tengill" href="/notkun">{`${vefur.notkun.tengill} →`}</a>
-            </>
-          )}
-          {tinslubil.length > 0 && (
-            <>
-              <br />
-              <a class="tengill" href="/dagatal">{`${vefur.dagatal.titill} →`}</a>
-            </>
-          )}
-          {r.results.filter((x) => x.forsidumynd_id).length >= 4 && (
-            <>
-              <br />
-              <a class="tengill" href="/leikur">{`${vefur.leikur.tengill} →`}</a>
-            </>
-          )}
-        </p>
+        <Verkfaerispjold
+          merki={vefur.verkfaeri.jurtabokVerkfaeri}
+          atridi={jurtabokarVerkfaeri.filter((k) =>
+            k === 'greina' ? (greinanlegar?.n ?? 0) > 0
+            : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
+            : k === 'dagatal' ? tinslubil.length > 0
+            : k === 'leikur' ? r.results.filter((x) => x.forsidumynd_id).length >= 4
+            : true)}
+        />
       </ListaHaus>
       <section class="flotur">
         <div class="innri">

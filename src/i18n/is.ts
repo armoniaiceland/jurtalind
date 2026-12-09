@@ -165,6 +165,21 @@ export const vefur = {
     um: 'Um',
     skra: 'Nytjajurtaskráin',
     gottAdVita: 'Gott að vita',
+    takaThatt: 'Taktu þátt',
+  },
+  /** Spjöld efst í Jurtabókinni og á /taktu-thatt, og undirvalmyndin í síma. */
+  verkfaeri: {
+    jurtabokVerkfaeri: 'Verkfæri Jurtabókarinnar',
+    skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt.' },
+    greina: { titill: 'Hvaða jurt er þetta?', lysing: 'Hakaðu við það sem þú sérð og fáðu líklegustu tegundirnar.' },
+    dagatal: { titill: 'Tínsludagatalið', lysing: 'Hvað er í tínslu í hverjum mánuði, eftir hlutum jurtarinnar.' },
+    notkun: { titill: 'Hefðbundin notkun', lysing: 'Leitaðu eftir kvilla í gömlum hefðum, með varúð og heimildum.' },
+    kort: { titill: 'Kortið', lysing: 'Hvar jurtir og sveppir hafa fundist, og hvenær þær blómstra.' },
+    leikur: { titill: 'Þekkirðu jurtina?', lysing: 'Leikur: ein mynd og fjögur heiti. Hvaða jurt er þetta?' },
+    spurdu: { titill: 'Spurðu grasakonuna', lysing: 'Sendu spurningu um jurtir. Svörin birtast hér á vefnum.' },
+    segduFra: { titill: 'Segðu frá', lysing: 'Deildu minningu, gömlu ráði eða fundi á jurt eða svepp.' },
+    takaThattInngangur: 'Jurtalind verður til með lesendum. Spurðu grasakonuna, segðu frá því sem þú manst eða merktu á kortið hvar þú fannst jurt. Grasakonan les allt áður en það birtist.',
+    jurtabokinSjalf: 'Allar jurtir',
   },
   upplysingar: {
     inngangur: 'Leiðbeiningar og fyrirvarar sem gott er að hafa í huga áður en jurtir eru tíndar og notaðar.',

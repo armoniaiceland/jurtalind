@@ -235,7 +235,7 @@ async function innsendingSida(c: Context<AppEnv>, gildi: InnsendingGildi, villur
   ])
   if (stada !== 200) c.header('Cache-Control', 'no-store')
   return c.html(
-    <Rammi t={t} titill={I.titill}>
+    <Rammi t={t} titill={I.titill} virk="takaThatt">
       <section class="efnishaus">
         <div class="innri">
           <h1>{I.titill}</h1>
@@ -375,7 +375,7 @@ async function spurningaSida(c: Context<AppEnv>, gildi: SpurningGildi, villur: V
   ])
   if (stada !== 200) c.header('Cache-Control', 'no-store')
   return c.html(
-    <Rammi t={t} titill={Q.titill}>
+    <Rammi t={t} titill={Q.titill} virk="takaThatt">
       <section class="efnishaus">
         <div class="innri">
           <h1>{Q.titill}</h1>

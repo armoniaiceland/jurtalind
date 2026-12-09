@@ -386,6 +386,8 @@ CREATE TABLE thydingar (
 );
 ```
 
+**Valmyndin** (`src/views/vefur.tsx`, 9. desember 2026): Jurtabókin · Uppskriftir · Greinar · Gömlu bækurnar · Grasavís · Taktu þátt. „Um“ er í síðufætinum og neðst í símavalmyndinni. Í símavalmyndinni eru undirtenglar: undir Jurtabókinni skráin, greiningin, dagatalið, notkunin og leikurinn, og undir Taktu þátt spurningar, innsendingar og kortið. Efst í Jurtabókinni eru verkfærin sem spjöld með tákni (`src/views/verkfaeri.tsx`): skráin, greiningin, dagatalið, notkunin, kortið og leikurinn; spjald birtist aðeins þegar verkfærið hefur gögn. Í síma eru spjöldin tvö í röð án skýringartexta.
+
 Íslensku dálkarnir eru áfram aðalgögnin. Efni sem ekki er til á ensku birtist ekki á enska vefnum. Strax í áfanga 1 þarf að gæta þess að **allur fastur texti viðmótsins** (valmyndir, hnappar, mánaðaheiti, heiti eiginleika og nytja) sé á einum stað (`src/i18n/is.ts`) en ekki dreifður um sniðmátin.
 
 ---
@@ -413,6 +415,7 @@ CREATE TABLE thydingar (
 | `/baekur/:slug/s/:sida?q=` | Ein síða bókarinnar sem texti, með leitarorðin merkt (fyrsta merkið hefur `id="m"`), fyrri og næstu síðu, „Fara á síðu“ (`/baekur/:slug/s?sida=N` vísar áfram) og tengla á síðuna í PDF og í heildartextanum | 1 |
 | `/baekur/:slug/texti` | Öll bókin sem texti á einni síðu, með akkeri `#s-N` fyrir hverja síðu; `?sida=N` vísar á akkerið | 1 |
 | `/myndaheimildir` | Allar myndir með höfundi og leyfi (tengill „Myndir og leyfi“ í fæti) | 1 |
+| `/taktu-thatt` | Safnsíða fyrir þátttöku lesenda: spjöld á spurningar, innsendingar og kortið. Í aðalvalmyndinni | 3 (komið) |
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
 | `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika (sjá 6b) | 2 (komið) |
@@ -504,7 +507,7 @@ Hvert spil hefur:
 - Tíu fyrstu spilin eru drög að texta úr jurtunum tíu í ritgerðinni (`spil` í `data/efni.json`, flutt inn með `scripts/flytja-inn-efni.mjs`). Guðný fer yfir þau og breytir í admin.
 - Spil án eigin myndar sýnir forsíðumynd tegundarinnar, með tilvísun í höfund ef hún er ekki Guðnýjar.
 - Á `/grasavis` og forsíðunni (§ II) er lokaði stokkurinn sjálfur líka hnappur fyrir mús og fingur. Lyklaborð og skjálesarar nota textahnappinn.
-- Grasavís er í aðalvalmyndinni, milli Grasakörfunnar og Um.
+- Grasavís er í aðalvalmyndinni, milli Gömlu bókanna og Taktu þátt.
 
 **Þriggja spila lestur** (verk 20, gert 9. desember 2026):
 - *Hvað er að skjóta rótum? · Hvað þarf umönnun? · Hverju má ég sleppa?* `POST /grasavis/lestur` velur þrjú ólík birt spil og vísar (303) á `/grasavis/lestur/:a/:b/:c`. Slóðin er föst og má deila. Engin breyting á skemanu.
@@ -526,7 +529,7 @@ Hvert spil hefur:
 
 ## 6b. Tegundaskrá, leit og greining (áfangi 2)
 
-**Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu. Síurnar eru venjulegt `GET`-form (`src/routes/skra.tsx`): leit að heiti (öll orðin í `tegundir.leit`), nytjar, tínslumánuður (bilið á tegundinni eða í `tinsla`, líka yfir áramót), ætt (listi úr birtum tegundum) og ríki. Ógild gildi í slóðinni eru hunsuð. Hver lína sýnir líka tínsluræmuna; 100 tegundir á síðu (`?bls=`). Ef sveppur er á listanum birtist sveppavarúðin efst. Röðunin er íslensk stafrófsröð (`islenskRod` í `src/lib/texti.ts`, því Workers hefur ekki íslensk röðunargögn); Jurtabókin raðar eins. Skráin er ekki í valmyndinni heldur tengd efst í Jurtabókinni („Öll nytjajurtaskráin (N)“). Engin tegund er merkt eitruð enn, því skemað hefur ekki reit fyrir það; varúðin er í `varast_md` á tegundarsíðunni.
+**Skráin** (`/skra`) sýnir allar birtar tegundir, líka þær sem eru bara stutt skráning. Hver lína: heiti, latneskt heiti, ætt, nytjar og tengill ef tegundin hefur síðu. Síurnar eru venjulegt `GET`-form (`src/routes/skra.tsx`): leit að heiti (öll orðin í `tegundir.leit`), nytjar, tínslumánuður (bilið á tegundinni eða í `tinsla`, líka yfir áramót), ætt (listi úr birtum tegundum) og ríki. Ógild gildi í slóðinni eru hunsuð. Hver lína sýnir líka tínsluræmuna; 100 tegundir á síðu (`?bls=`). Ef sveppur er á listanum birtist sveppavarúðin efst. Röðunin er íslensk stafrófsröð (`islenskRod` í `src/lib/texti.ts`, því Workers hefur ekki íslensk röðunargögn); Jurtabókin raðar eins. Skráin er ekki í aðalvalmyndinni heldur fyrsta verkfæraspjaldið efst í Jurtabókinni og undirtengill Jurtabókarinnar í símavalmyndinni. Engin tegund er merkt eitruð enn, því skemað hefur ekki reit fyrir það; varúðin er í `varast_md` á tegundarsíðunni.
 
 **Textaleit** fer fram í `tegundir.leit`, sem er heiti, latneskt heiti og önnur heiti í lágstöfum og án sérstafa: á→a, ð→d, é→e, í→i, ó→o, ú→u, ý→y, þ→th, æ→ae, ö→o. Sama umbreyting er gerð á leitarorðinu, svo „blodberg“ finnur „Blóðberg“. Byrjað er á `LIKE '%…%'`. Ef það verður of hægt er skipt yfir í FTS5 með sama normaliseraða texta.
 
