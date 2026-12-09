@@ -1522,5 +1522,104 @@
     "busvaedi": [
       "tun"
     ]
+  },
+  "snepaskof": {
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "hraun",
+      "moi"
+    ]
+  },
+  "hreindyrakrokar": {
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "moi",
+      "fjoll"
+    ]
+  },
+  "purpurahimna": {
+    "busvaedi": [
+      "fjara"
+    ]
+  },
+  "baunagras": {
+    "blomlitur": [
+      "fjolublar",
+      "blar"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "fjara",
+      "melur"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "threnningarfjola": {
+    "blomlitur": [
+      "fjolublar",
+      "gulur",
+      "hvitur"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "melur"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "hardepla": {
+    "blomlitur": [
+      "blar",
+      "fjolublar"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "moi",
+      "tun",
+      "skogur"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "tunkempa": {
+    "hattlitur": [
+      "hvitur"
+    ],
+    "fanir": [
+      "fanir"
+    ],
+    "busvaedi": [
+      "tun"
+    ]
   }
 }

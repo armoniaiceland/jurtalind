@@ -649,5 +649,53 @@
       8,
       null
     ]
+  ],
+  "snepaskof": [
+    [
+      "heil",
+      5,
+      10,
+      "Skafin af steinum; aðeins lítið á hverjum stað"
+    ]
+  ],
+  "purpurahimna": [
+    [
+      "heil",
+      4,
+      7,
+      "Í hreinni fjöru, á fjöru"
+    ]
+  ],
+  "baunagras": [
+    [
+      "frae",
+      7,
+      8,
+      "Ungir, grænir belgir"
+    ]
+  ],
+  "threnningarfjola": [
+    [
+      "blom",
+      6,
+      8,
+      "Í blóma"
+    ]
+  ],
+  "hardepla": [
+    [
+      "heil",
+      6,
+      8,
+      "Í blóma"
+    ]
+  ],
+  "tunkempa": [
+    [
+      "sveppur",
+      8,
+      9,
+      "Ungir, stinnir sveppir"
+    ]
   ]
 }

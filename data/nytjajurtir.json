@@ -1368,5 +1368,127 @@
     "varast_md": "Blóðkollur er sjaldgæfur á Íslandi. Njótið hans þar sem hann vex og tínið hann ekki.",
     "frodleikur_md": null,
     "onnur_heiti": null
+  },
+  {
+    "slug": "snepaskof",
+    "heiti": "Snepaskóf",
+    "latneskt_heiti": "Parmelia saxatilis",
+    "aett": "Litskófarætt (Parmeliaceae)",
+    "hopur": "flett",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 10,
+    "onnur_heiti": "Litunarmosi",
+    "stutt_lysing": "Grá blaðflétta á klettum og steinum, ein algengasta flétta landsins. Hét áður litunarmosi og var notuð til að lita ull brúna.",
+    "einkenni_md": "Stórt, flatt þal, oft 10–20 cm eða meira, sem liggur þétt að steininum. Efra borðið er grátt eða grábrúnt með aflöngum raufum og netlaga hryggjum, og oft er það nær þakið smáum, sívölum snepum sem eru svartir í endann og brotna auðveldlega af.",
+    "busvaedi_md": "Vex aðallega á klettum og steinum en stundum á trjábolum. Algeng um allt land frá láglendi upp í 900 m hæð, bæði við ströndina og inn til landsins, ekki síst í lyngmóum.",
+    "inngangur_md": "Snepaskóf er ein þriggja litunarskófa sem vaxa hér, ásamt litunarskóf og hraufuskóf. Litunarskófir gefa dökkbrúnan, rauðbrúnan eða gulbrúnan lit eftir því hvernig farið er að við litunina. Fléttan er skafin af steinum og soðin með ullinni; ekki þarf að festa litinn með beisli eins og með flestum jurtum.",
+    "varast_md": "Fléttur vaxa afar hægt, aðeins nokkra millimetra á ári. Skafið aldrei alla fléttuna af sama steini og takið aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Snepaskóf er notuð til að fylgjast með brennisteins- og flúormengun frá iðnaði við Grundartanga. Í rannsóknum hefur seyði af henni hamlað RS-kvefveirum og herpesveirum á tilraunastofu, sem er rakið til salazinsýru í fléttunni; það segir þó ekkert um notkun hennar sem lyfs.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "hreindyrakrokar",
+    "heiti": "Hreindýrakrókar",
+    "latneskt_heiti": "Cladonia arbuscula",
+    "aett": "Bikarfléttuætt (Cladoniaceae)",
+    "hopur": "flett",
+    "nytjar": [
+      "fodur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Hreindýramosi",
+    "stutt_lysing": "Ljós, gulleit og marggreind runnaflétta á þúfum í mólendi. Helsta vetrarfæða hreindýra.",
+    "einkenni_md": "Runnkennd, marggreind flétta sem myndar ljósar, gulleitar breiður. Greinarnar eru grannar og sveigjast til sömu hliðar í endann, svo fléttan minnir á smávaxinn runna. Guli blærinn kemur af úsninsýru. Grákrókar (*Cladonia rangiferina*) eru mjög líkir en gráir á lit.",
+    "busvaedi_md": "Mjög algengir á þúfum í mólendi um allt land, sérstaklega uppi á heiðum.",
+    "inngangur_md": "Eins og nafnið segir eru hreindýrakrókar mikilvæg fæða hreindýra, sem krafsa eftir þeim undir snjónum á veturna. Fólk borðar þá ekki svo neinu nemi, en þeir hafa verið notaðir til skreytinga.",
+    "varast_md": "Fléttur vaxa afar hægt og breiðurnar eru lengi að jafna sig eftir rask. Gangið varlega um þær og tínið ekki.",
+    "frodleikur_md": "Hreindýrakrókar og grákrókar vaxa oft saman, en grákrókar eru nær alltaf í minni mæli.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "purpurahimna",
+    "heiti": "Purpurahimna",
+    "latneskt_heiti": "Porphyra umbilicalis",
+    "aett": "Rauðþörungar (Bangiaceae)",
+    "hopur": "thorungur",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 4,
+    "tinsla_til": 7,
+    "onnur_heiti": null,
+    "stutt_lysing": "Þunnur, himnukenndur rauðþörungur í fjörum. Náskyldur nori, þörungnum sem er notaður utan um sushi.",
+    "einkenni_md": "Örþunnar, gegnsæjar og sleipar himnur, purpurarauðar, brúnar eða ólífugrænar, sem verða svartar og stökkar þegar þær þorna á steinum. Himnurnar eru festar við steininn í einum punkti og geta orðið 20 cm eða meira.",
+    "busvaedi_md": "Algeng í fjörum, oft ofarlega á steinum og klöppum sem sjór gengur yfir.",
+    "inngangur_md": "Purpurahimna er ein af algengustu rauðþörungum í fjörunni, ásamt sölvum og fjörugrösum. Annars staðar er hún eftirsótt til matar: í Wales er hún soðin í mauk, *laverbread*, og skyldar tegundir eru þurrkaðar í nori-blöð í Japan. Hér á landi hafa söl hins vegar verið eini þörungurinn sem hafður er til matar á seinni tímum. Purpurahimnu má skola vel, þurrka og rista, eða sjóða lengi í mauk.",
+    "varast_md": "Tínið aðeins í hreinni fjöru, fjarri skólpi og höfnum. Þörungar safna í sig joði og þungmálmum úr sjónum, svo borðið þá í hófi.",
+    "frodleikur_md": "Breski þörungafræðingurinn Kathleen Drew-Baker uppgötvaði lífsferil nori árið 1949. Sú uppgötvun bjargaði noriræktinni í Japan, þar sem hún er heiðruð enn í dag.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "baunagras",
+    "heiti": "Baunagras",
+    "latneskt_heiti": "Lathyrus japonicus",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Ertujurt með purpurabláum blómum í fjörusandi. Vex víða þar sem áður voru uppskipunarhafnir.",
+    "einkenni_md": "Jarðlægir stönglar, 50–80 cm langir, en jurtin sjálf er aðeins 15–25 cm á hæð. Blöðin eru vaxborin og fjöðruð, með 3–4 smáblaðapörum, og endasmáblaðið er oft vafþráður. Blómin eru purpurablá, 2–2,5 cm, og belgirnir 4–7 cm langir.",
+    "busvaedi_md": "Vex í fjörusandi. Á Íslandi finnst það víða þar sem áður voru uppskipunarhafnir, og fræin bárust líklega með kjölfestusandi skipa.",
+    "inngangur_md": "Ungir, grænir belgir baunagrass eru ætir og má sjóða eins og sykurbaunir. Í hefðbundinni kínverskri lyfjafræði eru blöðin notuð.",
+    "varast_md": "Fullþroska baunir af *Lathyrus*-tegundum innihalda efni sem getur valdið taugasjúkdómnum latýrisma ef mikið er borðað af þeim lengi. Borðið aðeins unga belgi, og aðeins af og til. Takið aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Rætur baunagrass bera hnýði með bakteríum sem binda köfnunarefni úr loftinu, svo það getur vaxið í næringarsnauðum sandi.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "threnningarfjola",
+    "heiti": "Þrenningarfjóla",
+    "latneskt_heiti": "Viola tricolor",
+    "aett": "Fjóluætt (Violaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": "Þrenningargras",
+    "stutt_lysing": "Lítil fjóla með þrílitum blómum, fjólubláum, gulum og hvítum. Gömul lækningajurt við húðkvillum.",
+    "einkenni_md": "Einær eða fjölær, 10–20 cm á hæð. Blómin eru 1,5–2,5 cm, lútandi, fjólublá, gul og hvít, með hvítleita eða gula miðju og dökkar æðar. Neðri blöðin eru nær kringlótt, þau efri öfugegglaga og gróftennt.",
+    "busvaedi_md": "Í þurrum melbrekkum og á söndum. Finnst víða um land, en aðallega norðan- og vestanlands, og allt upp í 730 m hæð á miðhálendinu.",
+    "inngangur_md": "Þrenningarfjóla hefur verið notuð við húðsjúkdómum, astma og jafnvel flogaveiki. Hún er tínd í blóma, þurrkuð og notuð í te eða bakstra. Blómin eru líka æt og falleg á salat.",
+    "varast_md": "Ekki nota hana við flogaveiki, astma eða öðrum alvarlegum sjúkdómum; leitið til læknis. Hún er tínd í blóma og aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Garðfjólurnar sem seldar eru á vorin eru kynblendingar sem ræktaðir voru út frá þrenningarfjólu á 19. öld.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "hardepla",
+    "heiti": "Hárdepla",
+    "latneskt_heiti": "Veronica officinalis",
+    "aett": "Græðisúruætt (Plantaginaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lágvaxin, loðin jurt sem myndar breiður, með ljósbláum eða ljósfjólubláum blómum í klösum. Gömul lækningajurt.",
+    "einkenni_md": "Fjölær jurt með loðna, jarðlæga stöngla, 10–50 cm langa, sem mynda breiður. Blöðin eru gagnstæð, sporöskjulaga og fíntennt. Blómin eru smá, ljósblá eða ljósfjólublá með dekkri æðum, í uppréttum klösum.",
+    "busvaedi_md": "Í móum, graslendi og skógarbotnum. Algengust á sunnan- og vestanverðu landinu.",
+    "inngangur_md": "Latneska heitið *officinalis* sýnir að hárdepla var lyfjajurt í apótekum fyrri alda. Hún hefur verið mikið notuð sem lækningajurt, einkum í te við hósta og kvefi og við meltingaróþægindum. Hún er tínd í blóma.",
+    "varast_md": "Engar rannsóknir styðja notkun hennar. Notið hana ekki á meðgöngu eða með brjóstagjöf, og leitið læknis ef hósti dregst á langinn.",
+    "frodleikur_md": "Nafnið *Veronica* er stundum tengt heilagri Veróniku, en það er óvíst.",
+    "riki": "jurt"
   }
 ]
