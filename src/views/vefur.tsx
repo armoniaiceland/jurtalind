@@ -10,8 +10,7 @@ export type SidaLykill = keyof typeof vefur.sidur | 'forsida'
 
 const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['jurtir', '/jurtir'],
-  ['uppskriftir', '/uppskriftir'],
-  ['greinar', '/greinar'],
+  ['efni', '/greinar'],
   ['baekur', '/baekur'],
   ['grasavis', '/grasavis'],
   ['takaThatt', '/taktu-thatt'],

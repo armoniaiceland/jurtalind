@@ -167,6 +167,7 @@ export const vefur = {
     skra: 'Nytjajurtaskráin',
     gottAdVita: 'Gott að vita',
     takaThatt: 'Taktu þátt',
+    efni: 'Greinar og uppskriftir',
   },
   /** Spjöld efst í Jurtabókinni og á /taktu-thatt, og undirvalmyndin í síma. */
   verkfaeri: {
@@ -185,6 +186,10 @@ export const vefur = {
     flokkar: { '': 'Allt', jurt: 'Jurtir', tre: 'Tré og lyng', ber: 'Ber', thorungur: 'Þang og þari', flett: 'Fléttur', sveppur: 'Sveppir' },
     flokkarMerki: 'Sýna',
     ekkertIFlokki: 'Engin tegund í þessum flokki enn.',
+    efnisgerdir: { '': 'Allt', greinar: 'Greinar', uppskriftir: 'Uppskriftir' },
+    efnisgerdEintala: { greinar: 'Grein', uppskriftir: 'Uppskrift' },
+    undirflokkarMerki: 'Flokkur',
+    ekkertEfni: 'Ekkert efni í þessum flokki enn.',
   },
   upplysingar: {
     inngangur: 'Leiðbeiningar og fyrirvarar sem gott er að hafa í huga áður en jurtir eru tíndar og notaðar.',
@@ -590,6 +595,7 @@ export const breytanlegirTextar = [
   },
   { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Ein síða á hverja jurt og svepp: einkenni, búsvæði, tínslutími og hvað ber að varast.' },
   { lykill: 'sidur.skra_inngangur', hopur: 'Inngangar síðna', merki: 'Nytjajurtaskráin', langur: true, sjalfgefid: 'Allar jurtir og sveppir í Jurtalind, líka þær sem eiga ekki enn sína eigin síðu. Leitaðu að heiti eða síaðu eftir nytjum, tínslumánuði og ætt.' },
+  { lykill: 'sidur.efni_inngangur', hopur: 'Inngangar síðna', merki: 'Greinar og uppskriftir', langur: true, sjalfgefid: 'Greinar um grasafræði, náttúru, sögu og þjóðtrú, og uppskriftir að tei, kryddi, olíum, smyrslum og baðvörum úr því sem landið gefur.' },
   { lykill: 'sidur.uppskriftir_inngangur', hopur: 'Inngangar síðna', merki: 'Uppskriftir', langur: true, sjalfgefid: 'Te, kryddsalt, olíur, smyrsl og baðvörur úr því sem landið gefur.' },
   { lykill: 'sidur.greinar_inngangur', hopur: 'Inngangar síðna', merki: 'Greinar', langur: true, sjalfgefid: 'Lengri greinar um grasafræði og náttúru: búsvæði, árstíðir, sveppi, sögu og þjóðtrú.' },
   { lykill: 'sidur.grasavis_inngangur', hopur: 'Inngangar síðna', merki: 'Grasavís', langur: true, sjalfgefid: 'Jurtaspil úr íslenskri náttúru. Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Heilræðið sprettur af einhverju sem sést á jurtinni sjálfri, svo þú lærir að þekkja hana um leið.' },

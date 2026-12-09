@@ -143,7 +143,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ II — {vefur.sidur.greinar}</p>
+            <p class="midi">§ II — {vefur.sidur.efni}</p>
             <h2>{t('forsida.greinar_titill')}</h2>
           </div>
           <div>
@@ -254,24 +254,68 @@ function ListaHaus(props: { titill: string; inngangur: string; children?: Child 
   )
 }
 
+/**
+ * Greinar og uppskriftir á einni síðu. `gerd` velur aðra hvora (flipar), og þegar önnur er valin
+ * má sía eftir flokki greinar eða tegund uppskriftar (`flokkur`). Nýjast fyrst.
+ */
 opinbert.get('/greinar', async (c) => {
   const db = c.env.DB
-  const [t, g] = await Promise.all([
+  const V = vefur.verkfaeri
+  const [t, g, u] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT id, slug, titill, flokkur, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC").all<Rod>(),
+    db.prepare("SELECT id, slug, titill, flokkur, forsidumynd_id, birt_at FROM greinar WHERE stada = 'birt'").all<Rod>(),
+    db.prepare("SELECT id, slug, titill, tegund AS flokkur, forsidumynd_id, birt_at FROM uppskriftir WHERE stada = 'birt'").all<Rod>(),
   ])
-  const myndir = await myndirEftirId(db, g.results.map((r) => r.forsidumynd_id))
+  type Gerd = 'greinar' | 'uppskriftir'
+  const allt: Rod[] = [
+    ...g.results.map((r: Rod) => ({ ...r, gerd: 'greinar' })),
+    ...u.results.map((r: Rod) => ({ ...r, gerd: 'uppskriftir' })),
+  ]
+  allt.sort((a, b) => String(b.birt_at ?? '').localeCompare(String(a.birt_at ?? '')))
+  const qGerd = c.req.query('gerd')
+  const gerd: Gerd | '' = qGerd === 'greinar' || qGerd === 'uppskriftir' ? qGerd : ''
+  const flokkaheiti = (d: Gerd) => (d === 'greinar' ? valkostir.flokkur : valkostir.uppskriftartegund) as Record<string, string>
+  const afGerd = gerd ? allt.filter((x) => x.gerd === gerd) : allt
+  const undirflokkar = gerd
+    ? Object.keys(flokkaheiti(gerd)).map((f) => ({ f, n: afGerd.filter((x) => x.flokkur === f).length })).filter((x) => x.n > 0)
+    : []
+  const flokkur = undirflokkar.some((x) => x.f === c.req.query('flokkur')) ? (c.req.query('flokkur') as string) : ''
+  const listi = flokkur ? afGerd.filter((x) => x.flokkur === flokkur) : afGerd
+  const gerdir = (['', 'greinar', 'uppskriftir'] as const)
+    .map((d) => ({ d, n: d ? allt.filter((x) => x.gerd === d).length : allt.length }))
+    .filter((x) => x.d === '' || x.n > 0)
+  const myndir = await myndirEftirId(db, listi.map((r) => r.forsidumynd_id))
+  const slod = (d: string, f = '') => `/greinar${d ? `?gerd=${d}${f ? `&flokkur=${f}` : ''}` : ''}#efni-listi`
+  const titill = gerd ? (flokkur ? `${flokkaheiti(gerd)[flokkur]} · ${V.efnisgerdir[gerd]}` : V.efnisgerdir[gerd]) : vefur.sidur.efni
   return c.html(
-    <Rammi t={t} titill={vefur.sidur.greinar} virk="greinar" breyta="/admin/greinar">
-      <ListaHaus titill={vefur.sidur.greinar} inngangur={t('sidur.greinar_inngangur')} />
-      <section class="flotur">
+    <Rammi t={t} titill={titill} virk="efni" breyta={gerd === 'uppskriftir' ? '/admin/uppskriftir' : '/admin/greinar'}>
+      <ListaHaus titill={vefur.sidur.efni} inngangur={t('sidur.efni_inngangur')} />
+      <section class="flotur jurtabok" id="efni-listi">
         <div class="innri">
-          {g.results.length === 0 ? <p class="aukatexti">{vefur.ekkertEnn}</p> : (
+          {gerdir.length > 2 && (
+            <nav class="flipar vidmot" aria-label={V.flokkarMerki}>
+              {gerdir.map(({ d, n }) => (
+                <a href={slod(d)} aria-current={gerd === d && !flokkur ? 'page' : gerd === d ? 'true' : undefined}>
+                  {V.efnisgerdir[d]} <span class="fjoldi">{n}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+          {gerd && undirflokkar.length > 1 && (
+            <nav class="flipar undir vidmot" aria-label={V.undirflokkarMerki}>
+              {undirflokkar.map(({ f, n }) => (
+                <a href={flokkur === f ? slod(gerd) : slod(gerd, f)} aria-current={flokkur === f ? 'page' : undefined}>
+                  {flokkaheiti(gerd)[f]} <span class="fjoldi">{n}</span>
+                </a>
+              ))}
+            </nav>
+          )}
+          {listi.length === 0 ? <p class="aukatexti">{allt.length === 0 ? vefur.ekkertEnn : V.ekkertEfni}</p> : (
             <div class="spjold">
-              {g.results.map((r) => (
-                <a class="spjald" href={`/greinar/${r.slug}`}>
+              {listi.map((r) => (
+                <a class="spjald breitt" href={`/${r.gerd}/${r.slug}`}>
                   <div class="mynd"><MyndTag mynd={myndir.get(r.forsidumynd_id)} litil /></div>
-                  <p class="smatt aukatexti">{valkostir.flokkur[r.flokkur as keyof typeof valkostir.flokkur]}</p>
+                  <p class="smatt aukatexti">{`${V.efnisgerdEintala[r.gerd as Gerd]} · ${flokkaheiti(r.gerd as Gerd)[String(r.flokkur)] ?? ''}`}</p>
                   <h3>{r.titill}</h3>
                 </a>
               ))}
@@ -296,7 +340,7 @@ opinbert.get('/greinar/:slug', async (c) => {
     saekjaAthugasemdir(db, 'grein', g.id),
   ])
   return c.html(
-    <Rammi t={t} titill={g.titill} virk="greinar" breyta={`/admin/greinar/${g.id}`}>
+    <Rammi t={t} titill={g.titill} virk="efni" breyta={`/admin/greinar/${g.id}`}>
       <article>
         <header class="efnishaus">
           <div class="innri">
@@ -552,34 +596,8 @@ opinbert.get('/jurtir/:slug', async (c) => {
   )
 })
 
-opinbert.get('/uppskriftir', async (c) => {
-  const db = c.env.DB
-  const [t, r] = await Promise.all([
-    saekjaTexta(db),
-    db.prepare("SELECT id, slug, titill, tegund, forsidumynd_id FROM uppskriftir WHERE stada = 'birt' ORDER BY birt_at DESC").all<Rod>(),
-  ])
-  const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
-  return c.html(
-    <Rammi t={t} titill={vefur.sidur.uppskriftir} virk="uppskriftir" breyta="/admin/uppskriftir">
-      <ListaHaus titill={vefur.sidur.uppskriftir} inngangur={t('sidur.uppskriftir_inngangur')} />
-      <section class="flotur">
-        <div class="innri">
-          {r.results.length === 0 ? <p class="aukatexti">{vefur.ekkertEnn}</p> : (
-            <div class="spjold">
-              {r.results.map((x) => (
-                <a class="spjald breitt" href={`/uppskriftir/${x.slug}`}>
-                  <div class="mynd"><MyndTag mynd={myndir.get(x.forsidumynd_id)} litil /></div>
-                  <p class="smatt aukatexti">{valkostir.uppskriftartegund[x.tegund as keyof typeof valkostir.uppskriftartegund]}</p>
-                  <h3>{x.titill}</h3>
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-    </Rammi>,
-  )
-})
+// Uppskriftir eru á sameiginlegu síðunni með greinum.
+opinbert.get('/uppskriftir', (c) => c.redirect('/greinar?gerd=uppskriftir', 301))
 
 opinbert.get('/uppskriftir/:slug', async (c) => {
   const db = c.env.DB
@@ -594,7 +612,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
     saekjaAthugasemdir(db, 'uppskrift', u.id),
   ])
   return c.html(
-    <Rammi t={t} titill={u.titill} virk="uppskriftir" breyta={`/admin/uppskriftir/${u.id}`}>
+    <Rammi t={t} titill={u.titill} virk="efni" breyta={`/admin/uppskriftir/${u.id}`}>
       <article>
         <header class="efnishaus">
           <div class="innri">

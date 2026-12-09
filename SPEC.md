@@ -386,7 +386,7 @@ CREATE TABLE thydingar (
 );
 ```
 
-**Valmyndin** (`src/views/vefur.tsx`, 9. desember 2026): Jurtabókin · Uppskriftir · Greinar · Gömlu bækurnar · Grasavís · Taktu þátt. „Um“ er í síðufætinum og neðst í símavalmyndinni. Í símavalmyndinni eru undirtenglar: undir Jurtabókinni skráin, greiningin, dagatalið, notkunin og leikurinn, og undir Taktu þátt spurningar, innsendingar og kortið. Fyrir ofan listann í Jurtabókinni eru flipar (`/jurtir?flokkur=`): Allt, Jurtir, Tré og lyng, Ber, Þang og þari, Fléttur og Sveppir, með fjölda. Sveppir ráðast af `riki`, ber af því hvort tegundin hefur tínslu á hlutanum „ber“, og hinir af nýja dálkinum `tegundir.hopur` ('jurt', 'tre', 'thorungur', 'flett'; flutningur 0009), sem er valinn í tegundarforminu. Tómir flokkar fá engan flipa og óþekkt gildi er hunsað. Efst í Jurtabókinni eru verkfærin sem spjöld með tákni (`src/views/verkfaeri.tsx`): skráin, greiningin, dagatalið, notkunin, kortið og leikurinn; spjald birtist aðeins þegar verkfærið hefur gögn. Í síma eru spjöldin tvö í röð án skýringartexta. Sömu sex spjöldin eru líka fyrsti kafli forsíðunnar, „§ I — Jurtabókin“ (fyrirsögn og texti í „Textar vefsins“: `forsida.jurtabok_titill`, `forsida.jurtabok_texti`); hinir kaflarnir færðust aftar (§ II greinar, § III Grasavís, § IV Taktu þátt, § V gömlu bækurnar).
+**Valmyndin** (`src/views/vefur.tsx`, 9. desember 2026): Jurtabókin · Greinar og uppskriftir · Gömlu bækurnar · Grasavís · Taktu þátt. „Um“ er í síðufætinum og neðst í símavalmyndinni. Í símavalmyndinni eru undirtenglar: undir Jurtabókinni skráin, greiningin, dagatalið, notkunin og leikurinn, og undir Taktu þátt spurningar, innsendingar og kortið. Fyrir ofan listann í Jurtabókinni eru flipar (`/jurtir?flokkur=`): Allt, Jurtir, Tré og lyng, Ber, Þang og þari, Fléttur og Sveppir, með fjölda. Sveppir ráðast af `riki`, ber af því hvort tegundin hefur tínslu á hlutanum „ber“, og hinir af nýja dálkinum `tegundir.hopur` ('jurt', 'tre', 'thorungur', 'flett'; flutningur 0009), sem er valinn í tegundarforminu. Tómir flokkar fá engan flipa og óþekkt gildi er hunsað. Efst í Jurtabókinni eru verkfærin sem spjöld með tákni (`src/views/verkfaeri.tsx`): skráin, greiningin, dagatalið, notkunin, kortið og leikurinn; spjald birtist aðeins þegar verkfærið hefur gögn. Í síma eru spjöldin tvö í röð án skýringartexta. Sömu sex spjöldin eru líka fyrsti kafli forsíðunnar, „§ I — Jurtabókin“ (fyrirsögn og texti í „Textar vefsins“: `forsida.jurtabok_titill`, `forsida.jurtabok_texti`); hinir kaflarnir færðust aftar (§ II greinar, § III Grasavís, § IV Taktu þátt, § V gömlu bækurnar).
 
 Íslensku dálkarnir eru áfram aðalgögnin. Efni sem ekki er til á ensku birtist ekki á enska vefnum. Strax í áfanga 1 þarf að gæta þess að **allur fastur texti viðmótsins** (valmyndir, hnappar, mánaðaheiti, heiti eiginleika og nytja) sé á einum stað (`src/i18n/is.ts`) en ekki dreifður um sniðmátin.
 
@@ -400,11 +400,11 @@ CREATE TABLE thydingar (
 | `/` | Forsíða: þrjár nýjustu greinar, mánaðarkafli tínsludagatalsins (sjá 6g), Grasavís með hnappnum „Dragðu jurt dagsins“ og gömlu jurtabækurnar með leit | 1 |
 | `/jurtir` | Jurtabókin: allar birtar tegundir með fulla síðu, sía eftir tínslumánuði | 1 |
 | `/jurtir/:slug` | Tegundarsíða (jurt eða sveppur) með myndasafni, raddklippu og uppskriftum. Tegund án fullrar síðu fær stutta síðu með því sem er til. | 1 |
-| `/uppskriftir` | Sía: `?tegund=te&jurt=blodberg` | 1 |
+| `/uppskriftir` | 301 á `/greinar?gerd=uppskriftir` (sameinað 9. desember 2026) | 1 |
 | `/uppskriftir/:slug` | Uppskrift, tengdar tegundir, „Úr vinnubókinni“ | 1 |
 | `/grasakarfan` | Dagbókin, nýjast fyrst, síðuskipt | 1 |
 | `/grasakarfan/rss.xml` | RSS-straumur | 1 |
-| `/greinar` | Allar birtar greinar, sía eftir flokki | 1 |
+| `/greinar` | „Greinar og uppskriftir“: allt birt efni beggja gerða, nýjast fyrst. Flipar: Allt · Greinar · Uppskriftir (`?gerd=`), og þegar gerð er valin undirflipar eftir flokki greinar eða tegund uppskriftar (`&flokkur=`). Tómir flokkar fá engan flipa, óþekkt gildi eru hunsuð. Inngangur í „Textar vefsins“: `sidur.efni_inngangur` | 1 |
 | `/greinar/:slug` | Grein, tengdar tegundir | 1 |
 | `/grasavis` | Kynning á Grasavís og hnappurinn „Dragðu spil“ | 1 |
 | `/grasavis/draga` | `POST` (form-hnappur): velur birt spil af handahófi og vísar (303) á `/grasavis/:slug`. `no-store`. | 1 |
