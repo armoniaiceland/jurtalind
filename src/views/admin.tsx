@@ -89,6 +89,9 @@ export function Reitur(props: { reitur: Reitur; gildi: unknown; villa?: string; 
       inntak = <input type="text" {...almennt} value={gildi} pattern="[a-z0-9]+(-[a-z0-9]+)*" autocapitalize="off" spellcheck={false} />
       hjalp = admin.form.slugHjalp
       break
+    case 'slod':
+      inntak = <input type="url" {...almennt} value={gildi} maxlength={500} placeholder="https://" autocapitalize="off" spellcheck={false} />
+      break
     case 'langur':
       inntak = <textarea {...almennt} required={r.skylda} maxlength={r.hamark}>{gildi}</textarea>
       break

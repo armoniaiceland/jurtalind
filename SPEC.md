@@ -416,7 +416,7 @@ CREATE TABLE thydingar (
 | `/leit?q=` | Leit á öllum vefnum: jurtir, uppskriftir, greinar og Grasakarfan. Leitarreitur er í haus allra síðna (í valmyndinni í síma). Virkar án JS | 1 |
 | `/skra` | Nytjajurtaskráin: `GET`-form með `?q=&nytjar=te&manudur=7&aett=&riki=sveppur` | 2 |
 | `/greina` | Greining eftir einkennum jurtar: `GET`-form með gátreitum fyrir eiginleika (sjá 6b) | 2 (komið) |
-| `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 |
+| `/notkun` | Hefðbundin notkun: `?q=kvef`. Fyrirvarinn efst á hverri niðurstöðusíðu. | 2 (komið) |
 | `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
 | `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
@@ -548,7 +548,8 @@ Hvert spil hefur:
 - Aðrar heimildir sem Guðný getur stuðst við og vísað í: einrit WHO um lækningajurtir, NCCIH („Herbs at a Glance“), MedlinePlus og gagnagrunnur Memorial Sloan Kettering um milliverkanir við lyf.
 - Fyrirvari efst á hverri síðu: þetta er fróðleikur um hefðir, ekki læknisráð, og kemur ekki í stað læknis. Textinn er á upplýsingasíðunni `/s/fyrirvari` og er sóttur þaðan.
 - Allur texti kemur frá Guðnýju og heimildum hennar. Ekkert er búið til sjálfvirkt eða af gervigreind.
-- Kanna þarf hvaða reglur gilda á Íslandi um fullyrðingar um lækningamátt jurta áður en þetta er birt (sjá kafla 11).
+- Stefán hefur kannað reglurnar um fullyrðingar um lækningamátt jurta (staðfest 9. desember 2026), og síðan var sett í loftið.
+- **Útfærsla** (`src/routes/notkun.tsx`): efnisgerðin „Hefðbundin notkun“ í admin (tegund, kvilli, lýsing, varúð, heimild og grunnur eru skylda; EMA-slóð aðeins `https://`). `/notkun` sýnir fyrirvarann, leitarreit og lista yfir alla kvilla; leitin krefst allra orðanna í kvillanum eða heiti tegundarinnar, án sérstafa. Hver færsla sýnir grunn í orðum, lýsingu, varúð í varúðarkassa, heimild sem venjulegan texta og EMA-tengil. Á tegundarsíðu er kaflinn „Hefðbundin notkun“ með fyrirvaranum. Tengill á `/notkun` birtist í Jurtabókinni þegar fyrsta færslan er birt. Fyrirvarinn er fastur stuttur texti í `vefur.notkun.fyrirvari` með tengli á `/s/fyrirvari` þegar sú síða er birt.
 
 ---
 
@@ -729,7 +730,7 @@ jurtalind/
 14. ~~Nytjajurtaskráin (`/skra`) með textaleit og síum~~ (gert 8. desember 2026, sjá 6b)
 15. ~~Upplýsingasíður (`sidur`, `/s/:slug`), þar á meðal fyrirvari og varúð við sveppatínslu~~ (gert 8. desember 2026: `/s`, `/s/:slug`, efnisgerðin „Upplýsingasíður“ í admin og drög að þremur síðum í `0007_sidur_drog.sql`)
 16. ~~Greining eftir einkennum jurtar (`/greina`) og eiginleikar í tegundarforminu~~ (gert 9. desember 2026, sjá 6b). Tillaga að einkennum allra 59 tegundanna var sett inn til yfirferðar.
-17. Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.
+17. ~~Hefðbundin notkun (`/notkun`) með varúð og heimildum. Aðeins birt eftir að reglur hafa verið kannaðar.~~ (gert 9. desember 2026, sjá 6c; færslurnar skrifar grasakonan)
 18. Tínsludagatalið (`/dagatal`), tínsluræma á tegundarsíðum og tínsla eftir hlutum í tegundarforminu
 19. Leikurinn (`/leikur`)
 20. Grasavís: þriggja spila lestur

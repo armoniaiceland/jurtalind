@@ -11,6 +11,7 @@ import { opidFyrirInnsendingum } from '../lib/samskipti'
 import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
 import { Athugasemdir, TaktuThatt } from '../views/samskipti'
 import { birtarSidur } from './sidur'
+import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
 import { Manadarkafli, type TinsluJurt } from '../views/dagatal'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi, Tinsla } from '../views/vefur'
 
@@ -319,11 +320,12 @@ function TegundaTenglar(props: { radir: Rod[] }) {
 
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r, alls, greinanlegar] = await Promise.all([
+  const [t, r, alls, greinanlegar, notkunFjoldi] = await Promise.all([
     saekjaTexta(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
     db.prepare("SELECT COUNT(*) AS n FROM tegundir WHERE stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
+    db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
   const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
@@ -336,6 +338,12 @@ opinbert.get('/jurtir', async (c) => {
             <>
               <br />
               <a class="tengill" href="/greina">{`${vefur.greina.tengill} →`}</a>
+            </>
+          )}
+          {(notkunFjoldi?.n ?? 0) > 0 && (
+            <>
+              <br />
+              <a class="tengill" href="/notkun">{`${vefur.notkun.tengill} →`}</a>
             </>
           )}
         </p>
@@ -371,13 +379,14 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt, lesendur, aths, upplysingasidur] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
     saekjaLesendurJurtar(db, j.id),
     saekjaAthugasemdir(db, 'tegund', j.id),
     birtarSidur(db),
+    notkunTegundar(db, j.id),
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
@@ -420,6 +429,17 @@ opinbert.get('/jurtir/:slug', async (c) => {
             {j.einkenni_md && (<section class="meginmal"><h2>{vefur.einkenni}</h2><Md texti={j.einkenni_md} /></section>)}
             {j.busvaedi_md && (<section class="meginmal"><h2>{vefur.busvaedi}</h2><Md texti={j.busvaedi_md} /></section>)}
             {j.frodleikur_md && (<section class="meginmal"><h2>{vefur.frodleikur}</h2><Md texti={j.frodleikur_md} /></section>)}
+            {notk.length > 0 && (
+              <section class="meginmal" id="notkun">
+                <h2>{vefur.notkun.aJurtasidu}</h2>
+                <Fyrirvari tengill={upplysingasidur.has('fyrirvari')} />
+                <ol class="notkun-listi">
+                  {notk.map((f) => (
+                    <NotkunFaersla f={f} fyrirsogn="kvilli" />
+                  ))}
+                </ol>
+              </section>
+            )}
             {upp.results.length > 0 && (
               <section class="meginmal">
                 <h2>{vefur.tengdarUppskriftir}</h2>

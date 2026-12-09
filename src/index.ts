@@ -10,6 +10,7 @@ import { skra } from './routes/skra'
 import { samskipti } from './routes/samskipti'
 import { sidur } from './routes/sidur'
 import { greina } from './routes/greina'
+import { notkun } from './routes/notkun'
 import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
 import type { Env } from './env'
@@ -66,6 +67,7 @@ app.route('/', skra)
 app.route('/', samskipti)
 app.route('/', sidur)
 app.route('/', greina)
+app.route('/', notkun)
 app.route('/', opinbert)
 
 app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))

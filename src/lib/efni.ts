@@ -18,6 +18,7 @@ export type Gerd =
   | 'tegund' // tegund_id
   | 'stada' // drög/birt
   | 'jaNei' // 0/1
+  | 'slod' // https:// slóð
 
 export type Reitur = {
   nafn: string
@@ -29,7 +30,7 @@ export type Reitur = {
 }
 
 export type Efnisgerd = {
-  lykill: 'greinar' | 'tegundir' | 'uppskriftir' | 'dagbok' | 'spil' | 'sidur'
+  lykill: 'greinar' | 'tegundir' | 'uppskriftir' | 'dagbok' | 'spil' | 'sidur' | 'notkun'
   tafla: string
   /** Dálkur sem er notaður sem heiti í listum. */
   titill: string
@@ -179,6 +180,26 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
     rodun: 'rod, titill COLLATE NOCASE',
     opinberSlod: (r) => `/s/${r.slug}`,
   },
+  // Hefðbundin notkun (SPEC.md 6c, verk 17). Varúð og heimild eru skylda.
+  notkun: {
+    lykill: 'notkun',
+    tafla: 'notkun',
+    titill: 'kvilli',
+    reitir: [
+      { nafn: 'tegund_id', gerd: 'tegund', skylda: true },
+      { nafn: 'kvilli', gerd: 'texti', skylda: true, hamark: 80 },
+      { nafn: 'lysing_md', gerd: 'md', skylda: true, hamark: 10_000 },
+      { nafn: 'varud_md', gerd: 'md', skylda: true, hamark: 10_000 },
+      { nafn: 'heimild', gerd: 'langur', skylda: true, hamark: 2000 },
+      { nafn: 'grunnur', gerd: 'val', valkostir: 'grunnur', skylda: true },
+      { nafn: 'ema_slod', gerd: 'slod' },
+      { nafn: 'stada', gerd: 'stada' },
+    ],
+    hefurUpdatedAt: true,
+    hefurBirtAt: false,
+    rodun: 'kvilli COLLATE NOCASE',
+    opinberSlod: (r) => `/notkun?q=${encodeURIComponent(String(r.kvilli))}`,
+  },
 }
 
 export function finnaGerd(lykill: string): Efnisgerd | undefined {
@@ -216,6 +237,8 @@ function reitaSkema(r: Reitur): z.ZodTypeAny {
       const s = z.coerce.number({ error: 'ogilt' }).int('ogilt').positive('ogilt')
       return r.skylda ? z.preprocess((v) => (v === '' || v === undefined ? undefined : v), s.optional().refine((v) => v !== undefined, 'skylda')) : z.preprocess(tomtSemNull, s.nullable())
     }
+    case 'slod':
+      return z.preprocess(tomtSemNull, z.string().trim().max(500, 'ofLangt').regex(/^https:\/\/[^\s]+$/, 'ogilt').nullable())
     case 'stada':
       return z.enum(['drog', 'birt']).catch('drog')
     case 'jaNei':
@@ -307,6 +330,7 @@ export async function vista(
   if (gerd.lykill === 'tegundir') {
     gildi.leit = leitartexti([gildi.heiti, gildi.latneskt_heiti, gildi.onnur_heiti].filter(Boolean).join(' '))
   }
+  if (gerd.lykill === 'notkun') gildi.kvilli_leit = leitartexti(String(gildi.kvilli ?? ''))
   if (gerd.hefurUpdatedAt) gildi.updated_at = nuna()
   if (gerd.hefurBirtAt && gildi.stada === 'birt') {
     const fyrra = id ? await db.prepare(`SELECT birt_at FROM ${gerd.tafla} WHERE id = ?`).bind(id).first<{ birt_at: string | null }>() : null
