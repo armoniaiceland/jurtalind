@@ -26,10 +26,11 @@ const CSP = [
   "media-src 'self' blob:",
   "style-src 'self'",
   // Turnstile (ruslvörn á formum lesenda, SPEC.md 6h) kemur frá challenges.cloudflare.com.
-  "script-src 'self' https://challenges.cloudflare.com",
+  // Cloudflare Web Analytics (talning heimsókna án vafrakaka) bætir beacon-skriftu inn í síðurnar.
+  "script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
   "frame-src https://challenges.cloudflare.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",

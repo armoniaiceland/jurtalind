@@ -592,7 +592,7 @@ export const breytanlegirTextar = [
     sjalfgefid: [
       'Jurtalind er rekin af Armonia ehf. Hér segir hvaða upplýsingar vefurinn vistar um þig og hvernig þú getur látið eyða þeim.',
       '## Þegar þú skoðar vefinn',
-      'Vefurinn notar engar vafrakökur til að fylgjast með þér, engar auglýsingar og enga greiningarþjónustu. Leitin, Grasavís, skráin og dagatalið vista ekkert um þig. Vefurinn er hýstur hjá Cloudflare, sem sér eins og allir hýsingaraðilar IP-tölu þína þegar þú sækir síðu.',
+      'Vefurinn notar engar vafrakökur til að fylgjast með þér og engar auglýsingar. Til að sjá hve margir heimsækja vefinn notum við Cloudflare Web Analytics, sem telur síðuflettingar án vafrakaka, geymir ekki IP-tölu og fylgist ekki með þér milli vefja. Leitin, Grasavís, skráin og dagatalið vista ekkert um þig. Vefurinn er hýstur hjá Cloudflare, sem sér eins og allir hýsingaraðilar IP-tölu þína þegar þú sækir síðu.',
       '## Þegar þú sendir eitthvað inn',
       'Þegar þú sendir minningu, fund, spurningu eða athugasemd er vistað það sem þú skrifar í formið, nafn ef þú gefur það upp, netfang ef þú gefur það upp, hvenær þú sendir og hvenær þú samþykktir birtingu. Grasakonan les allt yfir áður en það birtist. Netfang er aldrei birt; það er aðeins notað ef grasakonan vill hafa samband við þig um það sem þú sendir.',
       'Ef þú merkir fund á kortið er aðeins vistaður 10 km reitur og landshluti, aldrei nákvæm staðsetning. Kortið er teiknað á vefnum sjálfum, svo engin utanaðkomandi kortaþjónusta fær upplýsingar um þig.',
