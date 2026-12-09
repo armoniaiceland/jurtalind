@@ -348,7 +348,8 @@
     "aett": "Lyngætt (Ericaceae)",
     "nytjar": [
       "matur",
-      "litun"
+      "litun",
+      "laekningar"
     ],
     "tinsla_fra": 8,
     "tinsla_til": 9,
@@ -483,7 +484,8 @@
     "aett": "Víðiætt (Salicaceae)",
     "nytjar": [
       "annad",
-      "litun"
+      "litun",
+      "laekningar"
     ],
     "tinsla_fra": 5,
     "tinsla_til": 9,

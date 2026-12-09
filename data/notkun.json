@@ -1,5 +1,5 @@
 {
-  "_lysing": "Færslur um hefðbundna notkun (SPEC 6c). Claude skrifaði textann upp úr ritgerð grasakonunnar, Rætur þekkingar (2026), og heimildunum sem hún vísar í; grasakonan og Stefán fara yfir hann. Settar inn með scripts/flytja-inn-notkun.mjs, sem sleppir færslu ef sama tegund hefur þegar sama kvilla.",
+  "_lysing": "Færslur um hefðbundna notkun (SPEC 6c). Claude skrifaði textann upp úr ritgerð grasakonunnar, Rætur þekkingar (2026), og heimildunum sem hún vísar í; grasakonan og Stefán fara yfir hann. Settar inn með scripts/flytja-inn-notkun.mjs, sem sleppir færslu ef sama tegund hefur þegar sama kvilla. Færslur fyrir skarfakál, hjartarfa, eini, maríustakk, græðisúru, sortulyng, baldursbrá, garðabrúðu, augnfró, selgresi og blóðkoll bættust við 9. desember 2026, skrifaðar upp úr Íslenzkri grasafræði Odds Hjaltalín (1830) og einritum EMA.",
   "faerslur": [
     {
       "tegund": "blodberg",
@@ -168,6 +168,111 @@
       "lysing_md": "Björn Halldórsson eignar víðivatni „kælandi“ áhrif. EMA viðurkennir hefðbundna notkun víðibarkar við hita sem fylgir kvefi.",
       "varud_md": "- **Ekki fyrir börn og ungmenni yngri en 18 ára** (Reye-heilkenni).\n- **Ekki nota** ef þú hefur ofnæmi fyrir salisýlötum eða aspiríni.\n- **Meðganga og brjóstagjöf:** Ekki ráðlagt.\n- Leitaðu læknis ef hiti varir lengur en þrjá daga eða fer yfir 39 °C.",
       "heimild": "Guðný Lára Gunnarsdóttir (2026). Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir. — Björn Halldórsson (1783). Grasnytjar. — European Medicines Agency, HMPC (2017). European Union herbal monograph on Salix [various species], cortex."
+    },
+    {
+      "tegund": "skarfakal",
+      "kvilli": "Skyrbjúgur",
+      "lysing_md": "Skarfakál var helsta vörnin gegn skyrbjúgi hér á landi, enda ríkt af C-vítamíni. Oddur Hjaltalín kallar það „hið ágætasta meðal móti skyrbjúgi“ og segir best að borða það hrátt, og sjómenn átu það á ferðum sínum.\n\nSkyrbjúgur er sjaldgæfur í dag, en skarfakál er áfram hollt, C-vítamínríkt grænmeti.",
+      "varud_md": "- Borðið skarfakál í hófi; það er beiskt og getur ert maga.\n- Tínið það aðeins í hreinum fjörum og á fuglabjörgum fjarri mengun.\n- Skyrbjúgur er alvarlegur sjúkdómur sem læknir þarf að meðhöndla.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "hjartarfi",
+      "kvilli": "Blæðingar",
+      "lysing_md": "Hjartarfi var í evrópskum alþýðulækningum notaður til að draga úr blæðingum, til dæmis miklum tíðablæðingum og blóðnösum. Oddur Hjaltalín segir hann hafa „styrkjandi og samandragandi krapt“.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hjartarfa til að draga úr miklum tíðablæðingum hjá konum með reglulegan tíðahring og við yfirborðsblæðingum úr nefi.",
+      "varud_md": "- **Miklar eða óreglulegar blæðingar þarf læknir að skoða** áður en reynt er að meðhöndla þær sjálf.\n- Ekki á meðgöngu eða við brjóstagjöf.\n- Leitaðu strax læknis ef blóðnasir stöðvast ekki.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Capsella bursa-pastoris (L.) Medikus, herba."
+    },
+    {
+      "tegund": "einir",
+      "kvilli": "Meltingartruflanir",
+      "lysing_md": "Einiber og einilauf voru notuð við vindgangi og „óhægðum í iðrum“. Oddur Hjaltalín segir þau vera „vindeyðandi, magastyrkjandi“ og þvagleiðandi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun einiberja við meltingaróþægindum eins og uppþembu og vindgangi, og til að auka þvagmyndun.",
+      "varud_md": "- **Ekki á meðgöngu**, og ekki fyrir fólk með **nýrnasjúkdóma** eða bólgu í nýrum.\n- Notið aðeins í stuttan tíma, ekki lengur en 2 vikur.\n- Ekki handa börnum.\n- Ilmkjarnaolía af eini er ekki til inntöku.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Juniperus communis L., pseudo-fructus."
+    },
+    {
+      "tegund": "einir",
+      "kvilli": "Liðverkir",
+      "lysing_md": "Oddur Hjaltalín segir einilauf „einkar góð í gufubað móti aflleysi og liðaverkjum“. Einirinn var líka brenndur sem reykelsi til að hreinsa loft þegar sóttir gengu.\n\nÞetta er hefð; rannsóknir styðja ekki notkun einis við liðverkjum.",
+      "varud_md": "- Notið eini í bað eða gufu, ekki sem inntöku við liðverkjum.\n- Ilmkjarnaolía getur ert húð; þynnið hana alltaf.\n- Leitaðu læknis við bólgu, roða eða hita í liðum.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "mariustakkur",
+      "kvilli": "Niðurgangur",
+      "lysing_md": "Maríustakkur er barkandi jurt og var notaður við „allslags blóðlátum, lífsýki og blóðsótt“, það er niðurgangi, eins og Oddur Hjaltalín lýsir. Te af blöðunum var drukkið nokkrum sinnum á dag.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun maríustakks við vægum niðurgangi.",
+      "varud_md": "- **Ekki á meðgöngu**.\n- Leitaðu læknis ef niðurgangur varir lengur en 3 daga, eða fylgir **blóð, hár hiti eða mikil vanlíðan**.\n- Börn og aldraðir þorna fljótt; gættu að vökva.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Alchemilla vulgaris L., herba."
+    },
+    {
+      "tegund": "vegbreida",
+      "kvilli": "Lítil sár",
+      "lysing_md": "Nafnið græðisúra segir sína sögu. Oddur Hjaltalín segir að ný blöð „græða og þerra vel sár“ og lýsir græðismyrsli úr rótardufti, tólg og smjöri. Blöðin voru marin og lögð við skrámur, skurði og skordýrabit.\n\nÞetta er hefð; rannsóknir á græðisúru eru fáar.",
+      "varud_md": "- Aðeins við **smáum, hreinum sárum**. Þvoið sárið vel fyrst.\n- Leitaðu læknis við djúp sár, dýrabit, eða ef sárið verður **rautt, heitt, bólgið eða gröftur** myndast.\n- Notið blöð úr hreinu umhverfi, fjarri vegum og hundagöngustígum.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "sortulyng",
+      "kvilli": "Þvagfærasýking",
+      "lysing_md": "Sortulyng var notað í alþýðulækningum við þvagfærakvillum. Oddur Hjaltalín nefnir það „gamallt gott meðal móti blöðrusteini“ og segir það mjög barkandi, svo það megi „með varúð brúkast“.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun sortulyngsblaða við vægri, endurtekinni blöðrubólgu hjá konum, eftir að læknir hefur útilokað alvarlegri sjúkdóma.",
+      "varud_md": "- **Ekki á meðgöngu, við brjóstagjöf, handa börnum eða fólki með nýrnasjúkdóma.**\n- Notið ekki lengur en **eina viku** í senn og ekki oftar en fimm sinnum á ári; blöðin innihalda arbútín.\n- Leitaðu læknis við **hita, blóð í þvagi, verk í baki eða síðu**, eða ef einkennin lagast ekki á nokkrum dögum.\n- Karlar með þvagfæraeinkenni ættu alltaf að leita læknis.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Arctostaphylos uva-ursi (L.) Spreng., folium."
+    },
+    {
+      "tegund": "sortulyng",
+      "kvilli": "Munnsviði",
+      "lysing_md": "Oddur Hjaltalín segir gott að halda seyði af sortulyngsblöðum í munni við munnsviða og þvo með því sár á húð, því það er mjög barkandi.",
+      "varud_md": "- Kyngið ekki seyðinu ef það er notað sem munnskol.\n- Leitaðu tannlæknis eða læknis ef sár í munni gróa ekki á tveimur vikum.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "baldursbra",
+      "kvilli": "Meltingaróþægindi",
+      "lysing_md": "Blómkörfur baldursbrár voru notaðar í te, bakstra og bað á svipaðan hátt og kamilla, sem er skyld jurt. Kamilla hefur viðurkennda hefðbundna notkun við meltingaróþægindum, en það á ekki við um baldursbrá.\n\nOddur Hjaltalín segir nytsemi og verkun baldursbrár „óþekkt“, svo heimildir um þessa notkun hér á landi eru fáar.",
+      "varud_md": "- **Ofnæmi:** Ekki fyrir fólk með ofnæmi fyrir körfublómaætt (t.d. kamillu, vallhumli eða arniku).\n- Ekki á meðgöngu.\n- Leitaðu læknis við viðvarandi magaverk.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "gardabruda",
+      "kvilli": "Svefnleysi",
+      "lysing_md": "Rót garðabrúðu var notuð sem svefn- og róandi meðal. Oddur Hjaltalín lýsir náskyldri tegund, völantsurt (*Valeriana officinalis*), sem styrkjandi og góðri við hjartslætti og óstyrk.\n\nLyfjastofnun Evrópu (EMA) viðurkennir notkun *Valeriana officinalis* við vægri taugaspennu og svefntruflunum. Íslenska garðabrúðan (*V. sambucifolia*) er skyld tegund og þessi viðurkenning nær ekki beint til hennar.",
+      "varud_md": "- **Getur aukið áhrif svefnlyfja, róandi lyfja og áfengis.**\n- **Ekki aka eða stjórna vélum** eftir notkun.\n- Ekki á meðgöngu, við brjóstagjöf eða handa börnum yngri en 12 ára.\n- Leitaðu læknis ef svefnleysi varir lengur en tvær vikur.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Valeriana officinalis L., radix."
+    },
+    {
+      "tegund": "gardabruda",
+      "kvilli": "Taugaspenna",
+      "lysing_md": "Garðabrúða var notuð við óróa, kvíða og hjartslætti, eins og völantsurt sem Oddur Hjaltalín lýsir. EMA viðurkennir notkun *Valeriana officinalis* til að draga úr vægri taugaspennu.",
+      "varud_md": "- Getur aukið áhrif róandi lyfja og áfengis.\n- Ekki aka eftir notkun.\n- **Leitaðu læknis við kvíða eða depurð sem hefur áhrif á daglegt líf.**",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Valeriana officinalis L., radix."
+    },
+    {
+      "tegund": "augnfro",
+      "kvilli": "Þreytt augu",
+      "lysing_md": "Augnfró hefur verið notuð í evrópskum alþýðulækningum í bakstra á lokuð augu við þreytu, roða og bólgu. Nafnið, á íslensku og latínu, vísar til þessarar notkunar.\n\nLyfjastofnun Evrópu (EMA) hefur ekki gefið út einrit um augnfró, og rannsóknir styðja ekki notkunina.",
+      "varud_md": "- **Setjið aldrei heimagert seyði í augun.** Það er ekki sótthreinsað og getur valdið sýkingu.\n- Ef notað er í bakstur á lokuð augu: aðeins nýsoðið og kælt seyði, hreinn klútur.\n- **Leitaðu læknis við roða, verk, útferð eða sjóntruflanir.**",
+      "heimild": "Hefð í evrópskum alþýðulækningum."
+    },
+    {
+      "tegund": "selgresi",
+      "kvilli": "Hósti",
+      "lysing_md": "Selgresi var notað við kvefi og hósta. Oddur Hjaltalín lýsir lensublaðaðri götubrá (*Plantago lanceolata*) sem „góð[ri] móti … kvefi“ og segir te af blöðunum drukkið nokkrum sinnum á dag.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun selgresisblaða sem mýkjandi við ertingu í munni og hálsi og þurrum hósta.",
+      "varud_md": "- Leitaðu læknis ef hósti varir lengur en viku, eða við **mæði, hita eða graftarkenndan uppgang**.\n- Ekki handa börnum yngri en 3 ára.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði. — European Medicines Agency, HMPC. Community herbal monograph on Plantago lanceolata L., folium."
+    },
+    {
+      "tegund": "selgresi",
+      "kvilli": "Niðurgangur",
+      "lysing_md": "Oddur Hjaltalín segir selgresi hafa „styrkjandi, græðandi, barkandi“ kraft og góðan „móti … lífsýki, blóðsótt“, það er niðurgangi. Seyði af rótinni var tekið inn.\n\nÞetta er hefð; nútímaheimildir styðja hana ekki.",
+      "varud_md": "- Leitaðu læknis ef niðurgangur varir lengur en 3 daga eða fylgir **blóð eða hár hiti**.\n- Gættu að vökva.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "blodkollur",
+      "kvilli": "Blæðingar",
+      "lysing_md": "Latneska heitið *Sanguisorba* merkir „sá sem drekkur í sig blóð“. Í evrópskum alþýðulækningum var blóðkollur notaður til að stöðva blæðingar og við niðurgangi.\n\nBlóðkollur er sjaldgæfur á Íslandi og vex aðeins á Vesturlandi. **Hann á ekki að tína.**",
+      "varud_md": "- **Ekki tína blóðkoll**; hann er sjaldgæfur hér.\n- **Blæðingar sem ekki stöðvast þarf læknir að meðhöndla.**",
+      "heimild": "Hefð í evrópskum alþýðulækningum."
     }
   ]
 }
