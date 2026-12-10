@@ -43,14 +43,24 @@ for (const t of tegundir) {
   if (!adeins.length && ut[t.slug]) continue
   if (!t.latneskt_heiti || t.raektud) continue
   const nafn = YFIRSKRIFT[t.slug] ?? t.latneskt_heiti.replace(/\s+(s\.l\.|agg\.|coll\.)$/, '').replace(/\s+(subsp|var|ssp)\.\s+\S+$/, '')
-  const m = await saekja(`${API}/species/match?name=${encodeURIComponent(nafn)}&strict=false`)
-  if (!m.usageKey || m.matchType === 'NONE' || (m.matchType === 'HIGHERRANK' && !YFIRSKRIFT[t.slug])) {
+  const riki = t.riki === 'sveppur' ? 'Fungi' : t.hopur === 'thorungur' ? '' : 'Plantae'
+  const m = await saekja(`${API}/species/match?name=${encodeURIComponent(nafn)}&strict=false${YFIRSKRIFT[t.slug] ? '&rank=GENUS' : ''}${riki ? `&kingdom=${riki}` : ''}`)
+  // HIGHERRANK þýðir að GBIF fann aðeins ætt eða ofar: þá yrðu sóttar skráningar heillar ættar.
+  if (!m.usageKey || m.matchType === 'NONE' || m.matchType === 'HIGHERRANK') {
     console.log(`${t.slug}: fannst ekki í GBIF (${nafn})`)
     continue
   }
   const reitir = {}
   const gagnasofn = {}
   let fjoldi = 0
+  const fjoldiQ = new URLSearchParams({ taxonKey: m.acceptedUsageKey ?? m.usageKey, country: 'IS', hasCoordinate: 'true', hasGeospatialIssue: 'false', limit: '0' })
+  fjoldiQ.append('license', 'CC_BY_4_0')
+  fjoldiQ.append('license', 'CC0_1_0')
+  const alls = (await saekja(`${API}/occurrence/search?${fjoldiQ}`)).count
+  if (alls > 60000) {
+    console.log(`${t.slug}: sleppt, ${alls} skráningar (of margar, athugið pörun: ${m.scientificName})`)
+    continue
+  }
   for (let offset = 0; ; offset += SIDA) {
     const q = new URLSearchParams({ taxonKey: m.acceptedUsageKey ?? m.usageKey, country: 'IS', hasCoordinate: 'true', hasGeospatialIssue: 'false', limit: String(SIDA), offset: String(offset) })
     q.append('license', 'CC_BY_4_0')
