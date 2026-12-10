@@ -153,6 +153,9 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li>
                 <a class="tengill" href={`mailto:${f.netfang}`}>{f.netfang}</a>
               </li>
+              <li>
+                <a class="tengill" href="/boka">{vefur.timabokun.hnappur}</a>
+              </li>
             </ul>
           </div>
         </div>

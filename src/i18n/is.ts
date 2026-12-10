@@ -680,7 +680,7 @@ export const vefur = {
   heimildMyndar: 'Uppruni',
   // Síðufótur (SPEC.md, kafli 1)
   fotur: {
-    samband: 'Samband',
+    samband: 'Hafðu samband',
     fyrirtaeki: 'Armonia ehf',
     netfang: 'armonia@armonia.is',
     hofundarrettur: (ar: number) => `© ${ar} Armonia ehf. Allur réttur áskilinn.`,
