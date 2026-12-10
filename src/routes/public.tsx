@@ -1066,16 +1066,65 @@ function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
 opinbert.get('/baekur', async (c) => {
   const db = c.env.DB
   const B = vefur.baekur
-  const q = (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
-  const [t, svar] = await Promise.all([saekjaTexta(db), leitaIBokum(db, q)])
+  const nyrri = c.req.query('flokkur') === 'nyrri'
+  const q = nyrri ? '' : (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
+  const [t, svar] = await Promise.all([saekjaTexta(db), nyrri ? null : leitaIBokum(db, q)])
+  const flipar = (
+    <nav class="flipar vidmot" aria-label={B.flokkarMerki}>
+      <a href="/baekur" aria-current={nyrri ? undefined : 'page'}>
+        {B.flokkar.gamlar} <span class="fjoldi">{baekur.length}</span>
+      </a>
+      <a href="/baekur?flokkur=nyrri" aria-current={nyrri ? 'page' : undefined}>
+        {B.flokkar.nyrri} <span class="fjoldi">{B.nyrri.listi.length}</span>
+      </a>
+    </nav>
+  )
+  if (nyrri)
+    return c.html(
+      <Rammi t={t} titill={B.nyrri.titill} lysing={B.nyrri.inngangur} virk="baekur">
+        <section class="efnishaus">
+          <div class="innri">
+            {flipar}
+            <h1>{B.nyrri.titill}</h1>
+            <p class="inngangur">{B.nyrri.inngangur}</p>
+          </div>
+        </section>
+        <section class="flotur">
+          <div class="innri">
+            <ul class="nyrri-baekur">
+              {B.nyrri.listi.map((b) => (
+                <li>
+                  <h2>
+                    <a class="tengill" href={b.slod} rel="noopener">
+                      {b.titill}
+                    </a>
+                  </h2>
+                  <p class="vidmot smatt">
+                    {b.hofundur}
+                    {b.ar ? ` · ${b.ar}` : ''}
+                  </p>
+                  <p>{b.lysing}</p>
+                  <p class="vidmot smatt">
+                    <a class="tengill" href={b.slod} rel="noopener">
+                      {B.nyrri.opna}: {b.hvar} ↗
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </Rammi>,
+    )
   return c.html(
     <Rammi t={t} titill={q ? `${B.titill}: ${q}` : B.titill} lysing={B.inngangur} virk="baekur">
       <section class="efnishaus">
         <div class="innri">
+          {flipar}
           <h1>{B.titill}</h1>
           <p class="inngangur">{B.inngangur}</p>
           <Bokaleit q={q} merki={B.leitReitur} />
-          <Bokarnidurstodur q={q} svar={svar} synaBok />
+          <Bokarnidurstodur q={q} svar={svar!} synaBok />
         </div>
       </section>
       <section class="flotur">
@@ -1087,6 +1136,11 @@ opinbert.get('/baekur', async (c) => {
           <p>
             <a class="tengill vidmot" href="/greinar/grasnytjar-og-islenzk-grasafraedi-tvaer-gamlar-jurtabaekur">
               {B.grein} →
+            </a>
+          </p>
+          <p>
+            <a class="tengill vidmot" href="/baekur?flokkur=nyrri">
+              {B.nyrri.titill} →
             </a>
           </p>
         </div>

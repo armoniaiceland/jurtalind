@@ -437,6 +437,10 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .forsida-bok:hover img { transform: translateY(-4px) rotate(-1deg); }
 @media (max-width: 760px) { .forsida-baekur { gap: var(--b-3); } .forsida-bok { width: calc(50% - var(--b-2)); } }
 .baekur { display: grid; gap: var(--b-6); }
+.nyrri-baekur { list-style: none; padding: 0; margin: var(--b-4) 0 0; display: grid; gap: var(--b-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.nyrri-baekur li { border-top: 1px solid var(--strik); padding-top: var(--b-4); }
+.nyrri-baekur h2 { margin: 0 0 var(--b-2); font-size: var(--l-3); line-height: 1.1; }
+.nyrri-baekur p { margin: 0 0 var(--b-2); }
 /* --- Lestur gömlu bókanna (texti síðu fyrir síðu og öll bókin) --- */
 .bok-lestur-slod { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-4); margin: 0 0 var(--b-4); }
 .bok-lestur-titill { font-size: var(--l-2); margin: 0 0 var(--b-1); }

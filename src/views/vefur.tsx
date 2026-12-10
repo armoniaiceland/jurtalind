@@ -17,9 +17,17 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
 ]
 
 /** Undirtenglar í símavalmyndinni. Kortið er undir „Samfélaginu“ þar, en líka spjald í Jurtabókinni. */
-const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, Verkfaeri[]>> = {
-  jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort'),
-  takaThatt: thatttakaVerkfaeri,
+const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, [string, string][]>> = {
+  jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort').map(tengill),
+  baekur: [
+    [vefur.baekur.flokkar.gamlar, '/baekur'],
+    [vefur.baekur.flokkar.nyrri, '/baekur?flokkur=nyrri'],
+  ],
+  takaThatt: thatttakaVerkfaeri.map(tengill),
+}
+
+function tengill(u: Verkfaeri): [string, string] {
+  return [vefur.verkfaeri[u].titill, slodir[u]]
 }
 
 function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: [keyof typeof vefur.sidur, string][] }) {
@@ -43,8 +51,8 @@ function SimaValmynd(props: { virk?: SidaLykill }) {
           <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{vefur.valmyndarheiti[k] ?? vefur.sidur[k]}</a>
           {undirvalmynd[k] && (
             <ul class="undirvalmynd">
-              {undirvalmynd[k]!.map((u) => (
-                <li><a href={slodir[u]}>{vefur.verkfaeri[u].titill}</a></li>
+              {undirvalmynd[k]!.map(([titill, slod]) => (
+                <li><a href={slod}>{titill}</a></li>
               ))}
             </ul>
           )}
