@@ -431,11 +431,12 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 @media (max-width: 760px) { .forsida-stokkur { gap: var(--b-3); } .forsida-stokkur .stokkur-hnappur { max-width: calc(var(--spil-breidd) * .3); } }
 
 /* --- Gamlar jurtabækur ------------------------------------------------- */
-.forsida-baekur { display: flex; flex-wrap: wrap; gap: var(--b-4); margin: var(--b-3) 0 var(--b-4); }
-.forsida-bok { display: grid; gap: var(--b-1); width: calc(var(--spil-breidd) * .45); text-decoration: none; color: inherit; }
+.forsida-bokatenglar { display: flex; flex-wrap: wrap; gap: var(--b-2) var(--b-4); }
+.forsida-baekur { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--b-3); margin: var(--b-3) 0 var(--b-4); }
+.forsida-bok { display: grid; gap: var(--b-1); align-content: start; text-decoration: none; color: inherit; }
 .forsida-bok img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; object-position: top; border: 1px solid var(--strik); box-shadow: var(--b-1) var(--b-1) 0 var(--strik); transition: transform .4s var(--mjukt); }
 .forsida-bok:hover img { transform: translateY(-4px) rotate(-1deg); }
-@media (max-width: 760px) { .forsida-baekur { gap: var(--b-3); } .forsida-bok { width: calc(50% - var(--b-2)); } }
+@media (max-width: 760px) { .forsida-baekur { grid-template-columns: repeat(2, 1fr); } }
 .baekur { display: grid; gap: var(--b-6); }
 .nyrri-baekur { list-style: none; padding: 0; margin: var(--b-4) 0 0; display: grid; gap: var(--b-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
 .nyrri-baekur li { border-top: 1px solid var(--strik); padding-top: var(--b-4); }

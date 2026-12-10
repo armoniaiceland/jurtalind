@@ -211,7 +211,7 @@ opinbert.get('/', async (c) => {
       <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
-            <p class="midi">§ V — {vefur.baekur.titill}</p>
+            <p class="midi">§ V — {vefur.sidur.baekur}</p>
             <h2>{t('forsida.baekur_titill')}</h2>
           </div>
           <div>
@@ -227,8 +227,9 @@ opinbert.get('/', async (c) => {
               ))}
             </div>
             <Bokaleit q="" merki={vefur.baekur.leitReitur} />
-            <p>
-              <a class="tengill vidmot" href="/baekur">{vefur.baekur.allar}</a>
+            <p class="forsida-bokatenglar">
+              <a class="tengill vidmot" href="/baekur">{vefur.baekur.allar} →</a>
+              <a class="tengill vidmot" href="/baekur?flokkur=nyrri">{vefur.baekur.nyrri.titill} →</a>
             </p>
           </div>
         </div>

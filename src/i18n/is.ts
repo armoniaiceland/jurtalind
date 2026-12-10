@@ -675,7 +675,7 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
   {
     lykill: 'forsida.baekur_texti', hopur: 'Forsíða', merki: 'Texti við gömlu bækurnar', langur: true,
-    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830 Flóra Íslands Stefáns Stefánssonar frá 1901 og Bygging og líf plantna eftir Helga Jónsson frá 1906, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
+    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830, Flóra Íslands Stefáns Stefánssonar frá 1901 og Bygging og líf plantna eftir Helga Jónsson frá 1906, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
   },
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {
