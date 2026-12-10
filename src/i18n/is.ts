@@ -163,7 +163,7 @@ export const vefur = {
     grasakarfan: 'Grasakarfan',
     baekur: 'Gömlu bækurnar',
     grasavis: 'Grasavís',
-    um: 'Um',
+    um: 'Um Jurtalind',
     skra: 'Nytjajurtaskráin',
     gottAdVita: 'Gott að vita',
     takaThatt: 'Samfélagið',
@@ -585,7 +585,7 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.titill_b', hopur: 'Forsíða', merki: 'Fyrirsögn, seinni hluti', sjalfgefid: 'landið gefur' },
   {
     lykill: 'forsida.inngangur', hopur: 'Forsíða', merki: 'Inngangur undir myndunum', langur: true,
-    sjalfgefid: 'Jurtir og sveppir Íslands, tíndir á göngu og prófaðir heima. Myndir, rödd og tilraunir úr sveitinni á Suðurlandi.',
+    sjalfgefid: 'Fróðleikur um flóru Íslands og lækningamátt náttúrunnar. Heildstæður gagnagrunnur um íslenskar jurtir og sveppi, með heimildum og myndum, og jurtasamfélag sem deilir þekkingu sinni.',
   },
   { lykill: 'forsida.hnappur', hopur: 'Forsíða', merki: 'Texti á aðalhnappi', sjalfgefid: 'Skoða Jurtabókina' },
   { lykill: 'forsida.jurtabok_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Jurtabókinni', sjalfgefid: 'Kannaðu jurtirnar' },
