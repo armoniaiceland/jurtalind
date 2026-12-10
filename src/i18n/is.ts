@@ -494,7 +494,7 @@ export const vefur = {
     allar: 'Allar gömlu bækurnar',
     titilsida: (titill: string) => `Titilsíða ${titill}`,
     heimild:
-      'Bækurnar eru í almenningseign. Skönnun: Landsbókasafn Íslands – Háskólabókasafn (baekur.is) og Wellcome Collection (archive.org). Textinn er ljóslesinn og getur innihaldið villur.',
+      'Bækurnar eru í almenningseign. Skönnun: Landsbókasafn Íslands – Háskólabókasafn (baekur.is), Wellcome Collection og University of Toronto (archive.org). Textinn er ljóslesinn og getur innihaldið villur.',
     stor: 'Leitarniðurstöðurnar opna textann á réttri síðu. Þaðan má líka opna síðuna sjálfa í PDF-skránni, sem er stór.',
     grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
@@ -525,6 +525,15 @@ export const vefur = {
         utgafa: 'Gefin út af Hinu íslenzka bókmenntafjelagi. Kaupmannahöfn, prentað hjá S. L. Möller, 1901.',
         lysing:
           'Flóra Stefáns Stefánssonar (1863–1921), kennara og síðar skólameistara á Möðruvöllum og Akureyri. Fyrsta heildstæða lýsing á villtum plöntum landsins sem samin var á íslensku, með greiningarlyklum, íslenskum heitum og vaxtarstöðum. Mörg plöntuheiti sem enn eru notuð koma þaðan. Hún var kennslubók og handbók grasafræðinga í hálfa öld.',
+      },
+      'bygging-og-lif-plantna': {
+        titill: 'Bygging og líf plantna',
+        fulltHeiti: 'Bygging og líf plantna. Grasafræði',
+        hofundur: 'Helgi Jónsson',
+        ar: '1906–1907',
+        utgafa: 'Gefin út af Hinu íslenska bókmentafjelagi. Kaupmannahöfn 1906–1907, prentuð hjá S. L. Möller.',
+        lysing:
+          'Kennslubók Helga Jónssonar (1867–1925) grasafræðings um það hvernig plöntur eru byggðar og hvernig þær lifa: rætur, stönglar, blöð og blóm, næring, vöxtur og æxlun. Í formálanum segir hann að engin bók hafi áður verið til á íslensku um líf plantna og byggingu.',
       },
     },
   },
@@ -600,7 +609,7 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
   {
     lykill: 'forsida.baekur_texti', hopur: 'Forsíða', merki: 'Texti við gömlu bækurnar', langur: true,
-    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830 og Flóra Íslands Stefáns Stefánssonar frá 1901, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
+    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830 Flóra Íslands Stefáns Stefánssonar frá 1901 og Bygging og líf plantna eftir Helga Jónsson frá 1906, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
   },
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {

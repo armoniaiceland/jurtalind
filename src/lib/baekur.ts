@@ -1,4 +1,5 @@
-// Gamlar jurtabækur: Grasnytjar (1783), Íslenzk grasafræði (1830) og Flóra Íslands (1901).
+// Gamlar jurtabækur: Grasnytjar (1783), Íslenzk grasafræði (1830), Flóra Íslands (1901) og
+// Bygging og líf plantna (1906–1907).
 // PDF-skrárnar eru í R2 undir vefur/skjol/ (ekki í git, of stórar) og textinn í D1 (bokasidur).
 
 import { leitartexti } from './texti'
@@ -40,6 +41,15 @@ export const baekur = [
     titilsida: { slod: '/myndir/titilsida-flora-islands.webp', breidd: 629, haed: 991, sida: 11 },
     // Skönnun Wellcome Collection (Wellcome Library), hýst á archive.org.
     uppruni: { slod: 'https://archive.org/details/b28093033', merki: 'archive' },
+  },
+  {
+    slug: 'bygging-og-lif-plantna',
+    pdf: '/skjol/bygging-og-lif-plantna-1906.pdf',
+    mb: 40,
+    sidur: 314,
+    titilsida: { slod: '/myndir/titilsida-bygging-og-lif-plantna.webp', breidd: 629, haed: 1040, sida: 5 },
+    // Skönnun University of Toronto (Gerstein), hýst á archive.org.
+    uppruni: { slod: 'https://archive.org/details/byggingoglfplant00jnss', merki: 'archive' },
   },
 ] as const satisfies readonly Bok[]
 
