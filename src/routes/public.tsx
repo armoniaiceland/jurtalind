@@ -1095,6 +1095,9 @@ opinbert.get('/baekur', async (c) => {
             <ul class="nyrri-baekur">
               {B.nyrri.listi.map((b) => (
                 <li>
+                  <a class="nyrri-kapa" href={b.slod} rel="noopener" tabindex={-1} aria-hidden="true">
+                    <img src={b.mynd} alt="" loading="lazy" width="120" />
+                  </a>
                   <h2>
                     <a class="tengill" href={b.slod} rel="noopener">
                       {b.titill}

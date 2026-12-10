@@ -566,6 +566,7 @@ export const vefur = {
           lysing: 'Yfirgripsmesta rit sem komið hefur út um íslensku flóruna, með teikningum Jóns Baldurs af hverri tegund. Hlaut Íslensku bókmenntaverðlaunin 2018.',
           slod: 'https://www.forlagid.is/vara/flora-islands-blomplontur-og-byrkningar/',
           hvar: 'Forlagið',
+          mynd: '/myndir/kapa-flora-islands-2018.webp',
         },
         {
           titill: 'Íslenska plöntuhandbókin',
@@ -574,6 +575,7 @@ export const vefur = {
           lysing: 'Handhæg greiningarbók um 465 tegundir blómplantna og byrkninga, með ljósmynd af hverri tegund og útbreiðslukorti. Kom fyrst út 1986.',
           slod: 'https://www.forlagid.is/vara/islenska-plontuhandbokin/',
           hvar: 'Forlagið',
+          mynd: '/myndir/kapa-plontuhandbokin.webp',
         },
         {
           titill: 'Sveppahandbókin: 100 tegundir íslenskra villisveppa',
@@ -582,6 +584,7 @@ export const vefur = {
           lysing: 'Áttatíu tegundir matsveppa og tuttugu eitraðir sveppir sem líkjast þeim. Besta handbókin til að taka með í sveppamó.',
           slod: 'https://www.forlagid.is/vara/sveppahandbokin/',
           hvar: 'Forlagið',
+          mynd: '/myndir/kapa-sveppahandbokin.webp',
         },
         {
           titill: 'Íslenskar lækningajurtir',
@@ -590,14 +593,16 @@ export const vefur = {
           lysing: 'Klassísk handbók grasalæknis um söfnun, notkun og áhrif íslenskra lækningajurta. Kom einnig út á ensku sem Medicinal Plants of Iceland.',
           slod: 'https://www.forlagid.is/vara/islenskar-laekningajurtir/',
           hvar: 'Forlagið',
+          mynd: '/myndir/kapa-islenskar-laekningajurtir.webp',
         },
         {
-          titill: 'Anna Rósa grasalæknir og íslenskar lækningajurtir',
-          hofundur: 'Anna Rósa Róbertsdóttir',
+          titill: 'Íslenskar lækningajurtir',
+          hofundur: 'Anna Rósa Róbertsdóttir grasalæknir',
           ar: '',
-          lysing: 'Um níutíu íslenskar jurtir, söfnun þeirra, þurrkun og notkun í te, seyði, veig og smyrsl. Kom út á ensku 2016 sem Icelandic Herbs and Their Medicinal Uses.',
-          slod: 'https://penguinrandomhouse.com/books/531078/icelandic-herbs-and-their-medicinal-uses-by-anna-rosa-robertsdottir',
-          hvar: 'Penguin Random House (ensk útgáfa)',
+          lysing: 'Lækningamáttur íslenskra jurta, saga þeirra og notkun, með samantekt á vísindalegum rannsóknum og leiðbeiningum um tínslu, þurrkun, te, seyði, bakstra og tinktúrur. Ljósmyndir Erlings Ólafssonar. Uppseld á íslensku, en fæst á ensku sem Icelandic Herbs and Their Medicinal Uses.',
+          slod: 'https://annarosa.is/product/islenskarlaekningajurtir/',
+          hvar: 'annarosa.is',
+          mynd: '/myndir/kapa-anna-rosa.webp',
         },
         {
           titill: 'Lífgrös og leyndir dómar: Lækningar, töfrar og trú í sögulegu ljósi',
@@ -606,6 +611,7 @@ export const vefur = {
           lysing: 'Saga lækninga á Íslandi frá miðöldum, lækningajurtir, galdrar og trú. Í viðauka er fjallað um fjölda íslenskra lækningajurta.',
           slod: 'https://www.forlagid.is/vara/lifgros-og-leyndir-domar/',
           hvar: 'Forlagið',
+          mynd: '/myndir/kapa-lifgros.webp',
         },
         {
           titill: 'Íslenskt sveppatal I: Smásveppir',
@@ -614,6 +620,7 @@ export const vefur = {
           lysing: 'Skrá yfir smásveppi sem fundist hafa á Íslandi. Fræðirit fyrir þá sem vilja fara dýpra. Náttúrufræðistofnun gefur það út ókeypis á netinu.',
           slod: 'https://utgafa.ni.is/fjolrit/Fjolrit_45.pdf',
           hvar: 'Náttúrufræðistofnun (PDF)',
+          mynd: '/myndir/kapa-sveppatal.webp',
         },
       ],
     },
