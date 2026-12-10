@@ -308,7 +308,7 @@ export const vefur = {
     hnappurStuttur: 'Bóka tíma',
     titill: 'Bóka tíma hjá Guðnýju Láru',
     inngangur:
-      'Viltu ræða jurtir, heilsu eða tínslu við grasakonuna? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar, samkvæmt samkomulagi.',
+      'Viltu bóka tíma hjá Guðnýju Láru grasakonu og grasalækni? Ertu með spurningar um heilsu eða lækningamátt náttúrunnar? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar þér.',
     nafn: 'Nafn',
     netfang: 'Netfang',
     simi: 'Sími (valfrjálst)',
@@ -331,10 +331,10 @@ export const vefur = {
     um: [
       'Guðný Lára Gunnarsdóttir er grasakona. Hún stundaði nám í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
       'Áhuginn á jurtum nær aftur til bernskunnar: amma hennar kenndi henni að þekkja blóðberg, birki og fjallagrös, og hún ólst upp við garðyrkju og sveitalíf í Grímsnesi, með rætur á Austfjörðum.',
-      'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi, skammt frá Kerinu. Þar bjóða þau heilun með hljóði (gongum og söngskálum), Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
+      'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi, skammt frá Kerinu. Þar bjóða þau tónheilun með gongum og söngskálum, Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
       '## Hvað má ræða í tíma',
-      '- Jurtir og hvernig þær hafa verið notaðar til að styðja við heilsu og vellíðan\n- Te, seyði og smyrsl úr íslenskum jurtum\n- Tínslu, þurrkun og geymslu\n- Heilun, slökun og hljóð',
-      'Tími hjá grasakonu kemur ekki í stað læknisþjónustu. Ef þú ert veik eða veikur, barnshafandi eða á lyfjum skaltu líka ræða við lækni.',
+      '- Heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar\n- Te, seyði og smyrsl úr íslenskum jurtum\n- Tínslu, þurrkun og geymslu\n- Tónheilun og slökun',
+      'Tími hjá grasakonu kemur ekki í stað læknisþjónustu.',
     ].join('\n\n'),
     /** Tilkynning í tölvupósti til Guðnýjar þegar ósk berst (SPEC.md 6i). */
     tilkynning: {
