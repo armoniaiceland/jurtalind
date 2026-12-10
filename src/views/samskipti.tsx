@@ -64,18 +64,18 @@ export function Turnstile(props: { sitekey?: string }) {
 }
 
 /** Samþykki, yfirferðartexti, ruslvörn og hnappur: neðst í hverju formi lesenda. */
-export function Formlok(props: { sitekey?: string; villur: Villur; hnappur: string }) {
+export function Formlok(props: { sitekey?: string; villur: Villur; hnappur: string; samthykki?: string; yfirferd?: string }) {
   return (
     <>
       <div class={`reitur${props.villur.samthykki ? ' villa-reitur' : ''}`}>
         <label class="gatreitur">
           <input type="checkbox" name="samthykki" value="1" required />
-          <span>{S.samthykki}</span>
+          <span>{props.samthykki ?? S.samthykki}</span>
         </label>
         {props.villur.samthykki && <p class="villa">{S.villur.samthykki}</p>}
       </div>
       <p class="hjalp">
-        {S.yfirferd}{' '}
+        {props.yfirferd ?? S.yfirferd}{' '}
         <a class="tengill" href="/personuvernd">{S.personuvernd}</a>
       </p>
       <Gildra />

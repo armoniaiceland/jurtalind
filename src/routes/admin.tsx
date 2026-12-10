@@ -9,6 +9,7 @@ import { krefjastInnskraningar } from '../middleware/auth'
 import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '../views/admin'
 import { eydaMynd } from './api'
 import { adminSamskipti, fjoldiIBid } from './admin-samskipti'
+import { adminTimabokanir, fjoldiNyrraBokana } from './admin-timabokanir'
 
 export const adminApp = new Hono<AppEnv>()
 
@@ -34,6 +35,7 @@ function skilabodUrSlod(c: Context<AppEnv>) {
 adminApp.get('/', async (c) => {
   const db = c.env.DB
   const bidur = fjoldiIBid(db)
+  const bokanir = fjoldiNyrraBokana(db)
   const listar = await Promise.all(
     Object.values(efnisgerdir).map(async (g) => {
       const r = await db.prepare(`SELECT id, ${g.titill} AS titill, stada FROM ${g.tafla} ORDER BY ${g.rodun} LIMIT 8`).all<{ id: number; titill: string; stada: string }>()
@@ -45,6 +47,11 @@ adminApp.get('/', async (c) => {
       {(await bidur) > 0 && (
         <p class="skilabod" role="status">
           <a class="tengill" href="/admin/innsendingar">{`${admin.samskipti.bida(await bidur)} →`}</a>
+        </p>
+      )}
+      {(await bokanir) > 0 && (
+        <p class="skilabod" role="status">
+          <a class="tengill" href="/admin/timabokanir">{`${admin.timabokanir.nyjar(await bokanir)} →`}</a>
         </p>
       )}
       <div class="flytihnappar">
@@ -399,6 +406,7 @@ async function lesaInnflutningstexta(c: Context<AppEnv>): Promise<string | null>
 // --- Frá lesendum (SPEC.md, 6h) ---------------------------------------------
 
 adminApp.route('/innsendingar', adminSamskipti)
+adminApp.route('/timabokanir', adminTimabokanir)
 
 adminApp.get('/tegundir/innflutningur', (c) => c.html(<Innflutningsform />))
 

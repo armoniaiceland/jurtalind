@@ -6,7 +6,7 @@ import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
 import { Merki } from './merki'
 import { jurtabokarVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
 
-export type SidaLykill = keyof typeof vefur.sidur | 'forsida'
+export type SidaLykill = keyof typeof vefur.sidur | 'forsida' | 'boka'
 
 const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['jurtir', '/jurtir'],
@@ -94,6 +94,13 @@ export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLyki
       </head>
       <body>
         <a class="skip vidmot" href="#efni">{vefur.farAdEfni}</a>
+        <div class="efsta-rond vidmot">
+          <div class="innri">
+            <a class="boka-tengill" href="/boka" aria-current={props.virk === 'boka' ? 'page' : undefined}>
+              {vefur.timabokun.hnappur} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
         <header class="haus">
           <div class="innri">
             <Merki />

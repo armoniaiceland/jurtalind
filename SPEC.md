@@ -39,7 +39,7 @@ Persónulegur jurtavefur þar sem fólk kynnist jurt á göngu og prófar svo a�
 ### Utan verksviðs
 - Ekkert WordPress og ekkert tilbúið vefumsjónarkerfi
 - Engir notendaaðgangar fyrir almenning og engar athugasemdir
-- Engin vefverslun (námskeið og bókanir eru á armonia.is og vefurinn tengir bara þangað). Prentaður jurtastokkur er hugmynd til framtíðar og ekki hluti af vefnum.
+- Engin vefverslun (námskeið og hljóðheilunartímar eru á armonia.is og vefurinn tengir bara þangað). Undantekning: gestir geta sent Guðnýju Láru ósk um tíma hjá grasakonunni (6i, ákveðið 10. desember 2026); engin greiðsla fer fram á vefnum. Prentaður jurtastokkur er hugmynd til framtíðar og ekki hluti af vefnum.
 - Engin læknisráð, engar sjúkdómsgreiningar og engin staðfesting á því að tegund sé æt
 
 ---
@@ -431,6 +431,7 @@ CREATE TABLE thydingar (
 | `/spurningar` | „Spurðu grasakonuna“: `GET` form og svaraðar spurningar, `POST` spurning. Sjá 6h. | 3 (komið) |
 | `/athugasemd` | `POST` athugasemd við grein, uppskrift eða tegund (formið er neðst á þeim síðum) | 3 (komið) |
 | `/eyda/:eydingarlykill` | Sá sem sendi inn sér og getur eytt sinni innsendingu, spurningu eða athugasemd. `no-store`, `noindex`. (Eyðir líka úr R2 þegar hljóð og myndir koma.) | 3 (komið) |
+| `/boka`, `/boka/takk` | Bóka tíma hjá Guðnýju Láru: um hana og form fyrir ósk um tíma (6i). Tengill efst í hægra horni allra síðna | 3 (komið) |
 | `/personuvernd` | Persónuverndarsíða (breytanlegur texti `sidur.personuvernd`) | 3 (komið) |
 | `/spjall` | Spurningaform (`POST`) sem skilar svarsíðu. `no-store`. | 3 |
 | `/m/*` | Miðlar úr R2 | 1 |
@@ -651,6 +652,15 @@ Hvert spil hefur:
 - Föstu textarnir eru í `vefur.samskipti`, `vefur.innsending`, `vefur.spurningar`, `vefur.athugasemdir` og `admin.samskipti`. Inngangar og persónuverndartextinn eru breytanlegir (`sidur.*`).
 
 ---
+
+## 6i. Tímabókun hjá grasakonunni (10. desember 2026)
+
+- **Tengill efst í hægra horni** allra opinberra síðna, í mjórri dökkgrænni rönd fyrir ofan hausinn: „Bóka tíma hjá Guðnýju Láru →“. Röndin er líka í síma, svo tengillinn er aldrei falinn í valmyndinni.
+- **`/boka`**: til vinstri (fyrir ofan í síma) mynd og „Um Guðnýju Láru“ (breytanlegur Markdown-texti `sidur.boka_um`, upp úr inngangi ritgerðarinnar *Rætur þekkingar* og af armonia.is og retreatsiceland.com, með áherslu á grasalækningar og heilun, og áminningu um að tími hjá grasakonu komi ekki í stað læknisþjónustu). Til hægri formið: nafn, netfang, sími (valfrjálst), hvernig á að hittast (á staðnum, í síma, í fjarfundi, skiptir ekki máli), óskadagur (`<input type="date">`, ekki liðinn), tími dags (fyrir hádegi, eftir hádegi, á kvöldin), aðrir dagar sem henta (frjáls texti) og erindi. Tíminn er ákveðinn samkvæmt samkomulagi, svo formið bókar ekki fastan tíma heldur sendir ósk.
+- **Ruslvörn** eins og í 6h: gildrureitur, samþykki, Turnstile og takmörk á IP-tölu (sama tafla, `innsendingatakmork`). Ekkert birtist á vefnum.
+- **Tafla `timabokanir`** (flutningur `0010`): `stada` er `ny`, `stadfest` eða `lokid`; `minnispunktar` eru aðeins fyrir Guðnýju.
+- **Admin `/admin/timabokanir`** („Tímabókanir“ í valmyndinni): nýjar, staðfestar og lokið. Hver bókun sýnir upplýsingarnar, tengil sem opnar tölvupóst til gestsins með efnislínu, símatengil, minnispunkta, „Merkja staðfesta“, „Merkja lokið“ og „Eyða“. Yfirlitið segir hve margar nýjar óskir bíða.
+- **Tölvupóstur** er ekki sendur enn. Guðný sér óskirnar í admin. Tilkynning í pósti til hennar þegar ósk berst kemur síðar (Cloudflare Email Routing með `send_email`, sem getur aðeins sent á staðfest netfang hennar). Staðfestingarpóstur til gestsins krefst póstþjónustu sem sendir á hvaða netfang sem er.
 
 ## 7. Öryggi og persónuvernd
 

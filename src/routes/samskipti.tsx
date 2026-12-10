@@ -36,7 +36,7 @@ const I = vefur.innsending
 const Q = vefur.spurningar
 const KO = vefur.kort
 
-type Form = Record<string, string | File | (string | File)[]>
+export type Form = Record<string, string | File | (string | File)[]>
 type TegundVal = { id: number; slug: string; heiti: string }
 
 const ip = (c: Context<AppEnv>) => c.req.header('cf-connecting-ip')
@@ -59,7 +59,7 @@ async function tegundUrFormi(db: D1Database, v: string, villur: Villur): Promise
  * Sameiginleg lokaathugun: gildra, samþykki, Turnstile og takmörk. Skilar 'gildra' ef
  * róbót fyllti út falda reitinn (þá er látið sem allt hafi gengið vel en ekkert vistað).
  */
-async function lokaathugun(c: Context<AppEnv>, form: Form, villur: Villur): Promise<'gildra' | 'ok' | 'villa'> {
+export async function lokaathugun(c: Context<AppEnv>, form: Form, villur: Villur): Promise<'gildra' | 'ok' | 'villa'> {
   if (hreinsa(form.vefsida)) return 'gildra'
   if (form.samthykki !== '1') villur.samthykki = 'skylda'
   if (Object.keys(villur).length) return 'villa'
@@ -74,7 +74,7 @@ async function lokaathugun(c: Context<AppEnv>, form: Form, villur: Villur): Prom
   return 'ok'
 }
 
-function takkGildra(c: Context<AppEnv>, t: Textar) {
+export function takkGildra(c: Context<AppEnv>, t: Textar) {
   c.header('Cache-Control', 'no-store')
   return c.html(
     <Rammi t={t} titill={S.takk}>

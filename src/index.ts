@@ -8,6 +8,7 @@ import { midlar } from './routes/media'
 import { ekkiFundid, opinbert } from './routes/public'
 import { skra } from './routes/skra'
 import { samskipti } from './routes/samskipti'
+import { timabokun } from './routes/timabokun'
 import { sidur } from './routes/sidur'
 import { dagatal } from './routes/dagatal'
 import { greina } from './routes/greina'
@@ -69,6 +70,7 @@ app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /admin\nDisallow:
 
 app.route('/', skra)
 app.route('/', samskipti)
+app.route('/', timabokun)
 app.route('/', sidur)
 app.route('/', greina)
 app.route('/', dagatal)
