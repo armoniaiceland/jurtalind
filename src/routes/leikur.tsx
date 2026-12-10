@@ -20,7 +20,7 @@ export type Leikjurt = { id: number; slug: string; heiti: string; latneskt_heiti
 /** Tegundir sem geta verið í leiknum: birtar jurtir með síðu og mynd. */
 async function leikjurtir(db: D1Database) {
   const { results } = await db
-    .prepare("SELECT id, slug, heiti, latneskt_heiti, aett, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND riki = 'jurt' AND sida = 1 AND forsidumynd_id IS NOT NULL")
+    .prepare("SELECT id, slug, heiti, latneskt_heiti, aett, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND riki = 'jurt' AND raektud = 0 AND sida = 1 AND forsidumynd_id IS NOT NULL")
     .all<Leikjurt>()
   return results
 }

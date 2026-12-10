@@ -1,5 +1,5 @@
 {
-  "_lysing": "Tillaga Claude að tínslu eftir hlutum (SPEC 6g), miðað við Suðurland. Hver færsla: [hluti, frá, til, athugasemd]. Grasakonan fer yfir í admin („Tínsla eftir hlutum“ í tegundarforminu). Sett inn með scripts/flytja-inn-tinslu.mjs, sem sleppir tegundum sem hafa þegar tínslu eftir hlutum.",
+  "_lysing": "Tillaga Claude að tínslu eftir hlutum (SPEC 6g), miðað við Suðurland. Hver færsla: [hluti, frá, til, athugasemd]. Grasakonan fer yfir í admin („Tínsla eftir hlutum“ í tegundarforminu). Sett inn með scripts/flytja-inn-tinslu.mjs, sem sleppir tegundum sem hafa þegar tínslu eftir hlutum. Ræktuðu jurtirnar í Garðinum (data/gardur.json) bættust við 10. desember 2026.",
   "adalblaber": [
     [
       "ber",
@@ -830,6 +830,118 @@
       7,
       9,
       "Þegar blómin hafa opnast vel"
+    ]
+  ],
+  "kartafla": [
+    [
+      "rot",
+      8,
+      9,
+      "Þegar grösin fara að falla"
+    ]
+  ],
+  "gulrofa": [
+    [
+      "rot",
+      8,
+      10,
+      "Sætari eftir fyrstu frost"
+    ]
+  ],
+  "gulrot": [
+    [
+      "rot",
+      8,
+      10,
+      null
+    ]
+  ],
+  "graenkal": [
+    [
+      "blod",
+      8,
+      11,
+      "Sætara eftir frost"
+    ]
+  ],
+  "blomkal": [
+    [
+      "blom",
+      8,
+      9,
+      "Áður en hnappurinn gisnar"
+    ]
+  ],
+  "hnudkal": [
+    [
+      "stongull",
+      7,
+      9,
+      "Hnúðurinn, áður en hann trénar"
+    ]
+  ],
+  "graslaukur": [
+    [
+      "blod",
+      5,
+      9,
+      null
+    ]
+  ],
+  "steinselja": [
+    [
+      "blod",
+      6,
+      9,
+      null
+    ]
+  ],
+  "gardablodberg": [
+    [
+      "blod",
+      6,
+      9,
+      null
+    ]
+  ],
+  "piparmynta": [
+    [
+      "blod",
+      6,
+      9,
+      "Helst rétt fyrir blómgun"
+    ]
+  ],
+  "salvia": [
+    [
+      "blod",
+      6,
+      9,
+      null
+    ]
+  ],
+  "rabarbari": [
+    [
+      "stongull",
+      6,
+      8,
+      "Aðeins stilkarnir"
+    ]
+  ],
+  "rifsber": [
+    [
+      "ber",
+      8,
+      9,
+      null
+    ]
+  ],
+  "stikilsber": [
+    [
+      "ber",
+      8,
+      9,
+      null
     ]
   ]
 }

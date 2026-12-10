@@ -18,6 +18,7 @@ beforeAll(async () => {
        (6, 'hrutaber', 'Hrútaber', 'jurt', 'jurt', 1, 'birt', 'hrutaber'),
        (7, 'falin', 'Falin', 'jurt', 'jurt', 1, 'drog', 'falin')`,
     ),
+    env.DB.prepare("INSERT INTO tegundir (id, slug, heiti, riki, hopur, raektud, sida, stada, leit) VALUES (8, 'rabarbari', 'Rabarbari', 'jurt', 'jurt', 1, 1, 'birt', 'rabarbari')"),
     env.DB.prepare("INSERT INTO tinsla (tegund_id, hluti, fra, til) VALUES (2, 'ber', 8, 9), (6, 'ber', 8, 9), (3, 'blod', 5, 6)"),
   ])
 })
@@ -32,11 +33,12 @@ describe('/jurtir?flokkur=', () => {
     expect(await heiti('/jurtir?flokkur=tre')).toEqual(['birki', 'blaber'])
     expect(await heiti('/jurtir?flokkur=thorungur')).toEqual(['sol'])
     expect(await heiti('/jurtir?flokkur=sveppur')).toEqual(['kualubbi'])
-    expect(await heiti('/jurtir?flokkur=jurt')).toEqual(['blodberg', 'hrutaber'])
+    expect(await heiti('/jurtir?flokkur=jurt')).toEqual(['blodberg', 'hrutaber']) // ræktaðar jurtir ekki með villtum
+    expect(await heiti('/jurtir?flokkur=gardur')).toEqual(['rabarbari'])
   })
 
   it('hunsar óþekktan flokk og merkir valinn flipa', async () => {
-    expect(await heiti('/jurtir?flokkur=<script>')).toHaveLength(6)
+    expect(await heiti('/jurtir?flokkur=<script>')).toHaveLength(7)
     expect(await (await fetchW('/jurtir?flokkur=ber')).text()).toContain('href="/jurtir?flokkur=ber#tegundir" aria-current="page"')
   })
 })

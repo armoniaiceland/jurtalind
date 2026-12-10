@@ -41,7 +41,7 @@ for (const t of tegundir) {
   if (adeins.length && !adeins.includes(t.slug)) continue
   // Án nafna er haldið áfram þar sem frá var horfið: tegundum sem þegar eru sóttar er sleppt.
   if (!adeins.length && ut[t.slug]) continue
-  if (!t.latneskt_heiti) continue
+  if (!t.latneskt_heiti || t.raektud) continue
   const nafn = YFIRSKRIFT[t.slug] ?? t.latneskt_heiti.replace(/\s+(s\.l\.|agg\.|coll\.)$/, '').replace(/\s+(subsp|var|ssp)\.\s+\S+$/, '')
   const m = await saekja(`${API}/species/match?name=${encodeURIComponent(nafn)}&strict=false`)
   if (!m.usageKey || m.matchType === 'NONE' || (m.matchType === 'HIGHERRANK' && !YFIRSKRIFT[t.slug])) {

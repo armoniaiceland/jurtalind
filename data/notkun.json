@@ -434,6 +434,41 @@
       "lysing_md": "Gufa af kamillutei hefur verið önduð að sér við kvefi, og teið notað sem skol við hálsbólgu og munnsárum.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun kamillu til innöndunar við kvefi og sem skol við smávægilegum sárum og bólgu í munni og hálsi.",
       "varud_md": "- **Ekki gufu fyrir börn** (hætta á bruna).\n- **Ofnæmi** fyrir körfublómaætt: notið ekki.\n- **Leitið læknis** við háum hita eða mæði.",
       "heimild": "EMA/HMPC, einrit um Matricariae flos."
+    },
+    {
+      "tegund": "steinselja",
+      "kvilli": "Vægir þvagfærakvillar",
+      "lysing_md": "Steinselja hefur verið notuð til að auka þvagmyndun.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun steinseljurótar og -blaða til að auka þvagmyndun og skola þvagfærin við vægum kvillum, ásamt nægri vökvaneyslu.",
+      "varud_md": "- **Ekki á meðgöngu** í lækningaskömmtum.\n- **Ekki við nýrnasjúkdómum** eða bjúg vegna hjarta- eða nýrnabilunar.\n- **Leitið læknis** við hita, blóði í þvagi eða verkjum.",
+      "heimild": "EMA/HMPC, einrit um Petroselini herba og Petroselini radix."
+    },
+    {
+      "tegund": "gardablodberg",
+      "kvilli": "Hósti",
+      "lysing_md": "Te af garðablóðbergi er drukkið við hósta, einkum með slími.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun garðablóðbergs (*Thymus vulgaris*) við hósta með slími í tengslum við kvef.",
+      "varud_md": "- **Ofnæmi** fyrir varablómaætt: notið ekki.\n- **Ilmkjarnaolía er ekki til inntöku.**\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við hósta sem varir lengur en viku, mæði eða háum hita.",
+      "heimild": "EMA/HMPC, einrit um Thymi herba."
+    },
+    {
+      "tegund": "piparmynta",
+      "kvilli": "Meltingaróþægindi og vindgangur",
+      "lysing_md": "Te af piparmyntublöðum er drukkið eftir mat við meltingaróþægindum, uppþembu og vindgangi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun piparmyntublaða við vægum meltingaróþægindum og vindgangi.",
+      "varud_md": "- Getur aukið **brjóstsviða** og bakflæði.\n- **Ekki fyrir börn** yngri en 4 ára.\n- **Leitið læknis** við verkjum sem vara eða versna.",
+      "heimild": "EMA/HMPC, einrit um Menthae piperitae folium."
+    },
+    {
+      "tegund": "salvia",
+      "kvilli": "Hálsbólga og munnsár",
+      "lysing_md": "Te af salvíu er notað sem skol eða til að gurgla við hálsbólgu og bólgu í munni.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun salvíublaða við bólgu í munni og hálsi.",
+      "varud_md": "- Inniheldur **þújón**: notið ekki lengur en viku í senn.\n- **Ekki á meðgöngu eða með brjóstagjöf**, og ekki við flogaveiki.\n- **Leitið læknis** við hálsbólgu með háum hita.",
+      "heimild": "EMA/HMPC, einrit um Salviae officinalis folium."
+    },
+    {
+      "tegund": "salvia",
+      "kvilli": "Mikil svitamyndun",
+      "lysing_md": "Salvía hefur lengi verið notuð til að draga úr svitamyndun, meðal annars hitakófum á breytingaskeiði.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun salvíublaða við of mikilli svitamyndun.",
+      "varud_md": "- Inniheldur **þújón**: notið ekki lengi í senn.\n- **Ekki á meðgöngu eða með brjóstagjöf**, og ekki við flogaveiki.\n- **Leitið læknis** við nætursvita án skýringar.",
+      "heimild": "EMA/HMPC, einrit um Salviae officinalis folium."
     }
   ]
 }

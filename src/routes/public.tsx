@@ -460,18 +460,20 @@ opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
   const [t, r, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id, riki, hopur FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
+    db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id, riki, hopur, raektud FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
     db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
     saekjaTinslu(db),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
-  // Flokkar Jurtabókarinnar: sveppir eftir ríki, ber eftir tínslu hlutans „ber“, annað eftir `hopur`.
+  // Flokkar Jurtabókarinnar: sveppir eftir ríki, ber eftir tínslu hlutans „ber“, ræktaðar jurtir í
+  // „Garðinum“ (ekki með villtum jurtum, nema berjunum), annað eftir `hopur`.
   const berId = new Set(tinslubil.filter((b) => b.hluti === 'ber').map((b) => b.tegund_id))
   const iFlokki = (x: Rod, f: string) =>
     f === 'sveppur' ? x.riki === 'sveppur'
     : f === 'ber' ? berId.has(x.id as number)
-    : x.riki !== 'sveppur' && x.hopur === f
+    : f === 'gardur' ? x.raektud === 1
+    : x.riki !== 'sveppur' && x.raektud !== 1 && x.hopur === f
   const flokkar = (Object.keys(vefur.verkfaeri.flokkar) as (keyof typeof vefur.verkfaeri.flokkar)[])
     .map((f) => ({ f, n: f === '' ? r.results.length : r.results.filter((x) => iFlokki(x, f)).length }))
     .filter((x) => x.n > 0)

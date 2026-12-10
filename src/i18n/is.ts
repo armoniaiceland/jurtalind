@@ -187,7 +187,7 @@ export const vefur = {
     takaThattInngangur: 'Jurtalind verður til með lesendum. Spurðu grasakonuna, segðu frá því sem þú manst eða merktu á kortið hvar þú fannst jurt. Grasakonan les allt áður en það birtist.',
     jurtabokinSjalf: 'Allar jurtir',
     opnaJurtabokina: 'Opna Jurtabókina',
-    flokkar: { '': 'Allt', jurt: 'Jurtir', tre: 'Tré og lyng', ber: 'Ber', thorungur: 'Þang og þari', flett: 'Fléttur', sveppur: 'Sveppir' },
+    flokkar: { '': 'Allt', jurt: 'Jurtir', tre: 'Tré og lyng', ber: 'Ber', thorungur: 'Þang og þari', flett: 'Fléttur', sveppur: 'Sveppir', gardur: 'Garðurinn' },
     flokkarMerki: 'Sýna',
     ekkertIFlokki: 'Engin tegund í þessum flokki enn.',
     efnisgerdir: { '': 'Allt', greinar: 'Greinar', uppskriftir: 'Uppskriftir' },
@@ -930,6 +930,7 @@ export const admin = {
     tinsla_til: 'Tínsla til',
     sida: 'Full síða í Jurtabókinni',
     fela_a_korti: 'Fela á korti (sjaldgæf eða friðuð tegund)',
+    raektud: 'Ræktuð jurt (birtist í „Garðinum“, ekki með villtum jurtum)',
     eiginleikar: 'Einkenni til greiningar',
     tinslaHlutar: 'Tínsla eftir hlutum',
     tinslaHlutarHjalp:
