@@ -29,11 +29,10 @@
     "POSTUR_FRA": "bokanir@jurtalind.is",
     "TILKYNNING_NETFONG": "vetrarkvold@gmail.com,armoniaiceland@gmail.com"
   },
-  // Tenging fyrir tölvupóst (SPEC.md 6i). Deploy með henni mistekst nema Email Routing sé virkt
-  // á jurtalind.is og bæði netföngin staðfest þar, svo hún er óvirk þangað til:
-  // "send_email": [
-  //   { "name": "POSTUR", "allowed_destination_addresses": ["vetrarkvold@gmail.com", "armoniaiceland@gmail.com"] }
-  // ],
+  // Tenging fyrir tölvupóst (SPEC.md 6i): Email Routing á jurtalind.is, aðeins á staðfest netföng.
+  "send_email": [
+    { "name": "POSTUR", "allowed_destination_addresses": ["vetrarkvold@gmail.com", "armoniaiceland@gmail.com"] }
+  ],
   "routes": [
     { "pattern": "jurtalind.is", "custom_domain": true },
     { "pattern": "www.jurtalind.is", "custom_domain": true }
