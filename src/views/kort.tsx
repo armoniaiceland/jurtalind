@@ -9,11 +9,12 @@ const K = vefur.kort
 const stig = (n: number) => (n >= 5 ? 3 : n >= 2 ? 2 : 1)
 
 /** Kortið á /kort: reitir með fundum, hver reitur tengill á lista funda í honum. */
-export function Islandskort(props: { reitir: Map<string, number>; valinn?: string | null; slod: (reitur: string) => string }) {
+export function Islandskort(props: { reitir: Map<string, number>; valinn?: string | null; slod: (reitur: string) => string; utbreidsla?: string[] }) {
   return (
-    <svg class="islandskort" viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
+    <svg class={props.utbreidsla?.length ? 'islandskort utbreidslukort' : 'islandskort'} viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
       <title id="kort-titill">{K.kortTitill(props.reitir.size)}</title>
       <path class="kort-land" d={UTLINA} />
+      {props.utbreidsla && <Utbreidslureitir reitir={props.utbreidsla} />}
       {[...props.reitir].map(([reitur, n]) => {
         const h = reitHorn(reitur)
         if (!h) return null
@@ -24,6 +25,31 @@ export function Islandskort(props: { reitir: Map<string, number>; valinn?: strin
             </rect>
           </a>
         )
+      })}
+    </svg>
+  )
+}
+
+/** Útbreiðsla sem daufir reitir, undir fundum lesenda. Einn slóði, svo kortið haldist létt. */
+function Utbreidslureitir(props: { reitir: string[] }) {
+  const d = props.reitir
+    .map(reitHorn)
+    .filter((h): h is [number, number, number, number] => !!h)
+    .map(([x, y, b, h]) => `M${x.toFixed(1)},${y.toFixed(1)}h${b.toFixed(1)}v${h.toFixed(1)}h${(-b).toFixed(1)}z`)
+    .join('')
+  return <path class="kort-utbreidsla" d={d} shape-rendering="crispEdges" />
+}
+
+/** Lítið útbreiðslukort fyrir síðu tegundar. */
+export function Utbreidslukort(props: { heiti: string; reitir: string[]; fundir?: string[] }) {
+  const U = vefur.utbreidsla
+  return (
+    <svg class="islandskort utbreidslukort" viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-label={U.kortTitill(props.heiti, props.reitir.length)}>
+      <path class="kort-land" d={UTLINA} />
+      <Utbreidslureitir reitir={props.reitir} />
+      {(props.fundir ?? []).map((r) => {
+        const h = reitHorn(r)
+        return h && <rect class="kort-reitur stig-3" x={h[0].toFixed(1)} y={h[1].toFixed(1)} width={h[2].toFixed(1)} height={h[3].toFixed(1)} />
       })}
     </svg>
   )

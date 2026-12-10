@@ -18,6 +18,7 @@ import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
 import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
 import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
+import { Utbreidslukort } from '../views/kort'
 
 export const opinbert = new Hono<AppEnv>()
 
@@ -536,7 +537,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
     db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
   ])
   if (!j) return ekkiFundid(c, t)
-  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil, fundir] = await Promise.all([
+  const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil, fundaradir, utbr] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
     db.prepare('SELECT nytjar FROM nytjar WHERE tegund_id = ?').bind(j.id).all<Rod>(),
@@ -547,8 +548,19 @@ opinbert.get('/jurtir/:slug', async (c) => {
     saekjaTinslu(db, j.id),
     j.fela_a_korti
       ? null
-      : db.prepare("SELECT count(*) AS n FROM innsendingar WHERE tegund = 'fundur' AND stada = 'birt' AND tegund_id = ?").bind(j.id).first<{ n: number }>(),
+      : db.prepare("SELECT reitur FROM innsendingar WHERE tegund = 'fundur' AND stada = 'birt' AND tegund_id = ?").bind(j.id).all<{ reitur: string | null }>(),
+    // Útbreiðsla er falin með sama haki og fundir, fyrir sjaldgæfar og friðaðar tegundir.
+    j.fela_a_korti
+      ? null
+      : Promise.all([
+          db.prepare('SELECT reitur FROM utbreidsla WHERE tegund_id = ?').bind(j.id).all<{ reitur: string }>(),
+          db.prepare('SELECT gbif_key FROM utbreidsla_uppruni WHERE tegund_id = ?').bind(j.id).first<{ gbif_key: number }>(),
+        ]),
   ])
+  const fundir = fundaradir ? { n: fundaradir.results.length } : null
+  const fundareitir = (fundaradir?.results ?? []).map((r) => r.reitur).filter((r): r is string => !!r)
+  const utbreidslureitir = utbr ? utbr[0].results.map((r) => r.reitur) : []
+  const gbifKey = utbr?.[1]?.gbif_key
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
     <Rammi
@@ -641,6 +653,33 @@ opinbert.get('/jurtir/:slug', async (c) => {
             )}
             {j.einkenni_md && (<section class="meginmal"><h2>{vefur.einkenni}</h2><Md texti={j.einkenni_md} /></section>)}
             {j.busvaedi_md && (<section class="meginmal"><h2>{vefur.busvaedi}</h2><Md texti={j.busvaedi_md} /></section>)}
+            {utbreidslureitir.length > 0 && (
+              <section class="meginmal utbreidsla" id="utbreidsla">
+                <h2>{vefur.utbreidsla.titill}</h2>
+                <p>{vefur.utbreidsla.texti(utbreidslureitir.length)}</p>
+                <figure>
+                  <Utbreidslukort heiti={j.heiti} reitir={utbreidslureitir} fundir={fundareitir} />
+                  <figcaption>
+                    <ul class="kort-skyring vidmot smatt">
+                      <li class="s-utbreidsla">{vefur.utbreidsla.skyringUtbreidsla}</li>
+                      {fundareitir.length > 0 && <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>}
+                    </ul>
+                  </figcaption>
+                </figure>
+                <p class="smatt aukatexti">
+                  {vefur.utbreidsla.heimild}
+                  {gbifKey && (
+                    <>
+                      {' '}
+                      <a class="tengill" href={`https://www.gbif.org/occurrence/search?country=IS&taxon_key=${gbifKey}`} rel="noopener">{vefur.utbreidsla.gbif}</a>
+                    </>
+                  )}
+                </p>
+                <p class="vidmot">
+                  <a class="tengill" href={`/kort?tegund=${encodeURIComponent(j.slug)}`}>{`${vefur.utbreidsla.skodaKort} →`}</a>
+                </p>
+              </section>
+            )}
             {j.frodleikur_md && (<section class="meginmal"><h2>{vefur.frodleikur}</h2><Md texti={j.frodleikur_md} /></section>)}
             {notk.length > 0 && (
               <section class="meginmal" id="notkun">

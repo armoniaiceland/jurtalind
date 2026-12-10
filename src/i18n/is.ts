@@ -392,6 +392,17 @@ export const vefur = {
     tengill: 'Leita eftir kvillum',
     engarFaerslur: 'Engar færslur enn.',
   },
+  utbreidsla: {
+    titill: 'Útbreiðsla',
+    texti: (reitir: number) => `Skráð í ${reitir} ${reitir % 10 === 1 && reitir % 100 !== 11 ? 'reit' : 'reitum'} (10 × 10 km) um landið.`,
+    engin: 'Engar opnar skráningar um útbreiðslu fundust fyrir þessa tegund.',
+    kortTitill: (heiti: string, reitir: number) => `Kort af Íslandi sem sýnir útbreiðslu tegundarinnar ${heiti} í ${reitir} reitum`,
+    heimild: 'Heimild: skráningar Náttúrufræðistofnunar Íslands og fleiri á GBIF.org (CC BY 4.0), taldar í 10 km reiti.',
+    gbif: 'Sjá skráningarnar á GBIF',
+    skodaKort: 'Sjá á kortinu, með fundum lesenda',
+    skyringUtbreidsla: 'Útbreiðsla samkvæmt skráningum Náttúrufræðistofnunar',
+    skyringFundir: 'Fundir lesenda',
+  },
   kort: {
     titill: 'Kortið',
     inngangur:

@@ -670,6 +670,15 @@ Hvert spil hefur:
 - **Skipulögð gögn (schema.org JSON-LD):** `WebSite` með leit á forsíðu, `Article` fyrir greinar og jurtir (með `Taxon`), `Recipe` með hráefnum og skrefum fyrir uppskriftir, `Person` fyrir Guðnýju á `/boka`. JSON er öruggt í `<script>` (`<` kóðað).
 - **`/sitemap.xml`:** fastar síður, mánuðir dagatalsins, gömlu bækurnar og allt birt efni (jurtir með síðu, greinar, uppskriftir, upplýsingasíður, spil) með `lastmod`. `robots.txt` vísar á það.
 - Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
+
+## 6k. Útbreiðslukort (10. desember 2026)
+
+- **Gögn:** skráningar tegundanna á Íslandi á GBIF.org með leyfi CC BY 4.0 eða CC0 (aðallega „Observational database of Icelandic plants“ og plöntusafn Náttúrufræðistofnunar Íslands; iNaturalist o.fl. með CC BY-NC eru ekki notuð). Skráningum með meiri óvissu en 10 km er sleppt.
+- **`scripts/saekja-utbreidslu.mjs`** finnur tegundina í GBIF (undirtegundum sleppt, svo öll tegundin er talin; `YFIRSKRIFT` fyrir undantekningar, t.d. túnfífill = ættkvíslin *Taraxacum*), telur skráningar í 10 km reitum kortsins og skrifar `data/utbreidsla.json`. Nákvæm hnit eru aldrei vistuð. `scripts/flytja-inn-utbreidslu.mjs --local|--remote` setur skrána í D1 (töflur `utbreidsla` og `utbreidsla_uppruni`, flutningur `0011`).
+- **Síða tegundar:** kaflinn „Útbreiðsla“ með litlu Íslandskorti: útbreiðsla í daufum lit og fundir lesenda í gulu, heimild og tengill á skráningarnar á GBIF.
+- **`/kort`:** þegar jurt er valin birtist útbreiðsla hennar undir fundum lesenda. Allar tegundir með útbreiðslu eru í listanum.
+- **„Fela á korti“** felur líka útbreiðsluna, fyrir sjaldgæfar og friðaðar tegundir.
+- Uppfært með því að keyra skriftuna aftur (t.d. árlega).
 ## 7. Öryggi og persónuvernd
 
 - Allur notendatexti (innsendingar og spjallspurningar) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown

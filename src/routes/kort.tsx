@@ -78,16 +78,24 @@ kort.get('/kort.svg', (c) => {
 kort.get('/kort', async (c) => {
   const db = c.env.DB
   const s = lesaSiu((k) => c.req.query(k))
-  const [t, fundir, tegundir] = await Promise.all([
+  const [t, fundir, tegundir, utbr] = await Promise.all([
     saekjaTexta(db),
     saekjaFundi(db, s),
     db
       .prepare(
-        `SELECT DISTINCT t.slug, t.heiti FROM innsendingar i JOIN tegundir t ON t.id = i.tegund_id
-         WHERE i.tegund = 'fundur' AND i.stada = 'birt' AND t.stada = 'birt' AND t.fela_a_korti = 0`,
+        `SELECT t.slug, t.heiti FROM tegundir t WHERE t.stada = 'birt' AND t.fela_a_korti = 0 AND (
+           EXISTS (SELECT 1 FROM innsendingar i WHERE i.tegund_id = t.id AND i.tegund = 'fundur' AND i.stada = 'birt')
+           OR EXISTS (SELECT 1 FROM utbreidsla u WHERE u.tegund_id = t.id))`,
       )
       .all<{ slug: string; heiti: string }>(),
+    s.tegund
+      ? db
+          .prepare("SELECT u.reitur FROM utbreidsla u JOIN tegundir t ON t.id = u.tegund_id WHERE t.slug = ? AND t.stada = 'birt' AND t.fela_a_korti = 0")
+          .bind(s.tegund)
+          .all<{ reitur: string }>()
+      : null,
   ])
+  const utbreidsla = utbr?.results.map((r) => r.reitur) ?? []
   tegundir.results.sort((a, b) => islenskRod(a.heiti, b.heiti))
 
   const reitir = new Map<string, number>()
@@ -155,7 +163,16 @@ kort.get('/kort', async (c) => {
           <p class="skra-fjoldi" role="status">{fundir.length ? K.fjoldi(fundir.length) : siad ? K.ekkert : K.ekkertEnn}</p>
           <div class="kort-grind">
             <figure class="kort-mynd">
-              <Islandskort reitir={reitir} valinn={s.reitur} slod={slod} />
+              <Islandskort reitir={reitir} valinn={s.reitur} slod={slod} utbreidsla={utbreidsla.length ? utbreidsla : undefined} />
+              {utbreidsla.length > 0 && (
+                <figcaption>
+                  <ul class="kort-skyring vidmot smatt">
+                    <li class="s-utbreidsla">{vefur.utbreidsla.skyringUtbreidsla}</li>
+                    <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>
+                  </ul>
+                  <p class="smatt aukatexti">{vefur.utbreidsla.heimild}</p>
+                </figcaption>
+              )}
             </figure>
             <div class="kort-hlid" id="reitur">
               {s.reitur ? (
