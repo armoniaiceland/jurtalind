@@ -697,5 +697,139 @@
       9,
       "Ungir, stinnir sveppir"
     ]
+  ],
+  "horbladka": [
+    [
+      "blod",
+      6,
+      8,
+      "Blöðin, helst fyrir eða um blómgun"
+    ]
+  ],
+  "blodrot": [
+    [
+      "rot",
+      9,
+      10,
+      "Jarðstöngullinn að hausti"
+    ]
+  ],
+  "mariuvondur": [
+    [
+      "heil",
+      7,
+      8,
+      "Í blóma"
+    ]
+  ],
+  "blakolla": [
+    [
+      "heil",
+      7,
+      8,
+      "Í blóma"
+    ]
+  ],
+  "gardahjalmgras": [
+    [
+      "blod",
+      7,
+      8,
+      "Í blóma; notið hanska"
+    ]
+  ],
+  "klukkublom": [
+    [
+      "blod",
+      6,
+      8,
+      null
+    ]
+  ],
+  "gullkollur": [
+    [
+      "blom",
+      6,
+      7,
+      "Til litunar"
+    ]
+  ],
+  "vetrarblom": [
+    [
+      "blom",
+      5,
+      6,
+      "Fá blóm af hverri breiðu"
+    ]
+  ],
+  "graenlilja": [
+    [
+      "blod",
+      6,
+      8,
+      null
+    ]
+  ],
+  "fjalladunurt": [
+    [
+      "blod",
+      6,
+      7,
+      "Ung blöð og sprotar"
+    ]
+  ],
+  "ljosadunurt": [
+    [
+      "blod",
+      6,
+      7,
+      "Ung blöð og sprotar"
+    ]
+  ],
+  "myrfjola": [
+    [
+      "blom",
+      5,
+      6,
+      null
+    ],
+    [
+      "blod",
+      5,
+      7,
+      "Ung blöð"
+    ]
+  ],
+  "reyrgresi": [
+    [
+      "heil",
+      6,
+      8,
+      "Þurrkað til ilms"
+    ]
+  ],
+  "skeljamura": [
+    [
+      "rot",
+      9,
+      10,
+      null
+    ]
+  ],
+  "thistill": [
+    [
+      "stongull",
+      5,
+      6,
+      "Ungir stönglar, þyrnar fjarlægðir"
+    ]
+  ],
+  "kamilla": [
+    [
+      "blom",
+      7,
+      9,
+      "Þegar blómin hafa opnast vel"
+    ]
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "_lysing": "Tillaga að einkennum til greiningar (SPEC.md 6b), samin 9. desember 2026 og ekki yfirfarin af grasakonunni. Sett inn með scripts/flytja-inn-eiginleika.mjs, sem sleppir tegundum sem hafa þegar einkenni. Eftir það eru einkennin leiðrétt í tegundarforminu í admin, ekki hér. Þörungar, fléttur og elftingar hafa engin blóm og fá aðeins hæð og búsvæði. Sveppirnir 13 bættust við 9. desember 2026 (hattlitur, hvað er undir hattinum og búsvæði); gorkúla og kantarella eru skráðar sem „slétt eða hrukkótt“ því þær hafa hvorki fanir né pípur. Þrettán jurtir bættust við 9. desember 2026 (klófífa, hófsóley, brennisóley, skessujurt, spánarkerfill, fjórar þang- og þarategundir, ilmreyr, augnfró, selgresi og blóðkollur).",
+  "_lysing": "Tillaga að einkennum til greiningar (SPEC.md 6b), samin 9. desember 2026 og ekki yfirfarin af grasakonunni. Sett inn með scripts/flytja-inn-eiginleika.mjs, sem sleppir tegundum sem hafa þegar einkenni. Eftir það eru einkennin leiðrétt í tegundarforminu í admin, ekki hér. Þörungar, fléttur og elftingar hafa engin blóm og fá aðeins hæð og búsvæði. Sveppirnir 13 bættust við 9. desember 2026 (hattlitur, hvað er undir hattinum og búsvæði); gorkúla og kantarella eru skráðar sem „slétt eða hrukkótt“ því þær hafa hvorki fanir né pípur. Þrettán jurtir bættust við 9. desember 2026 (klófífa, hófsóley, brennisóley, skessujurt, spánarkerfill, fjórar þang- og þarategundir, ilmreyr, augnfró, selgresi og blóðkollur). Fjórtán jurtir bættust við 10. desember 2026 (horblaðka, blóðrót, maríuvöndur, blákolla, garðahjálmgras, klukkublóm, geldingahnappur, húsapuntur, flóðapuntur, helluhnoðri, gullkollur, sóldögg, vetrarblóm og ferlaufungur), og síðan grænlilja, fjalladúnurt, ljósadúnurt, marhálmur, mýrfjóla, reyrgresi, skeljamura, þistill alaskalúpína og kamilla.",
   "adalblaber": {
     "blomlitur": [
       "bleikur",
@@ -1620,6 +1620,467 @@
     ],
     "busvaedi": [
       "tun"
+    ]
+  },
+  "horbladka": {
+    "blomlitur": [
+      "hvitur",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "myri",
+      "lakur"
+    ],
+    "blomgun_manudur": [
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "blodrot": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett",
+      "tennt"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "moi",
+      "tun"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "mariuvondur": {
+    "blomlitur": [
+      "fjolublar"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "tun",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "blakolla": {
+    "blomlitur": [
+      "fjolublar",
+      "blar"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "tun"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "gardahjalmgras": {
+    "blomlitur": [
+      "bleikur",
+      "hvitur"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "klukkublom": {
+    "blomlitur": [
+      "hvitur",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "skogur",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "geldingahnappur": {
+    "blomlitur": [
+      "bleikur"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "melur",
+      "fjara",
+      "fjoll"
+    ],
+    "blomgun_manudur": [
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "husapuntur": {
+    "blomlitur": [
+      "graenn"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "midlungs",
+      "ha"
+    ],
+    "busvaedi": [
+      "byggd",
+      "tun"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "flodapuntur": {
+    "blomlitur": [
+      "graenn"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "lakur",
+      "myri"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "helluhnodri": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "melur",
+      "hraun"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "gullkollur": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "melur",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "soldogg": {
+    "blomlitur": [
+      "hvitur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "myri"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "vetrarblom": {
+    "blomlitur": [
+      "fjolublar",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "melur",
+      "fjoll"
+    ],
+    "blomgun_manudur": [
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  "ferlaufungur": {
+    "blomlitur": [
+      "graenn"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "skogur",
+      "hraun"
+    ],
+    "blomgun_manudur": [
+      "6"
+    ]
+  },
+  "graenlilja": {
+    "blomlitur": [
+      "hvitur",
+      "graenn"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "skogur",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "7"
+    ]
+  },
+  "fjalladunurt": {
+    "blomlitur": [
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "lakur",
+      "fjoll"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "ljosadunurt": {
+    "blomlitur": [
+      "hvitur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "lakur",
+      "skogur"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "marhalmur": {
+    "haed": [
+      "ha"
+    ],
+    "busvaedi": [
+      "fjara"
+    ]
+  },
+  "myrfjola": {
+    "blomlitur": [
+      "fjolublar",
+      "hvitur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "myri",
+      "lakur"
+    ],
+    "blomgun_manudur": [
+      "5",
+      "6"
+    ]
+  },
+  "reyrgresi": {
+    "blomlitur": [
+      "brunn"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "tun",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "skeljamura": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "fjara"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "thistill": {
+    "blomlitur": [
+      "fjolublar"
+    ],
+    "bladgerd": [
+      "sepott"
+    ],
+    "haed": [
+      "midlungs",
+      "ha"
+    ],
+    "busvaedi": [
+      "byggd",
+      "tun"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "lupina": {
+    "blomlitur": [
+      "blar"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "midlungs",
+      "ha"
+    ],
+    "busvaedi": [
+      "melur",
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "kamilla": {
+    "blomlitur": [
+      "hvitur",
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett",
+      "mjo"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8",
+      "9"
     ]
   }
 }

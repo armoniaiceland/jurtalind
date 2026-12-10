@@ -287,6 +287,153 @@
       "lysing_md": "Hárdepla var lyfjajurt í apótekum fyrri alda og hefur verið mikið notuð sem lækningajurt, einkum í te við hósta og kvefi.\n\nEngar rannsóknir styðja þessa notkun og Lyfjastofnun Evrópu hefur ekki gefið út einrit um hana. Þetta er hefð en ekki sannreynd meðferð.",
       "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** ef hósti varir lengur en viku, eða ef hiti, mæði eða blóðugur uppgangur fylgir.",
       "heimild": "Íslenska Wikipedia (Hárdepla); hefð í evrópskum alþýðulækningum."
+    },
+    {
+      "tegund": "horbladka",
+      "kvilli": "Lystarleysi og meltingartruflanir",
+      "lysing_md": "Horblaðka er mjög beisk og te af blöðunum hefur verið drukkið til að örva matarlyst og meltingu. Oddur Hjaltalín segir hana „magastyrkjandi“.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun horblöðkublaða við lystarleysi og vægum meltingaróþægindum. Þetta er hefð en ekki sannreynd meðferð.",
+      "varud_md": "- **Ekki við** niðurgangi, ristilbólgu eða magasári.\n- Stórir skammtar geta valdið **ógleði og uppköstum**.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við langvarandi lystarleysi eða þyngdartapi.",
+      "heimild": "Oddur Hjaltalín (1830). Íslenzk grasafræði. EMA/HMPC, einrit um Menyanthidis trifoliatae folium."
+    },
+    {
+      "tegund": "blodrot",
+      "kvilli": "Vægur niðurgangur",
+      "lysing_md": "Rót blóðrótar er rík af sútunarefnum (barkandi efnum) og seyði af henni hefur verið drukkið við niðurgangi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun blóðrótar við vægum, bráðum niðurgangi.",
+      "varud_md": "- Notið **ekki lengur en 3–4 daga**.\n- **Leitið læknis** ef niðurgangur varir, ef hiti eða blóð fylgir, eða hjá börnum og öldruðum.\n- Getur **ert maga**.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "EMA/HMPC, einrit um Tormentillae rhizoma. Oddur Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "blodrot",
+      "kvilli": "Bólga í munni og tannholdi",
+      "lysing_md": "Seyði af rótinni hefur verið notað sem munnskol við bólgu í munni og tannholdi. EMA viðurkennir einnig þessa hefðbundnu notkun.",
+      "varud_md": "- **Kyngið ekki** skolinu í miklu magni.\n- **Leitið tannlæknis** ef bólga varir lengur en viku.",
+      "heimild": "EMA/HMPC, einrit um Tormentillae rhizoma."
+    },
+    {
+      "tegund": "mariuvondur",
+      "kvilli": "Lystarleysi og uppþemba",
+      "lysing_md": "Maríuvöndur er beiskur eins og gentíanurótin af sömu ætt. Oddur Hjaltalín segir hann góðan „móti matarólyst, vindum og uppþembíngi“. Te var drukkið fyrir máltíð.\n\nEMA viðurkennir hefðbundna notkun gentíanurótar (*Gentiana lutea*) við lystarleysi, en ekki maríuvandar sérstaklega.",
+      "varud_md": "- **Ekki við** magasári eða brjóstsviða.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Oddur Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "blakolla",
+      "kvilli": "Hálsbólga og munnsár",
+      "lysing_md": "Í evrópskri og kínverskri hefð hefur blákolla verið notuð sem skol við hálsbólgu og munnsárum. Hún er barkandi.\n\nEngar traustar rannsóknir styðja notkunina.",
+      "varud_md": "- **Leitið læknis** við hálsbólgu með háum hita eða ef hún varir lengur en viku.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Evrópsk alþýðuhefð; enska heitið self-heal."
+    },
+    {
+      "tegund": "gardahjalmgras",
+      "kvilli": "Hálsbólga",
+      "lysing_md": "Oddur Hjaltalín segir: „Seyði af urtarinnar blöðum er gott að skola með hálsinn móti kverkabólgu.“\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- **Leitið læknis** við hálsbólgu með háum hita, erfiðleikum að kyngja eða ef hún varir lengur en viku.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Oddur Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "klukkublom",
+      "kvilli": "Hósti og brjóstveiki",
+      "lysing_md": "Oddur Hjaltalín segir að „te af blöðum urtarinnar er gott við brjóstveiki“ um vetrarliljuna og skyldar tegundir.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- Blöðin innihalda **arbútín**: notið ekki lengur en viku í senn.\n- **Ekki fyrir börn.**\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við mæði, hita eða hósta sem varir lengur en viku.",
+      "heimild": "Oddur Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "husapuntur",
+      "kvilli": "Vægir þvagfærakvillar",
+      "lysing_md": "Oddur Hjaltalín kallar rót húsapunts „eitthvört hit ágætasta uppleysandi og þvagdrífandi meðal“.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun jarðstönglanna til að auka þvagmyndun og skola þvagfærin við vægum kvillum, ásamt nægri vökvaneyslu.",
+      "varud_md": "- **Ekki við bjúg** vegna hjarta- eða nýrnabilunar.\n- **Leitið læknis** við hita, blóði í þvagi, verkjum eða ef einkenni vara lengur en viku.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "EMA/HMPC, einrit um Graminis rhizoma. Oddur Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "birki",
+      "kvilli": "Liðverkir og gigt",
+      "lysing_md": "Te af birkilaufi hefur lengi verið drukkið við gigt og liðverkjum, og til að auka þvagmyndun. Best er að tína laufið snemma sumars.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun birkilaufs til að auka þvagmyndun við vægum þvagfærakvillum, en ekki við gigt.",
+      "varud_md": "- **Ekki við bjúg** vegna hjarta- eða nýrnabilunar.\n- **Leitið læknis** við bólgnum, heitum liðum eða verkjum sem vara.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "EMA/HMPC, einrit um Betulae folium. Íslensk alþýðuhefð."
+    },
+    {
+      "tegund": "birki",
+      "kvilli": "Exem og húðerting",
+      "lysing_md": "Í íslenskri og norrænni hefð hefur birki verið notað við exemi, bæði sem te og í bað.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- **Leitið læknis** við útbreiddu eða sýktu exemi.\n- Prófið fyrst á litlum bletti húðar.",
+      "heimild": "Íslensk alþýðuhefð."
+    },
+    {
+      "tegund": "njoli",
+      "kvilli": "Húðerting og smá sár",
+      "lysing_md": "Njóli hefur verið notaður í smyrsl við húðertingu, minni bruna og sárum sem gróa illa. Blöðin voru líka lögð beint á húð.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- **Leitið læknis** við sárum sem gróa ekki, merkjum um sýkingu (roða, hita, gröft) eða stærri brunasárum.\n- Blöðin innihalda **oxalsýru**; borðið þau ekki í miklu magni.",
+      "heimild": "Íslensk alþýðuhefð."
+    },
+    {
+      "tegund": "aetihvonn",
+      "kvilli": "Lystarleysi eftir veikindi",
+      "lysing_md": "Ætihvönn hefur verið talin styrkja meltingu og örva matarlyst, einkum þegar fólk er að ná sér eftir veikindi. Rótin er beisk og vermandi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hvannarrótar (*Angelica archangelica*) við lystarleysi og vægum meltingaróþægindum.",
+      "varud_md": "- Hvönn getur valdið **ljósnæmi** húðar.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við langvarandi lystarleysi eða þyngdartapi.",
+      "heimild": "EMA/HMPC, einrit um Angelicae radix."
+    },
+    {
+      "tegund": "tunfifill",
+      "kvilli": "Vörtur",
+      "lysing_md": "Hvít mjólkin úr fíflastöngli hefur lengi verið borin á vörtur og líkþorn, daglega í nokkrar vikur.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- Getur valdið **húðertingu** hjá sumum.\n- **Leitið læknis** við vörtum sem breytast, blæða eða eru í andliti.",
+      "heimild": "Íslensk og evrópsk alþýðuhefð."
+    },
+    {
+      "tegund": "kloelfting",
+      "kvilli": "Vægir þvagfærakvillar og bjúgur",
+      "lysing_md": "Te af klóelftingu hefur verið drukkið til að auka þvagmyndun, við vægum þvagfærakvillum og bjúg. Notaðir eru grænu sumarstönglarnir, ekki rótin.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun klóelftingar til að auka þvagmyndun og skola þvagfærin við vægum kvillum, ásamt nægri vökvaneyslu.",
+      "varud_md": "- **Ekki við bjúg** vegna hjarta- eða nýrnabilunar.\n- Ekki **lengur en 2–4 vikur** í senn.\n- **Ekki fyrir börn** yngri en 12 ára.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við hita, blóði í þvagi eða verkjum.",
+      "heimild": "EMA/HMPC, einrit um Equiseti herba. Íslensk alþýðuhefð."
+    },
+    {
+      "tegund": "haugarfi",
+      "kvilli": "Exem, kláði og húðerting",
+      "lysing_md": "Haugarfi hefur lengi verið notaður í smyrsl og bakstra við kláða, exemi og húðertingu. Hann þykir kælandi og mýkjandi, og nýr arfinn var lagður á bólgna og auma staði.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- Prófið fyrst á **litlum bletti** húðar.\n- **Leitið læknis** við útbreiddu eða sýktu exemi.",
+      "heimild": "Íslensk og evrópsk alþýðuhefð."
+    },
+    {
+      "tegund": "beitilyng",
+      "kvilli": "Blöðrubólga og þvagfæri",
+      "lysing_md": "Te af blómstrandi beitilyngi hefur verið drukkið við vægum þvagfærakvillum og blöðrubólgu, og þykir hafa væg bólgueyðandi áhrif.\n\nEngar rannsóknir styðja þessa notkun, og blöðrubólga getur þurft sýklalyf.",
+      "varud_md": "- **Leitið læknis** við blöðrubólgu sem lagast ekki á 1–2 dögum, eða við hita, bakverk eða blóði í þvagi.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Evrópsk og íslensk alþýðuhefð."
+    },
+    {
+      "tegund": "beitilyng",
+      "kvilli": "Svefnleysi",
+      "lysing_md": "Te af blómum beitilyngs hefur verið drukkið á kvöldin til að róa og bæta svefn.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við langvarandi svefnleysi.",
+      "heimild": "Evrópsk alþýðuhefð."
+    },
+    {
+      "tegund": "blakolla",
+      "kvilli": "Vægur niðurgangur",
+      "lysing_md": "Blákolla er barkandi og te af henni hefur verið drukkið við vægum niðurgangi.\n\nEngar rannsóknir styðja þessa notkun.",
+      "varud_md": "- **Leitið læknis** ef niðurgangur varir lengur en 2–3 daga, eða hiti eða blóð fylgir.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Evrópsk alþýðuhefð."
+    },
+    {
+      "tegund": "kamilla",
+      "kvilli": "Meltingaróþægindi og krampar",
+      "lysing_md": "Te af kamillublómum er drukkið við vægum meltingaróþægindum, uppþembu, vindgangi og krampakenndum verkjum.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun kamillublóma við vægum meltingaróþægindum.",
+      "varud_md": "- **Ofnæmi** fyrir körfublómaætt (t.d. baldursbrá, vallhumli): notið ekki.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við verkjum sem vara eða versna.",
+      "heimild": "EMA/HMPC, einrit um Matricariae flos."
+    },
+    {
+      "tegund": "kamilla",
+      "kvilli": "Streita og svefnleysi",
+      "lysing_md": "Kamillute er víða drukkið á kvöldin til að róa og bæta svefn.\n\nRannsóknir á þessu eru fáar og niðurstöður óljósar; EMA viðurkennir ekki þessa notkun.",
+      "varud_md": "- **Ofnæmi** fyrir körfublómaætt: notið ekki.\n- **Leitið læknis** við langvarandi kvíða eða svefnleysi.",
+      "heimild": "Evrópsk alþýðuhefð."
+    },
+    {
+      "tegund": "kamilla",
+      "kvilli": "Kvef og hálsbólga",
+      "lysing_md": "Gufa af kamillutei hefur verið önduð að sér við kvefi, og teið notað sem skol við hálsbólgu og munnsárum.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun kamillu til innöndunar við kvefi og sem skol við smávægilegum sárum og bólgu í munni og hálsi.",
+      "varud_md": "- **Ekki gufu fyrir börn** (hætta á bruna).\n- **Ofnæmi** fyrir körfublómaætt: notið ekki.\n- **Leitið læknis** við háum hita eða mæði.",
+      "heimild": "EMA/HMPC, einrit um Matricariae flos."
     }
   ]
 }

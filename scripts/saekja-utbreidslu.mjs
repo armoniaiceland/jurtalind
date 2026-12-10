@@ -14,7 +14,7 @@ const bida = (ms) => new Promise((r) => setTimeout(r, ms))
 async function saekja(slod, tilraunir = 4) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(slod, { headers: { 'User-Agent': 'jurtalind-utbreidsla/1.0' } })
+      const r = await fetch(slod, { headers: { 'User-Agent': 'jurtalind-utbreidsla/1.0' }, signal: AbortSignal.timeout(60000) })
       if (r.ok) return await r.json()
       if (i >= tilraunir) throw new Error(`${r.status} ${slod}`)
     } catch (e) {
@@ -39,6 +39,8 @@ const YFIRSKRIFT = {
 
 for (const t of tegundir) {
   if (adeins.length && !adeins.includes(t.slug)) continue
+  // Án nafna er haldið áfram þar sem frá var horfið: tegundum sem þegar eru sóttar er sleppt.
+  if (!adeins.length && ut[t.slug]) continue
   if (!t.latneskt_heiti) continue
   const nafn = YFIRSKRIFT[t.slug] ?? t.latneskt_heiti.replace(/\s+(s\.l\.|agg\.|coll\.)$/, '').replace(/\s+(subsp|var|ssp)\.\s+\S+$/, '')
   const m = await saekja(`${API}/species/match?name=${encodeURIComponent(nafn)}&strict=false`)
