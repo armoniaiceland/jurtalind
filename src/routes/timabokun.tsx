@@ -1,4 +1,4 @@
-// Tímabókun hjá Guðnýju Láru (SPEC.md 6i): /boka. Gestur sendir ósk um tíma; ekkert birtist
+// Tímabókun hjá Guðný Láru (SPEC.md 6i): /boka. Gestur sendir ósk um tíma; ekkert birtist
 // á vefnum og Guðný hefur samband til að ákveða dag og tíma. Sama ruslvörn og formin í 6h:
 // gildra, Turnstile og takmörk á IP-tölu. Bókanirnar eru í /admin/timabokanir.
 

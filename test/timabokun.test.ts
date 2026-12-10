@@ -47,7 +47,7 @@ describe('Tímabókun', () => {
   it('hnappurinn er efst á öllum síðum og formið virkar án JS', async () => {
     const forsida = await (await fetchW('/')).text()
     expect(forsida).toContain('href="/boka"')
-    expect(forsida).toContain('Bóka tíma hjá Guðnýju Láru')
+    expect(forsida).toContain('Bóka tíma hjá Guðný Láru')
     const h = await (await fetchW('/boka')).text()
     expect(h).toContain('action="/boka"')
     expect(h).toContain('name="erindi"')

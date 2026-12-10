@@ -304,11 +304,11 @@ export const vefur = {
     sendaUm: 'Áttu minningu eða fund tengdan þessari jurt? Segðu frá',
   },
   timabokun: {
-    hnappur: 'Bóka tíma hjá Guðnýju Láru',
+    hnappur: 'Bóka tíma hjá Guðný Láru',
     hnappurStuttur: 'Bóka tíma',
-    titill: 'Bóka tíma hjá Guðnýju Láru',
+    titill: 'Bóka tíma hjá Guðný Láru',
     inngangur:
-      'Viltu bóka tíma hjá Guðnýju Láru grasakonu og grasalækni? Ertu með spurningar um heilsu eða lækningamátt náttúrunnar? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar þér.',
+      'Viltu bóka tíma hjá Guðný Láru grasakonu og grasalækni? Ertu með spurningar um heilsu eða lækningamátt náttúrunnar? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar þér.',
     nafn: 'Nafn',
     netfang: 'Netfang',
     simi: 'Sími (valfrjálst)',
@@ -327,9 +327,9 @@ export const vefur = {
     takk: 'Takk, óskin þín er komin til skila',
     takkTexti: 'Guðný Lára hefur samband við þig, í tölvupósti eða síma, til að finna dag og tíma sem hentar ykkur báðum.',
     aForsidu: 'Aftur á forsíðuna',
-    umTitill: 'Um Guðnýju Láru',
+    umTitill: 'Um Guðný Láru',
     um: [
-      'Guðný Lára Gunnarsdóttir er grasakona. Hún stundaði nám í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
+      'Guðný Lára Gunnarsdóttir er grasakona, reikimeistari og tónheilari, og kennir yoga nidra og yin yoga. Hún stundaði nám í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
       'Áhuginn á jurtum nær aftur til bernskunnar: amma hennar kenndi henni að þekkja blóðberg, birki og fjallagrös, og hún ólst upp við garðyrkju og sveitalíf í Grímsnesi, með rætur á Austfjörðum.',
       'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi, skammt frá Kerinu. Þar bjóða þau tónheilun með gongum og söngskálum, Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
       '## Hvað má ræða í tíma',
@@ -760,7 +760,7 @@ export const breytanlegirTextar = [
   { lykill: 'sidur.grasavis_inngangur', hopur: 'Inngangar síðna', merki: 'Grasavís', langur: true, sjalfgefid: 'Jurtaspil úr íslenskri náttúru. Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Heilræðið sprettur af einhverju sem sést á jurtinni sjálfri, svo þú lærir að þekkja hana um leið.' },
   { lykill: 'sidur.grasakarfan_inngangur', hopur: 'Inngangar síðna', merki: 'Grasakarfan', langur: true, sjalfgefid: 'Árstíðabundin dagbók: stuttar færslur með mynd, dagsetningu og stað.' },
   { lykill: 'sidur.innsending_inngangur', hopur: 'Inngangar síðna', merki: 'Minningar og fundir', langur: true, sjalfgefid: vefur.innsending.inngangur },
-  { lykill: 'sidur.boka_um', hopur: 'Inngangar síðna', merki: 'Um Guðnýju Láru (bóka tíma, Markdown)', langur: true, sjalfgefid: vefur.timabokun.um },
+  { lykill: 'sidur.boka_um', hopur: 'Inngangar síðna', merki: 'Um Guðný Láru (bóka tíma, Markdown)', langur: true, sjalfgefid: vefur.timabokun.um },
   { lykill: 'sidur.boka_inngangur', hopur: 'Inngangar síðna', merki: 'Bóka tíma', langur: true, sjalfgefid: vefur.timabokun.inngangur },
   { lykill: 'sidur.spurningar_inngangur', hopur: 'Inngangar síðna', merki: 'Spurðu grasakonuna', langur: true, sjalfgefid: vefur.spurningar.inngangur },
   {
@@ -778,7 +778,7 @@ export const breytanlegirTextar = [
       'Til að verjast ruslpósti notar formið Cloudflare Turnstile, sem athugar hvort sendandinn sé manneskja. Til að takmarka fjölda innsendinga er geymdur dulkóðaður lykill sem er reiknaður út frá IP-tölu og dagsetningu (ekki IP-talan sjálf) í sólarhring.',
       'Ef þú segir frá öðru fólki, til dæmis látnum ættingja, skaltu gæta þess að það sé í lagi gagnvart þeim og fjölskyldu þeirra.',
       '## Þegar þú bókar tíma',
-      'Þegar þú biður um tíma hjá Guðnýju Láru er vistað nafn, netfang, sími ef þú gefur hann upp, hvernig og hvenær þér hentar að hittast og það sem þú skrifar um erindið. Ekkert af því birtist á vefnum. Það er aðeins notað til að hafa samband við þig um tímann og er eytt þegar þess er ekki lengur þörf.',
+      'Þegar þú biður um tíma hjá Guðný Láru er vistað nafn, netfang, sími ef þú gefur hann upp, hvernig og hvenær þér hentar að hittast og það sem þú skrifar um erindið. Ekkert af því birtist á vefnum. Það er aðeins notað til að hafa samband við þig um tímann og er eytt þegar þess er ekki lengur þörf.',
       '## Að eyða því sem þú sendir',
       'Eftir innsendingu færðu slóð sem þú getur notað til að eyða henni hvenær sem er, hvort sem hún hefur birst eða ekki. Þú getur líka skrifað á [armonia@armonia.is](mailto:armonia@armonia.is) og beðið um að gögnum um þig verði eytt eða að fá að sjá þau.',
       '## Afrit',
@@ -863,7 +863,7 @@ export const admin = {
     eydaSpurning: 'Eyða þessari bókun?',
     vistad: 'Vistað.',
     eytt: 'Bókuninni var eytt.',
-    tolvupostur: (nafn: string) => `Tími hjá Guðnýju Láru – ${nafn}`,
+    tolvupostur: (nafn: string) => `Tími hjá Guðný Láru – ${nafn}`,
   },
   yfirlit: {
     nyDagbok: '+ Dagbók',
