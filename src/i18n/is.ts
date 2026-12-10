@@ -161,7 +161,7 @@ export const vefur = {
     uppskriftir: 'Uppskriftir',
     greinar: 'Greinar',
     grasakarfan: 'Grasakarfan',
-    baekur: 'Bækur',
+    baekur: 'Bókahillan',
     grasavis: 'Grasavís',
     um: 'Um Jurtalind',
     skra: 'Nytjajurtaskráin',
@@ -499,7 +499,7 @@ export const vefur = {
     grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
     flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur' },
-    flokkarMerki: 'Bækur',
+    flokkarMerki: 'Bókahillan',
     nyrri: {
       titill: 'Nýrri bækur um íslenskar jurtir',
       inngangur:
