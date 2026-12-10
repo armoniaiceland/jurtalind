@@ -24,8 +24,16 @@
     // Cloudflare Access (SPEC.md, kafli 3). Forritið „Jurtalind ritstjórn“ í Zero Trust.
     "ACCESS_TEAM_DOMAIN": "proud-dawn-c72b.cloudflareaccess.com",
     "ACCESS_AUD": "77cec0f00b524b62b460e2d6a7293d7aaab501ffa89b3b63acb4acbaa72539a9",
-    "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com"
+    "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com",
+    // Tilkynningar um tímabókanir (SPEC.md 6i). Virkar aðeins með `send_email`-tengingunni hér að neðan.
+    "POSTUR_FRA": "bokanir@jurtalind.is",
+    "TILKYNNING_NETFONG": "vetrarkvold@gmail.com,armoniaiceland@gmail.com"
   },
+  // Tenging fyrir tölvupóst (SPEC.md 6i). Deploy með henni mistekst nema Email Routing sé virkt
+  // á jurtalind.is og bæði netföngin staðfest þar, svo hún er óvirk þangað til:
+  // "send_email": [
+  //   { "name": "POSTUR", "allowed_destination_addresses": ["vetrarkvold@gmail.com", "armoniaiceland@gmail.com"] }
+  // ],
   "routes": [
     { "pattern": "jurtalind.is", "custom_domain": true },
     { "pattern": "www.jurtalind.is", "custom_domain": true }

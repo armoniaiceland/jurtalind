@@ -336,6 +336,17 @@ export const vefur = {
       '- Jurtir og hvernig þær hafa verið notaðar til að styðja við heilsu og vellíðan\n- Te, seyði og smyrsl úr íslenskum jurtum\n- Tínslu, þurrkun og geymslu\n- Heilun, slökun og hljóð',
       'Tími hjá grasakonu kemur ekki í stað læknisþjónustu. Ef þú ert veik eða veikur, barnshafandi eða á lyfjum skaltu líka ræða við lækni.',
     ].join('\n\n'),
+    /** Tilkynning í tölvupósti til Guðnýjar þegar ósk berst (SPEC.md 6i). */
+    tilkynning: {
+      efni: (nafn: string) => `Ný ósk um tíma – ${nafn}`,
+      inngangur: 'Ný ósk um tíma barst á jurtalind.is:',
+      dagur: 'Dagur',
+      timi: 'Tími dags',
+      erindi: 'Erindi',
+      svara: 'Svaraðu beint á þennan póst til að skrifa viðkomandi.',
+      bidrod: (slod: string) => `Allar óskir: ${slod}`,
+      ekkiTilgreint: '–',
+    },
   },
   spurningar: {
     titill: 'Spurðu grasakonuna',

@@ -6,6 +6,7 @@ import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { sjalfgefinUmMynd, vefur } from '../i18n/is'
 import { HAMARK, hreinsa, netfangsreitur, opidFyrirInnsendingum, textareitur, type Villur } from '../lib/samskipti'
+import { tilkynnaBokun } from '../lib/tilkynning'
 import { saekjaTexta } from '../lib/vefur'
 import { sammaUppruni } from '../middleware/auth'
 import { Formlok, Formreitur, Lokad } from '../views/samskipti'
@@ -137,6 +138,13 @@ timabokun.post('/boka', async (c) => {
     .prepare('INSERT INTO timabokanir (nafn, netfang, simi, hvernig, dagsetning, timi, dagar, erindi) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(nafn, netfang, simi, hvernig, dagsetning, g.timi!.join(',') || null, dagar, erindi)
     .run()
+  const slod = new URL('/admin/timabokanir', c.req.url).toString()
+  const senda = tilkynnaBokun(c.env, { nafn: nafn!, netfang: netfang!, simi, hvernig, dagsetning, timi: g.timi!, dagar, erindi: erindi! }, slod)
+  try {
+    c.executionCtx.waitUntil(senda)
+  } catch {
+    await senda
+  }
   return c.redirect('/boka/takk', 303)
 })
 
