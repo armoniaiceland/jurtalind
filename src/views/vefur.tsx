@@ -2,6 +2,8 @@ import type { Child } from 'hono/jsx'
 import { raw } from 'hono/html'
 import { manudirStutt, vefur } from '../i18n/is'
 import { md } from '../lib/markdown'
+import { getContext } from 'hono/context-storage'
+import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND } from '../lib/seo'
 import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
 import { Merki } from './merki'
 import { jurtabokarVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
@@ -79,15 +81,51 @@ function Leitarreitur(props: { class?: string; id: string }) {
  * ritstjórnarform greinarinnar). Hún er sú sama fyrir alla gesti, svo síðan má vera í
  * skyndiminni; Cloudflare Access sér um innskráninguna á /admin.
  */
-export function Rammi(props: { titill?: string; lysing?: string; virk?: SidaLykill; breyta?: string; t: Textar; children: Child }) {
+export function Rammi(props: {
+  titill?: string
+  lysing?: string
+  virk?: SidaLykill
+  breyta?: string
+  t: Textar
+  /** Deilimynd (slóð á vefnum eða algild); annars sjálfgefin mynd vefsins. */
+  mynd?: string
+  /** og:type: 'article' fyrir greinar, uppskriftir og jurtir. */
+  gerd?: 'website' | 'article'
+  /** Skipulögð gögn (schema.org) fyrir síðuna. */
+  gogn?: object | object[]
+  children: Child
+}) {
   const titill = props.titill ? `${props.titill} · ${vefur.nafn}` : vefur.nafn
+  const lysing = props.lysing ?? props.t('forsida.inngangur')
+  let url: string | undefined
+  try {
+    url = getContext().req.url
+  } catch {
+    url = undefined
+  }
+  const kanonisk = url ? kanoniskSlod(url) : undefined
+  const ekkiSkra = url ? aEkkiAdSkra(url) : false
+  const gogn = props.gogn ? (Array.isArray(props.gogn) ? props.gogn : [props.gogn]) : []
   return (
     <html lang="is">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{titill}</title>
-        {props.lysing && <meta name="description" content={props.lysing} />}
+        <meta name="description" content={lysing} />
+        {ekkiSkra && <meta name="robots" content="noindex, follow" />}
+        {kanonisk && <link rel="canonical" href={kanonisk} />}
+        <meta property="og:site_name" content={vefur.nafn} />
+        <meta property="og:locale" content="is_IS" />
+        <meta property="og:type" content={props.gerd ?? 'website'} />
+        <meta property="og:title" content={props.titill ?? vefur.nafn} />
+        <meta property="og:description" content={lysing} />
+        {kanonisk && <meta property="og:url" content={kanonisk} />}
+        <meta property="og:image" content={algild(props.mynd ?? SJALFGEFIN_MYND)} />
+        <meta name="twitter:card" content="summary_large_image" />
+        {gogn.map((g) => (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonISkriftu({ '@context': 'https://schema.org', ...g }) }} />
+        ))}
         <link rel="stylesheet" href="/style.css" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="alternate" type="application/rss+xml" title={vefur.sidur.grasakarfan} href="/grasakarfan/rss.xml" />

@@ -6,7 +6,8 @@ import { manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakh
 import { escape } from '../lib/markdown'
 import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
-import { saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
+import { myndSlod, saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
+import { algild, linurUrMd, textiUrMd, VEFUR } from '../lib/seo'
 import { islenskRod } from '../lib/texti'
 import { opidFyrirInnsendingum } from '../lib/samskipti'
 import { LesendurJurtar, saekjaAthugasemdir, saekjaLesendurJurtar } from './samskipti'
@@ -115,7 +116,20 @@ opinbert.get('/', async (c) => {
   const valinnManudur = Number.isInteger(qm) && qm >= 1 && qm <= 12 ? qm : undefined
 
   return c.html(
-    <Rammi t={t} virk="forsida" lysing={t('forsida.inngangur')}>
+    <Rammi
+      t={t}
+      virk="forsida"
+      lysing={t('forsida.inngangur')}
+      gogn={{
+        '@type': 'WebSite',
+        name: vefur.nafn,
+        url: VEFUR,
+        inLanguage: 'is',
+        description: t('forsida.inngangur'),
+        publisher: { '@type': 'Organization', name: 'Armonia ehf.', url: 'https://armonia.is' },
+        potentialAction: { '@type': 'SearchAction', target: `${VEFUR}/leit?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+      }}
+    >
       <section class="hetja">
         {(!vm.get('forsida.vinstri' as VefmyndaLykill) || !vm.get('forsida.haegri' as VefmyndaLykill)) && <Myndband />}
         <Flotur mynd={vm.get('forsida.vinstri' as VefmyndaLykill)} hlid="vinstri" />
@@ -350,6 +364,9 @@ opinbert.get('/greinar', async (c) => {
   )
 })
 
+const deilimynd = (m: Mynd | undefined) => (m ? myndSlod(m.r2_key) : undefined)
+const hofundurVefs = { '@type': 'Person', name: 'Guðný Lára Gunnarsdóttir', jobTitle: 'Grasakona', url: `${VEFUR}/um` }
+
 opinbert.get('/greinar/:slug', async (c) => {
   const db = c.env.DB
   const [t, g] = await Promise.all([
@@ -363,7 +380,26 @@ opinbert.get('/greinar/:slug', async (c) => {
     saekjaAthugasemdir(db, 'grein', g.id),
   ])
   return c.html(
-    <Rammi t={t} titill={g.titill} virk="efni" breyta={`/admin/greinar/${g.id}`}>
+    <Rammi
+      t={t}
+      titill={g.titill}
+      virk="efni"
+      breyta={`/admin/greinar/${g.id}`}
+      lysing={textiUrMd(g.inngangur_md) ?? textiUrMd(g.meginmal_md)}
+      mynd={deilimynd(myndir.get(g.forsidumynd_id))}
+      gerd="article"
+      gogn={{
+        '@type': 'Article',
+        headline: g.titill,
+        description: textiUrMd(g.inngangur_md) ?? textiUrMd(g.meginmal_md),
+        image: deilimynd(myndir.get(g.forsidumynd_id)) ? algild(deilimynd(myndir.get(g.forsidumynd_id))!) : undefined,
+        datePublished: g.birt_at ?? g.created_at,
+        dateModified: g.updated_at,
+        inLanguage: 'is',
+        author: hofundurVefs,
+        mainEntityOfPage: `${VEFUR}/greinar/${g.slug}`,
+      }}
+    >
       <article>
         <header class="efnishaus">
           <div class="innri">
@@ -515,7 +551,27 @@ opinbert.get('/jurtir/:slug', async (c) => {
   ])
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
-    <Rammi t={t} titill={j.heiti} virk="jurtir" lysing={j.stutt_lysing ?? undefined} breyta={`/admin/tegundir/${j.id}`}>
+    <Rammi
+      t={t}
+      titill={j.latneskt_heiti ? `${j.heiti} (${j.latneskt_heiti})` : j.heiti}
+      virk="jurtir"
+      lysing={j.stutt_lysing ?? undefined}
+      breyta={`/admin/tegundir/${j.id}`}
+      mynd={deilimynd(mynd)}
+      gerd="article"
+      gogn={{
+        '@type': 'Article',
+        headline: j.heiti,
+        alternativeHeadline: j.latneskt_heiti ?? undefined,
+        description: j.stutt_lysing ?? undefined,
+        image: deilimynd(mynd) ? algild(deilimynd(mynd)!) : undefined,
+        dateModified: j.updated_at,
+        inLanguage: 'is',
+        author: hofundurVefs,
+        about: { '@type': 'Taxon', name: j.latneskt_heiti ?? j.heiti, alternateName: j.heiti },
+        mainEntityOfPage: `${VEFUR}/jurtir/${j.slug}`,
+      }}
+    >
       <article>
         <header class="efnishaus dokkt korn">
           <div class="innri">
@@ -635,7 +691,27 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
     saekjaAthugasemdir(db, 'uppskrift', u.id),
   ])
   return c.html(
-    <Rammi t={t} titill={u.titill} virk="efni" breyta={`/admin/uppskriftir/${u.id}`}>
+    <Rammi
+      t={t}
+      titill={u.titill}
+      virk="efni"
+      breyta={`/admin/uppskriftir/${u.id}`}
+      lysing={textiUrMd(u.inngangur_md) ?? textiUrMd(u.adferd_md)}
+      mynd={deilimynd(myndir.get(u.forsidumynd_id))}
+      gerd="article"
+      gogn={{
+        '@type': 'Recipe',
+        name: u.titill,
+        description: textiUrMd(u.inngangur_md) ?? undefined,
+        image: deilimynd(myndir.get(u.forsidumynd_id)) ? algild(deilimynd(myndir.get(u.forsidumynd_id))!) : undefined,
+        recipeCategory: valkostir.uppskriftartegund[u.tegund as keyof typeof valkostir.uppskriftartegund],
+        recipeIngredient: linurUrMd(u.hraefni_md),
+        recipeInstructions: linurUrMd(u.adferd_md).map((text) => ({ '@type': 'HowToStep', text })),
+        datePublished: u.birt_at ?? u.created_at,
+        inLanguage: 'is',
+        author: hofundurVefs,
+      }}
+    >
       <article>
         <header class="efnishaus">
           <div class="innri">

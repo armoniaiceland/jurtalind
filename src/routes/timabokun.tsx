@@ -6,6 +6,7 @@ import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { sjalfgefinUmMynd, vefur } from '../i18n/is'
 import { HAMARK, hreinsa, netfangsreitur, opidFyrirInnsendingum, textareitur, type Villur } from '../lib/samskipti'
+import { textiUrMd, VEFUR } from '../lib/seo'
 import { bokunarSkeyti, tilkynna } from '../lib/tilkynning'
 import { saekjaTexta } from '../lib/vefur'
 import { sammaUppruni } from '../middleware/auth'
@@ -32,7 +33,24 @@ async function bokunarsida(c: Context<AppEnv>, g: Gildi, villur: Villur, stada: 
   if (stada !== 200) c.header('Cache-Control', 'no-store')
   const hvernig = g.hvernig ?? 'skiptir_ekki'
   return c.html(
-    <Rammi t={t} titill={T.titill} lysing={T.inngangur} virk="boka">
+    <Rammi
+      t={t}
+      titill={T.titill}
+      lysing={t('sidur.boka_inngangur')}
+      virk="boka"
+      mynd="/myndir/gudny-lara.webp"
+      gogn={{
+        '@type': 'Person',
+        name: 'Guðný Lára Gunnarsdóttir',
+        jobTitle: 'Grasakona og grasalæknir',
+        description: textiUrMd(t('sidur.boka_um'), 300),
+        image: `${VEFUR}/myndir/gudny-lara.webp`,
+        url: `${VEFUR}/boka`,
+        knowsAbout: ['Grasalækningar', 'Íslenskar lækningajurtir', 'Reiki', 'Tónheilun', 'Yoga nidra', 'Yin yoga'],
+        worksFor: { '@type': 'Organization', name: 'Armonia', url: 'https://armonia.is' },
+        sameAs: ['https://armonia.is', 'https://retreatsiceland.com'],
+      }}
+    >
       <section class="efnishaus">
         <div class="innri">
           <h1>{T.titill}</h1>

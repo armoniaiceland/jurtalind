@@ -662,6 +662,14 @@ Hvert spil hefur:
 - **Admin `/admin/timabokanir`** („Tímabókanir“ í valmyndinni): nýjar, staðfestar og lokið. Hver bókun sýnir upplýsingarnar, tengil sem opnar tölvupóst til gestsins með efnislínu, símatengil, minnispunkta, „Merkja staðfesta“, „Merkja lokið“ og „Eyða“. Yfirlitið segir hve margar nýjar óskir bíða.
 - **Tilkynning í tölvupósti:** þegar ósk berst (og þegar lesandi sendir eitthvað inn, 6h) fær Guðný póst á vetrarkvold@gmail.com og armoniaiceland@gmail.com (`TILKYNNING_NETFONG`) frá bokanir@jurtalind.is (`POSTUR_FRA`), með öllum upplýsingunum og tengli á biðröðina. Svarað er beint á póstinn (Reply-To er netfang gestsins). Sent með `send_email`-tengingunni `POSTUR` í Cloudflare Email Routing, sem sendir aðeins á netföng sem eru staðfest þar (`src/lib/tilkynning.ts`). Án tengingarinnar er ekkert sent; mistök í sendingu stöðva aldrei bókunina. Email Routing var gert virkt á jurtalind.is 10. desember 2026; netföngin verða að vera staðfest sem „Destination addresses“ þar. Staðfestingarpóstur til gestsins krefst póstþjónustu sem sendir á hvaða netfang sem er (Email Sending), og bíður.
 
+
+## 6j. Leitarvélar og deilingar (10. desember 2026)
+
+- **`<head>` á öllum opinberum síðum** (`Rammi`, `src/lib/seo.ts`): lýsing (sjálfgefið inngangur forsíðunnar), kanónísk slóð á https://jurtalind.is (aðeins `flokkur` og `gerd` haldast af fyrirspurnarbreytum), Open Graph og Twitter-spjald, með mynd síðunnar eða `/myndir/gras-poster.jpg`.
+- **`noindex, follow`** á leitarniðurstöðum (`?q=`), `/leit`, `/eyda/…`, `/boka/takk` og þriggja spila lestrum í Grasavís (óendanlega margar samsetningar).
+- **Skipulögð gögn (schema.org JSON-LD):** `WebSite` með leit á forsíðu, `Article` fyrir greinar og jurtir (með `Taxon`), `Recipe` með hráefnum og skrefum fyrir uppskriftir, `Person` fyrir Guðnýju á `/boka`. JSON er öruggt í `<script>` (`<` kóðað).
+- **`/sitemap.xml`:** fastar síður, mánuðir dagatalsins, gömlu bækurnar og allt birt efni (jurtir með síðu, greinar, uppskriftir, upplýsingasíður, spil) með `lastmod`. `robots.txt` vísar á það.
+- Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
 ## 7. Öryggi og persónuvernd
 
 - Allur notendatexti (innsendingar og spjallspurningar) er birtur sem venjulegur texti, alltaf escape-aður og aldrei keyrður í gegnum Markdown
