@@ -23,6 +23,7 @@ import {
   type Villur,
 } from '../lib/samskipti'
 import { islenskRod } from '../lib/texti'
+import { lesendaSkeyti, tilkynna } from '../lib/tilkynning'
 import { saekjaTexta, type Textar } from '../lib/vefur'
 import { sammaUppruni } from '../middleware/auth'
 import { Athugasemdir, dagsetningStutt, Formlok, Formreitur, Lesendafaersla, Lokad, type Lesendatexti } from '../views/samskipti'
@@ -86,6 +87,12 @@ export function takkGildra(c: Context<AppEnv>, t: Textar) {
       </section>
     </Rammi>,
   )
+}
+
+const adminSlod = (c: Context<AppEnv>) => new URL('/admin/innsendingar', c.req.url).toString()
+async function heitiTegundar(db: D1Database, id: number | null): Promise<string | null> {
+  if (!id) return null
+  return (await db.prepare('SELECT heiti FROM tegundir WHERE id = ?').bind(id).first<{ heiti: string }>())?.heiti ?? null
 }
 
 const kvittun = (c: Context<AppEnv>, lykill: string) => c.redirect(`/eyda/${lykill}?ny=1`, 303)
@@ -338,6 +345,8 @@ samskipti.post('/innsending', async (c) => {
     )
     .bind(g.tegund, tegund_id, nafn, byggdarlag, texti, dags, g.tegund === 'fundur' && g.blomgun ? 1 : 0, netfang, nuna(), lykill, reitur, landshluti)
     .run()
+  const um = [await heitiTegundar(db, tegund_id), byggdarlag, landshluti ? landshlutar[landshluti] : null].filter(Boolean).join(', ')
+  await tilkynna(c, lesendaSkeyti({ gerd: g.tegund === 'fundur' ? 'fundur' : 'minning', nafn, netfang, um, texti: texti!, slod: adminSlod(c) }))
   return kvittun(c, lykill)
 })
 
@@ -447,6 +456,7 @@ samskipti.post('/spurningar', async (c) => {
     .prepare('INSERT INTO spurningar (tegund_id, nafn, netfang, spurning, samthykki_birting, samthykki_at, eydingarlykill) VALUES (?, ?, ?, ?, 1, ?, ?)')
     .bind(tegund_id, nafn, netfang, spurning, nuna(), lykill)
     .run()
+  await tilkynna(c, lesendaSkeyti({ gerd: 'spurning', nafn, netfang, um: await heitiTegundar(db, tegund_id), texti: spurning!, slod: adminSlod(c) }))
   return kvittun(c, lykill)
 })
 
@@ -517,6 +527,7 @@ samskipti.post('/athugasemd', async (c) => {
     .prepare('INSERT INTO athugasemdir (efni, efni_id, nafn, texti, samthykki_birting, samthykki_at, eydingarlykill) VALUES (?, ?, ?, ?, 1, ?, ?)')
     .bind(efni, efniId, nafn, texti, nuna(), lykill)
     .run()
+  await tilkynna(c, lesendaSkeyti({ gerd: 'athugasemd', nafn, um: skotmark.titill, texti: texti!, slod: adminSlod(c) }))
   return kvittun(c, lykill)
 })
 

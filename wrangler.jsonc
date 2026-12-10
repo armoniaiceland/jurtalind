@@ -25,7 +25,7 @@
     "ACCESS_TEAM_DOMAIN": "proud-dawn-c72b.cloudflareaccess.com",
     "ACCESS_AUD": "77cec0f00b524b62b460e2d6a7293d7aaab501ffa89b3b63acb4acbaa72539a9",
     "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com",
-    // Tilkynningar um tímabókanir (SPEC.md 6i). Virkar aðeins með `send_email`-tengingunni hér að neðan.
+    // Tilkynningar um tímabókanir og efni frá lesendum (SPEC.md 6h, 6i). Virkar aðeins með `send_email`-tengingunni hér að neðan.
     "POSTUR_FRA": "bokanir@jurtalind.is",
     "TILKYNNING_NETFONG": "vetrarkvold@gmail.com,armoniaiceland@gmail.com"
   },

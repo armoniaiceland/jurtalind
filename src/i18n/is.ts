@@ -348,6 +348,14 @@ export const vefur = {
       ekkiTilgreint: '–',
     },
   },
+  /** Tilkynning í tölvupósti þegar lesandi sendir eitthvað inn (SPEC.md 6h). */
+  innsendingTilkynning: {
+    gerdir: { spurning: 'Ný spurning', minning: 'Ný minning', fundur: 'Nýr fundur', athugasemd: 'Ný athugasemd' },
+    efni: (gerd: string, um?: string | null) => `Jurtalind: ${gerd}${um ? ` – ${um}` : ''}`,
+    inngangur: (gerd: string) => `${gerd} barst á jurtalind.is og bíður yfirferðar:`,
+    um: 'Um',
+    yfirferd: 'Ekkert birtist á vefnum fyrr en þú samþykkir það.',
+  },
   spurningar: {
     titill: 'Spurðu grasakonuna',
     inngangur:
