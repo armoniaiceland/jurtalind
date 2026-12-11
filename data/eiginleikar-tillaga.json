@@ -1643,27 +1643,6 @@
       "7"
     ]
   },
-  "blodrot": {
-    "blomlitur": [
-      "gulur"
-    ],
-    "bladgerd": [
-      "samsett",
-      "tennt"
-    ],
-    "haed": [
-      "lag"
-    ],
-    "busvaedi": [
-      "moi",
-      "tun"
-    ],
-    "blomgun_manudur": [
-      "6",
-      "7",
-      "8"
-    ]
-  },
   "mariuvondur": {
     "blomlitur": [
       "fjolublar"
@@ -2081,6 +2060,27 @@
       "7",
       "8",
       "9"
+    ]
+  },
+  "blodmura": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett",
+      "tennt"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "moi",
+      "tun"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
     ]
   }
 }

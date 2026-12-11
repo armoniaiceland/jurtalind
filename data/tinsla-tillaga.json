@@ -706,14 +706,6 @@
       "Blöðin, helst fyrir eða um blómgun"
     ]
   ],
-  "blodrot": [
-    [
-      "rot",
-      9,
-      10,
-      "Jarðstöngullinn að hausti"
-    ]
-  ],
   "mariuvondur": [
     [
       "heil",
@@ -942,6 +934,14 @@
       8,
       9,
       null
+    ]
+  ],
+  "blodmura": [
+    [
+      "rot",
+      9,
+      10,
+      "Jarðstöngullinn að hausti"
     ]
   ]
 }
