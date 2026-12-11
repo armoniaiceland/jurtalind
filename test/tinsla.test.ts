@@ -55,6 +55,19 @@ describe('tínsludagatalið', () => {
     expect(await html('/dagatal/1')).toContain('Vetrarjurt')
   })
 
+  it('tínslulisti til að prenta: gátreitir, varúð, taka með', async () => {
+    await env.DB.prepare("UPDATE tegundir SET varast_md = 'Líkist **eitruðum** sveppum. Meira hér.' WHERE id = 1").run()
+    const h = await html('/dagatal/7/listi')
+    expect(h).toContain('Tínslulisti · Júlí')
+    expect(h).toContain('Ætihvönn')
+    expect(h).toContain('Varast: Líkist eitruðum sveppum.')
+    expect(h).not.toContain('Meira hér')
+    expect(h).not.toContain('Leynijurt')
+    expect(h).toContain('Taka með')
+    expect(await html('/dagatal/7')).toContain('href="/dagatal/7/listi"')
+    expect((await fetchW('/dagatal/13/listi')).status).toBe(404)
+  })
+
   it('ógildir mánuðir eru 404', async () => {
     for (const m of ['0', '13', '07']) expect((await fetchW(`/dagatal/${m}`)).status).toBe(404)
     expect((await fetchW('/dagatal')).status).toBe(200)

@@ -11,6 +11,7 @@ const MERKI: Record<string, string> = {
   x: 'M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z',
   pinterest: 'M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2z',
   netfang: 'M3 5h18v14H3V5zm2 2v.5l7 5 7-5V7H5zm14 2.9-7 5-7-5V17h14V9.9z',
+  prenta: 'M7 3h10v4H7V3zm-3 5h16a2 2 0 0 1 2 2v6h-4v4H6v-4H2v-6a2 2 0 0 1 2-2zm4 7v3h8v-3H8zm10-5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z',
   deila: 'M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z',
 }
 
@@ -40,6 +41,9 @@ export function Deila(props: { slod: string; titill: string; mynd?: string }) {
       <div class="innri">
         <span class="deila-merki">{D.merki}</span>
         <ul>
+          <li hidden data-prenta-li>
+            <button type="button" class="deila-takki" data-prenta><DeiliMerki k="prenta" />{D.prenta}</button>
+          </li>
           <li hidden data-deila-li>
             <button type="button" class="deila-takki" data-deila data-titill={props.titill} data-slod={props.slod}><DeiliMerki k="deila" />{D.deila}</button>
           </li>

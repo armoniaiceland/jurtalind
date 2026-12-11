@@ -683,6 +683,8 @@ Hvert spil hefur:
 
 - Neðst á greinum, uppskriftum, jurtasíðum, spilum, bókasíðum, Grasavís og leikjunum eru deilitakkar: Facebook, X, Pinterest (þegar síðan hefur mynd) og tölvupóstur. Þeir eru venjulegir tenglar og virka án JavaScript. Í vöfrum sem styðja Web Share API (aðallega símum) birtist líka „Deila…“ (`/deila.js`), sem opnar deiliglugga tækisins (Messenger, Instagram o.fl.). Lokasíða leiksins deilir stigunum.
 - Undir deilitökkunum og neðst á forsíðunni er kynningarpláss, „Hjá Guðný Láru“, með tenglum á armonia.is og retreatsiceland.com. Textinn er í `vefur.kynningar` í `src/i18n/is.ts`. Hvort spjald hefur mynd af vef sínum (`public/myndir/kynning-*.webp`, úr og:image vefjanna). Deilitakkarnir hafa lítil merki miðlanna.
+- **Prentun** (11. desember 2026): stílblaðið hefur `@media print` sem felur haus, fót, deilitakka, kynningar og form og prentar efnið svart á hvítu. Í deiliröðinni er hnappurinn „Prenta“, sem `/deila.js` sýnir (án JavaScript prentar fólk úr valmynd vafrans).
+- **Tínslulisti** `/dagatal/:manudur/listi`: það sem er í tínslu í mánuðinum, flokkað eftir hlutum, með gátreit, tínslutíma og fyrstu setningu „Varast“ (nema hún segi aðeins að tegundin sé örugg). Neðst eru „Taka með“ og „Góðar tínsluvenjur“ (`vefur.dagatal`). Tengill á hann er á mánaðarsíðunni.
 
 ## 6k. Útbreiðslukort (10. desember 2026)
 

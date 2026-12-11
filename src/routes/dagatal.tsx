@@ -7,6 +7,7 @@ import { fornirManudir, manudir, manudirStutt, tinsluhlutar, vefur, type Tinsluh
 import { HLUTAR, iBili, manudirIBilum, saekjaTinslu, type Tinslubil } from '../lib/tinsla'
 import { islenskRod } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
+import { textiUrMd } from '../lib/seo'
 import { Manadaraemur, TinsluRaema } from '../views/dagatal'
 import { MyndTag, Rammi } from '../views/vefur'
 import { ekkiFundid, myndirEftirId } from './public'
@@ -143,6 +144,7 @@ dagatal.get('/dagatal/:manudur{[0-9]+}', async (c) => {
         <div class="innri">
           <a class="tengill" href={`/dagatal/${fyrri}`} rel="prev">{`← ${manudir[fyrri - 1]}`}</a>
           <a class="tengill" href="/dagatal">{D.allirManudir}</a>
+          <a class="tengill" href={`/dagatal/${m}/listi`}>{D.tinslulisti}</a>
           <a class="tengill" href={`/dagatal/${naesti}`} rel="next">{`${manudir[naesti - 1]} →`}</a>
         </div>
       </nav>
@@ -194,6 +196,83 @@ dagatal.get('/dagatal/:manudur{[0-9]+}', async (c) => {
               <a class="tengill vidmot" href="/s/tinsla">{`${vefur.upplysingar.tinsla} →`}</a>
             </p>
           )}
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+// Tínslulisti til að prenta: það sem er í tínslu í mánuðinum, með gátreitum, varúð og því sem á að taka með.
+dagatal.get('/dagatal/:manudur{[0-9]+}/listi', async (c) => {
+  const db = c.env.DB
+  const m = Number(c.req.param('manudur'))
+  const t = await saekjaTexta(db)
+  if (!(m >= 1 && m <= 12) || c.req.param('manudur') !== String(m)) return ekkiFundid(c, t)
+  const g = await saekjaGogn(db)
+  const heiti = manudir[m - 1]
+  const flokkar = new Map<Tinsluhluti, { tegund: Tegund; bil: Tinslubil }[]>()
+  for (const b of g.bil) {
+    const tegund = g.eftirId.get(b.tegund_id)
+    if (!tegund || !iBili(b.fra, b.til, m)) continue
+    flokkar.set(b.hluti, [...(flokkar.get(b.hluti) ?? []), { tegund, bil: b }])
+  }
+  for (const listi of flokkar.values()) listi.sort((a, b) => islenskRod(a.tegund.heiti, b.tegund.heiti))
+  const ids = [...new Set([...flokkar.values()].flat().map((x) => x.tegund.id))]
+  const varud = new Map<number, string>()
+  for (let i = 0; i < ids.length; i += 90) {
+    const hluti = ids.slice(i, i + 90)
+    const { results } = await db.prepare(`SELECT id, varast_md FROM tegundir WHERE id IN (${hluti.map(() => '?').join(',')})`).bind(...hluti).all<{ id: number; varast_md: string | null }>()
+    for (const r of results) {
+      const texti = textiUrMd(r.varast_md, 400)
+      const fyrsta = texti?.split(/(?<=[.!?])\s/)[0]
+      // „Er öruggt til matar“ er engin viðvörun á tínslulista.
+      if (fyrsta && !/örugg/i.test(fyrsta)) varud.set(r.id, fyrsta)
+    }
+  }
+
+  return c.html(
+    <Rammi t={t} titill={D.listiTitill(heiti)} virk="jurtir" deila>
+      <section class="flotur tinslulisti">
+        <div class="innri">
+          <p class="midi prenta-fela"><a class="tengill" href={`/dagatal/${m}`}>{D.aftur(heiti)}</a></p>
+          <h1>{D.listiTitill(heiti)}</h1>
+          <p class="inngangur">{ids.length === 0 ? D.tomur(heiti) : D.listiInngangur(heiti)}</p>
+          {HLUTAR.filter((h) => flokkar.has(h)).map((h) => (
+            <section class="tinslulisti-hluti">
+              <h2>{tinsluhlutar[h]}</h2>
+              <ul class="gatlisti">
+                {flokkar.get(h)!.map(({ tegund: x, bil: b }) => (
+                  <li>
+                    <span class="haka" aria-hidden="true"></span>
+                    <div>
+                      <p>
+                        <strong>{x.heiti}</strong>
+                        {x.latneskt_heiti && <span class="latina aukatexti">{` · ${x.latneskt_heiti}`}</span>}
+                        <span class="smatt aukatexti">{` · ${bilTexti(b)}`}</span>
+                      </p>
+                      {varud.has(x.id) && <p class="smatt">{`${D.varast}: ${varud.get(x.id)}`}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <div class="tinslulisti-aukalistar">
+            <section>
+              <h2>{D.takaMed}</h2>
+              <ul class="gatlisti">
+                {D.takaMedListi.map((a) => (
+                  <li><span class="haka" aria-hidden="true"></span><p>{a}</p></li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h2>{D.reglur}</h2>
+              <ol class="reglulisti">
+                {D.reglurListi.map((a) => <li>{a}</li>)}
+              </ol>
+            </section>
+          </div>
         </div>
       </section>
     </Rammi>,

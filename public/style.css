@@ -956,3 +956,42 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .fotur-armonia { display: inline-flex; align-items: center; gap: var(--b-1); color: inherit; text-decoration: none; }
 .fotur-armonia:hover, .fotur-armonia:focus-visible { text-decoration: underline; }
 .fotur-armonia img { flex: none; height: 2rem; width: auto; }
+
+/* --- Tínslulisti (/dagatal/:manudur/listi) -------------------------------- */
+.tinslulisti h1 { margin-top: var(--b-1); }
+.tinslulisti-hluti { margin-top: var(--b-4); }
+.gatlisti { list-style: none; margin: var(--b-2) 0 0; padding: 0; display: grid; gap: var(--b-1); }
+.gatlisti li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--b-2); align-items: start; padding: var(--b-1) 0; border-bottom: 1px solid var(--strik); }
+.gatlisti p { margin: 0; }
+.haka { display: block; flex: none; width: 18px; height: 18px; margin-top: 3px; border: 1.5px solid var(--blek); }
+.tinslulisti-aukalistar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--b-5); margin-top: var(--b-5); }
+.reglulisti { margin: var(--b-2) 0 0; padding-left: 1.2em; display: grid; gap: var(--b-1); }
+@media (max-width: 760px) { .tinslulisti-aukalistar { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }
+
+/* --- Prentun: aðeins efnið, svart á hvítu ---------------------------------- */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --krem: #fff; --krem-2: #fff; --mosi: #333; --mosi-dokkur: #333; --ljos: #333; --blek-2: #333; --strik: #bbb; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .efsta-rond, .haus, .skip, .fotur, .deila, .kynningar, .athugasemdir, .lesendaform, .flipar, .dagatal-flakk,
+  .valmynd-simi, .prenta-fela, .renna, nav[aria-label], .verkfaeri, form, button, .korn::before, .korn::after { display: none !important; }
+  .dokkt, .efnishaus { background: #fff !important; color: #000 !important; }
+  .dokkt *, .efnishaus * { color: #000 !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  .adalmynd img { max-height: 70mm; width: auto; max-width: 100%; animation: none; }
+  img { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  li, .notkun-faersla, .varud, figure { break-inside: avoid; }
+  a { color: #000 !important; text-decoration: none; background: none !important; border: 0 !important; }
+  .meginmal a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  .innri, .meginmal { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .haka { border-color: #000; width: 12px; height: 12px; margin-top: 2px; }
+  h1, .risi { font-size: 24pt !important; line-height: 1.1 !important; margin: 0 0 4mm !important; }
+  h2 { font-size: 15pt !important; margin: 6mm 0 2mm !important; }
+  h3 { font-size: 12pt !important; }
+  .flotur, .efnishaus, section { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0; }
+  .tinslulisti-hluti { margin-top: 4mm; }
+  .gatlisti { gap: 0; margin-top: 1mm; }
+  .gatlisti li { padding: 1.2mm 0; gap: 3mm; }
+  .tinslulisti-aukalistar { margin-top: 6mm; gap: 8mm; }
+}
