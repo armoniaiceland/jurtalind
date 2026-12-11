@@ -4,7 +4,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { valkostir, vefur } from '../i18n/is'
+import { valkostir, vefur } from '../i18n'
 import { leitarord, samheiti } from '../lib/kvillar'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'

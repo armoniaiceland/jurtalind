@@ -1,4 +1,4 @@
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 
 /** Orðmerkið: „Jurtal“ + punktlaust i með SVG-dropa + „nd“. Sjá DESIGN.md. */
 export function Merki(props: { slod?: string }) {

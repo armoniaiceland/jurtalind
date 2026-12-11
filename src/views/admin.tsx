@@ -1,5 +1,5 @@
 import type { Child } from 'hono/jsx'
-import { admin, manudir as MANUDIR, valkostir, vefur } from '../i18n/is'
+import { admin, manudir as MANUDIR, valkostir, vefur } from '../i18n'
 import type { Efnisgerd, Reitur } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
 import { Merki } from './merki'

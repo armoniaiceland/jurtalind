@@ -21,10 +21,18 @@ import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
 import { baekur } from './lib/baekur'
 import { sitemapXml, VEFUR } from './lib/seo'
+import { ENSKAR_SLODIR } from './i18n'
+import { enSlod, TUNGUMALSHAUS } from './lib/tungumal'
+import { erThydd } from './lib/thydingar'
 import type { Env } from './env'
 
 const app = new Hono<AppEnv>()
 app.use(contextStorage())
+// Tungumálið kemur frá fetch-umbúðunum neðst (/en-slóðir), aldrei beint frá vafranum.
+app.use('*', async (c, next) => {
+  c.set('tungumal', c.req.raw.headers.get(TUNGUMALSHAUS) === 'en' ? 'en' : 'is')
+  await next()
+})
 
 const CSP = [
   "default-src 'self'",
@@ -108,6 +116,9 @@ app.get('/sitemap.xml', async (c) => {
     ...sid,
     ...spil,
   ]
+  // Enski vefurinn (SPEC.md 4a): sömu síður undir /en, aðeins þýddar tegundir.
+  const enskar = faerslur.filter((f) => ENSKAR_SLODIR.test(f.slod) && (!f.slod.startsWith('/jurtir/') || erThydd(f.slod.slice(8))))
+  faerslur.push(...enskar.map((f) => ({ ...f, slod: enSlod(f.slod) })))
   return c.body(sitemapXml(faerslur), 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' })
 })
 
@@ -125,8 +136,46 @@ app.route('/', opinbert)
 
 app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))
 
+/**
+ * Enski vefurinn (SPEC.md 4a): /en/… er afgreitt eins og /… en á ensku. Innri tenglar í
+ * HTML fá /en fyrir framan, svo ekki þarf að breyta hverju sniðmáti. Síður sem eru ekki
+ * til á ensku vísa á íslensku síðuna.
+ */
+async function afgreida(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const url = new URL(req.url)
+  const haus = new Headers(req.headers)
+  haus.delete(TUNGUMALSHAUS)
+  const m = /^\/en(\/.*)?$/.exec(url.pathname)
+  if (!m) return app.fetch(new Request(req, { headers: haus }), env, ctx)
+  const slod = m[1] && m[1] !== '/' ? m[1].replace(/\/$/, '') : '/'
+  const ensk = ENSKAR_SLODIR.test(slod) || /^\/(m|myndir|skjol|fonts)\//.test(slod) || KYRRAR_SLODIR.includes(slod)
+  if (!ensk) return Response.redirect(new URL(slod + url.search, url).toString(), 302)
+  haus.set(TUNGUMALSHAUS, 'en')
+  const innri = new URL(slod + url.search, url)
+  const svar = await app.fetch(new Request(innri, { method: req.method, headers: haus, body: req.body, redirect: 'manual' }), env, ctx)
+  const stadur = svar.headers.get('location')
+  if (stadur?.startsWith('/') && !stadur.startsWith('//')) {
+    const h = new Headers(svar.headers)
+    h.set('location', enSlod(stadur))
+    return new Response(svar.body, { status: svar.status, headers: h })
+  }
+  if (!(svar.headers.get('content-type') ?? '').startsWith('text/html')) return svar
+  const umrita = (attr: string) => ({
+    element(e: Element) {
+      const v = e.getAttribute(attr)
+      // Tenglar á íslenska vefinn (tungumálaskiptin, hreflang) eru merktir og látnir vera.
+      if (e.hasAttribute('data-is')) {
+        e.removeAttribute('data-is')
+        return
+      }
+      if (v) e.setAttribute(attr, enSlod(v))
+    },
+  })
+  return new HTMLRewriter().on('a[href]', umrita('href')).on('form[action]', umrita('action')).transform(svar)
+}
+
 export default {
-  fetch: app.fetch,
+  fetch: afgreida,
   // Vikulegt afrit af D1 í R2 (SPEC.md, kafli 8; tímasetningin er í wrangler.jsonc).
   async scheduled(_c: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(takaAfrit(env.DB, env.MEDIA).then((lykill) => console.log(`Afrit vistað: ${lykill}`)))

@@ -4,7 +4,7 @@
 // og í þróun er pósturinn skrifaður í loggið.
 
 import type { Env } from '../env'
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import { md } from './markdown'
 import { VEFUR } from './seo'
 

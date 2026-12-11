@@ -3,7 +3,8 @@ import { jurtabokarVerkfaeri, leikjaVerkfaeri, thatttakaVerkfaeri, Verkfaerispjo
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
-import { manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
+import { enska, tungumal, manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n'
+import { thyda, thydaEina } from '../lib/thydingar'
 import { escape } from '../lib/markdown'
 import { baekur, gamlarBaekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
@@ -105,6 +106,8 @@ opinbert.get('/', async (c) => {
     saekjaFundi(db, { tegund: '', manudur: null, blomgun: false }),
   ])
   // Mynd í leikjareitnum: ný jurt á hverjum degi, úr jurtum sem hafa mynd.
+  const en = enska()
+  tegundir.results = thyda(tegundir.results)
   const medMynd = tegundir.results.filter((r) => r.forsidumynd_id && r.sida)
   const leikjurt = medMynd.length ? medMynd[Math.floor(Date.now() / 86400_000) % medMynd.length] : undefined
   const leikmynd = leikjurt ? (await myndirEftirId(db, [leikjurt.forsidumynd_id as number])).get(leikjurt.forsidumynd_id as number) : undefined
@@ -135,7 +138,7 @@ opinbert.get('/', async (c) => {
         '@type': 'WebSite',
         name: vefur.nafn,
         url: VEFUR,
-        inLanguage: 'is',
+        inLanguage: tungumal(),
         description: t('forsida.inngangur'),
         publisher: { '@type': 'Organization', name: 'Armonia ehf.', url: 'https://armonia.is' },
         potentialAction: { '@type': 'SearchAction', target: `${VEFUR}/leit?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
@@ -177,11 +180,11 @@ opinbert.get('/', async (c) => {
             <p class="inngangur">{t('forsida.jurtabok_texti')}</p>
             <p class="vidmot"><a class="tengill" href="/jurtir">{`${vefur.verkfaeri.opnaJurtabokina} →`}</a></p>
           </div>
-          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={jurtabokarVerkfaeri} />
+          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={en ? ['greina', 'dagatal', 'leikur'] : jurtabokarVerkfaeri} />
         </div>
       </section>
 
-      <section class="flotur renna-inn">
+      {!en && <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
             <p class="midi">§ II — {vefur.sidur.efni}</p>
@@ -208,12 +211,12 @@ opinbert.get('/', async (c) => {
             </p>
           </div>
         </div>
-      </section>
+      </section>}
 
       <Manadarkafli
         jurtir={tinsluJurtir}
         t={t}
-        tinslusida={upplysingasidur.has('tinsla')}
+        tinslusida={!en && upplysingasidur.has('tinsla')}
         manudur={valinnManudur}
         slod={(n) => (n === new Date().getMonth() + 1 ? '/#manudur' : `/?manudur=${n}#manudur`)}
       />
@@ -222,17 +225,17 @@ opinbert.get('/', async (c) => {
         <div class="innri">
           <div class="kafli leikir-haus">
             <div>
-              <p class="midi">§ III — {vefur.valmyndarheiti.grasavis}</p>
+              <p class="midi">{en ? `§ II — ${vefur.forsidaLeikir.leikur}` : `§ III — ${vefur.valmyndarheiti.grasavis}`}</p>
               <h2>{t('forsida.grasavis_titill')}</h2>
             </div>
             <p class="inngangur">{t('forsida.grasavis_texti')}</p>
           </div>
           <div class="leikjareitir">
-            <article class="leikjareitur spilareitur">
+            {!en && <article class="leikjareitur spilareitur">
               <p class="leikjareitur-merki vidmot">{vefur.sidur.grasavis}</p>
               <h3>{vefur.grasavis.dragaDagsins}</h3>
               {spilFjoldi?.n ? <Dragaform texti={vefur.forsidaLeikir.draga} stokkur class="drag-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
-            </article>
+            </article>}
             <article class="leikjareitur leikreitur">
               <p class="leikjareitur-merki vidmot">{vefur.forsidaLeikir.leikur}</p>
               <h3>{vefur.verkfaeri.leikur.titill}</h3>
@@ -250,9 +253,9 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      <TaktuThatt merki={`§ IV — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} minningar={minningar.results} fundir={{ reitir: fundareitir, fjoldi: fundir.length }} />
+      {!en && <TaktuThatt merki={`§ IV — ${vefur.taktuThatt.titill}`} titill={t('forsida.thatt_titill')} texti={t('forsida.thatt_texti')} svar={svar} minningar={minningar.results} fundir={{ reitir: fundareitir, fjoldi: fundir.length }} />}
 
-      <section class="flotur ljost-2 renna-inn">
+      {!en && <section class="flotur ljost-2 renna-inn">
         <div class="innri kafli">
           <div>
             <p class="midi">§ V — {vefur.sidur.baekur}</p>
@@ -278,7 +281,7 @@ opinbert.get('/', async (c) => {
             </p>
           </div>
         </div>
-      </section>
+      </section>}
 
       <Kynningar />
     </Rammi>,
@@ -509,6 +512,7 @@ opinbert.get('/jurtir', async (c) => {
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
     saekjaTinslu(db),
   ])
+  r.results = thyda(r.results)
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
   // „Varist“: tegundir án nytja (eitraðar tegundir sem eru hafðar með til viðvörunar). Þær eru
   // aðeins í þeim flipa, ekki í „Allt“ né öðrum flokkum.
@@ -539,7 +543,8 @@ opinbert.get('/jurtir', async (c) => {
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
           atridi={jurtabokarVerkfaeri.filter((k) =>
-            k === 'greina' ? (greinanlegar?.n ?? 0) > 0
+            enska() && k !== 'greina' && k !== 'dagatal' ? false
+            : k === 'greina' ? (greinanlegar?.n ?? 0) > 0
             : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
             : k === 'dagatal' ? tinslubil.length > 0
             : true)}
@@ -589,9 +594,10 @@ opinbert.get('/jurtir/:slug', async (c) => {
   const db = c.env.DB
   const [t, j] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
+    db.prepare("SELECT * FROM tegundir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>().then((x) => thydaEina(x)),
   ])
   if (!j) return ekkiFundid(c, t)
+  const en = enska()
   const [myndir, upp, nyt, lesendur, aths, upplysingasidur, notk, tinslubil, fundaradir, utbr] = await Promise.all([
     myndirEftirId(db, [j.forsidumynd_id]),
     db.prepare("SELECT u.slug, u.titill FROM uppskrift_tegund ut JOIN uppskriftir u ON u.id = ut.uppskrift_id WHERE ut.tegund_id = ? AND u.stada = 'birt' ORDER BY u.titill").bind(j.id).all<Rod>(),
@@ -633,7 +639,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
         description: j.stutt_lysing ?? undefined,
         image: deilimynd(mynd) ? algild(deilimynd(mynd)!) : undefined,
         dateModified: j.updated_at,
-        inLanguage: 'is',
+        inLanguage: tungumal(),
         author: hofundurVefs,
         about: { '@type': 'Taxon', name: j.latneskt_heiti ?? j.heiti, alternateName: j.heiti },
         mainEntityOfPage: `${VEFUR}/jurtir/${j.slug}`,
@@ -675,7 +681,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
                               {tinslubil.length > 1 || (b.hluti !== 'heil' && b.hluti !== 'sveppur')
                                 ? vefur.dagatal.hlutiOgBil(tinsluhlutar[b.hluti], texti)
                                 : texti}
-                              {b.athugasemd && <span class="aukatexti">{` · ${b.athugasemd}`}</span>}
+                              {!en && b.athugasemd && <span class="aukatexti">{` · ${b.athugasemd}`}</span>}
                             </p>
                             <TinsluRaema manudir={manudirIBilum([b])} merki={`${tinsluhlutar[b.hluti]}: ${texti}`} />
                           </li>
@@ -686,7 +692,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
                   </dd>
                 </>
               )}
-              {(fundir?.n ?? 0) > 0 && (
+              {!en && (fundir?.n ?? 0) > 0 && (
                 <>
                   <dt>{vefur.kort.titill}</dt>
                   <dd>
@@ -701,7 +707,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 <Md texti={j.varast_md} class="" />
               </div>
             )}
-            {j.riki === 'sveppur' && upplysingasidur.has('sveppir-varud') && (
+            {!en && j.riki === 'sveppur' && upplysingasidur.has('sveppir-varud') && (
               <p class="vidmot">
                 <a class="tengill" href="/s/sveppir-varud">{`${vefur.upplysingar.sveppavarud} →`}</a>
               </p>
@@ -730,13 +736,15 @@ opinbert.get('/jurtir/:slug', async (c) => {
                     </>
                   )}
                 </p>
-                <p class="vidmot">
-                  <a class="tengill" href={`/kort?tegund=${encodeURIComponent(j.slug)}`}>{`${vefur.utbreidsla.skodaKort} →`}</a>
-                </p>
+                {!en && (
+                  <p class="vidmot">
+                    <a class="tengill" href={`/kort?tegund=${encodeURIComponent(j.slug)}`}>{`${vefur.utbreidsla.skodaKort} →`}</a>
+                  </p>
+                )}
               </section>
             )}
             {j.frodleikur_md && (<section class="meginmal"><h2>{vefur.frodleikur}</h2><Md texti={j.frodleikur_md} /></section>)}
-            {notk.length > 0 && (
+            {!en && notk.length > 0 && (
               <section class="meginmal" id="notkun">
                 <h2>{vefur.notkun.aJurtasidu}</h2>
                 <Fyrirvari tengill={upplysingasidur.has('fyrirvari')} />
@@ -747,7 +755,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 </ol>
               </section>
             )}
-            {upp.results.length > 0 && (
+            {!en && upp.results.length > 0 && (
               <section class="meginmal">
                 <h2>{vefur.tengdarUppskriftir}</h2>
                 <ul>
@@ -755,13 +763,13 @@ opinbert.get('/jurtir/:slug', async (c) => {
                 </ul>
               </section>
             )}
-            <p>
+            {!en && <p>
               <a class="tengill vidmot" href={`/baekur?q=${encodeURIComponent(j.heiti)}`}>
                 {vefur.baekur.jurtILeit(j.heiti)} →
               </a>
-            </p>
-            <LesendurJurtar slug={j.slug} gogn={lesendur} />
-            <Athugasemdir efni="tegund" efniId={j.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
+            </p>}
+            {!en && <LesendurJurtar slug={j.slug} gogn={lesendur} />}
+            {!en && <Athugasemdir efni="tegund" efniId={j.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />}
           </div>
         </div>
       </article>

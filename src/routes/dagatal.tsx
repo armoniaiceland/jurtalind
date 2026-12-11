@@ -1,9 +1,10 @@
 // Tínsludagatalið (SPEC.md 6g, verk 18): /dagatal og /dagatal/:manudur.
 // Allt í HTML og CSS, án JavaScript. Gögnin koma úr src/lib/tinsla.ts.
 
+import { thyda, thydaEina } from '../lib/thydingar'
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { fornirManudir, manudir, manudirStutt, tinsluhlutar, vefur, type Tinsluhluti } from '../i18n/is'
+import { fornirManudir, manudir, manudirStutt, tinsluhlutar, vefur, type Tinsluhluti } from '../i18n'
 import { HLUTAR, iBili, manudirIBilum, saekjaTinslu, type Tinslubil } from '../lib/tinsla'
 import { islenskRod } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
@@ -26,7 +27,7 @@ async function saekjaGogn(db: D1Database) {
     saekjaTinslu(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, riki, sida, forsidumynd_id FROM tegundir WHERE stada = 'birt'").all<Tegund>(),
   ])
-  const eftirId = new Map(tegundir.results.map((t) => [t.id, t]))
+  const eftirId = new Map(thyda(tegundir.results).map((t) => [t.id, t]))
   const bilTegundar = new Map<number, Tinslubil[]>()
   for (const b of bil) {
     if (!eftirId.has(b.tegund_id)) continue
@@ -230,12 +231,12 @@ dagatal.get('/dagatal/:manudur{[0-9]+}/listi', async (c) => {
   const varud = new Map<number, string>()
   for (let i = 0; i < ids.length; i += 90) {
     const hluti = ids.slice(i, i + 90)
-    const { results } = await db.prepare(`SELECT id, varast_md FROM tegundir WHERE id IN (${hluti.map(() => '?').join(',')})`).bind(...hluti).all<{ id: number; varast_md: string | null }>()
-    for (const r of results) {
+    const { results } = await db.prepare(`SELECT id, slug, varast_md FROM tegundir WHERE id IN (${hluti.map(() => '?').join(',')})`).bind(...hluti).all<{ id: number; slug: string; varast_md: string | null }>()
+    for (const r of thyda(results)) {
       const texti = textiUrMd(r.varast_md, 400)
       const fyrsta = texti?.split(/(?<=[.!?])\s/)[0]
       // „Er öruggt til matar“ er engin viðvörun á tínslulista.
-      if (fyrsta && !/örugg/i.test(fyrsta)) varud.set(r.id, fyrsta)
+      if (fyrsta && !/örugg|\bsafe\b/i.test(fyrsta)) varud.set(r.id, fyrsta)
     }
   }
 

@@ -2,7 +2,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import { saekjaTexta } from '../lib/vefur'
 import { Md, Rammi } from '../views/vefur'
 

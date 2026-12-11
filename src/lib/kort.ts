@@ -2,7 +2,7 @@
 // Nákvæm hnit eru aldrei vistuð: smellur á kortið verður strax að reit.
 
 import { KORT, UTLINA } from './islandsutlina'
-import type { Landshluti } from '../i18n/is'
+import type { Landshluti } from '../i18n'
 
 export { KORT, UTLINA }
 

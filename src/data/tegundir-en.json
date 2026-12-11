@@ -1,0 +1,1269 @@
+{
+ "blodberg": {
+  "heiti": "Arctic thyme",
+  "onnur_heiti": "Wild thyme",
+  "stutt_lysing": "A fragrant dwarf shrub that forms low, reddish-purple mats on gravel flats and heaths. One of Iceland's most popular herbal teas.",
+  "inngangur_md": "Arctic thyme is picked in flower, usually in June and July, and dried for tea. It is also used to season lamb, in herb salt and in syrup. Cut the parts above ground with scissors and leave the root.",
+  "einkenni_md": "A creeping dwarf shrub with woody stems. The leaves are small, opposite and elliptic. The flowers are reddish purple, many together in heads at the ends of the shoots. The whole plant smells strongly when touched.",
+  "busvaedi_md": "Common throughout the country, especially on dry gravel flats, stony hills, heaths and sandy soil, from the lowlands up to about 1000 m.",
+  "frodleikur_md": "Arctic thyme was used in folk medicine for colds, coughs and indigestion. It is the only species of its genus that grows wild in Iceland."
+ },
+ "vallhumall": {
+  "heiti": "Yarrow",
+  "stutt_lysing": "An aromatic plant with feathery leaves and white or pink flower clusters. One of Iceland's best-known medicinal plants.",
+  "inngangur_md": "Leaves and flower heads are picked in flower and dried for tea. Young leaves can be used in small amounts in salads and as a bitter seasoning. Yarrow is also used in salves and bath products.",
+  "einkenni_md": "Perennial, 10–50 cm tall. The leaves are finely divided and feathery. The flower heads are small, white or pink, many together in flat-topped clusters. The scent is strong and bitter.",
+  "busvaedi_md": "Common throughout the country in grassland, field edges, roadsides and slopes in the lowlands.",
+  "varast_md": "Yarrow can cause allergic reactions in people sensitive to the daisy family. Pregnant women should avoid it.",
+  "frodleikur_md": "The Latin name refers to Achilles, who was said to have healed his soldiers' wounds with the plant. In Iceland it was used on wounds and for colds and stomach complaints."
+ },
+ "brenninetla": {
+  "heiti": "Stinging nettle",
+  "stutt_lysing": "A tall plant with stinging hairs. The young leaves are nutritious and good in soups and tea.",
+  "inngangur_md": "Pick the top pairs of leaves from young plants in spring, wearing gloves. Cooking or drying removes the sting. The leaves are used in soups, creamed greens, pesto and tea. The plant gives a green dye for wool.",
+  "einkenni_md": "Perennial, 30–100 cm tall, with a square stem. The leaves are opposite, heart-shaped and coarsely toothed. Both stem and leaves are covered in stinging hairs. The flowers are small and green, in hanging catkins.",
+  "busvaedi_md": "Grows mainly by farms, outbuildings, old ruins and in nitrogen-rich soil. Most common in the south and west.",
+  "varast_md": "Don't pick old leaves in late summer after flowering. Don't pick by roads or where fertiliser and pollution collect.",
+  "frodleikur_md": "Nettles were used for fibre and weaving in many parts of Europe. In Iceland they grew mostly by farms, and finding them often points to old settlements."
+ },
+ "aetihvonn": {
+  "heiti": "Garden angelica",
+  "onnur_heiti": "Angelica, wild celery",
+  "stutt_lysing": "A large, aromatic umbellifer that was one of the most important food plants in Iceland from the time of settlement.",
+  "inngangur_md": "Young stems and leaf stalks were eaten raw or cooked. The root was dug up and dried. The seeds are used as a spice and in drinks. The stems are candied as sweets.",
+  "einkenni_md": "Perennial, up to 2 m tall, with a hollow, ridged stem. The leaves are large and twice pinnate, with inflated leaf sheaths. The flowers are greenish white in large, globe-shaped umbels. The scent is strong and sweet.",
+  "busvaedi_md": "Grows by rivers and streams, in ravines, on river islands and on fertile slopes throughout the country, often in large stands.",
+  "varast_md": "Many umbellifers look like angelica and some are poisonous. Only pick what you know for certain. The sap can cause sunburn-like reactions on the skin (photosensitivity), so protect your hands in sunshine.",
+  "frodleikur_md": "Angelica was so valuable that old Icelandic laws had provisions about angelica gardens. In the Middle Ages it was exported to Norway."
+ },
+ "geithvonn": {
+  "heiti": "Wild angelica",
+  "stutt_lysing": "A smaller, more delicate relative of garden angelica with white or pinkish umbels.",
+  "inngangur_md": "Young stems were eaten like those of garden angelica, but were considered inferior. The plant has been used for dyeing.",
+  "einkenni_md": "Perennial, 50–150 cm tall. The stem is often reddish. The leaves are pinnate with ovate leaflets. The umbels are white or pale pink and flatter than on garden angelica.",
+  "busvaedi_md": "Grows on lush slopes, in scrub, ravines and by streams, mainly in the lowlands.",
+  "varast_md": "Don't confuse it with other umbellifers. The sap can cause photosensitivity on the skin."
+ },
+ "fjallagros": {
+  "heiti": "Iceland moss",
+  "stutt_lysing": "A lichen, not a plant, that grows on heaths and was an important food in Iceland for centuries.",
+  "inngangur_md": "Iceland moss is picked when damp, as it comes away more easily. It is cleaned and dried and used in Iceland moss milk, porridge, bread and tea. The bitterness can be reduced by soaking it.",
+  "einkenni_md": "A leafy lichen, 3–10 cm tall, with branched, channelled lobes. The colour is olive brown or greenish brown, often reddish at the base. The edges have small spiny hairs.",
+  "busvaedi_md": "Common throughout the country on heathland and dwarf-shrub heaths, especially in the mountains and on moors.",
+  "frodleikur_md": "Moss-gathering trips were a regular part of rural life. People went up to the moors together and camped out while picking. Iceland moss was considered as nourishing as flour and was used for coughs and colds."
+ },
+ "hundasura": {
+  "heiti": "Sheep's sorrel",
+  "stutt_lysing": "A small sorrel with spear-shaped leaves. The leaves taste sour and fresh.",
+  "inngangur_md": "The leaves are eaten fresh, in salads, soups and sauces. The sour taste comes from oxalic acid.",
+  "einkenni_md": "Perennial, 10–30 cm tall. The leaves are spear-shaped with spreading lobes at the base. The flowers are small and reddish in loose spikes, and the patches turn red in late summer.",
+  "busvaedi_md": "Common throughout the country on dry, sandy or stony ground, gravel flats and field edges.",
+  "varast_md": "Contains oxalic acid and should not be eaten in large amounts, especially by people prone to kidney stones."
+ },
+ "tunsura": {
+  "heiti": "Common sorrel",
+  "onnur_heiti": "Garden sorrel",
+  "stutt_lysing": "A taller sorrel than sheep's sorrel, with arrow-shaped leaves. An old food plant.",
+  "inngangur_md": "Young leaves are picked in spring and eaten fresh or cooked. Sorrel was mixed into skyr porridge and pickled for the winter.",
+  "einkenni_md": "Perennial, 30–80 cm tall. The leaves are arrow-shaped with lobes pointing downwards. The flowers are reddish brown in upright spikes.",
+  "busvaedi_md": "Common in hayfields, grassland and fertile slopes throughout the country.",
+  "varast_md": "Contains oxalic acid. Eat in moderation.",
+  "frodleikur_md": "Sorrel was an important source of vitamin C in spring, when scurvy set in."
+ },
+ "njoli": {
+  "heiti": "Northern dock",
+  "onnur_heiti": "Dooryard dock",
+  "stutt_lysing": "A large plant that grows by farms. The young leaves were cooked and eaten.",
+  "inngangur_md": "Young leaves are picked in spring, before the stem shoots up, and cooked like spinach. The root has been used for dyeing.",
+  "einkenni_md": "Perennial, 60–150 cm tall, with large, oblong leaves with wavy edges. The flowers are green in dense spikes that turn brown as they ripen.",
+  "busvaedi_md": "Common by farms, in old hayfields, by outbuildings and in nitrogen-rich soil.",
+  "varast_md": "Contains oxalic acid. Use only young leaves and eat in moderation."
+ },
+ "kornsura": {
+  "heiti": "Alpine bistort",
+  "stutt_lysing": "A common plant with a long spike. At the bottom of the spike are small bulbils, which are edible.",
+  "inngangur_md": "The bulbils and the root are edible and were eaten raw or cooked. The bulbils have a nutty taste.",
+  "einkenni_md": "Perennial, 10–30 cm tall. The leaves are lance-shaped. The spike is long and narrow, with white or pink flowers at the top and reddish-brown bulbils below.",
+  "busvaedi_md": "Very common throughout the country, on heaths, in grassland and in the mountains."
+ },
+ "olafssura": {
+  "heiti": "Mountain sorrel",
+  "stutt_lysing": "A sour, juicy plant with kidney-shaped leaves that grows on scree slopes and by streams.",
+  "inngangur_md": "The leaves are eaten fresh or cooked. The taste is like sorrel.",
+  "einkenni_md": "Perennial, 10–30 cm tall, with kidney-shaped or round, fleshy leaves. The flowers are small and green, but the fruits turn red.",
+  "busvaedi_md": "Common throughout the country on damp scree, cliffs and by streams, especially in the mountains.",
+  "varast_md": "Contains oxalic acid. Eat in moderation."
+ },
+ "kumen": {
+  "heiti": "Caraway",
+  "stutt_lysing": "An umbellifer that was brought to Iceland as a spice and has spread. The seeds are a well-known spice.",
+  "inngangur_md": "The fruits (seeds) are picked in late summer when they have turned brown, and dried. They are used in bread, cheese, meat dishes, brennivín and tea.",
+  "einkenni_md": "Biennial, 30–60 cm tall. The leaves are fine and twice pinnate. The flowers are white or pinkish in umbels. The fruits are oblong and ribbed and smell strongly.",
+  "busvaedi_md": "Grows in hayfields and grassland, especially where it has been cultivated. Most common in the south and west, including on the island of Viðey.",
+  "varast_md": "Caraway is an umbellifer and looks like others, some of them poisonous. Know the plant well before you pick the seeds."
+ },
+ "skarfakal": {
+  "heiti": "Common scurvygrass",
+  "stutt_lysing": "A fleshy coastal plant, rich in vitamin C. It was used against scurvy.",
+  "inngangur_md": "The leaves are eaten fresh in salads. The taste is bitter and peppery, like cress.",
+  "einkenni_md": "Biennial or perennial, 5–25 cm tall. The basal leaves are round or heart-shaped and fleshy. The flowers are white with four petals.",
+  "busvaedi_md": "Grows by the sea, on sea cliffs, in bird cliffs and around nesting colonies throughout the country.",
+  "frodleikur_md": "Sailors ate scurvygrass to prevent scurvy, as it is rich in vitamin C."
+ },
+ "fjorukal": {
+  "heiti": "Sea rocket",
+  "stutt_lysing": "A fleshy annual that grows on sandy beaches.",
+  "inngangur_md": "Young leaves and stems are eaten fresh. The taste is salty and peppery.",
+  "einkenni_md": "Annual, 10–30 cm, often sprawling. The leaves are fleshy and pinnately lobed. The flowers are pale purple or white.",
+  "busvaedi_md": "Grows on sandy beaches and among washed-up seaweed along the shore, especially in the south and west."
+ },
+ "hrafnaklukka": {
+  "heiti": "Cuckooflower",
+  "onnur_heiti": "Lady's smock",
+  "stutt_lysing": "A delicate plant with pale purple flowers in damp marshes. The leaves taste like cress.",
+  "inngangur_md": "Leaves and flowers are eaten fresh in salads. The taste is sharp, like cress.",
+  "einkenni_md": "Perennial, 10–30 cm tall. The basal leaves are pinnate with round leaflets. The flowers are pale purple or white with four petals.",
+  "busvaedi_md": "Common throughout the country in damp marshes, fens and grassland."
+ },
+ "hjartarfi": {
+  "heiti": "Shepherd's purse",
+  "stutt_lysing": "A common weed with triangular, heart-shaped seed pods. An edible plant.",
+  "inngangur_md": "Young leaves are eaten fresh or cooked. The taste is like cabbage.",
+  "einkenni_md": "Annual, 10–40 cm. The basal leaves form a rosette and are toothed or pinnately lobed. The flowers are small and white. The seed pods are triangular, like a heart.",
+  "busvaedi_md": "Common in gardens, by farms, on bare ground and roadsides."
+ },
+ "hrutaber": {
+  "heiti": "Stone bramble",
+  "stutt_lysing": "A low plant with bright red, juicy berries that resemble raspberries.",
+  "inngangur_md": "The berries are eaten fresh or used in jelly and cordial. They are sour but full of flavour.",
+  "einkenni_md": "Perennial, 10–30 cm, with long creeping runners. The leaves have three leaflets. The flowers are small and white. The berries are red and glossy, made up of a few large drupelets.",
+  "busvaedi_md": "Grows in scrub, woodland, lush slopes and rock crevices, especially in the east and north."
+ },
+ "blaber": {
+  "heiti": "Bog bilberry",
+  "onnur_heiti": "Bog blueberry, northern bilberry",
+  "stutt_lysing": "The most common berry shrub in Iceland. The berries are blue with pale flesh.",
+  "inngangur_md": "The berries are picked in late summer and autumn and eaten fresh, with skyr and cream, or used in jams, cordial and baking. The berries and the shrub have been used for dyeing.",
+  "einkenni_md": "Dwarf shrub, 10–40 cm tall. The leaves are untoothed, bluish green and fall in autumn. The flowers are small, pinkish white and urn-shaped. The berries are blue with a bloom and pale flesh.",
+  "busvaedi_md": "Common throughout the country on heaths, in scrub and on hillsides, from the lowlands up to the moors."
+ },
+ "adalblaber": {
+  "heiti": "Bilberry",
+  "onnur_heiti": "European blueberry, whortleberry",
+  "stutt_lysing": "A more flavourful relative of the bog bilberry, with dark berries that stain the mouth blue.",
+  "inngangur_md": "The berries are picked in late summer and are considered the best berries in Iceland. They are eaten fresh and used in jams, cordial and baking.",
+  "einkenni_md": "Dwarf shrub, 10–40 cm, with green, angular branches. The leaves are light green, finely toothed and fall in autumn. The berries are dark blue or black with dark flesh.",
+  "busvaedi_md": "Grows in scrub and sheltered heath slopes, especially in the Westfjords, the north and the east. Less common in the south."
+ },
+ "kraekilyng": {
+  "heiti": "Crowberry",
+  "onnur_heiti": "Black crowberry",
+  "stutt_lysing": "An evergreen heath with black, juicy berries. The most widespread berry shrub in Iceland.",
+  "inngangur_md": "Crowberries are picked in autumn and used in juice, jelly and wine, or eaten with skyr. The juice was used as a drink and as a dye.",
+  "einkenni_md": "A creeping, evergreen dwarf shrub. The leaves are needle-like with rolled-under edges. The flowers are tiny and reddish. The berries are black and glossy.",
+  "busvaedi_md": "Very common throughout the country on heathland, moors and lava fields, from the lowlands up to high altitudes.",
+  "frodleikur_md": "Crowberry juice was a popular drink, and crowberries were the main source of vitamin C in many parts of the country."
+ },
+ "jardarber": {
+  "heiti": "Wild strawberry",
+  "onnur_heiti": "Woodland strawberry",
+  "stutt_lysing": "Wild strawberries, small but fragrant and sweet.",
+  "inngangur_md": "The berries are eaten fresh. The leaves can be dried for tea.",
+  "einkenni_md": "Perennial, 5–20 cm, with runners. The leaves have three toothed leaflets. The flowers are white with five petals. The berries are small and red, with the seeds on the outside.",
+  "busvaedi_md": "Grows on sheltered, sunny slopes, in scrub and in hollows in the lava, especially in the south and west."
+ },
+ "reynivid": {
+  "heiti": "Rowan",
+  "onnur_heiti": "Mountain ash",
+  "stutt_lysing": "A tree with pinnate leaves and clusters of red berries in autumn.",
+  "inngangur_md": "The berries are picked after the first frost, when the bitterness fades, and used in jelly, jams and cordial with apples or other berries.",
+  "einkenni_md": "Tree or shrub, up to 10–15 m. The leaves are pinnate with toothed leaflets. The flowers are white in large flat clusters and smell strongly. The berries are orange red.",
+  "busvaedi_md": "Grows wild in birch woods and rock fissures, especially in the south and east, and is widely planted in gardens.",
+  "varast_md": "Raw rowan berries can upset the stomach. Cook or freeze them before use.",
+  "frodleikur_md": "Rowan was considered a sacred tree in Norse belief and was linked to Thor. The belief that a rowan must not be cut down lived on for a long time."
+ },
+ "birki": {
+  "heiti": "Downy birch",
+  "onnur_heiti": "Birch",
+  "stutt_lysing": "The only tree that forms woods in Iceland's natural vegetation.",
+  "inngangur_md": "Young leaves are picked in spring and dried for tea or used in baths and bath salts. In spring the trees can be tapped for birch sap. The leaves give a yellow dye for wool.",
+  "einkenni_md": "Tree or shrub, often crooked, 2–12 m. The bark is white or brown. The leaves are ovate and toothed. The catkins are cylindrical.",
+  "busvaedi_md": "Grows throughout the country, in birch woods and scrub, from the lowlands up to about 500 m.",
+  "varast_md": "Take only a little from each tree and don't tap sap from young trees.",
+  "frodleikur_md": "For centuries birch was the main source of firewood and charcoal, and the woods were largely destroyed after the settlement."
+ },
+ "fjalldrapi": {
+  "heiti": "Dwarf birch",
+  "stutt_lysing": "A low shrub with small, round leaves that turn red in autumn.",
+  "inngangur_md": "Dwarf birch was used as firewood and for kindling. The leaves have been used for tea.",
+  "einkenni_md": "A creeping or arching shrub, 20–80 cm. The leaves are small, round and scalloped, and turn red in autumn.",
+  "busvaedi_md": "Common throughout the country on heathland, in marshes and on moors."
+ },
+ "einir": {
+  "heiti": "Common juniper",
+  "onnur_heiti": "Juniper berries",
+  "stutt_lysing": "The only conifer that grows wild in Iceland. The berries are used as a spice.",
+  "inngangur_md": "The ripe, blue berries are picked and used to season game and lamb, and in gin. Branches were used to smoke food.",
+  "einkenni_md": "A creeping, evergreen shrub with sharp needles in whorls of three. The berries are cone berries, first green and turning blue in their second year.",
+  "busvaedi_md": "Common throughout the country on heaths, in lava fields and scrub.",
+  "varast_md": "Use the berries in small amounts. Pregnant women and people with kidney disease should avoid juniper.",
+  "frodleikur_md": "Juniper was burned to cleanse the air and was believed to protect against evil forces."
+ },
+ "gulvidir": {
+  "heiti": "Tea-leaved willow",
+  "stutt_lysing": "A common willow with glossy leaves. The branches were used for baskets.",
+  "inngangur_md": "The flexible branches are used for basket-making. Bark and leaves give dyes for wool.",
+  "einkenni_md": "Shrub, 1–4 m. The leaves are glossy above and bluish green below. The catkins appear in early spring.",
+  "busvaedi_md": "Common throughout the country in scrub, marshes, by streams and on hillsides."
+ },
+ "mjadurt": {
+  "heiti": "Meadowsweet",
+  "stutt_lysing": "A fragrant plant with creamy white flower clusters. Used to flavour mead.",
+  "inngangur_md": "The flowers are picked in full bloom and dried for tea or used in syrup and drinks.",
+  "einkenni_md": "Perennial, 50–150 cm. The leaves are pinnate with a large end leaflet. The flowers are small and creamy white in dense clusters and smell sweet, almost like almonds.",
+  "busvaedi_md": "Grows on damp, fertile slopes, by streams and in ravines, especially in the south and west.",
+  "varast_md": "Contains salicylates (related to aspirin). People who are allergic to aspirin or take blood thinners should avoid it.",
+  "frodleikur_md": "The Icelandic name, like the English one, refers to the plant's use in flavouring mead."
+ },
+ "mariustakkur": {
+  "heiti": "Lady's mantle",
+  "stutt_lysing": "A plant with pleated, cloak-shaped leaves that collect drops of water.",
+  "inngangur_md": "The leaves are picked in flower and dried for tea.",
+  "einkenni_md": "Perennial, 10–40 cm. The leaves are round, lobed and pleated like a cloak. Dew and raindrops often sit in the middle of the leaf. The flowers are small and yellowish green.",
+  "busvaedi_md": "Common throughout the country in grassland, hayfields, slopes and scrub. Several closely related species grow in Iceland.",
+  "varast_md": "Pregnant women should not drink lady's mantle tea.",
+  "frodleikur_md": "Alchemists collected the dew from the leaves, which is where the Latin genus name Alchemilla comes from."
+ },
+ "ljonslappi": {
+  "heiti": "Alpine lady's mantle",
+  "stutt_lysing": "A low relative of lady's mantle with fingered, silvery leaves.",
+  "inngangur_md": "The leaves are used for tea, like lady's mantle.",
+  "einkenni_md": "Perennial, 5–20 cm. The leaves are divided into 5–7 leaflets, green above and silvery-haired below. The flowers are small and yellowish green.",
+  "busvaedi_md": "Common in the east and north on heathland and slopes. Less common elsewhere.",
+  "varast_md": "Pregnant women should not drink alpine lady's mantle tea."
+ },
+ "holtasoley": {
+  "heiti": "Mountain avens",
+  "stutt_lysing": "Iceland's national flower. White flowers with eight petals on gravel flats and stony hills.",
+  "inngangur_md": "The leaves were dried and used for tea, which was called 'national tea'.",
+  "einkenni_md": "A creeping, evergreen dwarf shrub. The leaves are ovate, scalloped, dark green above and white-felted below. The flowers are white, usually with eight petals. The fruits have long, feathery plumes.",
+  "busvaedi_md": "Very common throughout the country on gravel flats, stony hills and heathland.",
+  "frodleikur_md": "Mountain avens was chosen as Iceland's national flower in 2004. In Icelandic the leaves were called 'ptarmigan leaves', because ptarmigans like to eat them."
+ },
+ "fjalldalafifill": {
+  "heiti": "Water avens",
+  "stutt_lysing": "A plant with nodding, bell-shaped flowers. The root smells of cloves.",
+  "inngangur_md": "The root smells of cloves and was used as a spice and in tea.",
+  "einkenni_md": "Perennial, 20–50 cm. The basal leaves are pinnate with a large end leaflet. The flowers are nodding, reddish brown outside and orange yellow inside.",
+  "busvaedi_md": "Common throughout the country in damp grassland, lush slopes and scrub."
+ },
+ "engjaros": {
+  "heiti": "Marsh cinquefoil",
+  "stutt_lysing": "A marsh plant with dark red, star-shaped flowers.",
+  "inngangur_md": "The leaves have been used for tea and the plant for dyeing wool.",
+  "einkenni_md": "Perennial, 20–50 cm, with a creeping rhizome. The leaves are pinnate with toothed leaflets. The flowers are dark purplish red.",
+  "busvaedi_md": "Common throughout the country in marshes, fens and by ponds."
+ },
+ "tagamura": {
+  "heiti": "Silverweed",
+  "stutt_lysing": "A plant with silvery, pinnate leaves. The roots were dug up and eaten.",
+  "inngangur_md": "The roots are dug up in autumn and eaten boiled or roasted. The taste is like parsnip.",
+  "einkenni_md": "A creeping perennial with long runners that root at the nodes. The leaves are pinnate and silvery-haired below. The flowers are yellow.",
+  "busvaedi_md": "Common by the sea, on riverbanks, roadsides and damp sand, mainly in the lowlands.",
+  "frodleikur_md": "Silverweed roots were an important food in times of famine."
+ },
+ "gulmadra": {
+  "heiti": "Lady's bedstraw",
+  "stutt_lysing": "A fragrant plant with dense, yellow flower clusters. Used for dyeing and to curdle milk.",
+  "inngangur_md": "The root gives a red dye for wool and the flowers a yellow one. The plant was used to curdle milk for cheese-making.",
+  "einkenni_md": "Perennial, 10–40 cm. The leaves are needle-like, 8–12 together in whorls. The flowers are small, bright yellow and smell of honey.",
+  "busvaedi_md": "Common throughout the country in dry grassland, heaths and slopes."
+ },
+ "tunfifill": {
+  "heiti": "Dandelion",
+  "stutt_lysing": "The most common flower in Iceland. The whole plant is edible: leaves, flowers and root.",
+  "inngangur_md": "Young leaves are eaten in salads in spring, before the plant flowers. The flowers are used in syrup and wine. The root is roasted and used as a coffee substitute.",
+  "einkenni_md": "Perennial, with a taproot and a rosette of toothed leaves. The yellow flower heads sit on hollow stems with white milky sap. The fruits form a white clock.",
+  "busvaedi_md": "Very common throughout the country in hayfields, gardens, roadsides and grassland. Iceland has many microspecies of dandelion.",
+  "varast_md": "Can cause allergic reactions in people sensitive to the daisy family. Don't pick by roads or where herbicides have been used."
+ },
+ "vegbreida": {
+  "heiti": "Greater plantain",
+  "onnur_heiti": "Broadleaf plantain",
+  "stutt_lysing": "A low plant with broad leaves that were laid on wounds.",
+  "inngangur_md": "Young leaves are edible when cooked. The leaves were laid on wounds and scratches.",
+  "einkenni_md": "Perennial, with a rosette of broad, ovate leaves with prominent curved veins. The flowers are small, in long, narrow spikes.",
+  "busvaedi_md": "Common by farms, in farmyards, on paths and trampled ground.",
+  "frodleikur_md": "The Icelandic name, græðisúra, refers to the belief that the plant healed wounds."
+ },
+ "kattartunga": {
+  "heiti": "Sea plantain",
+  "stutt_lysing": "A coastal plant with narrow, fleshy leaves that are edible.",
+  "inngangur_md": "The young leaves are eaten fresh or lightly cooked. The taste is salty.",
+  "einkenni_md": "Perennial, 5–25 cm, with a rosette of narrow, fleshy leaves. The flowers are small, in narrow spikes.",
+  "busvaedi_md": "Common by the sea, on salt marshes and cliffs, but also grows inland on gravel flats."
+ },
+ "kloelfting": {
+  "heiti": "Field horsetail",
+  "onnur_heiti": "Common horsetail",
+  "stutt_lysing": "A spore plant with jointed stems and whorled branches. Rich in silica.",
+  "inngangur_md": "The green stems were used to scour pots because of the silica. They have also been dried for tea.",
+  "einkenni_md": "A perennial spore plant. In spring pale brown, unbranched fertile stems with a cone come up, followed by green stems with whorled branches, 10–40 cm.",
+  "busvaedi_md": "Very common throughout the country in hayfields, roadsides, gravel flats and damp soil.",
+  "varast_md": "Other horsetails, such as marsh horsetail, can be poisonous, especially to livestock. Know the species well. Don't drink horsetail tea regularly or during pregnancy."
+ },
+ "lyfjagras": {
+  "heiti": "Common butterwort",
+  "stutt_lysing": "A carnivorous plant with sticky leaves and purple flowers.",
+  "inngangur_md": "The leaves were used to curdle milk. They contain enzymes that set it.",
+  "einkenni_md": "Perennial, 5–15 cm. The leaves form a rosette on the ground and are pale green and sticky, trapping small insects. The flowers are purple with a spur.",
+  "busvaedi_md": "Common throughout the country on damp heathland, in marshes and by streams.",
+  "frodleikur_md": "The Icelandic name, 'medicine grass', refers to the plant being considered healing."
+ },
+ "sortulyng": {
+  "heiti": "Bearberry",
+  "stutt_lysing": "An evergreen heath with glossy leaves and red berries. Used for dyeing and tanning.",
+  "inngangur_md": "The leaves were used to dye wool black and for tanning. They were also used in folk medicine for urinary complaints.",
+  "einkenni_md": "A creeping, evergreen dwarf shrub. The leaves are obovate, leathery and glossy. The flowers are pinkish white and urn-shaped. The berries are red and mealy.",
+  "busvaedi_md": "Common on heaths, in scrub and lava fields, especially in the north and east.",
+  "varast_md": "The leaves contain arbutin. They should not be used for long periods, during pregnancy or for children.",
+  "frodleikur_md": "The Icelandic name, sortulyng, comes from the plant's use in black (sorta) dyeing."
+ },
+ "beitilyng": {
+  "heiti": "Heather",
+  "onnur_heiti": "Ling",
+  "stutt_lysing": "A heath that flowers pink in late summer and colours whole hillsides.",
+  "inngangur_md": "Flowering shoots are picked and dried for tea and used in baths. The heather gives a yellow dye for wool.",
+  "einkenni_md": "Evergreen dwarf shrub, 10–50 cm. The leaves are tiny and scale-like in four rows. The flowers are small and pink or pale purple in long spikes.",
+  "busvaedi_md": "Common in the south and west on heaths and hillsides. Less common in the north and east."
+ },
+ "burnirot": {
+  "heiti": "Roseroot",
+  "onnur_heiti": "Golden root, Arctic root",
+  "stutt_lysing": "A fleshy plant that grows on cliffs. The root smells of roses.",
+  "inngangur_md": "The root has been used in folk medicine, among other things against fatigue. It is dug up in late summer.",
+  "einkenni_md": "Perennial, 10–30 cm, with a thick, fleshy rhizome. The leaves are fleshy and bluish green. The flowers are yellow or reddish in a dense head.",
+  "busvaedi_md": "Grows on cliffs, in rock fissures and on scree throughout the country, especially in the mountains and by the sea.",
+  "varast_md": "Roseroot is threatened in many places by over-harvesting. Never take more than a small part of each stand, and never in nature reserves. People on medication should consult a doctor.",
+  "frodleikur_md": "Roseroot is said to have been used by the Vikings to increase their strength."
+ },
+ "baldursbra": {
+  "heiti": "Sea mayweed",
+  "stutt_lysing": "A less fragrant sister of chamomile, with white flower heads and a yellow centre.",
+  "inngangur_md": "The flower heads were used in tea and compresses like chamomile, and in baths.",
+  "einkenni_md": "Annual or biennial, 10–50 cm. The leaves are finely divided with narrow, fleshy lobes. The flower heads are large, with white ray florets and yellow disc florets.",
+  "busvaedi_md": "Common by the sea, in gardens, by farms and on disturbed ground.",
+  "varast_md": "Can cause allergic reactions in people sensitive to the daisy family.",
+  "frodleikur_md": "The Icelandic name means 'Baldur's brow', after Baldur the Good, who was so radiant that white flowers were named after his eyebrows."
+ },
+ "gardabruda": {
+  "heiti": "Valerian",
+  "onnur_heiti": "Elder-leaved valerian",
+  "stutt_lysing": "A tall plant with pale pink flower clusters. The root was used as a sedative.",
+  "inngangur_md": "The root is dug up in autumn and dried. It was used in folk medicine as a sleeping remedy.",
+  "einkenni_md": "Perennial, 50–120 cm. The leaves are pinnate. The flowers are small and pale pink in domed clusters and smell sweet. The root has a peculiar, strong smell.",
+  "busvaedi_md": "Grows on lush slopes, in ravines and scrub, especially in the south and east.",
+  "varast_md": "Can increase the effects of sleeping pills and alcohol. Don't use during pregnancy or when driving."
+ },
+ "hvitsmari": {
+  "heiti": "White clover",
+  "stutt_lysing": "A common clover with white, fragrant flower heads. The flowers are sweet and edible.",
+  "inngangur_md": "The flowers are eaten fresh or dried for tea. The young leaves can be used in salads.",
+  "einkenni_md": "A creeping perennial with runners that root at the nodes. The leaves have three leaflets, often with a pale band. The flower heads are white or pinkish.",
+  "busvaedi_md": "Common throughout the country in hayfields, grassland and roadsides."
+ },
+ "raudsmari": {
+  "heiti": "Red clover",
+  "stutt_lysing": "A clover with reddish-pink flower heads. Common on cultivated land.",
+  "inngangur_md": "The flowers are dried for tea and used in salads.",
+  "einkenni_md": "Perennial, 15–50 cm, upright. The leaves have three leaflets. The flower heads are reddish pink or purplish red.",
+  "busvaedi_md": "Grows in hayfields, roadsides and grassland, especially where it has arrived with seed.",
+  "varast_md": "Women who are pregnant or have hormone-related conditions should avoid red clover tea."
+ },
+ "umfedmingur": {
+  "heiti": "Tufted vetch",
+  "stutt_lysing": "A climbing plant with purple flower clusters. An important fodder plant.",
+  "inngangur_md": "Tufted vetch is a good fodder plant and fixes nitrogen.",
+  "einkenni_md": "Perennial, 30–100 cm, climbing with tendrils. The leaves are pinnate. The flowers are blue or purple in long, one-sided clusters.",
+  "busvaedi_md": "Common in the lowlands in grassland, scrub and roadsides.",
+  "varast_md": "The seeds are not considered edible."
+ },
+ "hrimbladka": {
+  "heiti": "Babington's orache",
+  "stutt_lysing": "An annual coastal plant with triangular, fleshy leaves. Edible like spinach.",
+  "inngangur_md": "The leaves are eaten fresh or cooked like spinach.",
+  "einkenni_md": "Annual, sprawling or upright, 10–50 cm. The leaves are triangular or spear-shaped and often mealy. The flowers are small and green.",
+  "busvaedi_md": "Grows on beaches, among washed-up seaweed and on coastal banks throughout the country."
+ },
+ "blalilja": {
+  "heiti": "Oysterleaf",
+  "onnur_heiti": "Oysterplant, sea bluebells",
+  "stutt_lysing": "A bluish-green coastal plant with blue flowers. The leaves taste like oysters.",
+  "inngangur_md": "The leaves are eaten fresh. The taste is salty and reminiscent of oysters.",
+  "einkenni_md": "A creeping perennial with fleshy, bluish-green leaves. The flowers are bell-shaped, first pink and then sky blue.",
+  "busvaedi_md": "Grows on sand and shingle beaches throughout the country.",
+  "varast_md": "Oysterleaf is rare and fragile in many places. Take only a few leaves from each plant."
+ },
+ "fjoruarfi": {
+  "heiti": "Sea sandwort",
+  "stutt_lysing": "A fleshy coastal plant that forms dense mats in sand. Edible and rich in vitamin C.",
+  "inngangur_md": "Young leaves and shoots are eaten fresh or pickled.",
+  "einkenni_md": "A creeping perennial with dense, fleshy, ovate leaves in opposite pairs. The flowers are small and greenish white.",
+  "busvaedi_md": "Common on sandy beaches throughout the country."
+ },
+ "haugarfi": {
+  "heiti": "Common chickweed",
+  "stutt_lysing": "A common weed that is edible and tender, good in salads.",
+  "inngangur_md": "Young shoots are eaten fresh in salads or lightly cooked.",
+  "einkenni_md": "Annual, sprawling, with soft stems with a line of hairs on one side. The leaves are ovate. The flowers are small and white, with split petals.",
+  "busvaedi_md": "Common in gardens, by farms, in potato patches and on disturbed ground."
+ },
+ "lambagras": {
+  "heiti": "Moss campion",
+  "stutt_lysing": "A cushion-forming plant that covers itself with pink flowers in early summer.",
+  "inngangur_md": "The root was eaten boiled in milk in times of famine.",
+  "einkenni_md": "Perennial, forming dense, domed cushions. The leaves are small and needle-like. The flowers are pink and sit close together on the cushion.",
+  "busvaedi_md": "Very common throughout the country on gravel flats, stony hills and in the mountains."
+ },
+ "melgresi": {
+  "heiti": "Lyme grass",
+  "onnur_heiti": "Sea lyme grass",
+  "stutt_lysing": "A large grass that binds sand. Its seeds were the only grain harvested in Iceland.",
+  "inngangur_md": "The grain was cut in late summer, dried and ground into flour. The stalks were used for rope, mats and roofs.",
+  "einkenni_md": "A perennial, bluish-green grass, 50–120 cm, with broad leaves and long, creeping rhizomes. The spikes are long and dense.",
+  "busvaedi_md": "Common on sandy beaches and sands, especially in the south and on Melrakkaslétta in the northeast.",
+  "frodleikur_md": "Lyme grass was harvested in the Skaftafell counties until the 19th century. It is widely used to stabilise sands."
+ },
+ "sigurskufur": {
+  "heiti": "Fireweed",
+  "onnur_heiti": "Rosebay willowherb",
+  "stutt_lysing": "A tall plant with bright pink flower spikes. Fermented leaves are used for tea.",
+  "inngangur_md": "The leaves are picked before flowering, fermented and dried for tea. Young shoots are edible when cooked.",
+  "einkenni_md": "Perennial, 50–150 cm. The leaves are lance-shaped. The flowers are large and pink in long, upright spikes.",
+  "busvaedi_md": "Grows in scrub, woodland, on slopes and roadsides, especially in the east and north.",
+  "frodleikur_md": "Fermented fireweed tea is known in Russia as Ivan chai."
+ },
+ "eyraros": {
+  "heiti": "Dwarf fireweed",
+  "onnur_heiti": "River beauty",
+  "stutt_lysing": "A bright pink plant that colours gravel riverbeds. One of Iceland's most beautiful flowers.",
+  "inngangur_md": "Young leaves and shoots are edible when cooked.",
+  "einkenni_md": "Perennial, 20–40 cm. The leaves are bluish green and fleshy. The flowers are large and bright pink.",
+  "busvaedi_md": "Common on gravel riverbeds, sands and scree throughout the country."
+ },
+ "blagresi": {
+  "heiti": "Wood cranesbill",
+  "stutt_lysing": "A purple flower that colours slopes and scrub in early summer.",
+  "inngangur_md": "The flowers give a blue colour, and the plant was used for dyeing wool.",
+  "einkenni_md": "Perennial, 20–60 cm. The leaves are palmately divided with deep lobes. The flowers are purple or blue with five petals.",
+  "busvaedi_md": "Common throughout the country on lush slopes, in scrub and grassland."
+ },
+ "sol": {
+  "heiti": "Dulse",
+  "stutt_lysing": "A red seaweed that has been eaten in Iceland since the settlement.",
+  "inngangur_md": "Dulse is gathered on the shore, dried and eaten as a snack, with butter or in bread and soups.",
+  "einkenni_md": "A reddish-brown, leafy seaweed, 20–50 cm, with flat, hand-shaped branches.",
+  "busvaedi_md": "Grows on the shore, on rocks and on the stalks of large kelps, in the intertidal zone and below the low-water mark.",
+  "varast_md": "Gather only in clean seawater, away from outflows and harbours.",
+  "frodleikur_md": "Dulse shores were valuable property, and dulse was traded, among other things for flour and fish."
+ },
+ "fjorugros": {
+  "heiti": "Irish moss",
+  "onnur_heiti": "Carrageen",
+  "stutt_lysing": "A red seaweed used to set puddings and porridges.",
+  "inngangur_md": "Irish moss is dried and boiled in milk, which then sets into a pudding.",
+  "einkenni_md": "A low, 5–15 cm, reddish-brown or purplish-red seaweed with flat, forked branches.",
+  "busvaedi_md": "Grows on rocks low on the shore, especially in the southwest and west.",
+  "varast_md": "Gather only in clean seawater."
+ },
+ "marinkjarni": {
+  "heiti": "Dabberlocks",
+  "onnur_heiti": "Winged kelp",
+  "stutt_lysing": "A large, edible brown seaweed with a long blade and a midrib.",
+  "inngangur_md": "The blade and the midrib are eaten fresh or dried, in salads and soups.",
+  "einkenni_md": "A brown kelp, 1–2 m, with a long, thin blade with a prominent midrib.",
+  "busvaedi_md": "Grows on rocks below the low-water mark, in places exposed to the surf.",
+  "varast_md": "Gather only in clean seawater."
+ },
+ "klofifa": {
+  "heiti": "Common cottongrass",
+  "stutt_lysing": "White woolly heads that light up the marshes in late summer. The cotton was used for lamp wicks, duvets and pillows.",
+  "inngangur_md": "The cotton is picked in late summer when the heads are ripe and dry. It was used to fill pillows and duvets and was sometimes spun together with wool. In earlier centuries it was also used for wicks in fish-oil lamps.",
+  "einkenni_md": "A sedge with narrow, grooved leaves and a creeping rhizome. After flowering, long white tufts of hair, 2–3 cm, grow on the seeds and form soft woolly heads, often several together on each stem.",
+  "busvaedi_md": "In marshes, fens and by ponds throughout the country, common in the lowlands but found up to about 1200 m.",
+  "frodleikur_md": "White stands of cottongrass can be seen from far away and have long been a sign of marshland."
+ },
+ "hofsoley": {
+  "heiti": "Marsh marigold",
+  "onnur_heiti": "Kingcup",
+  "stutt_lysing": "Large, glossy yellow flowers and hoof-shaped leaves in streams and springs in early summer. Used for dyeing, but poisonous.",
+  "inngangur_md": "The yellow flowers were used to dye yarn and cloth yellow. Marsh marigold is one of the first plants to flower in wetlands in spring.",
+  "einkenni_md": "A perennial with large, glossy yellow flowers that have no sepals but five yellow, petal-like segments. The leaves are dark green, glossy and hoof- or kidney-shaped, with toothed edges.",
+  "busvaedi_md": "Common in the lowlands in marshes, springs, by streams and at water sources. Near geothermal heat it grows up to about 600 m.",
+  "varast_md": "**Marsh marigold is poisonous and should not be eaten.** It contains the same irritant substances as other buttercups, and livestock avoid it. Wear gloves if the sap irritates your skin.",
+  "frodleikur_md": "It was said that haymaking should begin when the marsh marigold dropped its petals."
+ },
+ "brennisoley": {
+  "heiti": "Meadow buttercup",
+  "stutt_lysing": "The most common buttercup, yellow and glossy in hayfields. Poisonous when fresh and irritates the skin.",
+  "einkenni_md": "A tall plant, 30–100 cm, with glossy yellow five-petalled flowers. The leaves are palmately divided and deeply lobed. Flowers in May and June and on into the summer.",
+  "busvaedi_md": "In hayfields, grassland and rough pasture in nearly the whole country, up to about 900 m.",
+  "varast_md": "**Meadow buttercup is poisonous and should not be eaten.** It contains ranunculin, which turns into an irritant poison, protoanemonin. Prolonged contact can redden the skin, and if eaten it inflames the stomach. Livestock avoid it fresh, but the poison disappears when it dries in hay.",
+  "frodleikur_md": "The Icelandic name, 'burning buttercup', refers to the sap burning the skin. Recent research suggests that the Icelandic meadow buttercup may even be a separate species, Ranunculus subborealis."
+ },
+ "skessujurt": {
+  "heiti": "Lovage",
+  "stutt_lysing": "A large garden herb with a celery flavour. Leaves and seeds are used as seasoning, often in Icelandic meat soup.",
+  "inngangur_md": "The leaves are used fresh or dried to season soups, meat soup and sauces, like celery but stronger, so little is needed. The seeds are also a spice. Pick young leaves in early summer.",
+  "einkenni_md": "A large perennial, 1–1.5 m and sometimes over 2 m. The leaves are large, glossy and much divided and smell strongly of celery. Greenish-yellow flowers in umbels in July.",
+  "busvaedi_md": "Grown in gardens in many parts of the country and survives for a long time by old houses and farms.",
+  "varast_md": "Lovage resembles other umbellifers, some of them poisonous. Only pick lovage that you know has been cultivated, and use it in moderation. Pregnant women should not use it as a medicinal herb.",
+  "frodleikur_md": "Lovage was grown in monastery gardens in the Middle Ages, and the root was used in medicine."
+ },
+ "spanarkerfill": {
+  "heiti": "Sweet cicely",
+  "stutt_lysing": "A fragrant garden plant with an aniseed flavour. Leaves, green seeds and root are edible.",
+  "inngangur_md": "The leaves are sweet and anise-like and good in salads, soups and with rhubarb, as they reduce the sourness. The green, unripe seeds can be eaten or used as a spice.",
+  "einkenni_md": "A perennial umbellifer up to 1–1.5 m tall. The leaves are finely divided, soft and often have white flecks, and the whole plant smells of aniseed when rubbed. White flowers in umbels in early summer, followed by long, dark seeds.",
+  "busvaedi_md": "A garden plant that has seeded itself by old houses and in gardens in many parts of the country.",
+  "varast_md": "Sweet cicely resembles other umbellifers. Recognise it by the aniseed scent and only pick it where it has been cultivated.",
+  "frodleikur_md": "Sweet cicely is the only species in the genus Myrrhis."
+ },
+ "klothang": {
+  "heiti": "Knotted wrack",
+  "onnur_heiti": "Egg wrack",
+  "stutt_lysing": "A long, olive-green seaweed with air bladders in a row, forming broad belts on sheltered shores. It is made into seaweed meal at Reykhólar.",
+  "inngangur_md": "Knotted wrack is cut in Breiðafjörður and processed into seaweed meal at Reykhólar, which is used in animal feed and fertiliser and mostly exported. In earlier centuries it was eaten in hard times.",
+  "einkenni_md": "A brown seaweed, usually 50 cm to 1 m but up to 2 m long. The frond is narrow and olive green, without a midrib, with single, oval air bladders in a row along the branches.",
+  "busvaedi_md": "Forms broad belts on sheltered shores, for example in Breiðafjörður.",
+  "varast_md": "Gather seaweed only on clean shores, away from sewage and harbours. Seaweed is rich in iodine, so eat it in moderation.",
+  "frodleikur_md": "The 18th-century naturalists Eggert Ólafsson and Bjarni Pálsson reported that seaweed was boiled into porridge in times of famine. In the Faroe Islands it was used for dyeing."
+ },
+ "boluthang": {
+  "heiti": "Bladderwrack",
+  "stutt_lysing": "The most common seaweed on the shore, with air bladders in pairs. Used for fodder, fertiliser and seaweed baths.",
+  "inngangur_md": "Bladderwrack was fed to livestock and spread on hayfields and vegetable gardens as fertiliser. It is also used in seaweed baths. Cut the seaweed above the holdfast so that it grows back.",
+  "einkenni_md": "A brown seaweed, 40–90 cm long. The frond is flat and forked, with a distinct midrib and air bladders that sit in pairs on either side of it.",
+  "busvaedi_md": "Common on shores all around the country, especially in the middle of the shore on rock and boulder beaches.",
+  "varast_md": "Gather seaweed only on clean shores, away from sewage and harbours. Seaweed is rich in iodine, so eat it in moderation, and not if you have a thyroid condition."
+ },
+ "beltisthari": {
+  "heiti": "Sugar kelp",
+  "stutt_lysing": "A long, ribbon-like kelp with wavy edges. A sweet edible kelp, used like kombu.",
+  "inngangur_md": "Sugar kelp is a good edible seaweed. It is used for soup stock like kombu in Japanese cooking, in miso soup and dried as a snack. It is best in spring and early summer. Dried kelp gets a white, sweet coating of mannitol.",
+  "einkenni_md": "A brown seaweed, up to 5 m long and 20 cm wide. The single, ribbon-like blade has wavy, crinkled edges and sits on a short stalk with a branched holdfast.",
+  "busvaedi_md": "At the bottom of the shore and below it, on stones in sheltered bays and fjords.",
+  "varast_md": "Gather kelp only on clean shores. Kelp is very rich in iodine, so eat it in small amounts."
+ },
+ "hrossathari": {
+  "heiti": "Oarweed",
+  "stutt_lysing": "A large kelp with a finger-like blade that forms kelp forests below the shore. It was used as fertiliser.",
+  "inngangur_md": "Oarweed was used as fertiliser and in earlier times processed to obtain potash and iodine. Young blades can be used for soup stock like other kelp.",
+  "einkenni_md": "A large brown seaweed with a flexible stalk and a broad blade that splits into many fingers. It forms dense kelp forests on the seabed below the shore.",
+  "busvaedi_md": "Below the shore all around the country, visible at spring low tide.",
+  "varast_md": "Gather kelp only on clean shores. Kelp is very rich in iodine, so eat it in small amounts."
+ },
+ "ilmreyr": {
+  "heiti": "Sweet vernal grass",
+  "stutt_lysing": "An early-flowering grass that gives freshly cut hay its sweet scent.",
+  "inngangur_md": "Dried sweet vernal grass keeps its scent for a long time and can be placed in drawers, pillows or bags to give them fragrance.",
+  "einkenni_md": "A low grass with dense, yellowish-brown flower spikes that flowers in early spring, before most other grasses. When it dries it smells sweet, of coumarin.",
+  "busvaedi_md": "Very common throughout the country in the lowlands, in hayfields, heaths and grassland.",
+  "varast_md": "The scent comes from coumarin, which is not meant to be eaten in large amounts.",
+  "frodleikur_md": "The sweet scent of sweet vernal grass is a large part of the smell of freshly dried hay."
+ },
+ "augnfro": {
+  "heiti": "Arctic eyebright",
+  "onnur_heiti": "Eyebright",
+  "stutt_lysing": "A small annual with white, purple-streaked flowers. The name tells of its old use for eye complaints.",
+  "inngangur_md": "Eyebright has a long history as an eye herb in European folk medicine, where an infusion was used in compresses for tired and inflamed eyes. It is picked in flower.",
+  "einkenni_md": "A small annual, often only a few cm tall, with small, toothed and often purplish leaves. The flowers are white with purple streaks and a yellow spot. It is a semi-parasite that takes nourishment from the roots of grasses.",
+  "busvaedi_md": "Common throughout the country on heaths, in grassland and on gravel flats.",
+  "varast_md": "Never put a home-made infusion in your eyes: it can carry germs. See a doctor about eye complaints.",
+  "frodleikur_md": "The Latin name Euphrasia means joy, and the Icelandic name also says that it gladdens the eyes."
+ },
+ "selgresi": {
+  "heiti": "Ribwort plantain",
+  "stutt_lysing": "Lance-shaped leaves in a rosette and a dark flower head on a long stalk. An old cough remedy.",
+  "inngangur_md": "Ribwort plantain leaves have long been used in Europe in tea for coughs and sore throats, and fresh leaves were laid on small wounds and insect bites, like greater plantain.",
+  "einkenni_md": "A perennial, 10–40 cm, with narrow, lance-shaped leaves with distinct parallel veins in a rosette at ground level. The flowers are in a short, dark brown head on a long, ridged stalk, and the stamens stick out like a white collar.",
+  "busvaedi_md": "In the lowlands in the south, in grassland and by roads. In the north mostly near geothermal heat.",
+  "varast_md": "See a doctor if a cough lasts more than a week or comes with a fever."
+ },
+ "blodkollur": {
+  "heiti": "Great burnet",
+  "stutt_lysing": "Dark red, egg-shaped flower heads on tall stems. Rare, only in the west of Iceland.",
+  "inngangur_md": "The Latin name Sanguisorba means 'blood absorber', and in European folk medicine the plant was used to stop bleeding. Because it is so rare here, it should not be picked.",
+  "einkenni_md": "A perennial up to about 1 m tall, with pinnate leaves and toothed leaflets. The flowers are small and dark red in dense, egg-shaped heads at the ends of the branches.",
+  "busvaedi_md": "On grassy riverbanks and in grassland. Rather rare here and found only in the west.",
+  "varast_md": "Great burnet is rare in Iceland. Enjoy it where it grows and don't pick it."
+ },
+ "snepaskof": {
+  "heiti": "Salted shield lichen",
+  "onnur_heiti": "Crottle",
+  "stutt_lysing": "A grey leafy lichen on cliffs and stones, one of the most common lichens in Iceland. It was used to dye wool brown.",
+  "inngangur_md": "Salted shield lichen is one of three dye lichens that grow here. Dye lichens give a dark brown, reddish-brown or yellowish-brown colour depending on how the dyeing is done. The lichen is scraped off stones and boiled with the wool; unlike most plants, no mordant is needed to fix the colour.",
+  "einkenni_md": "A large, flat thallus, often 10–20 cm or more, lying close against the stone. The upper surface is grey or greyish brown with elongated cracks and net-like ridges, and is often almost covered with small, cylindrical outgrowths that are black at the tip and break off easily.",
+  "busvaedi_md": "Grows mainly on cliffs and stones but sometimes on tree trunks. Common throughout the country from the lowlands up to 900 m, both by the coast and inland, especially on heaths.",
+  "varast_md": "Lichens grow extremely slowly, only a few millimetres a year. Never scrape all the lichen off one stone, and take only a little in each place.",
+  "frodleikur_md": "Salted shield lichen is used to monitor sulphur and fluoride pollution from industry at Grundartangi. In laboratory studies an extract of it has inhibited RSV and herpes viruses, which has been traced to salazinic acid in the lichen; that says nothing about its use as a medicine, however."
+ },
+ "hreindyrakrokar": {
+  "heiti": "Reindeer lichen",
+  "onnur_heiti": "Reindeer moss",
+  "stutt_lysing": "A pale, yellowish, much-branched shrubby lichen on hummocks on heathland. The main winter food of reindeer.",
+  "inngangur_md": "As the name says, reindeer lichen is an important food for reindeer, which dig for it under the snow in winter. People don't eat it to any extent, but it has been used for decoration.",
+  "einkenni_md": "A shrubby, much-branched lichen that forms pale, yellowish mats. The branches are slender and bend to the same side at the tips, so the lichen looks like a tiny shrub. The yellow tint comes from usnic acid. Grey reindeer lichen (*Cladonia rangiferina*) is very similar but grey.",
+  "busvaedi_md": "Very common on hummocks on heathland throughout the country, especially up on the moors.",
+  "varast_md": "Lichens grow extremely slowly and the mats take a long time to recover after disturbance. Tread carefully and don't pick it.",
+  "frodleikur_md": "Reindeer lichen and grey reindeer lichen often grow together, but the grey one is nearly always less abundant."
+ },
+ "purpurahimna": {
+  "heiti": "Purple laver",
+  "onnur_heiti": "Laver",
+  "stutt_lysing": "A thin, membranous red seaweed on the shore. Closely related to nori, the seaweed wrapped around sushi.",
+  "inngangur_md": "Purple laver is one of the most common red seaweeds on the shore, together with dulse and Irish moss. Elsewhere it is sought after as food: in Wales it is boiled into a purée, *laverbread*, and related species are dried into nori sheets in Japan. In Iceland, however, dulse has been the only seaweed eaten in recent times. Purple laver can be rinsed well, dried and toasted, or boiled for a long time into a purée.",
+  "einkenni_md": "Extremely thin, translucent and slippery membranes, purplish red, brown or olive green, which turn black and crisp when they dry on stones. The membranes are attached to the stone at a single point and can grow to 20 cm or more.",
+  "busvaedi_md": "Common on shores, often high up on stones and rocks washed by the sea.",
+  "varast_md": "Gather only on a clean shore, away from sewage and harbours. Seaweeds take up iodine and heavy metals from the sea, so eat them in moderation.",
+  "frodleikur_md": "The British phycologist Kathleen Drew-Baker discovered the life cycle of nori in 1949. The discovery saved nori farming in Japan, where she is still honoured today."
+ },
+ "baunagras": {
+  "heiti": "Sea pea",
+  "onnur_heiti": "Beach pea",
+  "stutt_lysing": "A pea plant with purplish-blue flowers in beach sand. It grows in many places where there were once landing harbours.",
+  "inngangur_md": "The young, green pods of sea pea are edible and can be cooked like mangetout. In traditional Chinese medicine the leaves are used.",
+  "einkenni_md": "Creeping stems 50–80 cm long, but the plant itself is only 15–25 cm tall. The leaves are waxy and pinnate, with 3–4 pairs of leaflets, and the end leaflet is often a tendril. The flowers are purplish blue, 2–2.5 cm, and the pods 4–7 cm long.",
+  "busvaedi_md": "Grows in beach sand. In Iceland it is found in many places where there were once landing harbours, and the seeds probably arrived with ships' ballast sand.",
+  "varast_md": "Ripe peas of *Lathyrus* species contain a substance that can cause the nerve disease lathyrism if a lot is eaten over a long time. Eat only young pods, and only now and then. Take only a little in each place.",
+  "frodleikur_md": "Sea pea roots carry nodules with bacteria that fix nitrogen from the air, so it can grow in nutrient-poor sand."
+ },
+ "threnningarfjola": {
+  "heiti": "Wild pansy",
+  "onnur_heiti": "Heartsease",
+  "stutt_lysing": "A small violet with three-coloured flowers: purple, yellow and white. An old medicinal herb for skin complaints.",
+  "inngangur_md": "Wild pansy has been used for skin diseases, asthma and even epilepsy. It is picked in flower, dried and used in tea or compresses. The flowers are also edible and look pretty on a salad.",
+  "einkenni_md": "Annual or perennial, 10–20 cm tall. The flowers are 1.5–2.5 cm, nodding, purple, yellow and white, with a whitish or yellow centre and dark veins. The lower leaves are almost round, the upper ones obovate and coarsely toothed.",
+  "busvaedi_md": "On dry gravel slopes and sands. Found in many parts of the country, but mainly in the north and west, and up to 730 m in the central highlands.",
+  "varast_md": "Don't use it for epilepsy, asthma or other serious illnesses; see a doctor. Pick it in flower and only a little in each place.",
+  "frodleikur_md": "The garden pansies sold in spring are hybrids bred from wild pansy in the 19th century."
+ },
+ "hardepla": {
+  "heiti": "Heath speedwell",
+  "onnur_heiti": "Common speedwell",
+  "stutt_lysing": "A low, hairy plant that forms mats, with pale blue or pale purple flowers in spikes. An old medicinal herb.",
+  "inngangur_md": "The Latin name *officinalis* shows that heath speedwell was a medicinal herb in the pharmacies of earlier centuries. It has been widely used as a medicinal herb, mainly in tea for coughs and colds and for digestive discomfort. It is picked in flower.",
+  "einkenni_md": "A perennial with hairy, creeping stems, 10–50 cm long, that form mats. The leaves are opposite, oval and finely toothed. The flowers are small, pale blue or pale purple with darker veins, in upright spikes.",
+  "busvaedi_md": "On heaths, in grassland and on the woodland floor. Most common in the south and west.",
+  "varast_md": "No studies support its use. Don't use it during pregnancy or breastfeeding, and see a doctor if a cough drags on.",
+  "frodleikur_md": "The name *Veronica* is sometimes linked to Saint Veronica, but that is uncertain."
+ },
+ "horbladka": {
+  "heiti": "Bogbean",
+  "onnur_heiti": "Buckbean",
+  "stutt_lysing": "A marsh plant with three-part leaves and white, fringed flowers that are pink in bud. A bitter medicinal herb.",
+  "inngangur_md": "Bogbean is one of the bitterest plants in Iceland. The bitterness comes from the leaves, which have been used for centuries in tea to stimulate appetite and digestion. The 19th-century Icelandic botanist Oddur Hjaltalín calls its effect 'stomach-strengthening'. In the Nordic countries the leaves were also used instead of hops in brewing.",
+  "einkenni_md": "A perennial with thick, creeping rhizomes. The leaves have three leaflets on a long stalk, the leaflets untoothed and glossy. The flowers stand in a spike on a 15–30 cm stem; the corolla is white or pale pink and the inner surface of the petals is covered in white hairs, so the flowers look fringed.",
+  "busvaedi_md": "In marshes, fens, at the edges of ponds and in shallow pools, often in water. Common throughout the country in the lowlands.",
+  "varast_md": "Large doses can cause nausea and vomiting. Don't use it if you have diarrhoea, colitis or a stomach ulcer, or during pregnancy.",
+  "frodleikur_md": "On closer inspection the flowers are among the most beautiful in the Icelandic flora: a white, fringed star rising out of the marsh in June."
+ },
+ "blodmura": {
+  "heiti": "Tormentil",
+  "onnur_heiti": "Septfoil",
+  "stutt_lysing": "A low plant with yellow, four-petalled flowers and a red root. An old medicinal herb in Europe but very rare in Iceland.",
+  "inngangur_md": "The root is rich in tannins and turns blood red when cut, which gives the plant its Icelandic names. Oddur Hjaltalín called it blóðrót ('blood root'), but that name is now mostly used for roseroot. It has been used for diarrhoea and as a mouthwash for inflamed gums, and to tan hides and dye things red. The European Medicines Agency (EMA) recognises its traditional use for mild diarrhoea.",
+  "einkenni_md": "A perennial with slender, arching stems, 10–30 cm. The stem leaves have three leaflets and are almost stalkless, with two large stipules so that they look five-fingered. The flowers are yellow, about 1 cm, and have **four** petals, which distinguishes it from related cinquefoils. The rhizome is knobbly and red inside.",
+  "busvaedi_md": "Very rare in Iceland: it grows only in a small patch by geothermal heat in Reykjarfjörður nyrðri in the Strandir region, and it is uncertain how long it has grown there. In Europe it is common on heaths, grassland and heather slopes.",
+  "varast_md": "**Don't pick it in Iceland.** It grows in only one place. The root used medicinally is bought dried.\n\nThe high tannin content can irritate the stomach. Don't use it for more than a few days, and see a doctor if diarrhoea persists or there is blood. Children and pregnant women should not use it.",
+  "frodleikur_md": "Don't confuse it with roseroot, which is also called blóðrót in Icelandic. Oddur Hjaltalín himself warned against mixing up plants that share this name."
+ },
+ "mariuvondur": {
+  "heiti": "Field gentian",
+  "stutt_lysing": "A low plant with purple, tubular flowers that are fringed in the throat. A bitter stomach herb.",
+  "inngangur_md": "Field gentian belongs to the same family as the gentian root used in bitters all over the world, and is itself very bitter. Oddur Hjaltalín calls its effect 'strengthening' and good 'against lack of appetite, wind and bloating'. It was used in tea to stimulate the appetite.",
+  "einkenni_md": "An annual or biennial, 5–20 cm, often branched. The leaves are opposite and lance-shaped. The flowers are purple (sometimes white), tubular, with four corolla lobes and a hairy fringe in the throat. Two outer calyx lobes are much broader than the others.",
+  "busvaedi_md": "In grassland, hayfields, heaths and slopes. Common throughout the country.",
+  "varast_md": "Don't use it if you have a stomach ulcer or heartburn, as bitter substances increase stomach acid. Not during pregnancy."
+ },
+ "blakolla": {
+  "heiti": "Self-heal",
+  "onnur_heiti": "Heal-all",
+  "stutt_lysing": "A low plant with dense, square spikes of blue-purple lipped flowers.",
+  "inngangur_md": "In Europe and China self-heal has long been used for sore throats, mouth ulcers and on small wounds; the English name describes its reputation. It is astringent and is used as a rinse or tea.",
+  "einkenni_md": "A perennial, 5–20 cm, with a square stem. The leaves are opposite, ovate and stalked. The flowers are blue-purple lipped flowers in a dense, almost square spike at the end of the stem.",
+  "busvaedi_md": "In grassland and hayfields, especially in geothermal areas and in the south of the country.",
+  "varast_md": "**Pregnancy and breastfeeding:** Safety has not been established. No reliable studies support its use."
+ },
+ "gardahjalmgras": {
+  "heiti": "Common hemp-nettle",
+  "stutt_lysing": "A bristly annual with pink lipped flowers, common by farms and in gardens.",
+  "inngangur_md": "Oddur Hjaltalín wrote of hemp-nettle: 'An infusion of the plant's leaves is good for gargling against a sore throat.' A related species (*Galeopsis segetum*) has been used in tea for coughs in Central Europe.",
+  "einkenni_md": "An annual, 20–60 cm, with a square, bristly stem that is swollen below the nodes. The leaves are opposite, ovate and coarsely toothed. The flowers are pink or white with yellow and purple markings on the lower lip, in whorls in the leaf axils.",
+  "busvaedi_md": "By farms, in gardens, vegetable patches and on disturbed ground throughout the country.",
+  "varast_md": "The stiff hairs prick. **Pregnancy and breastfeeding:** Safety has not been established."
+ },
+ "klukkublom": {
+  "heiti": "Common wintergreen",
+  "onnur_heiti": "Lesser wintergreen",
+  "stutt_lysing": "A low, evergreen plant with a rosette of round leaves and white or pale pink, bell-shaped flowers.",
+  "inngangur_md": "Oddur Hjaltalín wrote that 'tea from the plant's leaves is good for chest illness' about wintergreen, and that the same applies to related species. The leaves are astringent and have been used on small wounds.",
+  "einkenni_md": "Perennial, 5–20 cm. The leaves are in a rosette at ground level, round or ovate, leathery and evergreen. The flowers are globe-shaped bells, white or pale pink, in a spike on a leafless stem. The style is short and does not stick out of the flower, which distinguishes it from related wintergreens.",
+  "busvaedi_md": "In scrub, heaths and snow hollows throughout the country.",
+  "varast_md": "The leaves contain arbutin, like bearberry. Don't use them for more than a week at a time, not during pregnancy and not for children."
+ },
+ "geldingahnappur": {
+  "heiti": "Thrift",
+  "onnur_heiti": "Sea pink",
+  "stutt_lysing": "A cushion-forming plant with narrow leaves and pink, globe-shaped flower heads on a leafless stem.",
+  "inngangur_md": "Oddur Hjaltalín called thrift 'purging and diuretic'. Little else is known about its use in Iceland, and it is mentioned mainly as a characteristic plant of gravel flats and shores.",
+  "einkenni_md": "A perennial forming dense cushions of narrow, grass-like leaves. The flowers are pink (sometimes white), in a globe-shaped head on a 5–25 cm leafless stem, with papery bracts underneath.",
+  "busvaedi_md": "On gravel flats, sands, sea cliffs and in the mountains throughout the country.",
+  "varast_md": "No studies support its use. It is here mainly for interest and is not meant for picking.",
+  "frodleikur_md": "It tolerates salt and heavy metals and is one of the first plants to colonise gravel flats."
+ },
+ "husapuntur": {
+  "heiti": "Couch grass",
+  "onnur_heiti": "Quackgrass",
+  "stutt_lysing": "A grass with long, white, creeping rhizomes. A weed in gardens, but the root is an old diuretic remedy.",
+  "inngangur_md": "Oddur Hjaltalín called it wild wheat and said the root was 'one of the very best dissolving and diuretic remedies'. The European Medicines Agency (EMA) recognises the traditional use of the rhizomes to increase urine flow in mild urinary complaints. In times of famine the root was dried and ground into flour.",
+  "einkenni_md": "A perennial grass, 30–100 cm, with long, white, creeping rhizomes. The leaves are flat and greyish green. The spikelets sit in two rows on the spike, with their broad side facing it.",
+  "busvaedi_md": "By farms, in gardens, hayfields and on disturbed ground, mostly in the lowlands.",
+  "varast_md": "Don't use it for fluid retention caused by heart or kidney failure. See a doctor if you have a fever, blood in the urine or pain. **Pregnancy and breastfeeding:** Safety has not been established."
+ },
+ "flodapuntur": {
+  "heiti": "Floating sweet-grass",
+  "onnur_heiti": "Water manna grass",
+  "stutt_lysing": "A rare water grass with floating leaves. The seed was once prized as 'manna grain'.",
+  "inngangur_md": "Oddur Hjaltalín called floating sweet-grass 'the finest fodder of all grasses' and its seed 'one of the most precious kinds of grain, called manna grain'. In Central Europe the seed was gathered and boiled into porridge until the 19th century. Oddur added that little of it grows here, 'so its usefulness is also small'.",
+  "einkenni_md": "A perennial grass, 30–100 cm, with arching stems and flat leaves that often float on the water. The panicle is slender and one-sided, the spikelets long and cylindrical.",
+  "busvaedi_md": "In ponds, ditches and streams. Rare in Iceland.",
+  "varast_md": "It is rare here and should not be picked."
+ },
+ "helluhnodri": {
+  "heiti": "Biting stonecrop",
+  "onnur_heiti": "Goldmoss stonecrop",
+  "stutt_lysing": "A small succulent with star-shaped, bright yellow flowers. The taste is burning and the plant is poisonous in larger amounts.",
+  "inngangur_md": "Oddur Hjaltalín said biting stonecrop was good 'against scurvy, kidney stones, colds and coughs' but that it 'causes vomiting and diarrhoea'. The latter is the reason not to use it today.",
+  "einkenni_md": "A perennial, 3–10 cm, forming mats. The leaves are small, thick, ovate and crowded on the stem. The flowers are bright yellow, star-shaped with five pointed petals. The taste is strong and peppery.",
+  "busvaedi_md": "On gravel flats, sands, rocks and in lava fields, mostly in the south of the country.",
+  "varast_md": "**Poisonous.** Causes vomiting and diarrhoea and can irritate the skin. Don't eat it and don't use it medicinally.",
+  "frodleikur_md": "It stores water in its leaves and can withstand severe drought on hot gravel flats."
+ },
+ "gullkollur": {
+  "heiti": "Kidney vetch",
+  "onnur_heiti": "Woundwort",
+  "stutt_lysing": "A pea flower with yellow, woolly flower heads on gravel flats and slopes. An old wound herb and dye plant.",
+  "inngangur_md": "The Latin name *vulneraria* means wound herb, and it was laid on wounds in many parts of Europe. Oddur Hjaltalín wrote that 'its flowers can dye yellow' and that it was 'the finest fodder plant for cattle and sheep'.",
+  "einkenni_md": "Perennial, 10–30 cm. The leaves are pinnate, the end leaflet the largest. The flowers are yellow (sometimes reddish), in dense heads, and the calyx is inflated and woolly.",
+  "busvaedi_md": "On gravel flats, slopes and dry grassland, mostly in the south and west.",
+  "varast_md": "No studies support its use on wounds. Clean wounds well and see a doctor if they become red or warm."
+ },
+ "soldogg": {
+  "heiti": "Round-leaved sundew",
+  "onnur_heiti": "Common sundew",
+  "stutt_lysing": "A small carnivorous plant in marshes. Its round leaves are covered in red glandular hairs with sticky drops that catch small insects.",
+  "inngangur_md": "Sundew catches small flies with its sticky drops and dissolves them to get nitrogen, which is scarce in the marsh. Oddur Hjaltalín wrote that 'boiled in milk it can remove freckles' and that it got rid of ringworm. In Europe it was long used for coughs, but wild populations there have declined because of picking.",
+  "einkenni_md": "Perennial, 5–15 cm. The leaves are in a rosette, round on a long stalk, covered in red glandular hairs with a glistening sticky drop at the tip. The flowers are small and white, in a one-sided spike on a slender stem.",
+  "busvaedi_md": "In marshes and damp moss carpets, mainly in the west and northwest of the country.",
+  "varast_md": "It is rare in many places and should not be picked. Its use for coughs is not supported by research.",
+  "frodleikur_md": "The name comes from the drops that glisten in the sun like dew."
+ },
+ "vetrarblom": {
+  "heiti": "Purple saxifrage",
+  "stutt_lysing": "The first flower of spring: low mats with pinkish-purple flowers that open while there is still snow around.",
+  "inngangur_md": "Purple saxifrage often flowers in April and is the first herald of spring in Iceland's flora. Oddur Hjaltalín called the saxifrages 'diuretic and softening' and recommended tea made from them. In Greenland and northern Canada the flowers are eaten, and tea is made from the leaves.",
+  "einkenni_md": "A creeping perennial that forms dense mats. The leaves are small, opposite and crowded on the stems. The flowers are single, pink or purple, with five petals.",
+  "busvaedi_md": "On gravel flats, cliffs and scree, from the lowlands up to the highest mountains. Common throughout the country.",
+  "varast_md": "Pick only a few flowers from each mat, as the plant grows slowly.",
+  "frodleikur_md": "It is the floral emblem of Nunavut in Canada."
+ },
+ "ferlaufungur": {
+  "heiti": "Herb Paris",
+  "onnur_heiti": "True lover's knot",
+  "stutt_lysing": "A rare, poisonous woodland plant with four leaves in a whorl and a single black berry.",
+  "inngangur_md": "Herb Paris is on the list as a plant to beware of. Oddur Hjaltalín wrote that 'its berries are held to be poisonous', and the whole plant, especially the berry and the root, is poisonous.",
+  "einkenni_md": "Perennial, 15–30 cm. The stem has a single whorl of four (sometimes five) broad, untoothed leaves, and above it a single greenish flower. In August a single bluish-black berry ripens.",
+  "busvaedi_md": "In sheltered scrub, rock fissures and hollows in the lava. Rare; Oddur Hjaltalín said it grew in the Búðahraun lava field.",
+  "varast_md": "**Poisonous.** The berry looks like a blueberry but can cause vomiting, diarrhoea and dizziness. Children are most at risk. If you suspect poisoning: call the Poison Information Centre at Landspítali, +354 543 2222, or 112."
+ },
+ "graenlilja": {
+  "heiti": "One-sided wintergreen",
+  "onnur_heiti": "Sidebells wintergreen",
+  "stutt_lysing": "A low, evergreen woodland plant with greenish-white flowers that all hang to the same side of the stem.",
+  "inngangur_md": "The leaves of one-sided wintergreen have been used in tea like those of related species. Oddur Hjaltalín wrote of the wintergreens that tea from the leaves was good for chest illness. In Russia and Central Asia a related species is a popular women's tea.",
+  "einkenni_md": "Perennial, 5–20 cm. The leaves are ovate, finely toothed and light green, low on the stem. The flowers are small, greenish-white bells that all hang in a one-sided spike that curves at the top. The style sticks straight out of the flower.",
+  "busvaedi_md": "In birch woods, scrub and heaths throughout the country.",
+  "varast_md": "The leaves contain arbutin, like bearberry. Don't drink tea from them for more than a week at a time, and not during pregnancy or for children."
+ },
+ "fjalladunurt": {
+  "heiti": "Alpine willowherb",
+  "stutt_lysing": "A small willowherb with little pink flowers, common in damp soil in the mountains.",
+  "inngangur_md": "Willowherbs belong to the same family as fireweed and dwarf fireweed, and their young leaves and shoots are edible, raw or cooked. Alpine willowherb is small and is mostly useful as an addition to a salad on a hike.",
+  "einkenni_md": "Perennial, 3–15 cm, often with a reddish stem that nods at the top before flowering. The leaves are opposite, small and untoothed or faintly toothed. The flowers are small, pale pink, with four notched petals. The seed capsule is long and narrow, and the seeds carry white down.",
+  "busvaedi_md": "By springs, streams, in snow hollows and damp moss, from the lowlands up to the highlands. Common throughout the country.",
+  "varast_md": "Pick only where it is plentiful and only a little from each plant."
+ },
+ "ljosadunurt": {
+  "heiti": "Pale willowherb",
+  "onnur_heiti": "Milkflower willowherb",
+  "stutt_lysing": "A willowherb with white flowers and bluish leaves, in ravines and on stream banks.",
+  "inngangur_md": "Like other willowherbs, the young leaves and shoots of pale willowherb are edible. It is also included here to tell it apart from other white-flowered plants in ravines.",
+  "einkenni_md": "Perennial, 10–30 cm. The leaves are opposite, ovate and bluish, with few teeth. The flowers are white, sometimes with a pink tinge, with four notched petals. The seeds carry white down.",
+  "busvaedi_md": "In ravines, gorges, on stream banks and in scrub, mainly in the north and east of the country.",
+  "varast_md": "Pick only where it is plentiful and only a little from each plant."
+ },
+ "marhalmur": {
+  "heiti": "Eelgrass",
+  "onnur_heiti": "Seagrass",
+  "stutt_lysing": "A seagrass, not a kelp: a flowering plant with long, narrow, green leaves that forms meadows on muddy seabeds.",
+  "inngangur_md": "Eelgrass is one of the few flowering plants that live in the sea. Oddur Hjaltalín wrote that 'freshly cut, the plant is good fodder, especially for cattle'. Washed-up eelgrass was dried and used for mattresses, roofing and insulation in many parts of northern Europe.",
+  "einkenni_md": "A perennial flowering plant that grows entirely in the sea. The leaves are ribbon-like, 3–8 mm wide and up to a metre long, with a rounded tip. The rhizomes creep through the mud. The flowers are inconspicuous, in a sheath on the leaf.",
+  "busvaedi_md": "On shallow, sheltered mud and sand bottoms in the sea, especially in fjords and inlets in the west. It often washes up on beaches.",
+  "varast_md": "Eelgrass meadows are important nurseries for fish and store carbon. Take only washed-up eelgrass from the beach, never living plants.",
+  "frodleikur_md": "The seeds are edible and were eaten by indigenous peoples by the Gulf of California."
+ },
+ "myrfjola": {
+  "heiti": "Marsh violet",
+  "stutt_lysing": "A low violet with kidney-shaped leaves and pale purple flowers with dark veins, in marshes and damp ground.",
+  "inngangur_md": "Violet flowers are edible and pretty in salads and as decoration. Young leaves can also be used in salads. The flowers of a related species, wild pansy, have been used in tea for skin complaints.",
+  "einkenni_md": "Perennial, 5–15 cm, with a creeping rhizome. The leaves are kidney-shaped, light green and hairless, on long stalks. The flowers are pale purple or almost white with dark purple veins, with a short spur.",
+  "busvaedi_md": "In marshes, wet ground, on stream banks and damp woodland floors throughout the country.",
+  "varast_md": "Pick only a few flowers in each place."
+ },
+ "reyrgresi": {
+  "heiti": "Sweetgrass",
+  "onnur_heiti": "Holy grass, bison grass",
+  "stutt_lysing": "A fragrant grass with a glossy, golden-brown panicle. When dried it smells of vanilla and fresh hay.",
+  "inngangur_md": "The scent comes from coumarin, the same substance that gives sweet vernal grass and hay their sweet smell. Sweetgrass was put in chests and bedding and braided into baskets, and among Native Americans it is a sacred grass that is burned in ceremonies. In Poland it is added to vodka (*żubrówka*).",
+  "einkenni_md": "A perennial grass, 20–50 cm, with creeping rhizomes. The leaves are flat and glossy above. The panicle is loose and the spikelets glossy and golden brown. The grass smells sweet, especially when it dries.",
+  "busvaedi_md": "In grassland, heaths and damp ground, mainly in the north and east.",
+  "varast_md": "In large amounts coumarin can damage the liver. Use it for its scent or in small amounts in drinks, not daily.",
+  "frodleikur_md": "Don't confuse it with sweet vernal grass (*Anthoxanthum odoratum*), which also smells of coumarin but is a different grass."
+ },
+ "skeljamura": {
+  "heiti": "Egede's silverweed",
+  "onnur_heiti": "Pacific silverweed",
+  "stutt_lysing": "A cinquefoil of the seashore with pinnate leaves, yellow flowers and an edible root, closely related to silverweed.",
+  "inngangur_md": "Like silverweed root, the root of Egede's silverweed is edible, boiled or roasted, and was gathered in times of famine. On the northwest coast of America the root of a related species was an important winter food.",
+  "einkenni_md": "A perennial with long runners. The leaves are pinnate with 5–9 toothed leaflets, green and almost hairless above. The flowers are yellow, about 2 cm, with five petals. It resembles silverweed but is less silvery.",
+  "busvaedi_md": "Grows only on salt marshes, vegetated land by the sea that is flooded at spring tides. Found along many coasts in the north, less common elsewhere.",
+  "varast_md": "Pick only where it is plentiful and leave roots behind."
+ },
+ "thistill": {
+  "heiti": "Creeping thistle",
+  "onnur_heiti": "Canada thistle",
+  "stutt_lysing": "A spiny plant with purple flower heads and seeds with white plumes. Young stems are edible.",
+  "inngangur_md": "The young stems of creeping thistle are edible once the spines have been peeled off, raw or cooked. Oddur Hjaltalín wrote that the down 'can be used to stuff mattresses', and the plumes were used for wicks.",
+  "einkenni_md": "Perennial, 30–100 cm, with creeping roots that form patches. The leaves are pinnately lobed with sharp spines along the edges. The flower heads are pale purple, about 2 cm, and the seeds carry white plumes.",
+  "busvaedi_md": "By farms, in gardens, hayfields and roadsides, mostly in the south of the country.",
+  "varast_md": "The spines prick; wear gloves. It is invasive in gardens."
+ },
+ "lupina": {
+  "heiti": "Nootka lupin",
+  "onnur_heiti": "Alaska lupin",
+  "stutt_lysing": "A large pea-family plant with blue flower spikes, introduced for land reclamation. Lupin root decoction has been a popular folk remedy, but the seeds are poisonous.",
+  "inngangur_md": "Nootka lupin was brought to Iceland around 1945 and used to revegetate gravel flats and sands, as it fixes nitrogen and improves the soil. It is now considered an invasive species that smothers low vegetation.\n\nFrom around 1980 **lupin root decoction** became popular in Iceland. It was boiled from the roots and drunk to strengthen the immune system and even against cancer. No research has shown that it helps.",
+  "einkenni_md": "Perennial, 50–120 cm. The leaves are palmate with 6–8 leaflets. The flowers are blue (sometimes pink or white) in long, upright spikes. The seed pods are hairy.",
+  "busvaedi_md": "On gravel flats, sands, hillsides and roadsides throughout the country. It spreads fast and forms continuous stands.",
+  "varast_md": "**The seeds and pods are poisonous** because of bitter lupin alkaloids, which can cause poisoning with nausea, dizziness and heart rhythm disturbances. Lupin decoction has not been shown to be safe; don't drink it during pregnancy, while breastfeeding or give it to children, and not instead of medical treatment. If you suspect poisoning: call the Poison Information Centre at Landspítali, +354 543 2222, or 112.",
+  "frodleikur_md": "Sweet lupin species (*Lupinus albus* and others) are grown for food in Europe, but Nootka lupin seeds are bitter and inedible."
+ },
+ "kamilla": {
+  "heiti": "Chamomile",
+  "onnur_heiti": "German chamomile",
+  "stutt_lysing": "A fragrant flower of the daisy family that looks like sea mayweed, with a hollow, cone-shaped receptacle. One of the best-known herbal teas in the world.",
+  "inngangur_md": "Chamomile is not native to Iceland but grows here as a casual and is widely cultivated. The flowers are used in tea for digestive discomfort, colds and stress, and in compresses and baths for the skin. Sea mayweed, which is common here, has been used in a similar way but is much weaker.",
+  "einkenni_md": "Annual, 15–40 cm, branched. The leaves are two to three times pinnate into narrow lobes. The flower heads are 1–2 cm, with white ray florets that bend downwards and a yellow, cone-shaped centre. Cut a flower head in half: the receptacle is **hollow**, which distinguishes it from sea mayweed. It smells sweetly of apples.",
+  "busvaedi_md": "A casual by farms, in gardens and on disturbed ground, mostly in the south of the country. It is also cultivated.",
+  "varast_md": "Can cause **allergic reactions** in people allergic to the daisy family. Use only the flowers."
+ },
+ "raudberjalyng": {
+  "heiti": "Lingonberry",
+  "onnur_heiti": "Cowberry",
+  "stutt_lysing": "An evergreen dwarf shrub with glossy leaves and red, sour berries. Rare in Iceland, mostly in the Eastfjords.",
+  "inngangur_md": "This is the same species as the lingonberry of Scandinavia, where it is cooked into jam and served with meat. In Iceland it is so rare that it matters little as a food plant, but it is nice to know it.",
+  "einkenni_md": "An evergreen, creeping dwarf shrub, 5–15 cm. The leaves are leathery, glossy and dark green above, paler with dark dots below, and the edges curl under. The flowers are white or pale pink bells in small clusters. The berries are red, sour and juicy. It resembles bearberry, but bearberry leaves have no dots underneath and its berries are mealy.",
+  "busvaedi_md": "On heathland and in scrub. Rare, mostly in the Eastfjords from Berufjörður north to Reyðarfjörður, and in a few other places.",
+  "varast_md": "The shrub is **rare** in Iceland. Pick only a few berries where it is plentiful and don't damage the plants."
+ },
+ "myrberjalyng": {
+  "heiti": "Small cranberry",
+  "onnur_heiti": "Cranberry",
+  "stutt_lysing": "A tiny, creeping heath in marshes with red berries, closely related to cranberries.",
+  "inngangur_md": "Small cranberry is related to the cranberry and its berries are edible, sour and good in jam or mixed with other berries. They are small and scattered and ripen late, often not until September.",
+  "einkenni_md": "A tiny, creeping dwarf shrub with thread-thin stems that run over the moss. The leaves are small, 3–6 mm, ovate, glossy above and whitish below. The flowers are pink with petals bent backwards, on a long, slender stalk. The berries are globe-shaped, red or red-speckled and sour.",
+  "busvaedi_md": "In marshes, usually in moss carpets. In quite a few places from Skagafjörður east to Mývatnssveit and in Fljótsdalshérað, otherwise rare.",
+  "frodleikur_md": "The berries keep for a long time and can even last under the snow through the winter."
+ },
+ "saehvonn": {
+  "heiti": "Scots lovage",
+  "onnur_heiti": "Sea lovage",
+  "stutt_lysing": "A glossy umbellifer that grows by the sea. The leaves taste like celery and parsley.",
+  "inngangur_md": "Young leaves and stems of Scots lovage are used like celery or parsley, in salads, soups and sauces, and the seeds as a spice. It was eaten against scurvy along many northern Atlantic coasts.",
+  "einkenni_md": "Perennial, 15–80 cm, with a thick, often reddish stem. The leaves are twice divided into threes, the leaflets broad, toothed, leathery and glossy. The flowers are white or pinkish in umbels. The whole plant smells strongly when bruised.",
+  "busvaedi_md": "Only by the sea, on sea cliffs, coastal banks and in boulder slopes. Rather rare, mostly in the south and west of the country.",
+  "varast_md": "**Don't confuse it** with other umbellifers, some of which are deadly poisonous elsewhere. Scots lovage is recognised by its glossy, three-part leaves and by growing by the sea. Pick in moderation, as it is not common."
+ },
+ "villilaukur": {
+  "heiti": "Field garlic",
+  "onnur_heiti": "Wild onion",
+  "stutt_lysing": "A wild onion with narrow, hollow leaves and an onion taste. Rare, growing in a few places by hayfields and farms.",
+  "inngangur_md": "The leaves and the small bulbils are used like chives. It is rare here, so if it grows in your garden it is better to enjoy it there than to pick it in the wild.",
+  "einkenni_md": "A perennial bulb plant, 30–60 cm. The leaves are narrow and half-cylindrical. The inflorescence is an umbel of a few pale pink or greenish flowers among small bulbils, with two long bracts. The whole plant smells of onion.",
+  "busvaedi_md": "In hayfields and by farms in a few places. It probably reached Iceland long ago, perhaps as a medicinal or food plant.",
+  "varast_md": "The smell matters: **no onion smell, no picking**. Onions are poisonous to dogs and cats."
+ },
+ "sursmaera": {
+  "heiti": "Wood sorrel",
+  "stutt_lysing": "A small plant with clover-like leaves and white flowers. The leaves are sour like sorrel. Very rare here.",
+  "inngangur_md": "The leaves have a fresh, sour taste and are eaten in small amounts in salads in many parts of Europe. Here it is so rare that it should be left in peace.",
+  "einkenni_md": "Perennial, 5–15 cm, with a creeping rhizome. The leaves have three leaflets like clover, the leaflets heart-shaped and folding up in darkness and rain. The flowers are single, white with purple veins.",
+  "busvaedi_md": "In grassland, heathland and woodland. Very rare, only in a handful of places in the Eastfjords.",
+  "varast_md": "Contains **oxalic acid**, like sorrel and rhubarb. Eat only a little at a time, and not if you have kidney stones or gout. **Rare:** don't pick it in the wild."
+ },
+ "smanetla": {
+  "heiti": "Small nettle",
+  "onnur_heiti": "Annual nettle",
+  "stutt_lysing": "An annual nettle, smaller than stinging nettle, that grows in gardens and on beaches. It stings like stinging nettle and is used in the same way.",
+  "inngangur_md": "Small nettle is used like stinging nettle: young leaves and tops are cooked into soup and creamed greens or dried for tea. Cooking or drying takes the sting out of the hairs.",
+  "einkenni_md": "Annual, 20–40 cm, with a square stem. The leaves are opposite, ovate and coarsely toothed, lighter green and smaller than on stinging nettle, and covered with stinging hairs. The flowers are small and greenish in short clusters in the leaf axils. Unlike stinging nettle, it is annual and has no runners.",
+  "busvaedi_md": "A casual in vegetable gardens, around settlements and on beaches, mostly along the southwest coast.",
+  "varast_md": "Wear **gloves** when picking. Eat nettles only cooked or dried, never raw."
+ },
+ "hladkolla": {
+  "heiti": "Pineappleweed",
+  "onnur_heiti": "Wild chamomile",
+  "stutt_lysing": "A small, fragrant plant with green, cone-shaped flower heads without ray florets. Grows in farmyards and around houses. Related to chamomile.",
+  "inngangur_md": "Pineappleweed is related to chamomile and the flower heads are used in tea in a similar way, for digestive discomfort and to calm. It is milder than chamomile. Pick it away from traffic and where dogs don't go.",
+  "einkenni_md": "Annual, 5–30 cm, branched. The leaves are finely divided, two to three times pinnate. The flower heads are yellowish green and cone-shaped, **without white ray florets**. The whole plant smells of pineapple or apples when bruised, and the receptacle is hollow like chamomile's.",
+  "busvaedi_md": "In farmyards, around houses and farms, on roadsides and trampled, disturbed ground. It reached Iceland around 1895 and is now common in and around towns.",
+  "varast_md": "Can cause **allergic reactions** in people allergic to the daisy family."
+ },
+ "vatnamynta": {
+  "heiti": "Water mint",
+  "stutt_lysing": "A wild mint that grows by geothermal heat in a handful of places. It smells strongly of mint.",
+  "inngangur_md": "Water mint is a parent species of peppermint and is used in the same way: the leaves in tea for digestive discomfort and colds and as a seasoning. It is so rare here that it is better to grow peppermint in the garden.",
+  "einkenni_md": "Perennial, 20–50 cm, with a square, often reddish and hairy stem. The leaves are opposite, ovate and toothed. The flowers are pale purple in dense, globe-shaped heads at the top of the stem. It smells strongly of mint.",
+  "busvaedi_md": "A naturalised casual, in only three places by geothermal heat, for example at Reykhólar.",
+  "varast_md": "**Rare:** don't pick it in the wild. Mint tea can make heartburn worse."
+ },
+ "hoffifill": {
+  "heiti": "Coltsfoot",
+  "stutt_lysing": "A yellow spring flower that blooms on leafless stems. The large, hoof-shaped leaves come after flowering. An old cough herb.",
+  "inngangur_md": "The Latin name *Tussilago* means 'that which drives away the cough', and coltsfoot was one of Europe's main cough herbs for centuries. It is now known to contain substances that can damage the liver, and it is no longer recommended to drink or eat it.",
+  "einkenni_md": "Perennial, 10–20 cm, with creeping rhizomes. The yellow flower heads appear in early spring, in April and May, on scaly stems **before the leaves grow**. The leaves are large, hoof- or heart-shaped, coarsely toothed and white-felted below.",
+  "busvaedi_md": "In fertile, damp soil around houses and farms and along roads, mostly on disturbed ground. Fairly common around Reykjavík and in many places in the south, otherwise rare.",
+  "varast_md": "Contains **pyrrolizidine alkaloids**, which can cause liver damage. **Don't** use it in tea or food, least of all during pregnancy, while breastfeeding or for children.",
+  "frodleikur_md": "Coltsfoot is among the first flowers of spring and important for bees and bumblebees early in the year."
+ },
+ "koldugras": {
+  "heiti": "Common polypody",
+  "onnur_heiti": "Polypody fern",
+  "stutt_lysing": "A small, evergreen fern that grows in boulder fields and on cliffs. The rhizome tastes sweet.",
+  "inngangur_md": "The Icelandic name, 'fever grass', suggests that it was used for fevers. The rhizome is sweet and was used for coughs and colds and as a mild laxative.",
+  "einkenni_md": "A perennial fern, 6–25 cm. The fronds are evergreen, leathery and once pinnate, with long, untoothed or finely toothed lobes. The spore patches are round, yellow or orange, in two rows on the underside of the fronds. The rhizome lies on the surface, covered in brown scales, and tastes sweet.",
+  "busvaedi_md": "In boulder fields, lava fields, rock clefts and crevices. Common in the lowlands from the west through the south and north to Reyðarfjörður, rare in the north.",
+  "varast_md": "The rhizome is **laxative**. Don't take it during pregnancy or give it to children. Don't pull the fern out of the rocks."
+ },
+ "blodarfi": {
+  "heiti": "Knotgrass",
+  "onnur_heiti": "Common knotweed",
+  "stutt_lysing": "A low, creeping plant on trampled ground and in farmyards. An old remedy for bleeding and diarrhoea.",
+  "inngangur_md": "Oddur Hjaltalín called knotgrass 'astringent and strengthening' and good 'against all kinds of bleeding and dysentery'. Powder from the root was sprinkled on wounds.",
+  "einkenni_md": "Annual, 10–35 cm, usually creeping with tough, branched stems. The leaves are small, elliptic and greyish green, with silvery, torn sheaths at the base. The flowers are tiny, white or pinkish, 1–5 together in the leaf axils.",
+  "busvaedi_md": "Around houses and farms, in farmyards, on paths and work areas, and here and there on beaches. Common in the lowlands throughout the country.",
+  "varast_md": "Don't pick it where dogs go or near traffic."
+ },
+ "lodvidir": {
+  "heiti": "Woolly willow",
+  "stutt_lysing": "A grey, woolly willow shrub, common throughout the country. Willow bark was used for pain and fever.",
+  "inngangur_md": "The bark of willows contains salicin, which the body turns into a substance related to aspirin. It was used for pain, rheumatism and fever. Woolly willow is also a good shelter shrub and is widely used in land reclamation.",
+  "einkenni_md": "A low shrub, 0.5–1.2 m. The branches are thick and woolly at first. The leaves are broad, ovate or almost round, untoothed and **grey-woolly** on both sides. The catkins are thick and yellow and open at the same time as the leaves.",
+  "busvaedi_md": "On heaths, in shrubland, on hillsides and riverbanks, often in sandy soil. Common throughout the country.",
+  "varast_md": "Don't use willow bark if you **can't tolerate aspirin**, are on blood thinners, are pregnant, or for children."
+ },
+ "krossmadra": {
+  "heiti": "Northern bedstraw",
+  "stutt_lysing": "An upright bedstraw with leaves in whorls of four and white flowers. The root was used to dye red.",
+  "inngangur_md": "Bedstraw roots contain red dyes, related to those in madder root. Northern bedstraw roots were dug up to dye yarn red or reddish brown. Lady's bedstraw also gives a red colour from its root.",
+  "einkenni_md": "Perennial, 8–30 cm, with an upright, square stem. The leaves are in whorls of four, narrow and three-veined. The flowers are white and small, in dense clusters at the top of the stem. The root is reddish.",
+  "busvaedi_md": "On heathland, the woodland floor and vegetated slopes. Common in the south and west, rarer elsewhere.",
+  "varast_md": "Dig up roots only where it is plentiful, and fill in the hole."
+ },
+ "litunarjafni": {
+  "heiti": "Alpine clubmoss",
+  "stutt_lysing": "A low clubmoss with densely leafy, greyish branches. It was used in dyeing.",
+  "inngangur_md": "Clubmosses take up aluminium from the soil and were therefore used in dyeing to fix the colour in the yarn (as a mordant). In the 1860 Icelandic book *Um íslenzkar drykkurtir* clubmoss is also mentioned in a decoction, but clubmosses are poisonous and should not be drunk.",
+  "einkenni_md": "An evergreen spore plant, 8–15 cm, with creeping stems and upright, forked branches. The leaves are tiny, scale-like and pressed against the branches, greyish blue-green. The cones sit singly at the tips of the branches in late summer.",
+  "busvaedi_md": "In stony soil among heather and dwarf birch, in hollows and snow beds. Common or fairly widespread in the north, rare in the south.",
+  "varast_md": "Clubmosses contain **poisonous alkaloids**. Use them only for dyeing, not in tea or food."
+ },
+ "bronugros": {
+  "heiti": "Heath spotted orchid",
+  "stutt_lysing": "A wild orchid with pale pink, speckled flowers and spotted leaves. It has been used in love magic.",
+  "inngangur_md": "The root tubers look like two hands, one pale and one dark, and according to folk belief they could be used to kindle love or cool it. Oddur Hjaltalín called the root softening and nourishing and good for diarrhoea, like the salep that was made from orchids abroad.",
+  "einkenni_md": "Perennial, 10–30 cm, with two finger-like root tubers. The leaves are lance-shaped and often have dark spots. The flowers are pale pink or white with purple speckles and lines, in a dense spike.",
+  "busvaedi_md": "In grassland, heather slopes and scrub. Found in quite a few places around the country, especially in the north and in coastal districts, but missing entirely in some areas.",
+  "varast_md": "**Don't** dig up orchids. They grow slowly and the plant dies when the tubers are taken."
+ },
+ "tungljurt": {
+  "heiti": "Moonwort",
+  "stutt_lysing": "A small fern with half-moon-shaped leaflets and a spore spike. According to folk belief it could open locks.",
+  "inngangur_md": "In Icelandic moonwort was called 'lock grass', because according to folk belief it opened locks, horseshoes broke off horses that stepped on it, and it loosened iron. It was said to be most powerful if picked on Midsummer Night.",
+  "einkenni_md": "Perennial, 5–15 cm. A single frond grows from the root and divides in two: a green blade with 3–7 pairs of half-moon or fan-shaped leaflets, and a stalked, branched spore spike carrying yellowish-brown spore cases.",
+  "busvaedi_md": "In dry grassy hollows, vegetated slopes, hillsides and heath banks. Common throughout the country."
+ },
+ "kualubbi": {
+  "heiti": "Brown birch bolete",
+  "onnur_heiti": "Birch bolete",
+  "stutt_lysing": "The most common edible mushroom in Iceland. A bolete with a greyish-brown cap that grows with birch and dwarf birch.",
+  "inngangur_md": "The brown birch bolete is the edible mushroom most Icelanders pick. It is mild in flavour and good fried in a pan, in sauces and soups, and it can be dried. Pick young, firm mushrooms, cut the stem at the base and check whether maggots have got into the flesh. Always cook the mushroom.",
+  "einkenni_md": "The cap is greyish brown, domed and can grow up to 18 cm across. Underneath are pale pores, not gills. The stem is pale, long and widens towards the base, covered in dark or black scales. The flesh is white and soft.",
+  "busvaedi_md": "Grows in symbiosis with birch, especially in young birch woods and scrub, and also with dwarf birch on heaths. Found in many parts of the country.",
+  "varast_md": "Maggots get into brown birch boletes quickly and the stem becomes tough and fibrous with age, so pick young mushrooms and clean them well. There are many similar boletes. Never eat a mushroom unless you are completely sure of the species.",
+  "frodleikur_md": "Its other Icelandic name, birkisveppur ('birch mushroom'), says where to find it: it lives in root symbiosis with birch and cannot survive without it."
+ },
+ "lerkisveppur": {
+  "heiti": "Larch bolete",
+  "onnur_heiti": "Greville's bolete",
+  "stutt_lysing": "A golden-brown bolete with a ring on the stem that grows only under larch. By far the most used edible mushroom in Iceland.",
+  "inngangur_md": "The larch bolete is a tasty and popular edible mushroom. It is good fried, in sauces and soups, and dries well. It is a good idea to peel the slimy skin off the cap before cooking.",
+  "einkenni_md": "The cap is golden brown to orange, slimy when wet and up to 12 cm across. The pores are yellow and turn brownish with age. On young mushrooms a membrane covers the pores; it tears and becomes a ring on the stem. The flesh is yellow.",
+  "busvaedi_md": "Lives in symbiosis with larch and is therefore found in larch woods and plantations, mostly in the east and north. It was first found in Iceland in 1935, after larch began to be planted.",
+  "varast_md": "Pick only young, firm mushrooms and don't eat them raw. Never eat a mushroom unless you are completely sure of the species.",
+  "frodleikur_md": "The larch bolete came to Iceland with the larch. Where larch is planted, the mushroom often appears a few years later."
+ },
+ "furusveppur": {
+  "heiti": "Slippery jack",
+  "onnur_heiti": "Sticky bun",
+  "stutt_lysing": "A brown, slimy bolete with a ring that grows under pine. A good edible mushroom if the skin is removed.",
+  "inngangur_md": "Slippery jack is a good edible mushroom, fried or in soups and sauces. Peel the slimy skin off the cap before cooking. Young, firm mushrooms are best.",
+  "einkenni_md": "The cap is brown or orange brown, very slimy when wet and up to 12 cm across. The pores are yellow and turn yellowish brown. A membrane covers the pores on young mushrooms and becomes a distinct ring on the short, stout stem. The flesh is yellow and smells of lemon.",
+  "busvaedi_md": "Lives in symbiosis with pine and is found in pine groves and forestry plantations in many parts of the country.",
+  "varast_md": "The slime in the skin can upset the digestion, so always remove it. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "kongssveppur": {
+  "heiti": "Porcini",
+  "onnur_heiti": "Penny bun, cep, king bolete",
+  "stutt_lysing": "The most prized bolete for eating. Large and firm with a brown cap, but not common in Iceland.",
+  "inngangur_md": "Porcini is considered the best bolete for eating. It is good fried, in risotto and soups, and is excellent dried. Cut yellow, spongy pores off older mushrooms before cooking.",
+  "einkenni_md": "The cap is brown and can grow up to 20 cm across. The stem is thick and widens slightly towards the base. The pores are white at first but turn yellow and spongy. The flesh is white and firm and the mushroom smells of dough.",
+  "busvaedi_md": "Grows with various trees, originally in old birch woods. It is found in all parts of the country but is not common.",
+  "varast_md": "Never eat a mushroom unless you are completely sure of the species."
+ },
+ "kantarella": {
+  "heiti": "Chanterelle",
+  "onnur_heiti": "Golden chanterelle",
+  "stutt_lysing": "An egg-yolk-yellow mushroom with ridges under the cap and a scent of apricots. Rare in Iceland.",
+  "inngangur_md": "The chanterelle is a prized edible mushroom, best fried in butter. It keeps well dried.",
+  "einkenni_md": "The whole mushroom is egg-yolk yellow or orange. The cap is 2–5 cm, convex at first and later flat or funnel-shaped. Underneath there are no true gills but low, blunt ridges that run down the stem. The stem is short and the flesh firm. The mushroom smells of apricots.",
+  "busvaedi_md": "Grows in symbiosis with trees in birch woods and scrub, in short grass and moss. Here it is found in the west, the Westfjords and central north. It was first found in Iceland in 1961.",
+  "varast_md": "The chanterelle is easy to recognise by its ridges, but check carefully that there are blunt ridges and not thin, straight gills under the cap. Never eat a mushroom unless you are completely sure of the species.",
+  "frodleikur_md": "The chanterelle is the only ridged mushroom in Iceland with a distinct cap and stem."
+ },
+ "raudhetta": {
+  "heiti": "Orange birch bolete",
+  "stutt_lysing": "A bolete with an orange-red cap that grows with birch and dwarf birch. Good fried fresh.",
+  "inngangur_md": "The orange birch bolete is a prized edible mushroom. It is best fried fresh. The stem turns dark when cooked, but that does no harm.",
+  "einkenni_md": "The cap is red or orange, fades with age and can grow up to 20 cm across. It is hemispherical and the margin often hangs down below the pores. The stem is long and stout, white with black dots, and darkens when the mushroom is picked and cooked.",
+  "busvaedi_md": "Grows in symbiosis with birch and dwarf birch, in low, open scrub and on heaths.",
+  "varast_md": "The orange birch bolete can sometimes cause allergic reactions. It resembles the brown birch bolete and other boletes. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "dokklubbi": {
+  "heiti": "Mottled bolete",
+  "stutt_lysing": "A dark grey bolete, related to the brown birch bolete, with firmer flesh that keeps better.",
+  "inngangur_md": "The mottled bolete is a prized edible mushroom and is used like the brown birch bolete. The flesh is firmer and it keeps longer.",
+  "einkenni_md": "The cap is domed, dark grey with black mottling. The stem is long and stout, pale yellowish brown and granular at the top but with grey or black scales towards the base. The flesh is firmer than in the brown birch bolete.",
+  "busvaedi_md": "Grows in symbiosis with birch and dwarf birch. It has mainly been found in the northeast and in Fljótsdalshérað.",
+  "varast_md": "There are many similar boletes. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "ullserkur": {
+  "heiti": "Shaggy ink cap",
+  "onnur_heiti": "Lawyer's wig, shaggy mane",
+  "stutt_lysing": "A tall, white gilled mushroom with an egg-shaped cap that turns into black ink. Only young mushrooms are eaten.",
+  "inngangur_md": "The shaggy ink cap is a prized edible mushroom, but only while the cap is closed and the gills are completely white. Cook it the same day it is picked, as it turns to ink within a few hours.",
+  "einkenni_md": "White or yellowish white, tall and slender, up to 15 cm tall. The cap is long and egg-shaped, covered with woolly scales. The stem is hollow. The gills are white at first but darken, and the cap dissolves into black ink from the edge inwards.",
+  "busvaedi_md": "Common in hayfields, gardens and on disturbed ground, often in groups.",
+  "varast_md": "Don't pick shaggy ink caps by busy roads because of pollution. It resembles the common ink cap, which causes poisoning if alcohol is drunk with it, and some advise not drinking alcohol with shaggy ink caps either. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "gorkula": {
+  "heiti": "Brown puffball",
+  "onnur_heiti": "Dusky puffball",
+  "stutt_lysing": "A round puffball in hayfields. When young and pure white inside it is a fine edible mushroom.",
+  "inngangur_md": "Only young puffballs that are pure white and firm all the way through are eaten. Cut each ball in half before cooking it. It is good sliced and fried.",
+  "einkenni_md": "A round mushroom without cap, stem, gills or pores. It changes with age: first it is white and firm all the way through, then greenish and mushy inside, and finally dark brown and dry, full of spore powder.",
+  "busvaedi_md": "In hayfields, gardens and grassland.",
+  "varast_md": "Always cut each ball in half. If it is not pure white and even all the way through, or if you can see the outline of a cap or stem inside, don't eat it. Green and brown balls are inedible. Never eat a mushroom unless you are completely sure of the species.",
+  "frodleikur_md": "In his book Grasnytjar (1783), Björn Halldórsson warned against eating puffballs."
+ },
+ "piparsveppur": {
+  "heiti": "Peppery bolete",
+  "stutt_lysing": "A small bolete with a brown cap and reddish-brown pores. Its strong peppery taste makes it more of a spice than a food.",
+  "inngangur_md": "The peppery bolete is edible but has a strong peppery taste, which fades a lot with cooking and storage. It is mostly used in small amounts as a seasoning with other mushrooms.",
+  "einkenni_md": "A small bolete. The cap is light brown, 2–9 cm. The pores are brown or reddish brown, which distinguishes it from other boletes here. It tastes strongly of pepper.",
+  "busvaedi_md": "In woods and scrub.",
+  "varast_md": "Sources disagree on whether it counts as an edible mushroom, and most people leave it. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "berserkjasveppur": {
+  "heiti": "Fly agaric",
+  "stutt_lysing": "POISONOUS. A red cap with white spots. Must not be eaten.",
+  "einkenni_md": "The cap is bright red or orange red with white spots, the remains of a veil that enclosed the young mushroom, and can grow very large. The gills are white. The stem is straight and white, with a ring near the top and a bulb at the base.",
+  "busvaedi_md": "Grows in woods, scrub and dwarf-birch heaths, with birch and dwarf birch. Most common in the north, for example in Eyjafjörður, Ásbyrgi and by Lake Mývatn, but also found in Heiðmörk near Reykjavík and in Fljótsdalshérað.",
+  "varast_md": "**Fly agaric is poisonous and must not be eaten.** It contains psychoactive substances. Even small amounts cause stomach upset, drowsiness, mood swings and hallucinations, and the toxin content varies with place and season. If you suspect poisoning: call the Poison Information Centre at Landspítali on +354 543 2222, or 112.",
+  "frodleikur_md": "The Icelandic name, 'berserker mushroom', refers to the old story that berserkers ate the mushroom before going into their battle frenzy. It was first recorded in 1784 but is considered unlikely. The mushroom was not found in any numbers in Iceland until the middle of the 20th century."
+ },
+ "vidarkveif": {
+  "heiti": "Funeral bell",
+  "onnur_heiti": "Deadly galerina",
+  "stutt_lysing": "DEADLY. A small brown gilled mushroom that grows on rotting wood.",
+  "einkenni_md": "A small brown mushroom with gills that grows in clusters on rotting wood, logs and wood chips. It is one of those 'little brown mushrooms' that are hard to tell apart.",
+  "busvaedi_md": "Rotting wood. It has been found in Kjarnaskógur near Akureyri, on wood chips at the edge of a path.",
+  "varast_md": "**The funeral bell is deadly.** It contains amatoxins, which damage the liver, kidneys and digestive tract, and about two tablespoons can be a fatal dose. Symptoms often don't appear until many hours after the meal. Never pick little brown mushrooms from wood to eat. If you suspect poisoning: call the Poison Information Centre at Landspítali immediately on +354 543 2222, or 112."
+ },
+ "slottblekill": {
+  "heiti": "Common ink cap",
+  "onnur_heiti": "Tippler's bane",
+  "stutt_lysing": "POISONOUS WITH ALCOHOL. A greyish-brown ink cap in hayfields that causes poisoning if alcohol is drunk.",
+  "einkenni_md": "The cap is greyish brown, 3–6 cm, with irregular folds at the edge, and dissolves into black ink. The stem is 8–18 cm, the same colour as the cap, and soon becomes hollow. It grows in clusters.",
+  "busvaedi_md": "In hayfields, gardens and grassland, often in clusters.",
+  "varast_md": "**Don't eat the common ink cap.** It contains coprine, which causes poisoning if alcohol is drunk, even several days after the meal. Symptoms come 5–10 minutes after drinking and last 2–3 hours: flushing of the face, nausea, vomiting, malaise and a racing heart. It resembles the shaggy ink cap. If you suspect poisoning: call the Poison Information Centre at Landspítali on +354 543 2222, or 112.",
+  "frodleikur_md": "Ink from ink caps was once used for writing, and the Latin name atramentarius comes from the Latin word for ink."
+ },
+ "trjonupedla": {
+  "heiti": "Liberty cap",
+  "onnur_heiti": "Magic mushroom",
+  "stutt_lysing": "POISONOUS. A small, cone-shaped brown mushroom in hayfields and grassland. Causes hallucinations and must not be eaten.",
+  "einkenni_md": "A small mushroom with a cone- or bell-shaped cap, 0.5–2.5 cm, with a distinct point at the top. The cap is greenish brown to yellowish brown and paler when dry. The stem is slender, creamy white, 3–10 cm, and can turn bluish green at the base. The gills are crowded, olive grey at first, turning purplish brown. There is no ring on the stem.",
+  "busvaedi_md": "Common in hayfields, lawns and pasture, in grass but not on dung. Seen from August to early November, mostly in September.",
+  "varast_md": "**The liberty cap is poisonous and should not be eaten.** It contains psilocybin and related substances that cause hallucinations, anxiety, confusion and panic, and the effects are unpredictable. It is also a little brown mushroom, and other little brown mushrooms that can be deadly grow in the same grassland. If you suspect poisoning: call the Poison Information Centre at Landspítali on +354 543 2222, or 112.",
+  "frodleikur_md": "The liberty cap is one of the most widespread mushrooms in Europe and is common in Iceland.\n\nThe active substance, psilocybin, is being studied as a medicine. In clinical trials it has, among other things, shown good results against depression that does not respond to other treatment. There the substance is given in precise doses, after a medical examination and under the supervision of professionals, together with talking therapy. The amount of psilocybin in wild mushrooms, however, varies greatly, and there is no way to know how much is in each mushroom."
+ },
+ "tunkempa": {
+  "heiti": "Field mushroom",
+  "onnur_heiti": "Meadow mushroom",
+  "stutt_lysing": "A white edible mushroom in old hayfields, closely related to the cultivated mushrooms sold in shops.",
+  "inngangur_md": "The field mushroom is a good edible mushroom that can be eaten boiled, fried and even raw. It tastes like cultivated mushrooms but stronger. Pick young, firm mushrooms.",
+  "einkenni_md": "A white cap, regular in shape, with a short, broad stem. Young mushrooms are globe-shaped, but the cap flattens with age and grows up to 10 cm across. The gills are pink on young mushrooms and turn chocolate brown with age. There is a thin ring on the stem. The flesh is white and firm.",
+  "busvaedi_md": "Common in old, manured hayfields and pasture, often in rings.",
+  "varast_md": "Young field mushrooms can be confused with white, deadly mushrooms. The gills of the field mushroom are always pink or brown, never white, and there is no cup-like sac at the base of the stem. Agaricus mushrooms that turn yellow when cut or smell of ink are poisonous. Never eat a mushroom unless you are completely sure of the species. If you suspect poisoning: the Poison Information Centre at Landspítali, +354 543 2222, or 112.",
+  "frodleikur_md": "The cultivated mushrooms in shops are a related species, *Agaricus bisporus*."
+ },
+ "kartafla": {
+  "heiti": "Potato",
+  "stutt_lysing": "The main food crop of Icelandic gardens since the 18th century. The tubers are eaten, but the green parts of the plant are poisonous.",
+  "inngangur_md": "Potatoes reached Iceland around 1760, and the pastor Björn Halldórsson in Sauðlauksdalur was one of the first to grow them here successfully. They soon became an important defence against hunger. Raw potato juice and potato poultices have been used on burns and swellings in folk tradition.",
+  "einkenni_md": "A perennial grown as an annual, 40–80 cm. The leaves are pinnate. The flowers are white or purple with yellow stamens. Tubers form underground on runners.",
+  "busvaedi_md": "Grown in gardens and fields throughout the country, mostly in Þykkvibær and Eyjafjörður. Planted in May–June.",
+  "varast_md": "**Green potatoes, sprouts, leaves and berries are poisonous** because of solanine. Cut away green parts and store potatoes in the dark.",
+  "frodleikur_md": "An Icelandic variety, gullauga ('golden eye'), has been grown here since around 1930."
+ },
+ "gulrofa": {
+  "heiti": "Swede",
+  "onnur_heiti": "Rutabaga",
+  "stutt_lysing": "A root with yellow flesh, grown in Iceland since before potatoes. Essential with salted lamb and in meat soup.",
+  "inngangur_md": "Swedes were grown in Iceland in the 18th century and were long the most common garden vegetable. They are rich in vitamin C and were an important defence against scurvy in winter. The leaves were also eaten.",
+  "einkenni_md": "A biennial grown as an annual. The root is globe-shaped, purple or greenish on top and yellowish white below, with yellow flesh. The leaves are bluish green and waxy.",
+  "busvaedi_md": "Grown in gardens throughout the country. Tolerates cold well and becomes sweeter after the first frosts.",
+  "varast_md": "Swedes are safe to eat. Cabbage root fly maggots can damage them."
+ },
+ "gulrot": {
+  "heiti": "Carrot",
+  "stutt_lysing": "An orange root, rich in carotene. Grown in gardens and greenhouses throughout the country.",
+  "inngangur_md": "Carrots are rich in beta-carotene, which the body converts into vitamin A. In folk tradition grated carrots have been laid on burns and cooked carrots given to children with diarrhoea.",
+  "einkenni_md": "A biennial grown as an annual. The root is long, conical and orange. The leaves are finely divided. In the second year a white umbel forms.",
+  "busvaedi_md": "Grown in gardens, preferably in sandy, loose soil.",
+  "varast_md": "Wild carrot resembles poisonous umbellifers; never pick wild umbellifers unless you are sure."
+ },
+ "graenkal": {
+  "heiti": "Kale",
+  "onnur_heiti": "Curly kale",
+  "stutt_lysing": "A hardy cabbage with curly leaves that tolerates frost well. One of the most nutritious vegetables.",
+  "inngangur_md": "Kale is rich in vitamins K, C and A, calcium and fibre. It was long grown in Iceland and cooked with meat or in a white sauce. The leaves become sweeter after frost.",
+  "einkenni_md": "A biennial, 40–80 cm, grown as an annual. The leaves are large, dark green or purple and very curly, on a thick stem.",
+  "busvaedi_md": "Grown in gardens throughout the country. It can be picked into the winter.",
+  "varast_md": "High in vitamin K: people taking blood thinners (warfarin) should eat it in consistent amounts."
+ },
+ "blomkal": {
+  "heiti": "Cauliflower",
+  "stutt_lysing": "A cabbage grown for its white, dense flower head.",
+  "inngangur_md": "Cauliflower is rich in vitamin C and fibre. The head is white because the leaves shade it.",
+  "einkenni_md": "An annual, 40–60 cm. The leaves are large and bluish green and enclose a white, dense head of unopened flower buds.",
+  "busvaedi_md": "Grown in gardens and greenhouses. Needs fertile soil and steady moisture.",
+  "varast_md": "Cauliflower is safe to eat."
+ },
+ "hnudkal": {
+  "heiti": "Kohlrabi",
+  "stutt_lysing": "A cabbage with a round, swollen stem that is eaten raw or cooked.",
+  "inngangur_md": "The swollen stem tastes like a mild cabbage stalk with a hint of turnip. It is rich in vitamin C.",
+  "einkenni_md": "A biennial grown as an annual, 30–50 cm. The stem swells into a ball just above the ground, green or purple, and the leaves grow out of it.",
+  "busvaedi_md": "Grown in gardens throughout the country; fast-growing.",
+  "varast_md": "Kohlrabi is safe to eat."
+ },
+ "graslaukur": {
+  "heiti": "Chives",
+  "stutt_lysing": "A perennial onion with hollow, cylindrical leaves and purple flower heads. One of the easiest herbs to grow.",
+  "inngangur_md": "The leaves are cut all summer and used fresh. The flowers are also edible and pretty in salads. Chives are rich in vitamins C and K.",
+  "einkenni_md": "A perennial forming clumps, 20–40 cm. The leaves are hollow and cylindrical. The flowers are purple or pink in a globe-shaped head. The whole plant smells of onion.",
+  "busvaedi_md": "Grown in gardens and on windowsills throughout the country; it sometimes escapes into the wild.",
+  "varast_md": "Chives are safe to eat. Onions are poisonous to dogs and cats."
+ },
+ "steinselja": {
+  "heiti": "Parsley",
+  "stutt_lysing": "A biennial herb with curly or flat leaves, one of the most used in the kitchen.",
+  "inngangur_md": "Parsley is rich in vitamins C and K and iron. The European Medicines Agency (EMA) recognises the traditional use of parsley root and leaves to increase urine flow.",
+  "einkenni_md": "Biennial, 20–60 cm. The leaves are triangular, pinnate, curly or flat and dark green. In the second year yellowish-green umbels form.",
+  "busvaedi_md": "Grown in gardens, greenhouses and on windowsills.",
+  "varast_md": "In large amounts (as a medicine, not a herb) it should **not be used during pregnancy**, as it can stimulate the uterus. Not with kidney disease."
+ },
+ "gardablodberg": {
+  "heiti": "Garden thyme",
+  "onnur_heiti": "Common thyme",
+  "stutt_lysing": "A fragrant herb shrub from the Mediterranean, closely related to Icelandic Arctic thyme.",
+  "inngangur_md": "Garden thyme is the thyme of the kitchen. The European Medicines Agency (EMA) recognises its traditional use for productive coughs. Icelandic Arctic thyme (*Thymus praecox* subsp. *arcticus*) is a different species but has been used in the same way.",
+  "einkenni_md": "A small, evergreen shrub, 15–30 cm, with woody branches. The leaves are small, greyish green and fragrant. The flowers are pale purple.",
+  "busvaedi_md": "Grown in gardens and on windowsills; it needs sun and well-drained soil and does not always survive the Icelandic winter.",
+  "varast_md": "The essential oil is not for internal use. Allergy to the mint family: don't use it."
+ },
+ "piparmynta": {
+  "heiti": "Peppermint",
+  "stutt_lysing": "A strongly scented mint with a menthol taste. One of the most popular herbal teas in the world.",
+  "inngangur_md": "Peppermint leaf tea is drunk for digestive discomfort and wind. The European Medicines Agency (EMA) recognises the traditional use of the leaves for mild digestive discomfort.",
+  "einkenni_md": "Perennial, 30–80 cm, with a square, often reddish stem and creeping rhizomes. The leaves are opposite, lance-shaped and toothed, with a strong menthol scent. The flowers are pale purple in spikes.",
+  "busvaedi_md": "Grown in gardens and on windowsills. It spreads quickly by rhizomes; best in a pot.",
+  "varast_md": "Can make **heartburn** and reflux worse. Mint oil should not be put on the face or nose of young children."
+ },
+ "salvia": {
+  "heiti": "Sage",
+  "onnur_heiti": "Common sage",
+  "stutt_lysing": "A greyish-green, fragrant herb shrub. Sage tea is an old remedy for sore throats.",
+  "inngangur_md": "The European Medicines Agency (EMA) recognises the traditional use of sage leaves as a rinse for inflammation of the mouth and throat, for mild digestive discomfort and for excessive sweating.",
+  "einkenni_md": "A small shrub, 30–60 cm. The leaves are greyish green, velvety and wrinkled. The flowers are purple lipped flowers.",
+  "busvaedi_md": "Grown in gardens and on windowsills in a sunny spot; it does not always survive the Icelandic winter.",
+  "varast_md": "Contains **thujone**, which can cause seizures in large amounts. Don't use it for long periods, not during pregnancy or breastfeeding, and not with epilepsy."
+ },
+ "rabarbari": {
+  "heiti": "Rhubarb",
+  "stutt_lysing": "A large perennial with sour, reddish leaf stalks. Jams, porridges and rhubarb pie.",
+  "inngangur_md": "Rhubarb reached Iceland in the 19th century and soon became one of the main garden plants, being hardy and productive. The stalks are used in jam, porridge, cordial and baking. The root of related species was used as a laxative.",
+  "einkenni_md": "Perennial, up to 1.5 m. The leaves are very large, on thick, red or green stalks. The flowers are small and white in a large plume.",
+  "busvaedi_md": "Grown in gardens throughout the country, often by old houses; it lives for decades.",
+  "varast_md": "**The leaves are poisonous** because of their high oxalic acid content; eat only the stalks. Remove the flower stems so the plant doesn't waste energy on them. People with kidney stones should be careful."
+ },
+ "rifsber": {
+  "heiti": "Redcurrant",
+  "stutt_lysing": "A berry bush with clusters of glossy red, sour berries. Made into jelly and cordial in most Icelandic gardens.",
+  "inngangur_md": "Redcurrants are rich in vitamin C and pectin, so they set well. Redcurrant jelly has accompanied Icelandic Christmas and Sunday roasts for a century.",
+  "einkenni_md": "Shrub, 1–1.5 m. The leaves have 3–5 lobes. The flowers are small and greenish. The berries are red (or white), glossy and hang in clusters.",
+  "busvaedi_md": "Grown in gardens throughout the country; hardy and tough.",
+  "varast_md": "Redcurrants are safe to eat."
+ },
+ "stikilsber": {
+  "heiti": "Gooseberry",
+  "stutt_lysing": "A thorny berry bush with large, green or reddish, hairy berries.",
+  "inngangur_md": "Gooseberries are sour and good in jam, porridges and pies, but fully ripe they are sweet and can be eaten straight from the bush.",
+  "einkenni_md": "Shrub, 0.5–1.2 m, with sharp thorns. The leaves have 3–5 lobes. The berries are large, green, yellow or reddish, veined and often hairy.",
+  "busvaedi_md": "Grown in gardens in sheltered spots.",
+  "varast_md": "Gooseberries are safe to eat. The thorns prick."
+ }
+}

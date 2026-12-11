@@ -1,7 +1,7 @@
 // Mánaðarkaflinn á forsíðunni: stór mánaðartala, hringmerki, jurtir í tínslu og ræma yfir árið.
 // Forsmekkur að tínsludagatalinu (/dagatal, SPEC 6g). Allt í HTML og CSS, án JavaScript.
 
-import { fornirManudir, manudir, manudirStutt, vefur } from '../i18n/is'
+import { fornirManudir, manudir, manudirStutt, vefur } from '../i18n'
 import { iBili } from '../lib/tinsla'
 import type { Textar } from '../lib/vefur'
 

@@ -23,4 +23,4 @@ export type Env = {
   POSTLISTI_FRA?: string
 }
 
-export type AppEnv = { Bindings: Env }
+export type AppEnv = { Bindings: Env; Variables: { tungumal: 'is' | 'en' } }

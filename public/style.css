@@ -130,7 +130,9 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 
 /* --- Haus og merki ---------------------------------------------------- */
 .efsta-rond { background: var(--mosi-dokkur); color: var(--krem); font-size: var(--l-smatt); }
-.efsta-rond .innri { display: flex; justify-content: flex-end; }
+.efsta-rond .innri { display: flex; justify-content: flex-end; align-items: center; gap: var(--b-4); }
+.tungumal-tengill { color: var(--krem); font-size: var(--l-smatt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tungumal-tengill:hover { color: var(--sitrona); }
 .boka-tengill { display: inline-flex; gap: var(--b-1); align-items: center; padding: var(--b-1) 0; color: var(--sitrona); text-decoration: none; }
 .boka-tengill span { transition: transform .3s var(--mjukt); }
 .boka-tengill:hover span, .boka-tengill:focus-visible span { transform: translateX(4px); }

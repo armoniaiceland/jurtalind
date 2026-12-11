@@ -3,7 +3,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { manudir, manudirStutt, tinsluhlutar, valkostir, vefur } from '../i18n/is'
+import { manudir, manudirStutt, tinsluhlutar, valkostir, vefur } from '../i18n'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Rammi } from '../views/vefur'

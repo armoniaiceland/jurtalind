@@ -1,6 +1,6 @@
 // Deilitakkar og kynningarpláss (SPEC.md 6l). Deilitakkarnir eru venjulegir tenglar svo þeir
 // virki án JavaScript; á símum birtist auk þess „Deila…“ hnappur (Web Share API, /deila.js).
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import { algild } from '../lib/seo'
 
 const D = vefur.deila

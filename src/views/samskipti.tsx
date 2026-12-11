@@ -3,7 +3,7 @@
 // haldast með CSS (`white-space: pre-line`). Svör grasakonunnar eru Markdown hennar.
 
 import type { Child } from 'hono/jsx'
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import type { Villur } from '../lib/samskipti'
 import { Md } from './vefur'
 import { Islandskort } from './kort'

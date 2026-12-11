@@ -3,7 +3,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, vefur } from '../i18n/is'
+import { admin, vefur } from '../i18n'
 import { AdminRammi } from '../views/admin'
 import { dagsetningStutt } from '../views/samskipti'
 

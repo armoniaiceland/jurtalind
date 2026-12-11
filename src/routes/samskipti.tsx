@@ -5,7 +5,7 @@
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
-import { landshlutar, vefur, type Landshluti } from '../i18n/is'
+import { landshlutar, vefur, type Landshluti } from '../i18n'
 import { landshlutiReits, reitHorn, reiturUrSmelli, SMELLIKORT } from '../lib/kort'
 import {
   dagsreitur,

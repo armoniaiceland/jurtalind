@@ -4,7 +4,7 @@
 
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, landshlutar, type Landshluti } from '../i18n/is'
+import { admin, landshlutar, type Landshluti } from '../i18n'
 import { HAMARK, nuna, TOFLUR, type Gerd } from '../lib/samskipti'
 import { islenskRod } from '../lib/texti'
 import { AdminRammi } from '../views/admin'

@@ -1,4 +1,4 @@
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 
 const V = vefur.verkfaeri
 

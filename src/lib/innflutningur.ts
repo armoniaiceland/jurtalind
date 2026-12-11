@@ -4,7 +4,7 @@
 // 2. `framkvaema()` keyrir sömu áætlun aftur á sama texta og vistar í einni færslu (db.batch).
 // Tómur reitur í CSV eyðir aldrei gildi sem fyrir er. Nýjar tegundir fara inn sem drög án síðu.
 
-import { valkostir } from '../i18n/is'
+import { valkostir } from '../i18n'
 import { buaTilSlug, leitartexti } from './texti'
 
 export const MEST_BAETI = 1_000_000

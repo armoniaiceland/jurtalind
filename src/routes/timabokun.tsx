@@ -4,7 +4,7 @@
 
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { sjalfgefinUmMynd, vefur } from '../i18n/is'
+import { sjalfgefinUmMynd, vefur } from '../i18n'
 import { HAMARK, hreinsa, netfangsreitur, opidFyrirInnsendingum, textareitur, type Villur } from '../lib/samskipti'
 import { textiUrMd, VEFUR } from '../lib/seo'
 import { bokunarSkeyti, tilkynna } from '../lib/tilkynning'

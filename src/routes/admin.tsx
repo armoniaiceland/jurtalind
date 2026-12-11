@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, breytanlegirTextar, eiginleikaSvid, manudir, tinsluhlutar, valkostir, vefmyndaRaufar } from '../i18n/is'
+import { admin, breytanlegirTextar, eiginleikaSvid, manudir, tinsluhlutar, valkostir, vefmyndaRaufar } from '../i18n'
 import { eyda, finnaGerd, efnisgerdir, saekjaRod, saekjaTengsl, slugLaust, stadfesta, tinsluReitur, vista, type Efnisgerd, type Formgogn } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
 import { HLUTAR } from '../lib/tinsla'

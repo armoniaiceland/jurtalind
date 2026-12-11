@@ -2,7 +2,7 @@
 // Raðir í `tinsla` gilda ef tegundin hefur þær; annars tinsla_fra/tinsla_til í `tegundir`,
 // skráð sem hlutinn „heil“ (jurtir) eða „sveppur“ (sveppir).
 
-import { tinsluhlutar, type Tinsluhluti } from '../i18n/is'
+import { tinsluhlutar, type Tinsluhluti } from '../i18n'
 
 export const HLUTAR = Object.keys(tinsluhlutar) as Tinsluhluti[]
 

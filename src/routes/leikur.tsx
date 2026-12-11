@@ -3,9 +3,10 @@
 // Þrjú erfiðleikastig (fjöldi kosta). Staðan fylgir forminu í földum reitum, svo leikurinn virkar
 // án JavaScript og ekkert er vistað á þjóninum eða í kökum. Sveppir eru ekki í leiknum (SPEC 6e).
 
+import { thyda, thydaEina } from '../lib/thydingar'
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { eiginleikaSvid, vefur, type EiginleikaSvid } from '../i18n/is'
+import { eiginleikaSvid, vefur, type EiginleikaSvid } from '../i18n'
 import { hreinnTexti } from '../lib/leit'
 import { saekjaTexta, type Mynd, type Textar } from '../lib/vefur'
 import { Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
@@ -31,7 +32,7 @@ async function leikjurtir(db: D1Database) {
   const { results } = await db
     .prepare("SELECT id, slug, heiti, latneskt_heiti, aett, forsidumynd_id FROM tegundir WHERE stada = 'birt' AND riki = 'jurt' AND raektud = 0 AND sida = 1 AND forsidumynd_id IS NOT NULL")
     .all<Leikjurt>()
-  return results
+  return thyda(results)
 }
 
 const slembi = (n: number) => crypto.getRandomValues(new Uint32Array(1))[0] % n
@@ -320,7 +321,7 @@ leikur.post('/leikur', async (c) => {
     myndirEftirId(db, [rett.forsidumynd_id]),
     einkenni(db, rett.id),
     retturSvar ? Promise.resolve(null) : einkenni(db, valin.id),
-    db.prepare('SELECT einkenni_md, varast_md FROM tegundir WHERE id = ?').bind(rett.id).first<{ einkenni_md: string | null; varast_md: string | null }>(),
+    db.prepare('SELECT slug, einkenni_md, varast_md FROM tegundir WHERE id = ?').bind(rett.id).first<{ slug: string; einkenni_md: string | null; varast_md: string | null }>().then((x) => thydaEina(x)),
   ])
   const hjalp = hjalplegt(einRett, einValin)
   const einkennaTexti = hjalp.length === 0 ? hreinnTexti(texti?.einkenni_md).split(/(?<=\.)\s/)[0] : ''

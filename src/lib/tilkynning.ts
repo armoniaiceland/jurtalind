@@ -4,7 +4,7 @@
 // bókunin vistast samt; mistök í sendingu stöðva aldrei bókunina.
 
 import type { Env } from '../env'
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 
 export type Bokun = {
   nafn: string

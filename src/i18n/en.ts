@@ -1,0 +1,402 @@
+// English text for the English site under /en (SPEC.md 4a). Only what has been translated
+// lives here; anything missing falls back to Icelandic (is.ts) through src/i18n/index.ts.
+
+import type * as is from './is'
+
+/** Same shape as the Icelandic text, but every part optional and strings widened. */
+type Hluti<T> = T extends string
+  ? string
+  : T extends (...a: infer A) => infer R
+    ? (...a: A) => Hluti<R>
+    : T extends readonly (infer U)[]
+      ? readonly Hluti<U>[]
+      : T extends object
+        ? { [K in keyof T]?: Hluti<T[K]> }
+        : T
+
+export const manudir: Hluti<typeof is.manudir> = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+/** The old Icelandic month names are kept, with a gloss, since they have no English equivalent. */
+export const fornirManudir: Hluti<typeof is.fornirManudir> = [
+  'Mörsugur', 'Þorri', 'Góa', 'Einmánuður', 'Harpa', 'Skerpla',
+  'Sólmánuður', 'Heyannir', 'Tvímánuður', 'Haustmánuður', 'Gormánuður', 'Ýlir',
+]
+export const manudirStutt: Hluti<typeof is.manudirStutt> = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export const tinsluhlutar: Hluti<typeof is.tinsluhlutar> = {
+  blod: 'Leaves',
+  blom: 'Flowers',
+  stongull: 'Stems',
+  ber: 'Berries',
+  frae: 'Seeds',
+  rot: 'Roots',
+  heil: 'Whole plant',
+  sveppur: 'Mushrooms',
+}
+
+export const landshlutar: Hluti<typeof is.landshlutar> = {
+  hofudborgarsvaedi: 'Capital region',
+  sudurnes: 'Reykjanes peninsula',
+  vesturland: 'West Iceland',
+  vestfirdir: 'Westfjords',
+  nordurland_vestra: 'Northwest Iceland',
+  nordurland_eystra: 'Northeast Iceland',
+  austurland: 'East Iceland',
+  sudurland: 'South Iceland',
+  halendi: 'Highlands',
+}
+
+export const valkostir: Hluti<typeof is.valkostir> = {
+  riki: { jurt: 'Plant', sveppur: 'Mushroom' },
+  hopur: { jurt: 'Herb', tre: 'Tree, shrub or heather', thorungur: 'Seaweed', flett: 'Lichen' },
+  uppskriftartegund: { te: 'Tea', krydd: 'Spice', olia: 'Oil', smyrsl: 'Salve', bad: 'Bath', drykkur: 'Drink', annad: 'Other' },
+  grunnur: { hefdbundin: 'Tradition', rannsokn: 'Supported by research' },
+  nytjar: {
+    te: 'Tea',
+    matur: 'Food',
+    krydd: 'Spice',
+    laekningar: 'Remedies',
+    litun: 'Dyeing',
+    fodur: 'Fodder',
+    bad: 'Bath',
+    annad: 'Other',
+  },
+}
+
+export const eiginleikaSvid: Hluti<typeof is.eiginleikaSvid> = {
+  blomlitur: {
+    merki: 'Flower colour',
+    gildi: { hvitur: 'White', gulur: 'Yellow', raudur: 'Red', bleikur: 'Pink', fjolublar: 'Purple', blar: 'Blue', graenn: 'Green', brunn: 'Brown' },
+  },
+  bladgerd: {
+    merki: 'Leaves',
+    gildi: { heil: 'Entire and smooth', tennt: 'Toothed', sepott: 'Lobed', samsett: 'Compound or pinnate', mjo: 'Narrow or linear', nalar: 'Needles or scales' },
+  },
+  haed: {
+    merki: 'Height',
+    gildi: { lag: 'Under 10 cm', midlungs: '10–30 cm', ha: '30–100 cm', runni: 'Over 1 m (shrub or tree)' },
+  },
+  busvaedi: {
+    merki: 'Where does it grow?',
+    gildi: { moi: 'Heath and heather moor', melur: 'Gravel and sand', myri: 'Bog and wetland', lakur: 'Streamside and water', tun: 'Hayfield and grassland', skogur: 'Woodland and scrub', hraun: 'Lava and rocks', fjoll: 'Mountains and highlands', fjara: 'Seashore', byggd: 'Gardens and disturbed ground' },
+  },
+  blomgun_manudur: {
+    merki: 'When does it flower?',
+    gildi: { 4: 'April', 5: 'May', 6: 'June', 7: 'July', 8: 'August', 9: 'September' },
+  },
+  hattlitur: {
+    merki: 'Cap colour',
+    gildi: { hvitur: 'White', gulur: 'Yellow or orange', brunn: 'Brown', raudur: 'Red', grar: 'Grey', svartur: 'Black', graenn: 'Green' },
+  },
+  fanir: {
+    merki: 'Under the cap',
+    gildi: { fanir: 'Gills', pipur: 'Pores', gaddar: 'Spines', slett: 'Smooth or wrinkled' },
+  },
+}
+
+const fleirtala = (n: number, eintala: string, ft: string) => `${n} ${n === 1 ? eintala : ft}`
+const fjoldiOrd = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+
+export const vefur: Hluti<typeof is.vefur> = {
+  dagatal: {
+    hringur: (manudur: string, forn: string) => `Foraging calendar · ${manudur} · ${forn} · `,
+    haegt: (manudur: string) => `In ${manudur} you can pick`,
+    hvild: (manudur: string) => `In ${manudur} the land rests`,
+    fyrirsogn: (heiti: string, adrar: number) =>
+      adrar === 0 ? heiti : adrar === 1 ? `${heiti} and one more` : `${heiti} and ${fjoldiOrd[adrar] ?? adrar} more`,
+    naestaTinsla: (manudur: string) => `Foraging starts again in ${manudur}`,
+    undirtitill: 'Guðný’s foraging calendar',
+    nr: (m: number, texti: string) => `No. ${String(m).padStart(2, '0')} — ${texti}`,
+    fyrstar: 'First in spring',
+    ar: 'Months of the year when something can be picked',
+    titill: 'Foraging calendar',
+    inngangur:
+      'What you can pick now, and when to pick each plant. The times are for South Iceland. Further north and higher up everything starts a few weeks later, and the weather always has the final say.',
+    manudirnir: 'Month by month',
+    hverJurt: 'When to pick each plant',
+    fjoldi: (n: number) => (n === 0 ? 'Nothing to pick' : `${fleirtala(n, 'species', 'species')} to pick`),
+    ogFleiri: (n: number) => `and ${n} more`,
+    nuna: 'Now',
+    manudurMidi: (forn: string) => `${forn} (old Icelandic month) · Foraging calendar`,
+    tomur: (manudur: string) => `In ${manudur} the land rests and nothing is listed for picking.`,
+    byrjar: 'Starts',
+    endar: 'Last month',
+    fyrri: 'Previous month',
+    naesti: 'Next month',
+    allirManudir: 'All months',
+    aTegundarsidu: 'Picking time',
+    sjaDagatal: 'Foraging calendar',
+    tinslulisti: 'Printable picking list',
+    listiTitill: (manudur: string) => `Picking list · ${manudur}`,
+    listiInngangur: (manudur: string) =>
+      `What you can pick in ${manudur}, with a box to tick. Print the list and take it with you on your walk.`,
+    aftur: (manudur: string) => `← ${manudur} in the foraging calendar`,
+    varast: 'Beware',
+    takaMed: 'Take with you',
+    takaMedListi: [
+      'A basket or paper bags (not plastic; the plants sweat in them)',
+      'Sharp scissors or a small knife',
+      'Gloves for nettles and thorns',
+      'Labels and a pen to mark the bags',
+      'Water, a snack and warm clothes',
+      'A phone with a map, and tell someone where you are going',
+    ],
+    reglur: 'Good foraging habits',
+    reglurListi: [
+      'Only pick what you know for certain.',
+      'Never take more than a third of what grows in one place.',
+      'Pick away from roads, sprayed fields and where dogs are walked.',
+      'Cut rather than pull up by the roots, unless the root is what you want.',
+      'Respect nature reserves, landowners and rare species.',
+      'Dry or use the plants the same day.',
+    ],
+  },
+  forsidaMerki: 'Jurtalind, home page',
+  farAdEfni: 'Skip to content',
+  valmynd: 'Menu',
+  sidur: {
+    jurtir: 'Plant book',
+    um: 'About Jurtalind',
+    gottAdVita: 'Good to know',
+  },
+  valmyndarheiti: {},
+  forsidaLeikir: {
+    leikur: 'Game',
+    byrja: 'Start the game',
+  },
+  deila: {
+    merki: 'Share',
+    deila: 'Share…',
+    netfang: 'Email',
+    prenta: 'Print',
+    leikur: (stig: number, hamark: number) => `I scored ${stig} out of ${hamark} in “Do you know this plant?” on Jurtalind. Can you beat it?`,
+  },
+  kynningar: {
+    merki: 'With Guðný Lára',
+    atridi: [
+      { nafn: 'Armonia', logo: '/myndir/armonia-logo.svg', logoBreidd: 484, slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'A gong being played during a sound healing', texti: 'Sound healing, meditation and kirtan in Selfoss, for individuals and groups. Private sessions, day trips and stays in nature.' },
+      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Northern lights over a glacier lagoon', texti: 'Day retreats and longer stays in Grímsnes: sound healing, meditation, cacao and fire ceremonies.' },
+    ],
+  },
+  verkfaeri: {
+    jurtabokVerkfaeri: 'Plant book tools',
+    greina: { titill: 'What plant is this?', lysing: 'Tick what you see and get the most likely species.' },
+    dagatal: { titill: 'Foraging calendar', lysing: 'What can be picked each month, by part of the plant.' },
+    leikur: { titill: 'Do you know this plant?', lysing: 'Ten plants, three levels and two hints. Collect points and earn a title.' },
+    jurtabokinSjalf: 'All plants',
+    opnaJurtabokina: 'Open the plant book',
+    flokkar: { '': 'All', jurt: 'Herbs', tre: 'Trees and heather', ber: 'Berries', thorungur: 'Seaweed', flett: 'Lichens', sveppur: 'Mushrooms', gardur: 'The garden', varist: 'Beware' },
+    flokkarMerki: 'Show',
+    varistTexti:
+      'Poisonous species that are not useful plants but are good to know, so you don’t pick them by mistake. They don’t appear in the other categories of the plant book.',
+    ekkertIFlokki: 'No species in this category yet.',
+  },
+  upplysingar: {
+    fyrirvari: 'Disclaimer: this is information, not medical advice',
+  },
+  lesaMeira: 'Read more',
+  allar: { jurtir: 'The whole plant book' },
+  ekkertEnn: 'Nothing here yet.',
+  leit: {
+    titill: 'Search',
+    reitur: 'Search the site',
+    hnappur: 'Search',
+  },
+  skra: {
+    sveppavarud:
+      'Never eat a mushroom identified from a website or a photo. Many edible mushrooms have poisonous look-alikes. Have an experienced mycologist confirm the identification before eating anything.',
+  },
+  timabokun: {
+    hnappur: 'Book a session with Guðný Lára',
+    hnappurStuttur: 'Book a session',
+    titill: 'Book a session with Guðný Lára',
+    inngangur:
+      'Would you like a session with Guðný Lára, herbalist? Do you have questions about health or the healing power of nature? Send a request and tell us briefly what you would like to talk about. Guðný Lára will contact you and you will find a day and time that suits you. Sessions can be held in English.',
+    nafn: 'Name',
+    netfang: 'Email',
+    simi: 'Phone (optional)',
+    hvernig: 'How would you like to meet?',
+    hvernigValkostir: { stadnum: 'In person', sima: 'By phone', fjarfundi: 'Video call', skiptir_ekki: 'Doesn’t matter' },
+    dagsetning: 'A day that suits you (optional)',
+    timi: 'Time of day that suits',
+    timiValkostir: { morgun: 'Morning', eftir: 'Afternoon', kvold: 'Evening' },
+    dagar: 'Other days or times that suit (optional)',
+    dagarHjalp: 'For example “weekdays after 4 pm” or “any day next week”.',
+    erindi: 'What would you like to talk about?',
+    erindiHjalp: 'A few words are enough. Only Guðný Lára sees this.',
+    samthykki: 'I agree that Guðný Lára keeps this information in order to contact me about the session.',
+    yfirferd: 'None of this appears on the website. The booking is not confirmed until Guðný Lára has been in touch.',
+    senda: 'Send request',
+    takk: 'Thank you, your request has arrived',
+    takkTexti: 'Guðný Lára will contact you by email or phone to find a day and time that suits you both.',
+    aForsidu: 'Back to the home page',
+    umTitill: 'About Guðný Lára',
+    um: [
+      'Guðný Lára Gunnarsdóttir is a herbalist, Reiki master and sound healer, and teaches yoga nidra and yin yoga. She studied herbal medicine at the HerbWoman™ school of herbalism, where she wrote her final project [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf) (Roots of knowledge), a materia medica of ten Icelandic medicinal plants comparing traditional knowledge with modern research. Before that she studied teaching at the University of Akureyri, made her own herbarium, joined herb walks and courses and studied Chinese medicine.',
+      'Her love of plants goes back to childhood: her grandmother taught her to recognise wild thyme, birch and Iceland moss, and she grew up with gardening and farm life in Grímsnes, with roots in the East Fjords.',
+      'Guðný runs Armonia with Stefán in Grímsnes, South Iceland. There they offer sound healing with gongs and singing bowls, Reiki, meditation and stays in Icelandic nature, at [armonia.is](https://armonia.is) and [retreatsiceland.com](https://retreatsiceland.com).',
+      '## What we can talk about',
+      '- Health and wellbeing in connection with plants and the healing power of nature\n- Teas, decoctions and salves from Icelandic plants\n- Picking, drying and storing\n- Sound healing and relaxation',
+      'A session with a herbalist does not replace medical care.',
+    ].join('\n\n'),
+  },
+  utbreidsla: {
+    titill: 'Distribution',
+    texti: (reitir: number) => `Recorded in ${fleirtala(reitir, 'square', 'squares')} (10 × 10 km) around Iceland.`,
+    engin: 'No open distribution records were found for this species.',
+    kortTitill: (heiti: string, reitir: number) => `Map of Iceland showing the distribution of ${heiti} in ${reitir} squares`,
+    heimild: 'Source: records from the Icelandic Institute of Natural History and others on GBIF.org (CC BY 4.0), counted in 10 km squares.',
+    gbif: 'See the records on GBIF',
+    skyringUtbreidsla: 'Distribution according to the Icelandic Institute of Natural History',
+    skyringFundir: 'Readers’ finds',
+  },
+  leikur: {
+    titill: 'Do you know this plant?',
+    inngangur: 'Ten photos of Icelandic plants. How many do you know? You get points for every right answer and can ask for hints if you are unsure. Nothing is saved.',
+    veldErfidleika: 'Choose a level',
+    erfidleikar: {
+      lett: { heiti: 'Easy', lysing: 'Three names, each from a different family.' },
+      venjulegt: { heiti: 'Normal', lysing: 'Four names, often one from the same family.' },
+      erfitt: { heiti: 'Hard', lysing: 'Six names, most from the same family.' },
+    },
+    reglur: [
+      'A right answer gives 3 points.',
+      'The first hint gives the family and habitat and costs 1 point. The second gives the first letter and costs another.',
+      'A wrong answer gives no points, but you learn what tells the plants apart.',
+    ],
+    fjoldiJurta: (n: number) => `${n} plants are in the game.`,
+    spurning: 'Which plant is in the photo?',
+    myndAlt: 'The plant to recognise',
+    spurningAf: (nr: number, af: number) => `Question ${nr} of ${af}`,
+    stigSamtals: (n: number) => fleirtala(n, 'point', 'points'),
+    iRod: (n: number) => `${n} right in a row`,
+    gefur: (n: number) => `A right answer gives ${fleirtala(n, 'point', 'points')}.`,
+    visbending1: 'Get a hint',
+    visbending2: 'Another hint',
+    visAett: (aett: string) => `Family or group: ${aett}.`,
+    visBusvaedi: (bus: string) => `Habitat: ${bus.charAt(0).toUpperCase() + bus.slice(1)}.`,
+    visEngin: 'No hint about family or habitat is recorded.',
+    visStafur: (stafur: string, lengd: number) => `The Icelandic name starts with “${stafur}” and has ${lengd} letters.`,
+    svara: 'Answer',
+    rett: 'Right!',
+    rangt: 'Not quite.',
+    fekkStig: (n: number) => `+${fleirtala(n, 'point', 'points')}`,
+    rettSvar: (heiti: string) => `This is ${heiti}.`,
+    thuValdir: (heiti: string) => `You chose ${heiti}.`,
+    rettMerki: 'right answer',
+    thittVal: 'your choice',
+    hjalpar: 'How to recognise it',
+    munur: 'Features that would have helped',
+    lesaMeira: (heiti: string) => `Read about ${heiti}`,
+    naesta: 'Next plant',
+    sjaNidurstodu: 'See the result',
+    lokid: (erfidleiki: string) => `Round finished · ${erfidleiki}`,
+    nafnbaetur: ['Seed', 'Sprout', 'Bud', 'In full bloom', 'Herb sage'],
+    lokTexti: (stig: number, af: number, rett: number, besta: number) =>
+      `${stig} points out of ${af}. You knew ${rett} of 10 plants${besta >= 2 ? `, and ${besta} in a row at best` : ''}.`,
+    jurtirnar: 'The plants in this round',
+    stigStutt: (n: number) => fleirtala(n, 'point', 'points'),
+    misstAf: 'Next time!',
+    ohekkt: 'A plant no longer in the game',
+    aftur: 'Play again',
+    profa: (heiti: string) => `Try ${heiti.toLowerCase()}`,
+    veldu: 'Choose one name.',
+    fair: 'The game starts when more plants have a photo.',
+    tengill: 'Do you know this plant? A game',
+    sveppir: 'Mushrooms are not in the game. Telling edible mushrooms from poisonous ones is no game.',
+  },
+  greina: {
+    titill: 'What plant is this?',
+    inngangur: 'Tick what you see and get the species that fit best. You don’t need to fill in everything, and one wrong guess won’t rule out the right species.',
+    riki: 'What did you find?',
+    rikiKostir: { '': 'Anything', jurt: 'A plant', sveppur: 'A mushroom' },
+    leita: 'Show species',
+    hreinsa: 'Start again',
+    veldu: 'Choose at least one feature.',
+    ekkert: 'No species fits what you chose. Try removing something.',
+    fjoldi: (n: number) => (n === 1 ? '1 species fits' : `${n} species fit`),
+    passar: (x: number, y: number) => `Fits ${x} of ${y}`,
+    berduSaman: 'Beware',
+    enginGogn: 'Features have not been recorded for the species yet.',
+    skrad: (n: number) => `Features are recorded for ${fleirtala(n, 'species', 'species')}.`,
+    abending: 'Always compare with the description and photo on the species page.',
+    tengill: 'What plant is this? Identify by features',
+  },
+  tinsla: 'Picking time',
+  tinslaNuna: 'In season now',
+  varud: 'Caution:',
+  aett: 'Family',
+  nytjar: 'Uses',
+  onnurHeiti: 'Other names',
+  einkenni: 'Features',
+  busvaedi: 'Habitat',
+  frodleikur: 'Lore',
+  heimildir: 'Sources',
+  fannstEkki: 'Page not found',
+  fannstEkkiTexti: 'Perhaps it has moved or is not ready yet.',
+  aForsidu: 'Home',
+  mynd: 'Photo',
+  myndaheimildir: 'Photos and licences',
+  myndaheimildirInngangur: 'Photos not taken by Guðný are published with the permission of their authors under Creative Commons, or are in the public domain. Here are their authors and licences.',
+  heimildMyndar: 'Source',
+  fotur: {
+    samband: 'Get in touch',
+    hofundarrettur: (ar: number) => `© ${ar} Armonia ehf. All rights reserved.`,
+    smidad: 'Website by',
+    breyta: 'Edit',
+    myndaheimildir: 'Photos and licences',
+    gottAdVita: 'Good to know',
+    personuvernd: 'Privacy',
+  },
+}
+
+export const sjalfgefinUmMynd: Hluti<typeof is.sjalfgefinUmMynd> = {
+  alt: 'Guðný Lára Gunnarsdóttir',
+}
+
+/** English defaults for the texts Guðný can edit in admin (her edits apply to the Icelandic site only). */
+export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lykill'], string>> = {
+  'forsida.titill_a': 'What the',
+  'forsida.titill_b': 'land gives',
+  'forsida.inngangur':
+    'Knowledge of Iceland’s flora and the healing power of nature: a guide to Icelandic plants and mushrooms, with sources and photos, by herbalist Guðný Lára Gunnarsdóttir.',
+  'forsida.hnappur': 'Open the plant book',
+  'forsida.jurtabok_titill': 'Explore the plants',
+  'forsida.jurtabok_texti': 'One page for each plant and mushroom, and tools to find what you are looking for: what is in season now and which plant you found.',
+  'forsida.jurtir_titill': 'In season now',
+  'forsida.tinsla_virding': 'Only pick where the plant is plentiful, and never more than a third of any plant.',
+  'forsida.grasavis_titill': 'Game',
+  'forsida.grasavis_texti': 'See how many Icelandic plants you can recognise.',
+  'um.titill': 'About Jurtalind',
+  'um.inngangur':
+    'The personal plant website of Guðný Lára Gunnarsdóttir, herbalist: meet a plant on a walk, then try making something from it at home.',
+  'um.meginmal': [
+    '## Guðný Lára',
+    'There is something about the scent of wild thyme that takes me straight back to childhood. Back out on the heath with my grandmother, when the world was full of wonders. She taught me to recognise the plants and to notice the birds, the animals and all the small signs nature sends us, if we take the time to listen and look.',
+    'My family’s roots are in the East Fjords – my mother is from Seyðisfjörður and my father from Reyðarfjörður – but I also grew up in Grímsnes and know the mountains there like the back of my hand. My mother worked as a gardener at Sólheimar, and together we grew trees, herbs and flowers on a slope by the farm. Later I worked in organic farming myself at Skjól Skyggnis.',
+    'During my teacher training at the University of Akureyri I made my own herbarium, which I still have. Later I joined herb walks and courses, studied Chinese medicine and finally trained at the HerbWoman school of herbalism. My final project there, [Rætur þekkingar](/skjol/raetur-thekkingar.pdf) (Roots of knowledge), is a materia medica of ten Icelandic medicinal plants.',
+    'I am also a musician, a yoga teacher (Nidra and Yin) and an artist. With Stefán Örn I hold kirtan, sound healing and retreats in Grímsnes. More at [armonia.is](https://armonia.is) and [retreatsiceland.com](https://retreatsiceland.com).',
+    '## Sound healing, Reiki and yoga',
+    'Besides herbalism I am a Reiki master and sound healer, and I teach yoga nidra and yin yoga. In sound healing I play gongs and singing bowls while you lie down and rest, and the sound helps body and mind relax. Reiki is gentle healing with the hands, and yoga nidra and yin yoga are slow, deep relaxation and stretching. At Armonia in Grímsnes we welcome individuals and groups for private sessions, day trips and longer stays in nature.',
+    '## Book a session',
+    'In a session we can talk about health and wellbeing in connection with plants and the healing power of nature; teas, decoctions and salves from Icelandic plants; picking, drying and storing – or share a moment of sound healing and relaxation. A session with a herbalist does not replace medical care. [Send a request](/boka) and I will be in touch.',
+  ].join('\n\n'),
+  'sidur.jurtir_inngangur':
+    'Icelandic useful plants and mushrooms with a history: plants people have picked for centuries for food, tea, dyeing and for health and healing, as described in the old books and folk tradition. One page for each species: features, habitat, picking time, old remedies and what to beware of.',
+  'sidur.boka_inngangur':
+    'Would you like a session with Guðný Lára, herbalist? Do you have questions about health or the healing power of nature? Send a request and tell us briefly what you would like to talk about. Guðný Lára will contact you and you will find a day and time that suits you. Sessions can be held in English.',
+  'sidur.personuvernd': [
+    'Jurtalind is run by Armonia ehf. This page explains what information the website stores about you and how you can have it deleted.',
+    '## When you browse the website',
+    'The website uses no cookies to track you and no advertising. To see how many people visit, we use Cloudflare Web Analytics, which counts page views without cookies, does not store your IP address and does not follow you across websites. The website is hosted by Cloudflare, which like any host sees your IP address when you load a page. That is why the website needs no cookie banner.',
+    '## When you book a session',
+    'When you request a session with Guðný Lára we store your name, email, phone number if you give it, how and when you would like to meet and what you write about your request. None of it appears on the website. It is only used to contact you about the session and is deleted when no longer needed.',
+    '## Deleting your data',
+    'You can write to [armonia@armonia.is](mailto:armonia@armonia.is) and ask for data about you to be deleted, or to see it.',
+    '## Backups',
+    'A weekly backup of the database is kept for three months. Anything you delete disappears from the backups within that time.',
+  ].join('\n\n'),
+  'fotur.lysing': 'An Icelandic plant website by herbalist Guðný Lára.',
+}

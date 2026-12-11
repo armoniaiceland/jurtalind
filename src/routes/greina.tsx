@@ -2,9 +2,10 @@
 // Venjulegt GET-form með gátreitum. Tegundir raðast eftir því við hve mörg af völdu
 // sviðunum þær passa, svo ein röng ágiskun útilokar ekki rétta tegund.
 
+import { thyda, thydaEina } from '../lib/thydingar'
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { eiginleikaSvid, vefur, type EiginleikaSvid } from '../i18n/is'
+import { eiginleikaSvid, vefur, type EiginleikaSvid } from '../i18n'
 import { hreinnTexti } from '../lib/leit'
 import { islenskRod } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
@@ -59,7 +60,7 @@ export async function greinaTegundir(db: D1Database, val: Val): Promise<Nidursta
     .bind(...por.flat(), ...(val.riki ? [val.riki] : []))
     .all<Omit<Nidurstada, 'passar'> & { svid: EiginleikaSvid; gildi: string }>()
   const eftirId = new Map<number, Nidurstada>()
-  for (const { svid, gildi, ...t } of results) {
+  for (const { svid, gildi, ...t } of thyda(results)) {
     const n = eftirId.get(t.id) ?? { ...t, passar: new Map() }
     n.passar.set(svid, [...(n.passar.get(svid) ?? []), gildi])
     eftirId.set(t.id, n)

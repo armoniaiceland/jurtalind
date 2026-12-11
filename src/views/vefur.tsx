@@ -1,9 +1,9 @@
 import type { Child } from 'hono/jsx'
 import { raw } from 'hono/html'
-import { manudirStutt, vefur } from '../i18n/is'
+import { enska, manudirStutt, onnurSlod, tungumal, vefur } from '../i18n'
 import { md } from '../lib/markdown'
 import { getContext } from 'hono/context-storage'
-import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND } from '../lib/seo'
+import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND, VEFUR } from '../lib/seo'
 import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
 import { Deila, Kynningar } from './deila'
 import { Postlistagluggi } from './postlisti'
@@ -12,7 +12,9 @@ import { jurtabokarVerkfaeri, leikjaVerkfaeri, slodir, thatttakaVerkfaeri, type 
 
 export type SidaLykill = keyof typeof vefur.sidur | 'forsida' | 'boka'
 
-const valmynd: [keyof typeof vefur.sidur, string][] = [
+type Atridi = [lykill: string, heiti: string, slod: string]
+
+const ISL_VALMYND: [keyof typeof vefur.sidur, string][] = [
   ['jurtir', '/jurtir'],
   ['efni', '/greinar'],
   ['baekur', '/baekur'],
@@ -20,28 +22,48 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['takaThatt', '/taktu-thatt'],
 ]
 
+/** Aðalvalmyndin á tungumáli beiðninnar. Á ensku eru aðeins síður sem eru til á ensku. */
+function valmynd(): Atridi[] {
+  if (enska())
+    return [
+      ['jurtir', vefur.sidur.jurtir, '/jurtir'],
+      ['dagatal', vefur.verkfaeri.dagatal.titill, '/dagatal'],
+      ['greina', vefur.verkfaeri.greina.titill, '/greina'],
+      ['leikur', vefur.forsidaLeikir.leikur, '/leikur'],
+    ]
+  return ISL_VALMYND.map(([k, slod]) => [k, vefur.valmyndarheiti[k] ?? vefur.sidur[k], slod])
+}
+
 /** Undirtenglar í símavalmyndinni. Kortið er undir „Samfélaginu“ þar, en líka spjald í Jurtabókinni. */
-const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, [string, string][]>> = {
-  jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort').map(tengill),
-  baekur: [
-    [vefur.baekur.flokkar.gamlar, '/baekur'],
-    [vefur.baekur.flokkar.fraedirit, '/baekur?flokkur=fraedirit'],
-    [vefur.baekur.flokkar.nyrri, '/baekur?flokkur=nyrri'],
-  ],
-  grasavis: leikjaVerkfaeri.map(tengill),
-  takaThatt: thatttakaVerkfaeri.map(tengill),
+function undirvalmynd(k: string): [string, string][] | undefined {
+  if (enska()) return undefined
+  switch (k) {
+    case 'jurtir':
+      return jurtabokarVerkfaeri.filter((k) => k !== 'kort').map(tengill)
+    case 'baekur':
+      return [
+        [vefur.baekur.flokkar.gamlar, '/baekur'],
+        [vefur.baekur.flokkar.fraedirit, '/baekur?flokkur=fraedirit'],
+        [vefur.baekur.flokkar.nyrri, '/baekur?flokkur=nyrri'],
+      ]
+    case 'grasavis':
+      return leikjaVerkfaeri.map(tengill)
+    case 'takaThatt':
+      return thatttakaVerkfaeri.map(tengill)
+  }
+  return undefined
 }
 
 function tengill(u: Verkfaeri): [string, string] {
   return [vefur.verkfaeri[u].titill, slodir[u]]
 }
 
-function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: [keyof typeof vefur.sidur, string][] }) {
+function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: Atridi[] }) {
   return (
     <nav class={`vidmot ${props.class ?? ''}`}>
-      {(props.atridi ?? valmynd).map(([k, slod]) => (
+      {(props.atridi ?? valmynd()).map(([k, heiti, slod]) => (
         <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>
-          {vefur.valmyndarheiti[k] ?? vefur.sidur[k]}
+          {heiti}
         </a>
       ))}
     </nav>
@@ -52,12 +74,12 @@ function Valmynd(props: { virk?: SidaLykill; class?: string; atridi?: [keyof typ
 function SimaValmynd(props: { virk?: SidaLykill }) {
   return (
     <nav class="vidmot">
-      {[...valmynd, ['um', '/um'] as [keyof typeof vefur.sidur, string]].map(([k, slod]) => (
+      {[...valmynd(), ['um', vefur.sidur.um, '/um'] as Atridi].map(([k, heiti, slod]) => (
         <>
-          <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{vefur.valmyndarheiti[k] ?? vefur.sidur[k]}</a>
-          {undirvalmynd[k] && (
+          <a href={slod} aria-current={props.virk === k ? 'page' : undefined}>{heiti}</a>
+          {undirvalmynd(k) && (
             <ul class="undirvalmynd">
-              {undirvalmynd[k]!.map(([titill, slod]) => (
+              {undirvalmynd(k)!.map(([titill, slod]) => (
                 <li><a href={slod}>{titill}</a></li>
               ))}
             </ul>
@@ -115,11 +137,16 @@ export function Rammi(props: {
   } catch {
     url = undefined
   }
-  const kanonisk = url ? kanoniskSlod(url) : undefined
+  const en = enska()
+  const innriSlod = url ? new URL(url).pathname : '/'
+  // Á enska vefnum er síðan á /en…; innri slóðin er án þess.
+  const kanonisk = url ? (en ? `${VEFUR}${innriSlod === '/' ? '/en' : `/en${innriSlod}`}${kanoniskSlod(url).slice(VEFUR.length + innriSlod.length)}` : kanoniskSlod(url)) : undefined
+  const enskSlod = onnurSlod(innriSlod, 'is')
+  const isl = { is: innriSlod, en: enskSlod }
   const ekkiSkra = url ? aEkkiAdSkra(url) : false
   const gogn = props.gogn ? (Array.isArray(props.gogn) ? props.gogn : [props.gogn]) : []
   return (
-    <html lang="is">
+    <html lang={tungumal()}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -128,7 +155,10 @@ export function Rammi(props: {
         {ekkiSkra && <meta name="robots" content="noindex, follow" />}
         {kanonisk && <link rel="canonical" href={kanonisk} />}
         <meta property="og:site_name" content={vefur.nafn} />
-        <meta property="og:locale" content="is_IS" />
+        <meta property="og:locale" content={en ? 'en_GB' : 'is_IS'} />
+        {isl.en && <link rel="alternate" hreflang="is" href={algild(isl.is)} />}
+        {isl.en && <link rel="alternate" hreflang="en" href={algild(isl.en)} />}
+        {isl.en && <link rel="alternate" hreflang="x-default" href={algild(isl.is)} />}
         <meta property="og:type" content={props.gerd ?? 'website'} />
         <meta property="og:title" content={props.titill ?? vefur.nafn} />
         <meta property="og:description" content={lysing} />
@@ -148,6 +178,13 @@ export function Rammi(props: {
         <a class="skip vidmot" href="#efni">{vefur.farAdEfni}</a>
         <div class="efsta-rond vidmot">
           <div class="innri">
+            {isl.en && (
+              en ? (
+                <a class="tungumal-tengill" href={isl.is} hreflang="is" lang="is" data-is>Íslenska</a>
+              ) : (
+                <a class="tungumal-tengill" href={isl.en} hreflang="en" lang="en">English</a>
+              )
+            )}
             <a class="boka-tengill" href="/boka" aria-current={props.virk === 'boka' ? 'page' : undefined}>
               {vefur.timabokun.hnappur} <span aria-hidden="true">→</span>
             </a>
@@ -157,7 +194,7 @@ export function Rammi(props: {
           <div class="innri">
             <Merki />
             <Valmynd virk={props.virk} class="adal" />
-            <Leitarreitur class="adal" id="haus-leit" />
+            {!en && <Leitarreitur class="adal" id="haus-leit" />}
             <details class="valmynd-simi">
               <summary aria-label={vefur.valmynd}>
                 <svg class="hamborgari" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
@@ -166,7 +203,7 @@ export function Rammi(props: {
                 </svg>
               </summary>
               <div class="valmynd-simi-innri">
-                <Leitarreitur id="haus-leit-simi" />
+                {!en && <Leitarreitur id="haus-leit-simi" />}
                 <SimaValmynd virk={props.virk} />
               </div>
             </details>
@@ -176,7 +213,7 @@ export function Rammi(props: {
           {props.children}
           {props.deila && kanonisk && <Deila slod={kanonisk} titill={typeof props.deila === 'string' ? props.deila : props.titill ?? vefur.nafn} mynd={props.mynd} />}
           {props.deila && <Kynningar />}
-          {props.deila && <Postlistagluggi />}
+          {props.deila && !en && <Postlistagluggi />}
         </main>
         <Fotur t={props.t} breyta={props.breyta ?? '/admin'} />
       </body>
@@ -195,8 +232,8 @@ function Fotur(props: { t: Textar; breyta: string }) {
             <p class="fyrirsogn utlina" aria-hidden="true">Jurtalind.</p>
             <p class="inngangur">{props.t('fotur.lysing')}</p>
           </div>
-          <Valmynd class="fotur-valmynd" atridi={[...valmynd.filter(([k]) => k !== 'takaThatt'), ['um', '/um']]} />
-          <div>
+          <Valmynd class="fotur-valmynd" atridi={[...valmynd().filter(([k]) => k !== 'takaThatt'), ['um', vefur.sidur.um, '/um']]} />
+          {!enska() && <div>
             <p class="vidmot"><a href="/taktu-thatt">{f.takaThatt}</a></p>
             <ul class="smatt">
               <li><a class="tengill" href="/spurningar">{f.spurdu}</a></li>
@@ -205,7 +242,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li><a class="tengill" href="/skra">{f.skra}</a></li>
               <li><a class="tengill" href="/postlisti">{vefur.postlisti.titill}</a></li>
             </ul>
-          </div>
+          </div>}
           <div>
             <p class="vidmot">{f.samband}</p>
             <ul class="smatt">

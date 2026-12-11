@@ -3,7 +3,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { admin, manudir, tinsluhlutar } from '../i18n/is'
+import { admin, manudir, tinsluhlutar } from '../i18n'
 import { frettabrefspostur, sendaPosta } from '../lib/postlisti'
 import { HLUTAR, iBili, saekjaTinslu } from '../lib/tinsla'
 import { islenskRod } from '../lib/texti'

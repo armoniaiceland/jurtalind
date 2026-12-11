@@ -3,7 +3,7 @@
 // eingöngu héðan, aldrei frá notanda, svo óhætt er að setja þau inn í SQL.
 
 import { z } from 'zod'
-import { eiginleikaSvid, tinsluhlutar, valkostir, type Tinsluhluti, type Valkostir } from '../i18n/is'
+import { eiginleikaSvid, tinsluhlutar, valkostir, type Tinsluhluti, type Valkostir } from '../i18n'
 import { buaTilSlug, leitartexti } from './texti'
 
 export type Gerd =

@@ -5,7 +5,7 @@
 
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import { nyrLykill, sendaPosta, stadfestingarpostur } from '../lib/postlisti'
 import { hreinsa, innanMarka, netfangsreitur, type Villur } from '../lib/samskipti'
 import { saekjaTexta } from '../lib/vefur'

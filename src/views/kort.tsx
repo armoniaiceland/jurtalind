@@ -1,6 +1,6 @@
 // Kortið (SPEC.md 6d): Ísland sem SVG með 10 km reitum. Teiknað á þjóninum, án JavaScript.
 
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 import { KORT, reitHorn, UTLINA, xy } from '../lib/kort'
 
 const K = vefur.kort

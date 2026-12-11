@@ -1,7 +1,7 @@
 // Skráningarform mánaðarpóstsins (SPEC.md 6m) og sprettiglugginn. Formið virkar án
 // JavaScript; glugginn er <dialog> sem /postlisti.js opnar, og án JavaScript sést hann aldrei.
 
-import { vefur } from '../i18n/is'
+import { vefur } from '../i18n'
 
 const P = vefur.postlisti
 

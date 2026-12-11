@@ -4,7 +4,7 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { landshlutar, manudir, manudirStutt, vefur, type Landshluti } from '../i18n/is'
+import { landshlutar, manudir, manudirStutt, vefur, type Landshluti } from '../i18n'
 import { islenskRod } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Islandskort, smellikortSvg } from '../views/kort'
