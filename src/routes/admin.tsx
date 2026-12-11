@@ -10,6 +10,7 @@ import { AdminRammi, Gatreitir, Myndreitur, Reitur, type FormSamhengi } from '..
 import { eydaMynd } from './api'
 import { adminSamskipti, fjoldiIBid } from './admin-samskipti'
 import { adminTimabokanir, fjoldiNyrraBokana } from './admin-timabokanir'
+import { adminPostlisti } from './admin-postlisti'
 
 export const adminApp = new Hono<AppEnv>()
 
@@ -410,6 +411,7 @@ async function lesaInnflutningstexta(c: Context<AppEnv>): Promise<string | null>
 
 adminApp.route('/innsendingar', adminSamskipti)
 adminApp.route('/timabokanir', adminTimabokanir)
+adminApp.route('/postlisti', adminPostlisti)
 
 adminApp.get('/tegundir/innflutningur', (c) => c.html(<Innflutningsform />))
 

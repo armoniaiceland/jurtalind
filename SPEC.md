@@ -680,6 +680,15 @@ Hvert spil hefur:
 - Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
 - **Staðfesting:** í admin, „Textar vefsins“ → „Leitarvélar“, má líma kóðann úr HTML-merkinu frá Google Search Console (`google-site-verification`) og Bing Webmaster Tools (`msvalidate.01`), eða allt merkið. Merkið birtist þá í `<head>` á öllum síðum; ógildir kóðar eru hunsaðir.
 
+## 6m. Mánaðarpósturinn (11. desember 2026)
+
+- **Skráning** á `/postlisti`, neðst á mánaðarsíðum dagatalsins, í síðufætinum (tengill) og í sprettiglugga. Form: netfang, samþykki og gildra; takmörk á IP-tölu eins og önnur form, en ekki Turnstile. Netföng eru vistuð í lágstöfum í töflunni `askrifendur` (flutningur 0013).
+- **Tvöföld staðfesting:** skráning sendir póst með tengli á `/postlisti/stadfesta/:lykill`. Tengillinn sýnir hnapp; aðeins POST staðfestir, svo póstskannar staðfesti ekki. Staðfestingarpóstur fer í mesta lagi einu sinni á sólarhring á hvert netfang, og svarið er hið sama hvort sem netfangið er þegar á listanum eða ekki.
+- **Afskráning:** tengill neðst í hverjum pósti (`/postlisti/afskra/:lykill`, hnappur) og hausarnir `List-Unsubscribe` og `List-Unsubscribe-Post` (RFC 8058, einn smellur í póstforritum; þessi POST er utan `sammaUppruni`). Við afskráningu er netfanginu skipt út fyrir lykilinn.
+- **Sprettigluggi:** `<dialog>` á síðum með deilitökkum, sem `/postlisti.js` opnar einu sinni eftir 25 sekúndur eða hálfa leið niður síðuna. Lokun er munuð í 60 daga og skráning að eilífu, í `localStorage` (engin vafrakaka). Án JavaScript opnast hann aldrei. Engin vafrakaka er notuð á opinbera vefnum, svo enginn kökuborði er þörf; persónuverndarsíðan segir frá þessu.
+- **Sending:** Resend (`RESEND_API_KEY` sem leyndarmál í Worker, sendandi `POSTLISTI_FRA`, lén staðfest í Resend), allt að 100 póstar í hverju kalli. Án lykilsins vistast skráningar en ekkert er sent.
+- **Admin** `/admin/postlisti`: fjöldi áskrifenda, póstar (drög og send), „Búa til drög“ (það sem er í tínslu í mánuðinum, nýjar greinar og uppskriftir síðustu 45 daga og eitt spil, sem Markdown), forskoðun, prufa á netföngin í `TILKYNNING_NETFONG` og „Senda á alla“ með staðfestingu. Póstur er merktur sendur áður en hann fer, svo tvísmellur sendi ekki tvisvar.
+
 ## 6l. Deilitakkar og kynningarpláss (11. desember 2026)
 
 - Neðst á greinum, uppskriftum, jurtasíðum, spilum, bókasíðum, Grasavís og leikjunum eru deilitakkar: Facebook, X, Pinterest (þegar síðan hefur mynd) og tölvupóstur. Þeir eru venjulegir tenglar og virka án JavaScript. Í vöfrum sem styðja Web Share API (aðallega símum) birtist líka „Deila…“ (`/deila.js`), sem opnar deiliglugga tækisins (Messenger, Instagram o.fl.). Lokasíða leiksins deilir stigunum.

@@ -995,3 +995,30 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
   .gatlisti li { padding: 1.2mm 0; gap: 3mm; }
   .tinslulisti-aukalistar { margin-top: 6mm; gap: 8mm; }
 }
+
+/* --- Mánaðarpósturinn (SPEC.md 6m) ----------------------------------------- */
+.postlistaform { display: grid; gap: var(--b-2); margin-top: var(--b-3); max-width: 34rem; }
+.postlistaform-rod { display: flex; gap: var(--b-1); flex-wrap: wrap; }
+.postlistaform-rod input { flex: 1 1 14rem; min-width: 0; min-height: 48px; padding: 0 var(--b-2); font: inherit; color: var(--blek); background: var(--krem); border: 1px solid var(--strik); }
+.postlistaform-rod .takki { min-height: 48px; }
+.postlistaform-samthykki { font-size: var(--l-smatt); min-height: 0; }
+.postlistaform .villa { margin: 0; }
+.dokkt .postlistaform-rod input { border-color: var(--strik-dokkt); }
+.dokkt .postlistaform-samthykki a { color: var(--sitrona); }
+.postlistablokk h2 { margin-top: var(--b-1); }
+.postlistagluggi { width: min(30rem, calc(100vw - 2 * var(--b-2))); padding: var(--b-4); border: 0; background: var(--mosi); color: var(--krem); box-shadow: 0 24px 60px color-mix(in srgb, var(--blek) 45%, transparent); }
+.postlistagluggi[open] { animation: fadeUp .5s var(--mjukt) both; }
+.postlistagluggi::backdrop { background: color-mix(in srgb, var(--blek) 55%, transparent); }
+.postlistagluggi h2 { margin: var(--b-1) 0; font-size: var(--l-3); }
+.postlistagluggi .midi { color: var(--sitrona); }
+.postlistagluggi p { color: var(--ljos); }
+.postlistagluggi .postlistaform-rod input { border-color: var(--strik-dokkt); }
+.postlistagluggi .postlistaform-samthykki a { color: var(--sitrona); }
+.postlistagluggi-loka { position: absolute; top: var(--b-1); right: var(--b-1); }
+.postlistagluggi-loka button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--krem); background: none; border: 0; cursor: pointer; }
+.postlistagluggi .tengill-takki { margin-top: var(--b-2); color: var(--ljos); }
+.admin-hnappar { display: flex; flex-wrap: wrap; gap: var(--b-2); margin: var(--b-3) 0; }
+.postur-forskodun { max-width: 40rem; padding: var(--b-3); background: var(--krem-2); border: 1px solid var(--strik); }
+.postur-forskodun h1 { font-size: var(--l-3); margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .postlistagluggi[open] { animation: none; } }
+@media print { .postlistagluggi, .postlistablokk { display: none !important; } }

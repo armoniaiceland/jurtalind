@@ -10,6 +10,7 @@ import { saekjaTexta } from '../lib/vefur'
 import { textiUrMd } from '../lib/seo'
 import { Manadaraemur, TinsluRaema } from '../views/dagatal'
 import { MyndTag, Rammi } from '../views/vefur'
+import { Skraningarform } from '../views/postlisti'
 import { ekkiFundid, myndirEftirId } from './public'
 import { birtarSidur } from './sidur'
 
@@ -196,6 +197,14 @@ dagatal.get('/dagatal/:manudur{[0-9]+}', async (c) => {
               <a class="tengill vidmot" href="/s/tinsla">{`${vefur.upplysingar.tinsla} →`}</a>
             </p>
           )}
+        </div>
+      </section>
+      <section class="flotur dokkt korn postlistablokk">
+        <div class="innri">
+          <p class="midi">{vefur.postlisti.titill}</p>
+          <h2>{vefur.postlisti.gluggiTitill}</h2>
+          <p class="inngangur">{vefur.postlisti.stutt}</p>
+          <Skraningarform uppruni="dagatal" />
         </div>
       </section>
     </Rammi>,

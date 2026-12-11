@@ -6,6 +6,7 @@ import { getContext } from 'hono/context-storage'
 import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND } from '../lib/seo'
 import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
 import { Deila, Kynningar } from './deila'
+import { Postlistagluggi } from './postlisti'
 import { Merki } from './merki'
 import { jurtabokarVerkfaeri, leikjaVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
 
@@ -175,6 +176,7 @@ export function Rammi(props: {
           {props.children}
           {props.deila && kanonisk && <Deila slod={kanonisk} titill={typeof props.deila === 'string' ? props.deila : props.titill ?? vefur.nafn} mynd={props.mynd} />}
           {props.deila && <Kynningar />}
+          {props.deila && <Postlistagluggi />}
         </main>
         <Fotur t={props.t} breyta={props.breyta ?? '/admin'} />
       </body>
@@ -201,6 +203,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li><a class="tengill" href="/innsending">{f.segduFra}</a></li>
               <li><a class="tengill" href="/kort">{vefur.kort.titill}</a></li>
               <li><a class="tengill" href="/skra">{f.skra}</a></li>
+              <li><a class="tengill" href="/postlisti">{vefur.postlisti.titill}</a></li>
             </ul>
           </div>
           <div>

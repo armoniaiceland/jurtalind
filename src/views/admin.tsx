@@ -4,7 +4,7 @@ import type { Efnisgerd, Reitur } from '../lib/efni'
 import { myndSlod, type Mynd } from '../lib/vefur'
 import { Merki } from './merki'
 
-type Sida = 'yfirlit' | 'innsendingar' | 'timabokanir' | 'textar' | 'vefmyndir' | 'myndasafn' | Efnisgerd['lykill']
+type Sida = 'yfirlit' | 'innsendingar' | 'timabokanir' | 'postlisti' | 'textar' | 'vefmyndir' | 'myndasafn' | Efnisgerd['lykill']
 
 export function AdminRammi(props: { titill: string; virk?: Sida; skilabod?: string; villa?: string; children: Child }) {
   const tengill = (slod: string, nafn: Sida, texti: string) => (
@@ -53,6 +53,7 @@ function AdminValmynd(props: { tengill: (s: string, n: Sida, t: string) => Child
       {t('/admin', 'yfirlit', admin.valmynd.yfirlit)}
       {t('/admin/innsendingar', 'innsendingar', admin.valmynd.innsendingar)}
       {t('/admin/timabokanir', 'timabokanir', admin.valmynd.timabokanir)}
+      {t('/admin/postlisti', 'postlisti', admin.valmynd.postlisti)}
       {t('/admin/textar', 'textar', admin.valmynd.textar)}
       {t('/admin/vefmyndir', 'vefmyndir', admin.valmynd.vefmyndir)}
       {t('/admin/myndasafn', 'myndasafn', admin.valmynd.myndasafn)}

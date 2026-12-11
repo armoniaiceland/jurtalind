@@ -24,7 +24,7 @@ const tegundir: Record<string, string> = {
 // CSS og JS breytast með nýjum útgáfum: stutt skyndiminni + ETag. Annað breytist sjaldan.
 const minni = (ending: string) => (ending === 'css' || ending === 'js' ? 'public, max-age=300' : 'public, max-age=2592000')
 
-export const KYRRAR_SLODIR = ['/style.css', '/admin.js', '/deila.js', '/favicon.svg', '/merki.svg', '/fonts/*', '/myndir/*', '/skjol/*']
+export const KYRRAR_SLODIR = ['/style.css', '/admin.js', '/deila.js', '/postlisti.js', '/favicon.svg', '/merki.svg', '/fonts/*', '/myndir/*', '/skjol/*']
 
 kyrrt.get('*', async (c) => {
   const slod = c.req.path

@@ -17,6 +17,10 @@ export type Env = {
   POSTUR_FRA?: string
   /** Kommuaðskilin netföng sem fá tilkynningu; verða að vera staðfest í Email Routing. */
   TILKYNNING_NETFONG?: string
+  /** Resend (mánaðarpósturinn, SPEC.md 6m): API-lykill sem leyndarmál í Worker. Án hans er ekkert sent. */
+  RESEND_API_KEY?: string
+  /** Sendandi mánaðarpóstsins, á léni sem er staðfest í Resend, t.d. "Jurtalind <postur@jurtalind.is>". */
+  POSTLISTI_FRA?: string
 }
 
 export type AppEnv = { Bindings: Env }

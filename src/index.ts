@@ -10,6 +10,7 @@ import { ekkiFundid, opinbert } from './routes/public'
 import { skra } from './routes/skra'
 import { samskipti } from './routes/samskipti'
 import { timabokun } from './routes/timabokun'
+import { postlisti } from './routes/postlisti'
 import { sidur } from './routes/sidur'
 import { dagatal } from './routes/dagatal'
 import { greina } from './routes/greina'
@@ -113,6 +114,7 @@ app.get('/sitemap.xml', async (c) => {
 app.route('/', skra)
 app.route('/', samskipti)
 app.route('/', timabokun)
+app.route('/', postlisti)
 app.route('/', sidur)
 app.route('/', greina)
 app.route('/', dagatal)
