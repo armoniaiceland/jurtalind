@@ -1519,7 +1519,7 @@
   },
   {
     "slug": "blodmura",
-    "heiti": "Blóðmura",
+    "heiti": "Engjamura",
     "latneskt_heiti": "Potentilla erecta",
     "aett": "Rósaætt (Rosaceae)",
     "hopur": "jurt",
@@ -1528,14 +1528,14 @@
       "laekningar",
       "litun"
     ],
-    "tinsla_fra": 9,
-    "tinsla_til": 10,
-    "onnur_heiti": "Blóðrót (eldra heiti)",
-    "stutt_lysing": "Lágvaxin jurt með fjögurra krónublaða gul blóm. Rauð rótin er barkandi og gömul lækning við niðurgangi.",
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Blóðmura, blóðrót (eldra heiti)",
+    "stutt_lysing": "Lágvaxin jurt með gul, fjögurra krónublaða blóm og rauða rót. Gömul lækningajurt í Evrópu en mjög sjaldgæf á Íslandi.",
     "einkenni_md": "Fjölær jurt með grönnum, uppsveigðum stönglum, 10–30 cm. Stöngulblöðin eru þrífingruð og sitja nær stilklaus, með tveimur stórum axlablöðum svo þau virðast fimmfingruð. Blómin eru gul, um 1 cm, og hafa **fjögur** krónublöð, sem greinir hana frá skyldum murum. Jarðstöngullinn er hnúðóttur og rauður að innan.",
-    "busvaedi_md": "Í móum, graslendi og lyngbrekkum, helst á sunnan- og vestanverðu landinu og við jarðhita.",
-    "inngangur_md": "Rótin er rík af sútunarefnum og verður blóðrauð þegar hún er skorin, sem gefur nafnið. Oddur Hjaltalín kallar hana blóðrót, en það heiti er nú oftast haft um burnirót. Hún hefur verið notuð við niðurgangi og til að skola munn við bólgu í tannholdi, og til að súta skinn og lita rautt. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hennar við vægum niðurgangi.",
-    "varast_md": "Mikil sútunarefni geta ert maga. Ekki nota lengur en í nokkra daga, og leitið læknis ef niðurgangur varir eða blóð fylgir. Börn og barnshafandi konur ættu ekki að nota hana.",
+    "busvaedi_md": "Mjög sjaldgæf á Íslandi: vex aðeins á litlum bletti við jarðhita í Reykjarfirði nyrðri á Ströndum, og óvíst er hve lengi hún hefur vaxið þar. Í Evrópu er hún algeng í móum, graslendi og lyngbrekkum.",
+    "inngangur_md": "Rótin er rík af sútunarefnum og verður blóðrauð þegar hún er skorin, sem gefur nafnið. Hún hefur líka verið kölluð blóðmura, og Oddur Hjaltalín kallar hana blóðrót, en það heiti er nú oftast haft um burnirót. Hún hefur verið notuð við niðurgangi og til að skola munn við bólgu í tannholdi, og til að súta skinn og lita rautt. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hennar við vægum niðurgangi.",
+    "varast_md": "**Tínið hana ekki hér á landi.** Hún vex aðeins á einum stað. Rótin sem notuð er í lækningaskyni er keypt þurrkuð.\n\nMikil sútunarefni geta ert maga. Ekki nota lengur en í nokkra daga, og leitið læknis ef niðurgangur varir eða blóð fylgir. Börn og barnshafandi konur ættu ekki að nota hana.",
     "frodleikur_md": "Ekki rugla henni saman við burnirót, sem er líka kölluð blóðrót. Oddur Hjaltalín varar sjálfur við að rugla saman jurtum sem bera þetta heiti."
   },
   {
