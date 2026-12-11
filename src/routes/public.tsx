@@ -4,7 +4,7 @@ import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
 import { enska, tungumal, manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n'
-import { thyda, thydaEina } from '../lib/thydingar'
+import { erThyttSpil, thyda, thydaEina, thydaSpil } from '../lib/thydingar'
 import { escape } from '../lib/markdown'
 import { baekur, gamlarBaekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
@@ -90,7 +90,7 @@ opinbert.get('/', async (c) => {
     saekjaVefmyndir(db),
     db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
-    db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
+    slembispil(db, 1).then((x) => ({ n: x.length })),
     db
       .prepare("SELECT id, nafn, spurning, svar_md, birt_at FROM spurningar WHERE stada = 'birt' AND svar_md IS NOT NULL ORDER BY birt_at DESC LIMIT 1")
       .first<{ id: number; nafn: string | null; spurning: string; svar_md: string; birt_at: string }>(),
@@ -225,13 +225,13 @@ opinbert.get('/', async (c) => {
         <div class="innri">
           <div class="kafli leikir-haus">
             <div>
-              <p class="midi">{en ? `§ II — ${vefur.forsidaLeikir.leikur}` : `§ III — ${vefur.valmyndarheiti.grasavis}`}</p>
+              <p class="midi">{`${en ? '§ II' : '§ III'} — ${vefur.valmyndarheiti.grasavis}`}</p>
               <h2>{t('forsida.grasavis_titill')}</h2>
             </div>
             <p class="inngangur">{t('forsida.grasavis_texti')}</p>
           </div>
           <div class="leikjareitir">
-            {!en && <article class="leikjareitur spilareitur">
+            {<article class="leikjareitur spilareitur">
               <p class="leikjareitur-merki vidmot">{vefur.sidur.grasavis}</p>
               <h3>{vefur.grasavis.dragaDagsins}</h3>
               {spilFjoldi?.n ? <Dragaform texti={vefur.forsidaLeikir.draga} stokkur class="drag-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
@@ -979,14 +979,23 @@ function Lestrarform(props: { texti: string; auka?: boolean }) {
   )
 }
 
+/** Slembin birt spil; á ensku aðeins þau sem eru þýdd. */
+async function slembispil(db: D1Database, fjoldi: number, an = ''): Promise<string[]> {
+  const { results } = await db
+    .prepare("SELECT s.slug, t.slug AS tegund FROM spil s JOIN tegundir t ON t.id = s.tegund_id WHERE s.stada = 'birt' AND s.slug != ? ORDER BY random()")
+    .bind(an)
+    .all<{ slug: string; tegund: string }>()
+  return results.filter((r) => !enska() || erThyttSpil(r.slug, r.tegund)).slice(0, fjoldi).map((r) => r.slug)
+}
+
 const SPIL_SQL = `SELECT s.*, t.slug AS tegund_slug, t.heiti, t.latneskt_heiti, t.sida, t.stada AS tegund_stada, t.forsidumynd_id
   FROM spil s JOIN tegundir t ON t.id = s.tegund_id WHERE s.stada = 'birt'`
 
 opinbert.post('/grasavis/lestur', async (c) => {
   c.header('Cache-Control', 'no-store')
-  const { results } = await c.env.DB.prepare("SELECT slug FROM spil WHERE stada = 'birt' ORDER BY random() LIMIT 3").all<{ slug: string }>()
-  if (results.length < 3) return c.redirect('/grasavis', 303)
-  return c.redirect(`/grasavis/lestur/${results.map((r) => encodeURIComponent(r.slug)).join('/')}`, 303)
+  const valin = await slembispil(c.env.DB, 3)
+  if (valin.length < 3) return c.redirect('/grasavis', 303)
+  return c.redirect(`/grasavis/lestur/${valin.map(encodeURIComponent).join('/')}`, 303)
 })
 
 opinbert.get('/grasavis/lestur/:a/:b/:c', async (c) => {
@@ -998,7 +1007,7 @@ opinbert.get('/grasavis/lestur/:a/:b/:c', async (c) => {
     db.prepare(`${SPIL_SQL} AND s.slug IN (?1, ?2, ?3)`).bind(...slugs).all<Rod>(),
   ])
   // Þrjú ólík, birt spil; annars er slóðin ekki til.
-  const radad = slugs.map((sl) => spilin.results.find((s) => s.slug === sl))
+  const radad = slugs.map((sl) => thydaSpil(spilin.results.find((s) => s.slug === sl)))
   if (new Set(slugs).size < 3 || radad.some((s) => !s)) return ekkiFundid(c, t)
   const myndir = await myndirEftirId(db, radad.map((s) => s!.mynd_id ?? s!.forsidumynd_id))
   const G = vefur.grasavis
@@ -1051,11 +1060,12 @@ opinbert.get('/grasavis/lestur/:a/:b/:c', async (c) => {
 
 opinbert.get('/grasavis', async (c) => {
   const db = c.env.DB
-  const [t, vm, fjoldi] = await Promise.all([
+  const [t, vm, spilin] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
-    db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
+    slembispil(db, 3),
   ])
+  const fjoldi = { n: spilin.length }
   return c.html(
     <Rammi deila t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
       <section class="efnishaus">
@@ -1090,11 +1100,9 @@ opinbert.post('/grasavis/draga', async (c) => {
   const form = await c.req.parseBody()
   const fra = typeof form.fra === 'string' ? form.fra : ''
   const db = c.env.DB
-  const spil =
-    (await db.prepare("SELECT slug FROM spil WHERE stada = 'birt' AND slug != ? ORDER BY random() LIMIT 1").bind(fra).first<{ slug: string }>()) ??
-    (await db.prepare("SELECT slug FROM spil WHERE stada = 'birt' ORDER BY random() LIMIT 1").first<{ slug: string }>())
+  const [spil] = (await slembispil(db, 1, fra)).concat(await slembispil(db, 1))
   c.header('Cache-Control', 'no-store')
-  return c.redirect(spil ? `/grasavis/${spil.slug}` : '/grasavis', 303)
+  return c.redirect(spil ? `/grasavis/${spil}` : '/grasavis', 303)
 })
 
 opinbert.get('/grasavis/:slug', async (c) => {
@@ -1108,7 +1116,8 @@ opinbert.get('/grasavis/:slug', async (c) => {
          FROM spil s JOIN tegundir t ON t.id = s.tegund_id WHERE s.slug = ? AND s.stada = 'birt'`,
       )
       .bind(c.req.param('slug'))
-      .first<Rod>(),
+      .first<Rod>()
+      .then((x) => thydaSpil(x)),
   ])
   if (!s) return ekkiFundid(c, t)
   const myndir = await myndirEftirId(db, [s.mynd_id ?? s.forsidumynd_id])

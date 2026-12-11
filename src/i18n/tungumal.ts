@@ -16,7 +16,7 @@ export function tungumal(): Tungumal {
 export const enska = () => tungumal() === 'en'
 
 /** Síður sem eru til á ensku. Aðrar /en-slóðir vísa á íslensku síðuna. */
-export const ENSKAR_SLODIR = /^\/(jurtir(\/[a-z0-9-]+)?|dagatal(\/\d{1,2}(\/listi)?)?|greina|leikur|um|boka(\/takk)?|personuvernd|myndaheimildir|leit)?$/
+export const ENSKAR_SLODIR = /^\/(jurtir(\/[a-z0-9-]+)?|dagatal(\/\d{1,2}(\/listi)?)?|greina|leikur|um|boka(\/takk)?|personuvernd|myndaheimildir|leit|leikir|grasavis(\/[a-z0-9-]+){0,4})?$/
 
 /** Slóð á hinu tungumálinu, eða null ef síðan er ekki til á ensku. */
 export function onnurSlod(slod: string, nuna: Tungumal): string | null {

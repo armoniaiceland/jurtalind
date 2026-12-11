@@ -3,6 +3,7 @@
 // tegundir sem eru þýddar; á íslenska vefnum breytir þetta engu.
 
 import EN from '../data/tegundir-en.json'
+import SPIL from '../data/spil-en.json'
 import { enska } from '../i18n'
 
 export type EnTegund = {
@@ -45,4 +46,21 @@ export function thyda<T extends { slug?: unknown }>(radir: T[]): T[] {
     const t = thydaEina(r)
     return t ? [t] : []
   })
+}
+
+// --- Grasavís-spilin -----------------------------------------------------------------
+
+type EnSpil = { thema: string; sjon: string; heilraedi: string; spurning: string }
+const SPIL_EN = SPIL as Record<string, EnSpil>
+
+/** Spil er til á ensku ef bæði það og tegundin þess eru þýdd. */
+export const erThyttSpil = (slug: string, tegund: string) => slug in SPIL_EN && tegund in THYDINGAR
+
+/** Leggur enska textann og enska heiti jurtarinnar yfir spil; null á ensku ef það er óþýtt. */
+export function thydaSpil<T extends { slug?: unknown; tegund_slug?: unknown }>(s: T | null | undefined): T | null | undefined {
+  if (!s || !enska()) return s
+  const e = SPIL_EN[String(s.slug)]
+  const teg = THYDINGAR[String(s.tegund_slug)]
+  if (!e || !teg) return null
+  return { ...s, ...e, heiti: teg.heiti }
 }

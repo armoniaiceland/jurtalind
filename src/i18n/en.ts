@@ -160,9 +160,11 @@ export const vefur: Hluti<typeof is.vefur> = {
     jurtir: 'Plant book',
     um: 'About Jurtalind',
     gottAdVita: 'Good to know',
+    grasavis: 'Grasavís',
   },
-  valmyndarheiti: {},
+  valmyndarheiti: { grasavis: 'Games' },
   forsidaLeikir: {
+    draga: 'Draw a card',
     leikur: 'Game',
     byrja: 'Start the game',
   },
@@ -185,6 +187,10 @@ export const vefur: Hluti<typeof is.vefur> = {
     greina: { titill: 'What plant is this?', lysing: 'Tick what you see and get the most likely species.' },
     dagatal: { titill: 'Foraging calendar', lysing: 'What can be picked each month, by part of the plant.' },
     leikur: { titill: 'Do you know this plant?', lysing: 'Ten plants, three levels and two hints. Collect points and earn a title.' },
+    grasavis: { titill: 'Grasavís – draw a card', lysing: 'Draw one card or three and receive advice and a question from the plants.' },
+    leikir: 'Jurtalind games',
+    leikirTitill: 'Games',
+    leikirInngangur: 'Learn to recognise the plants through play, or draw a card from Grasavís and pause for a moment.',
     jurtabokinSjalf: 'All plants',
     opnaJurtabokina: 'Open the plant book',
     flokkar: { '': 'All', jurt: 'Herbs', tre: 'Trees and heather', ber: 'Berries', thorungur: 'Seaweed', flett: 'Lichens', sveppur: 'Mushrooms', gardur: 'The garden', varist: 'Beware' },
@@ -256,6 +262,24 @@ export const vefur: Hluti<typeof is.vefur> = {
     gbif: 'See the records on GBIF',
     skyringUtbreidsla: 'Distribution according to the Icelandic Institute of Natural History',
     skyringFundir: 'Readers’ finds',
+  },
+  grasavis: {
+    draga: 'Draw a card',
+    dragaDagsins: 'Draw today’s plant',
+    annad: 'Draw another card',
+    heilraedi: 'Your advice',
+    spurning: 'The plant’s question',
+    jurtabok: (heiti: string) => `${heiti} in the plant book`,
+    engin: 'The cards are not ready yet. Come back soon.',
+    titill: (heiti: string, thema: string) => `${heiti} · ${thema}`,
+    lestur: {
+      titill: 'Three-card reading',
+      inngangur: 'Three plants, three questions. Read the cards in order and see what they say together.',
+      kynning: 'Think of what is on your mind and draw three cards. Each one answers its own question.',
+      stodur: ['What is taking root?', 'What needs care?', 'What can I let go of?'] as const,
+      draga: 'Draw three cards',
+      nyr: 'New reading',
+    },
   },
   leikur: {
     titill: 'Do you know this plant?',
@@ -363,8 +387,8 @@ export const sjalfgefinUmMynd: Hluti<typeof is.sjalfgefinUmMynd> = {
 
 /** English defaults for the texts Guðný can edit in admin (her edits apply to the Icelandic site only). */
 export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lykill'], string>> = {
-  'forsida.titill_a': 'What the',
-  'forsida.titill_b': 'land gives',
+  'forsida.titill_a': 'What',
+  'forsida.titill_b': 'nature provides',
   'forsida.inngangur':
     'Knowledge of Iceland’s flora and the healing power of nature: a guide to Icelandic plants and mushrooms, with sources and photos, by herbalist Guðný Lára Gunnarsdóttir.',
   'forsida.hnappur': 'Open the plant book',
@@ -372,8 +396,10 @@ export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lyki
   'forsida.jurtabok_texti': 'One page for each plant and mushroom, and tools to find what you are looking for: what is in season now and which plant you found.',
   'forsida.jurtir_titill': 'In season now',
   'forsida.tinsla_virding': 'Only pick where the plant is plentiful, and never more than a third of any plant.',
-  'forsida.grasavis_titill': 'Game',
-  'forsida.grasavis_texti': 'See how many Icelandic plants you can recognise.',
+  'forsida.grasavis_titill': 'Cards and games',
+  'forsida.grasavis_texti': 'Draw a card from Grasavís and receive advice and a question from the plants, or try the game and see how many plants you know.',
+  'sidur.grasavis_inngangur':
+    'Plant cards from Icelandic nature. Think of something on your mind and draw a card. The advice grows from something you can see on the plant itself, so you learn to recognise it at the same time.',
   'um.titill': 'About Jurtalind',
   'um.inngangur':
     'The personal plant website of Guðný Lára Gunnarsdóttir, herbalist: meet a plant on a walk, then try making something from it at home.',

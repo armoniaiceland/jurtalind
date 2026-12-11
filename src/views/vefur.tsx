@@ -29,7 +29,7 @@ function valmynd(): Atridi[] {
       ['jurtir', vefur.sidur.jurtir, '/jurtir'],
       ['dagatal', vefur.verkfaeri.dagatal.titill, '/dagatal'],
       ['greina', vefur.verkfaeri.greina.titill, '/greina'],
-      ['leikur', vefur.forsidaLeikir.leikur, '/leikur'],
+      ['grasavis', vefur.valmyndarheiti.grasavis ?? 'Games', '/leikir'],
     ]
   return ISL_VALMYND.map(([k, slod]) => [k, vefur.valmyndarheiti[k] ?? vefur.sidur[k], slod])
 }
