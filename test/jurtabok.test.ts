@@ -42,3 +42,15 @@ describe('/jurtir?flokkur=', () => {
     expect(await (await fetchW('/jurtir?flokkur=ber')).text()).toContain('href="/jurtir?flokkur=ber#tegundir" aria-current="page"')
   })
 })
+
+describe('/jurtir með mörgum tegundum', () => {
+  it('ræður við fleiri en 100 myndir (hámark D1 á breytum)', async () => {
+    const stmts = []
+    for (let i = 0; i < 120; i++) {
+      stmts.push(env.DB.prepare("INSERT INTO myndir (id, r2_key, alt) VALUES (?, ?, 'x')").bind(1000 + i, `m/${i}.webp`))
+      stmts.push(env.DB.prepare("INSERT INTO tegundir (id, slug, heiti, riki, hopur, sida, stada, leit, forsidumynd_id) VALUES (?, ?, ?, 'jurt', 'jurt', 1, 'birt', ?, ?)").bind(1000 + i, `t${i}`, `T${i}`, `t${i}`, 1000 + i))
+    }
+    await env.DB.batch(stmts)
+    expect((await fetchW('/jurtir')).status).toBe(200)
+  })
+})

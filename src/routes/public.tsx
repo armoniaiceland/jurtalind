@@ -33,8 +33,13 @@ type Rod = Record<string, any>
 export async function myndirEftirId(db: D1Database, ids: (number | null | undefined)[]): Promise<Map<number, Mynd>> {
   const hrein = [...new Set(ids.filter((i): i is number => typeof i === 'number'))]
   if (!hrein.length) return new Map()
-  const { results } = await db.prepare(`SELECT * FROM myndir WHERE id IN (${hrein.map(() => '?').join(',')})`).bind(...hrein).all<Mynd>()
-  return new Map(results.map((m) => [m.id, m]))
+  // D1 leyfir mest 100 breytur í fyrirspurn, svo myndirnar eru sóttar í skömmtum.
+  const skammtar: number[][] = []
+  for (let i = 0; i < hrein.length; i += 90) skammtar.push(hrein.slice(i, i + 90))
+  const svor = await Promise.all(
+    skammtar.map((s) => db.prepare(`SELECT * FROM myndir WHERE id IN (${s.map(() => '?').join(',')})`).bind(...s).all<Mynd>()),
+  )
+  return new Map(svor.flatMap((r) => r.results).map((m) => [m.id, m]))
 }
 
 export function ekkiFundid(c: Context<AppEnv>, t: Textar) {
