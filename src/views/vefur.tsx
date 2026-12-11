@@ -84,6 +84,12 @@ function Leitarreitur(props: { class?: string; id: string }) {
  * ritstjórnarform greinarinnar). Hún er sú sama fyrir alla gesti, svo síðan má vera í
  * skyndiminni; Cloudflare Access sér um innskráninguna á /admin.
  */
+/** Tekur við kóðanum sjálfum eða öllu meta-merkinu sem Google/Bing gefa, og skilar aðeins kóðanum. */
+export function stadfestingarkodi(gildi: string): string | undefined {
+  const k = (gildi.match(/content=["']([^"']+)["']/)?.[1] ?? gildi).trim()
+  return /^[A-Za-z0-9_-]{8,100}$/.test(k) ? k : undefined
+}
+
 export function Rammi(props: {
   titill?: string
   lysing?: string
@@ -128,6 +134,8 @@ export function Rammi(props: {
         {kanonisk && <meta property="og:url" content={kanonisk} />}
         <meta property="og:image" content={algild(props.mynd ?? SJALFGEFIN_MYND)} />
         <meta name="twitter:card" content="summary_large_image" />
+        {stadfestingarkodi(props.t('seo.google')) && <meta name="google-site-verification" content={stadfestingarkodi(props.t('seo.google'))} />}
+        {stadfestingarkodi(props.t('seo.bing')) && <meta name="msvalidate.01" content={stadfestingarkodi(props.t('seo.bing'))} />}
         {gogn.map((g) => (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonISkriftu({ '@context': 'https://schema.org', ...g }) }} />
         ))}

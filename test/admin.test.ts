@@ -143,3 +143,13 @@ describe('innflutningur tegundaskrár', () => {
     expect(await (await fetchW('/admin/tegundir', { headers: await hausar() })).text()).toContain('/admin/tegundir/innflutningur')
   })
 })
+
+describe('staðfesting leitarvéla', () => {
+  it('meta-merki birtist aðeins með gildum kóða, líka þótt allt merkið sé límt inn', async () => {
+    const { stadfestingarkodi } = await import('../src/views/vefur')
+    expect(stadfestingarkodi('')).toBeUndefined()
+    expect(stadfestingarkodi('abc"><script>')).toBeUndefined()
+    expect(stadfestingarkodi('<meta name="google-site-verification" content="AbC_123-xyzQWERTY" />')).toBe('AbC_123-xyzQWERTY')
+    expect(stadfestingarkodi(' 0123456789ABCDEF ')).toBe('0123456789ABCDEF')
+  })
+})

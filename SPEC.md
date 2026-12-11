@@ -678,6 +678,7 @@ Hvert spil hefur:
 - **Skipulögð gögn (schema.org JSON-LD):** `WebSite` með leit á forsíðu, `Article` fyrir greinar og jurtir (með `Taxon`), `Recipe` með hráefnum og skrefum fyrir uppskriftir, `Person` fyrir Guðnýju á `/boka`. JSON er öruggt í `<script>` (`<` kóðað).
 - **`/sitemap.xml`:** fastar síður, mánuðir dagatalsins, gömlu bækurnar og allt birt efni (jurtir með síðu, greinar, uppskriftir, upplýsingasíður, spil) með `lastmod`. `robots.txt` vísar á það.
 - Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
+- **Staðfesting:** í admin, „Textar vefsins“ → „Leitarvélar“, má líma kóðann úr HTML-merkinu frá Google Search Console (`google-site-verification`) og Bing Webmaster Tools (`msvalidate.01`), eða allt merkið. Merkið birtist þá í `<head>` á öllum síðum; ógildir kóðar eru hunsaðir.
 
 ## 6l. Deilitakkar og kynningarpláss (11. desember 2026)
 

@@ -961,6 +961,9 @@ export const breytanlegirTextar = [
     ].join('\n\n'),
   },
   { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasakonu.' },
+  // Staðfesting í Google Search Console og Bing Webmaster Tools: lykillinn úr meta-merkinu (eða allt merkið).
+  { lykill: 'seo.google', hopur: 'Leitarvélar', merki: 'Google Search Console: staðfestingarkóði (google-site-verification)', sjalfgefid: '' },
+  { lykill: 'seo.bing', hopur: 'Leitarvélar', merki: 'Bing Webmaster Tools: staðfestingarkóði (msvalidate.01)', sjalfgefid: '' },
 ] as const satisfies readonly {
   lykill: string
   hopur: string
