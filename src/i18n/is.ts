@@ -192,7 +192,7 @@ export const vefur = {
     merki: 'Hjá Guðný Láru',
     atridi: [
       { nafn: 'Armonia', logo: '/myndir/armonia-logo.svg', logoBreidd: 484, slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'Slegið á gong í tónheilun', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
-      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir á Suðurlandi, í kofanum við Kerið: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
+      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir í Grímsnesi: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
     ],
   },
   verkfaeri: {
@@ -358,7 +358,7 @@ export const vefur = {
     um: [
       'Guðný Lára Gunnarsdóttir er grasakona, reikimeistari og tónheilari, og kennir yoga nidra og yin yoga. Hún stundaði nám í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
       'Áhuginn á jurtum nær aftur til bernskunnar: amma hennar kenndi henni að þekkja blóðberg, birki og fjallagrös, og hún ólst upp við garðyrkju og sveitalíf í Grímsnesi, með rætur á Austfjörðum.',
-      'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi, skammt frá Kerinu. Þar bjóða þau tónheilun með gongum og söngskálum, Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
+      'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi. Þar bjóða þau tónheilun með gongum og söngskálum, Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
       '## Hvað má ræða í tíma',
       '- Heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar\n- Te, seyði og smyrsl úr íslenskum jurtum\n- Tínslu, þurrkun og geymslu\n- Tónheilun og slökun',
       'Tími hjá grasakonu kemur ekki í stað læknisþjónustu.',
@@ -896,7 +896,7 @@ export const breytanlegirTextar = [
       'Í kennaranáminu við Háskólann á Akureyri gerði ég mitt eigið herbaríum, sem ég á enn. Síðar sótti ég jurtagöngur og námskeið, kynnti mér kínverska læknisfræði og lærði loks í Skóla grasakonunnar (HerbWoman). Lokaverkefnið mitt þaðan, [Rætur þekkingar](/skjol/raetur-thekkingar.pdf), er materia medica um tíu íslenskar lækningajurtir, og [greinarnar um þær hér á vefnum](/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir) byggja á því.',
       'Ég er líka tónlistarkona, jógakennari (Nidra og Yin) og listakona. Með Stefáni Erni held ég kirtan, tónheilun og retreat í Grímsnesi. Nánar á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
       '## Tónheilun, reiki og jóga',
-      'Auk grasafræðinnar er ég reikimeistari og tónheilari og kenni yoga nidra og yin yoga. Í tónheilun leik ég á gong og söngskálar á meðan þú liggur og hvílist, og hljóðið hjálpar líkama og huga að slaka á. Reiki er mild heilun með höndunum, og yoga nidra og yin yoga eru róleg, djúp slökun og teygjur. Í Armonia, skammt frá Kerinu, tökum við á móti einstaklingum og hópum í einkatíma, dagsferðir og lengri dvöl í náttúrunni.',
+      'Auk grasafræðinnar er ég reikimeistari og tónheilari og kenni yoga nidra og yin yoga. Í tónheilun leik ég á gong og söngskálar á meðan þú liggur og hvílist, og hljóðið hjálpar líkama og huga að slaka á. Reiki er mild heilun með höndunum, og yoga nidra og yin yoga eru róleg, djúp slökun og teygjur. Í Armonia í Grímsnesi tökum við á móti einstaklingum og hópum í einkatíma, dagsferðir og lengri dvöl í náttúrunni.',
       '## Bókaðu tíma',
       'Í tíma hjá mér getum við rætt heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar, te, seyði og smyrsl úr íslenskum jurtum, tínslu, þurrkun og geymslu, eða átt saman stund í tónheilun og slökun. Tími hjá grasakonu kemur ekki í stað læknisþjónustu. [Sendu ósk um tíma](/boka) og ég hef samband.',
     ].join('\n\n'),
