@@ -753,6 +753,31 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .leikur-nidurstada li.rett { background: var(--mosi); color: var(--krem); border-color: var(--mosi); }
 .leikur-nidurstada li.rangt { border-color: var(--rau); box-shadow: inset 3px 0 0 var(--rau); }
 .leikur-svar h2 { margin-top: var(--b-3); }
+.leikur-stada { margin-bottom: var(--b-3); }
+.leikur-stada p { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-3); margin: 0 0 var(--b-1); font-weight: 600; }
+.leikur-rod { color: var(--mosi); }
+.leikur-framvinda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.leikur-framvinda li { height: 8px; background: var(--strik); transition: background-color .4s var(--mjukt); }
+.leikur-framvinda li.rett { background: var(--mosi); }
+.leikur-framvinda li.rangt { background: var(--rau); }
+.leikur-framvinda li.nu { background: var(--sitrona); }
+.leikur-visbendingar { list-style: none; margin: 0 0 var(--b-2); padding: var(--b-2) var(--b-3); background: var(--krem-2); border-left: 3px solid var(--sitrona); }
+.leikur-visbendingar li + li { margin-top: var(--b-1); }
+.leikur-visbendingar li { animation: leikur-inn .4s var(--mjukt); }
+@keyframes leikur-inn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.leikur-takkar { display: flex; flex-wrap: wrap; gap: var(--b-2); }
+.leikur-afram { margin-bottom: var(--b-3); }
+.leikur-erfidleikar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--b-2); margin: var(--b-3) 0 var(--b-4); }
+.leikur-erfidleiki { display: grid; gap: var(--b-1); text-align: left; padding: var(--b-3); background: var(--krem-2); color: var(--blek); border: 1px solid var(--strik); font: inherit; cursor: pointer; transition: transform .2s var(--mjukt), border-color .2s var(--mjukt), background-color .2s var(--mjukt); }
+.leikur-erfidleiki strong { font-family: var(--letur-serif); font-size: var(--l-3); }
+.leikur-erfidleiki:hover, .leikur-erfidleiki:focus-visible { border-color: var(--mosi); background: var(--ljos); transform: translateY(-2px); }
+.leikur-erfidleiki.valid { background: var(--mosi); color: var(--krem); border-color: var(--mosi); }
+.leikur-reglur { margin: 0 0 var(--b-3); }
+.leikur-yfirlit { list-style: none; margin: 0 0 var(--b-3); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--b-1) var(--b-3); }
+.leikur-yfirlit li { display: flex; justify-content: space-between; gap: var(--b-2); padding: var(--b-1) var(--b-2); border-left: 3px solid var(--mosi); background: var(--krem-2); }
+.leikur-yfirlit li.rangt { border-left-color: var(--rau); }
+@media (prefers-reduced-motion: reduce) { .leikur-visbendingar li { animation: none; } .leikur-erfidleiki, .leikur-framvinda li { transition: none; } }
+@media (max-width: 700px) { .leikur-erfidleikar, .leikur-yfirlit { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .leikur-grind { grid-template-columns: minmax(0, 1fr); gap: var(--b-3); } }
 
 /* Grasavís: þriggja spila lestur (SPEC.md 6a) */
@@ -869,3 +894,24 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .flipar.undir { margin-top: calc(-1 * var(--b-2)); border-bottom: 0; font-size: var(--l-smatt); }
 .flipar.undir a { min-height: 0; padding: var(--b-1) 0; }
 .flipar a[aria-current="true"] { color: var(--mosi); box-shadow: inset 0 -2px 0 var(--mosi); }
+
+/* Leikurinn á forsíðunni, undir Grasavís (SPEC.md 6e). */
+.forsida-leikur .verkfaeri { grid-template-columns: minmax(0, 1fr); margin-top: var(--b-4); max-width: 32rem; }
+
+/* Deilitakkar (SPEC.md 6l): einföld lína neðst á efnissíðum. */
+.deila { padding: var(--b-4) 0; border-top: 1px solid var(--strik); }
+.deila .innri { display: flex; flex-wrap: wrap; align-items: center; gap: var(--b-2); }
+.deila-merki { font-weight: 500; color: var(--rau); }
+.deila ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--b-1); }
+.deila-takki { display: inline-block; font: inherit; padding: var(--b-1) var(--b-2); color: var(--mosi); background: transparent; border: 1px solid var(--mosi); text-decoration: none; cursor: pointer; transition: background .3s var(--mjukt), color .3s var(--mjukt); }
+.deila-takki:hover, .deila-takki:focus-visible { background: var(--mosi); color: var(--krem); }
+
+/* Kynningarpláss fyrir vefi Guðnýjar Láru. */
+.kynningar { border-top: 1px solid var(--strik); }
+.kynningar ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--b-3); }
+.kynning { display: grid; gap: var(--b-1); height: 100%; padding: var(--b-4); text-decoration: none; color: var(--blek); background: var(--krem-2); border: 1px solid var(--strik); border-left: 4px solid var(--sitrona); transition: transform .5s var(--mjukt), border-color .3s; }
+.kynning:hover, .kynning:focus-visible { transform: translateY(-3px); border-color: var(--mosi); }
+.kynning-nafn { font-family: var(--letur-serif); font-size: var(--l-3); line-height: 1.1; color: var(--mosi); }
+.kynning-or { color: var(--rau); margin-top: var(--b-1); }
+@media (max-width: 700px) { .kynningar ul { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .kynning, .deila-takki { transition: none; } .kynning:hover { transform: none; } }

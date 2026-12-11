@@ -1,4 +1,5 @@
-import { jurtabokarVerkfaeri, thatttakaVerkfaeri, Verkfaerispjold } from '../views/verkfaeri'
+import { Kynningar } from '../views/deila'
+import { jurtabokarVerkfaeri, leikjaVerkfaeri, thatttakaVerkfaeri, Verkfaerispjold } from '../views/verkfaeri'
 import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
@@ -222,6 +223,9 @@ opinbert.get('/', async (c) => {
           <div>
             <p class="inngangur">{t('forsida.grasavis_texti')}</p>
             {spilFjoldi?.n ? <Dragaform texti={vefur.grasavis.dragaDagsins} stokkur class="drag-stokkur forsida-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
+            <div class="forsida-leikur">
+              <Verkfaerispjold merki={vefur.verkfaeri.leikir} atridi={['leikur']} />
+            </div>
           </div>
         </div>
       </section>
@@ -254,6 +258,8 @@ opinbert.get('/', async (c) => {
           </div>
         </div>
       </section>
+
+      <Kynningar />
     </Rammi>,
   )
 })
@@ -386,7 +392,7 @@ opinbert.get('/greinar/:slug', async (c) => {
     saekjaAthugasemdir(db, 'grein', g.id),
   ])
   return c.html(
-    <Rammi
+    <Rammi deila
       t={t}
       titill={g.titill}
       virk="efni"
@@ -461,6 +467,18 @@ opinbert.get('/taktu-thatt', async (c) => {
   )
 })
 
+opinbert.get('/leikir', async (c) => {
+  const t = await saekjaTexta(c.env.DB)
+  const V = vefur.verkfaeri
+  return c.html(
+    <Rammi deila t={t} titill={V.leikirTitill} virk="grasavis" lysing={V.leikirInngangur}>
+      <ListaHaus titill={V.leikirTitill} inngangur={V.leikirInngangur}>
+        <Verkfaerispjold merki={V.leikir} atridi={leikjaVerkfaeri} />
+      </ListaHaus>
+    </Rammi>,
+  )
+})
+
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
   const [t, r, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
@@ -503,7 +521,6 @@ opinbert.get('/jurtir', async (c) => {
             k === 'greina' ? (greinanlegar?.n ?? 0) > 0
             : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
             : k === 'dagatal' ? tinslubil.length > 0
-            : k === 'leikur' ? r.results.filter((x) => x.forsidumynd_id).length >= 4
             : true)}
         />
       </ListaHaus>
@@ -580,7 +597,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
   const gbifKey = utbr?.[1]?.gbif_key
   const mynd = myndir.get(j.forsidumynd_id)
   return c.html(
-    <Rammi
+    <Rammi deila
       t={t}
       titill={j.latneskt_heiti ? `${j.heiti} (${j.latneskt_heiti})` : j.heiti}
       virk="jurtir"
@@ -747,7 +764,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
     saekjaAthugasemdir(db, 'uppskrift', u.id),
   ])
   return c.html(
-    <Rammi
+    <Rammi deila
       t={t}
       titill={u.titill}
       virk="efni"
@@ -1011,7 +1028,7 @@ opinbert.get('/grasavis', async (c) => {
     db.prepare("SELECT count(*) AS n FROM spil WHERE stada = 'birt'").first<{ n: number }>(),
   ])
   return c.html(
-    <Rammi t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
+    <Rammi deila t={t} titill={vefur.sidur.grasavis} virk="grasavis" lysing={t('sidur.grasavis_inngangur')}>
       <section class="efnishaus">
         <div class="innri">
           <p class="midi">{vefur.valmyndarheiti.grasavis}</p>
@@ -1069,7 +1086,7 @@ opinbert.get('/grasavis/:slug', async (c) => {
   const mynd = myndir.get(s.mynd_id ?? s.forsidumynd_id)
   const jurtabok = s.sida === 1 && s.tegund_stada === 'birt'
   return c.html(
-    <Rammi t={t} titill={vefur.grasavis.titill(s.heiti, s.thema)} virk="grasavis" lysing={s.heilraedi}>
+    <Rammi deila t={t} titill={vefur.grasavis.titill(s.heiti, s.thema)} virk="grasavis" lysing={s.heilraedi}>
       <section class="flotur grasavis-svid">
         <div class="innri">
           <p class="midi">{vefur.sidur.grasavis}</p>
@@ -1294,7 +1311,7 @@ opinbert.get('/baekur/:slug', async (c) => {
   if (!bok || !svar) return ekkiFundid(c, t)
   const um = B.um[bok.slug]
   return c.html(
-    <Rammi t={t} titill={q ? `${um.titill}: ${q}` : `${um.titill} (${um.ar})`} lysing={um.lysing} virk="baekur">
+    <Rammi deila t={t} titill={q ? `${um.titill}: ${q}` : `${um.titill} (${um.ar})`} lysing={um.lysing} virk="baekur">
       <section class="flotur bok-svid">
         <div class="innri">
           <p class="vidmot">

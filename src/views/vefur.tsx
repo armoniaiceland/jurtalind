@@ -5,8 +5,9 @@ import { md } from '../lib/markdown'
 import { getContext } from 'hono/context-storage'
 import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND } from '../lib/seo'
 import { myndSlod, type Mynd, type Textar } from '../lib/vefur'
+import { Deila, Kynningar } from './deila'
 import { Merki } from './merki'
-import { jurtabokarVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
+import { jurtabokarVerkfaeri, leikjaVerkfaeri, slodir, thatttakaVerkfaeri, type Verkfaeri } from './verkfaeri'
 
 export type SidaLykill = keyof typeof vefur.sidur | 'forsida' | 'boka'
 
@@ -14,7 +15,7 @@ const valmynd: [keyof typeof vefur.sidur, string][] = [
   ['jurtir', '/jurtir'],
   ['efni', '/greinar'],
   ['baekur', '/baekur'],
-  ['grasavis', '/grasavis'],
+  ['grasavis', '/leikir'],
   ['takaThatt', '/taktu-thatt'],
 ]
 
@@ -25,6 +26,7 @@ const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, [string, string][]>
     [vefur.baekur.flokkar.gamlar, '/baekur'],
     [vefur.baekur.flokkar.nyrri, '/baekur?flokkur=nyrri'],
   ],
+  grasavis: leikjaVerkfaeri.map(tengill),
   takaThatt: thatttakaVerkfaeri.map(tengill),
 }
 
@@ -93,6 +95,8 @@ export function Rammi(props: {
   gerd?: 'website' | 'article'
   /** Skipulögð gögn (schema.org) fyrir síðuna. */
   gogn?: object | object[]
+  /** Deilitakkar og kynningar neðst á síðunni; strengur er sérstakur deilitexti. */
+  deila?: true | string
   children: Child
 }) {
   const titill = props.titill ? `${props.titill} · ${vefur.nafn}` : vefur.nafn
@@ -158,7 +162,11 @@ export function Rammi(props: {
             </details>
           </div>
         </header>
-        <main id="efni">{props.children}</main>
+        <main id="efni">
+          {props.children}
+          {props.deila && kanonisk && <Deila slod={kanonisk} titill={typeof props.deila === 'string' ? props.deila : props.titill ?? vefur.nafn} mynd={props.mynd} />}
+          {props.deila && <Kynningar />}
+        </main>
         <Fotur t={props.t} breyta={props.breyta ?? '/admin'} />
       </body>
     </html>

@@ -10,6 +10,7 @@ const takn = {
   notkun: 'M9 3h6M10 3v5l-5 10a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3M7.5 15h9',
   kort: 'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   leikur: 'M4 5h16v14H4zM8 9h.01M16 15h.01M12 12h.01M8 15h.01M16 9h.01',
+  grasavis: 'M7 4h10v16H7zM4 6l3-1M20 6l-3-1M12 9c-2 2-2 4 0 6 2-2 2-4 0-6z',
   spurdu: 'M4 5h16v11H9l-5 4zM10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3M12 14h.01',
   segduFra: 'M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 16h6',
 } as const
@@ -17,11 +18,12 @@ const takn = {
 export type Verkfaeri = keyof typeof takn
 
 export const slodir: Record<Verkfaeri, string> = {
-  skra: '/skra', greina: '/greina', dagatal: '/dagatal', notkun: '/notkun', kort: '/kort', leikur: '/leikur',
+  skra: '/skra', greina: '/greina', dagatal: '/dagatal', notkun: '/notkun', kort: '/kort', leikur: '/leikur', grasavis: '/grasavis',
   spurdu: '/spurningar', segduFra: '/innsending',
 }
 
-export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'greina', 'dagatal', 'notkun', 'kort', 'leikur']
+export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'greina', 'dagatal', 'notkun', 'kort']
+export const leikjaVerkfaeri: Verkfaeri[] = ['leikur', 'grasavis']
 export const thatttakaVerkfaeri: Verkfaeri[] = ['spurdu', 'segduFra', 'kort']
 
 export function Takn(props: { k: Verkfaeri }) {

@@ -590,7 +590,7 @@ Hvert spil hefur:
 
 - „Hvaða jurt er þetta?“: ein mynd og þrír til fjórir svarmöguleikar. Spurningarnar verða sjálfkrafa til úr birtum tegundum sem hafa mynd.
 - Án JavaScript: `GET /leikur` sýnir spurningu (formið ber auðkenni spurningarinnar), `POST /leikur` skilar svarsíðu með rétta svarinu, einu einkenni sem hefði hjálpað (úr `eiginleikar` eða `einkenni_md`), tengli á tegundarsíðuna og hnappnum „Næsta“.
-- Ekkert er vistað um leikmenn, engin stig og engar kökur. Sama regla og í Grasavís.
+- Ekkert er vistað um leikmenn og engar kökur. Sama regla og í Grasavís. Stig og framvinda eru aðeins í földum reitum formsins (sjá „Stig og framvinda“ hér að neðan).
 - Ætir sveppir og eitraðar tegundir sem líkjast þeim koma ekki fyrir sem svarmöguleikar án varúðartexta. Leikurinn má ekki gefa til kynna að auðvelt sé að greina þá að.
 - **Útfærsla** (gert 9. desember 2026, `src/routes/leikur.tsx`):
   - Heitir „Þekkirðu jurtina?“, því „Hvaða jurt er þetta?“ er greiningin (6b). Tengill úr Jurtabókinni þegar fjórar jurtir hafa mynd.
@@ -601,6 +601,14 @@ Hvert spil hefur:
   - Svarsíðan sýnir rétt/rangt í orðum, alla kostina með „rétt svar“ og „þitt val“, mest tvö einkenni úr `eiginleikar` þar sem rétta jurtin er ólík þeirri sem var valin (eða fyrstu setningu `einkenni_md`), tengil á tegundarsíðuna og „Næsta jurt“.
 
 ---
+
+- **Stig og framvinda** (11. desember 2026):
+  - Umferð er tíu jurtir. Leikmaður velur erfiðleikastig: létt (3 kostir úr ólíkum ættum), venjulegt (4 kostir, ein úr sömu ætt) eða erfitt (6 kostir, sem flestir úr sömu ætt). Aðeins stig sem nógu margar jurtir eru til fyrir eru í boði.
+  - Rétt svar gefur 3 stig, 2 eftir eina vísbendingu og 1 eftir tvær. Vísbending 1 er ætt og búsvæði, vísbending 2 fyrsti stafur heitisins og lengd þess.
+  - Framvindustika sýnir tíu reiti (rétt, rangt, núverandi), ásamt stigum og „í röð“. Engin jurt kemur tvisvar í sömu umferð.
+  - Lokasíða: stig af 30, nafnbót (Fræ, Spíra, Knappur, Í fullum blóma, Grasaspekingur), besta umferð í þessari lotu, listi yfir jurtirnar tíu með tenglum og deilitakkar með stigunum.
+  - Staðan (`erfidleiki`, `saga`, `rod`, `besta`) fer á milli síðna í földum reitum; ekkert er vistað á þjóninum.
+- **Valmyndin „Leikir“** (`/leikir`) vísar á bæði „Þekkirðu jurtina?“ og Grasavís; í símavalmyndinni eru báðir undirtenglar. Leikurinn er líka spjald á forsíðunni undir „Jurt dagsins“ en ekki lengur í verkfærum Jurtabókarinnar.
 
 ## 6f. Spjall (áfangi 3)
 
@@ -670,6 +678,11 @@ Hvert spil hefur:
 - **Skipulögð gögn (schema.org JSON-LD):** `WebSite` með leit á forsíðu, `Article` fyrir greinar og jurtir (með `Taxon`), `Recipe` með hráefnum og skrefum fyrir uppskriftir, `Person` fyrir Guðnýju á `/boka`. JSON er öruggt í `<script>` (`<` kóðað).
 - **`/sitemap.xml`:** fastar síður, mánuðir dagatalsins, gömlu bækurnar og allt birt efni (jurtir með síðu, greinar, uppskriftir, upplýsingasíður, spil) með `lastmod`. `robots.txt` vísar á það.
 - Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
+
+## 6l. Deilitakkar og kynningarpláss (11. desember 2026)
+
+- Neðst á greinum, uppskriftum, jurtasíðum, spilum, bókasíðum, Grasavís og leikjunum eru deilitakkar: Facebook, X, Pinterest (þegar síðan hefur mynd) og tölvupóstur. Þeir eru venjulegir tenglar og virka án JavaScript. Í vöfrum sem styðja Web Share API (aðallega símum) birtist líka „Deila…“ (`/deila.js`), sem opnar deiliglugga tækisins (Messenger, Instagram o.fl.). Lokasíða leiksins deilir stigunum.
+- Undir deilitökkunum og neðst á forsíðunni er kynningarpláss, „Hjá Guðný Láru“, með tenglum á armonia.is og retreatsiceland.com. Textinn er í `vefur.kynningar` í `src/i18n/is.ts`.
 
 ## 6k. Útbreiðslukort (10. desember 2026)
 
