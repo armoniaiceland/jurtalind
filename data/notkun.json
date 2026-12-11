@@ -469,6 +469,55 @@
       "lysing_md": "Salvía hefur lengi verið notuð til að draga úr svitamyndun, meðal annars hitakófum á breytingaskeiði.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun salvíublaða við of mikilli svitamyndun.",
       "varud_md": "- Inniheldur **þújón**: notið ekki lengi í senn.\n- **Ekki á meðgöngu eða með brjóstagjöf**, og ekki við flogaveiki.\n- **Leitið læknis** við nætursvita án skýringar.",
       "heimild": "EMA/HMPC, einrit um Salviae officinalis folium."
+    },
+    {
+      "tegund": "hladkolla",
+      "kvilli": "Meltingaróþægindi",
+      "lysing_md": "Te af blómkollum hlaðkollu er drukkið við vægum meltingaróþægindum og uppþembu, á sama hátt og kamillute en mildara.",
+      "varud_md": "- **Ofnæmi** fyrir körfublómaætt: notið ekki.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við verkjum sem vara eða versna.",
+      "heimild": "Hefð; sjá einnig kamillu (EMA/HMPC, Matricariae flos)."
+    },
+    {
+      "tegund": "vatnamynta",
+      "kvilli": "Meltingaróþægindi og vindgangur",
+      "lysing_md": "Te af myntublöðum er drukkið við vindgangi, uppþembu og vægum meltingarkrömpum.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun piparmyntublaða við þessu, og vatnamynta er móðurtegund piparmyntu.",
+      "varud_md": "- **Brjóstsviði og bakflæði** geta versnað.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við verkjum sem vara eða versna.",
+      "heimild": "Hefð; EMA/HMPC, einrit um Menthae piperitae folium."
+    },
+    {
+      "tegund": "koldugras",
+      "kvilli": "Hósti og kvef",
+      "lysing_md": "Seyði af sætum jarðstöngli köldugrass var drukkið við hósta, kvefi og hitasótt. Nafnið bendir til notkunar við köldu.",
+      "varud_md": "- Jarðstöngullinn er **hægðalosandi**.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Ekki handa börnum.**\n- **Leitið læknis** við hita sem varir eða hósta lengur en í viku.",
+      "heimild": "Hefð; íslensk og evrópsk alþýðulæknisfræði."
+    },
+    {
+      "tegund": "blodarfi",
+      "kvilli": "Niðurgangur",
+      "lysing_md": "Oddur Hjaltalín segir blóðarfa „barkandi og styrkjandi“ og góðan „móti allslags blóðlátum og lífsýki“. Seyði af honum var drukkið við niðurgangi.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** ef niðurgangur varir lengur en í 2–3 daga, eða ef blóð er í hægðum.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "blodarfi",
+      "kvilli": "Smáskeinur og blæðingar",
+      "lysing_md": "Dufti af rót blóðarfa var stráð í sár til að stöðva blóðrás og þurrka þau.",
+      "varud_md": "- Hreinsið sár vel og leitið **læknis** ef blæðing stöðvast ekki, sárið er djúpt eða merki eru um sýkingu.",
+      "heimild": "Oddur Jónsson Hjaltalín (1830). Íslenzk grasafræði."
+    },
+    {
+      "tegund": "lodvidir",
+      "kvilli": "Liðverkir og verkir",
+      "lysing_md": "Seyði af víðiberki var drukkið við gigt, liðverkjum, höfuðverk og hita. Börkurinn inniheldur salisín, sem líkaminn breytir í efni skylt aspiríni.",
+      "varud_md": "- **Ekki** ef þið þolið ekki aspirín eða salisýlöt, eruð með magasár eða á blóðþynnandi lyfjum.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Ekki handa börnum.**\n- **Leitið læknis** við verkjum sem vara.",
+      "heimild": "Hefð; EMA/HMPC, einrit um Salicis cortex."
+    },
+    {
+      "tegund": "smanetla",
+      "kvilli": "Vægir þvagfærakvillar",
+      "lysing_md": "Te af netlublöðum hefur verið drukkið til að auka þvaglát við vægum þvagfærakvillum, eins og af brenninetlu.",
+      "varud_md": "- **Ekki** við bjúg vegna hjarta- eða nýrnabilunar.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við hita, blóði í þvagi eða verkjum.",
+      "heimild": "Hefð; EMA/HMPC, einrit um Urticae folium (brenninetla)."
     }
   ]
 }

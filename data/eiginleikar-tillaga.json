@@ -2086,5 +2086,301 @@
       "7",
       "8"
     ]
+  },
+  "raudberjalyng": {
+    "blomlitur": [
+      "hvitur",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "moi",
+      "skogur"
+    ],
+    "blomgun_manudur": [
+      "5",
+      "6"
+    ]
+  },
+  "myrberjalyng": {
+    "blomlitur": [
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag"
+    ],
+    "busvaedi": [
+      "myri"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "saehvonn": {
+    "blomlitur": [
+      "hvitur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "midlungs",
+      "ha"
+    ],
+    "busvaedi": [
+      "fjara",
+      "hraun"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "villilaukur": {
+    "blomlitur": [
+      "bleikur",
+      "graenn"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "ha"
+    ],
+    "busvaedi": [
+      "tun",
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "sursmaera": {
+    "blomlitur": [
+      "hvitur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "skogur",
+      "moi"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "smanetla": {
+    "blomlitur": [
+      "graenn"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "ha"
+    ],
+    "busvaedi": [
+      "byggd",
+      "fjara"
+    ],
+    "blomgun_manudur": [
+      "7"
+    ]
+  },
+  "hladkolla": {
+    "blomlitur": [
+      "graenn",
+      "gulur"
+    ],
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "vatnamynta": {
+    "blomlitur": [
+      "fjolublar",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "midlungs",
+      "ha"
+    ],
+    "busvaedi": [
+      "lakur"
+    ],
+    "blomgun_manudur": [
+      "7",
+      "8"
+    ]
+  },
+  "hoffifill": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "tennt"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "byggd"
+    ],
+    "blomgun_manudur": [
+      "4",
+      "5"
+    ]
+  },
+  "koldugras": {
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "hraun"
+    ]
+  },
+  "blodarfi": {
+    "blomlitur": [
+      "hvitur",
+      "bleikur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "byggd",
+      "fjara"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  "lodvidir": {
+    "blomlitur": [
+      "gulur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "ha",
+      "runni"
+    ],
+    "busvaedi": [
+      "moi",
+      "lakur"
+    ],
+    "blomgun_manudur": [
+      "5",
+      "6"
+    ]
+  },
+  "krossmadra": {
+    "blomlitur": [
+      "hvitur"
+    ],
+    "bladgerd": [
+      "mjo"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "moi",
+      "skogur"
+    ],
+    "blomgun_manudur": [
+      "7"
+    ]
+  },
+  "litunarjafni": {
+    "bladgerd": [
+      "nalar"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "moi",
+      "fjoll"
+    ]
+  },
+  "bronugros": {
+    "blomlitur": [
+      "bleikur",
+      "hvitur"
+    ],
+    "bladgerd": [
+      "heil"
+    ],
+    "haed": [
+      "midlungs"
+    ],
+    "busvaedi": [
+      "tun",
+      "moi",
+      "skogur"
+    ],
+    "blomgun_manudur": [
+      "6",
+      "7"
+    ]
+  },
+  "tungljurt": {
+    "bladgerd": [
+      "samsett"
+    ],
+    "haed": [
+      "lag",
+      "midlungs"
+    ],
+    "busvaedi": [
+      "tun",
+      "moi"
+    ]
   }
 }

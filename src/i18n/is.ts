@@ -790,7 +790,7 @@ export const breytanlegirTextar = [
       'Ég er líka tónlistarkona, jógakennari (Nidra og Yin) og listakona. Með Stefáni Erni held ég kirtan, tónheilun og retreat í Grímsnesi. Nánar á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
     ].join('\n\n'),
   },
-  { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Ein síða á hverja jurt og svepp: einkenni, búsvæði, tínslutími og hvað ber að varast.' },
+  { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Íslenskar nytjajurtir og sveppir með sögu: jurtir sem fólk hefur tínt um aldir til matar, í te, til litunar og sér til heilsubótar og heilunar, eins og lýst er í gömlu bókunum og alþýðuhefðinni. Ein síða á hverja tegund: einkenni, búsvæði, tínslutími, gömul ráð og hvað ber að varast.' },
   { lykill: 'sidur.skra_inngangur', hopur: 'Inngangar síðna', merki: 'Nytjajurtaskráin', langur: true, sjalfgefid: 'Allar jurtir og sveppir í Jurtalind, líka þær sem eiga ekki enn sína eigin síðu. Leitaðu að heiti eða síaðu eftir nytjum, tínslumánuði og ætt.' },
   { lykill: 'sidur.efni_inngangur', hopur: 'Inngangar síðna', merki: 'Greinar og uppskriftir', langur: true, sjalfgefid: 'Greinar um grasafræði, náttúru, sögu og þjóðtrú, og uppskriftir að tei, kryddi, olíum, smyrslum og baðvörum úr því sem landið gefur.' },
   { lykill: 'sidur.uppskriftir_inngangur', hopur: 'Inngangar síðna', merki: 'Uppskriftir', langur: true, sjalfgefid: 'Te, kryddsalt, olíur, smyrsl og baðvörur úr því sem landið gefur.' },

@@ -943,5 +943,107 @@
       10,
       "Jarðstöngullinn að hausti"
     ]
+  ],
+  "raudberjalyng": [
+    [
+      "ber",
+      8,
+      9,
+      "Fullþroskuð og rauð"
+    ]
+  ],
+  "myrberjalyng": [
+    [
+      "ber",
+      9,
+      10,
+      "Þroskast seint"
+    ]
+  ],
+  "saehvonn": [
+    [
+      "blod",
+      6,
+      7,
+      "Ung blöð og stönglar"
+    ],
+    [
+      "frae",
+      8,
+      9,
+      null
+    ]
+  ],
+  "villilaukur": [
+    [
+      "blod",
+      5,
+      7,
+      null
+    ]
+  ],
+  "sursmaera": [
+    [
+      "blod",
+      6,
+      8,
+      "Aðeins þar sem nóg er af henni"
+    ]
+  ],
+  "smanetla": [
+    [
+      "blod",
+      6,
+      8,
+      "Ung blöð og toppar"
+    ]
+  ],
+  "hladkolla": [
+    [
+      "blom",
+      7,
+      9,
+      "Blómkollarnir"
+    ]
+  ],
+  "vatnamynta": [
+    [
+      "blod",
+      7,
+      8,
+      null
+    ]
+  ],
+  "blodarfi": [
+    [
+      "heil",
+      6,
+      8,
+      null
+    ]
+  ],
+  "lodvidir": [
+    [
+      "stongull",
+      5,
+      6,
+      "Börkur af ungum greinum"
+    ]
+  ],
+  "krossmadra": [
+    [
+      "rot",
+      8,
+      9,
+      "Til litunar"
+    ]
+  ],
+  "litunarjafni": [
+    [
+      "heil",
+      7,
+      9,
+      "Til litunar"
+    ]
   ]
 }
