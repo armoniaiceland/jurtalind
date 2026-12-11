@@ -195,7 +195,12 @@ function Fotur(props: { t: Textar; breyta: string }) {
           <div>
             <p class="vidmot">{f.samband}</p>
             <ul class="smatt">
-              <li>{f.fyrirtaeki}</li>
+              <li>
+                <a class="fotur-armonia" href="https://armonia.is">
+                  <img src="/myndir/armonia-merki.svg" alt="" width="28" height="28" />
+                  {f.fyrirtaeki}
+                </a>
+              </li>
               <li>
                 <a class="tengill" href={`mailto:${f.netfang}`}>{f.netfang}</a>
               </li>
