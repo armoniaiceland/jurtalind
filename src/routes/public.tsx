@@ -471,19 +471,28 @@ opinbert.get('/jurtir', async (c) => {
     saekjaTinslu(db),
   ])
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
+  // „Varist“: tegundir án nytja (eitraðar tegundir sem eru hafðar með til viðvörunar). Þær eru
+  // aðeins í þeim flipa, ekki í „Allt“ né öðrum flokkum.
+  const medNytjar = new Set(
+    (await db.prepare('SELECT DISTINCT tegund_id FROM nytjar').all<{ tegund_id: number }>()).results.map((x) => x.tegund_id),
+  )
+  const varist = (x: Rod) => !medNytjar.has(x.id as number)
   // Flokkar Jurtabókarinnar: sveppir eftir ríki, ber eftir tínslu hlutans „ber“, ræktaðar jurtir í
   // „Garðinum“ (ekki með villtum jurtum, nema berjunum), annað eftir `hopur`.
   const berId = new Set(tinslubil.filter((b) => b.hluti === 'ber').map((b) => b.tegund_id))
   const iFlokki = (x: Rod, f: string) =>
-    f === 'sveppur' ? x.riki === 'sveppur'
+    f === 'varist' ? varist(x)
+    : varist(x) ? false
+    : f === '' ? true
+    : f === 'sveppur' ? x.riki === 'sveppur'
     : f === 'ber' ? berId.has(x.id as number)
     : f === 'gardur' ? x.raektud === 1
     : x.riki !== 'sveppur' && x.raektud !== 1 && x.hopur === f
   const flokkar = (Object.keys(vefur.verkfaeri.flokkar) as (keyof typeof vefur.verkfaeri.flokkar)[])
-    .map((f) => ({ f, n: f === '' ? r.results.length : r.results.filter((x) => iFlokki(x, f)).length }))
+    .map((f) => ({ f, n: r.results.filter((x) => iFlokki(x, f)).length }))
     .filter((x) => x.n > 0)
   const valinn = flokkar.some((x) => x.f === c.req.query('flokkur')) ? (c.req.query('flokkur') as string) : ''
-  const listi = valinn ? r.results.filter((x) => iFlokki(x, valinn)) : r.results
+  const listi = r.results.filter((x) => iFlokki(x, valinn))
   const myndir = await myndirEftirId(db, listi.map((x) => x.forsidumynd_id))
   return c.html(
     <Rammi t={t} titill={valinn ? `${vefur.verkfaeri.flokkar[valinn as keyof typeof vefur.verkfaeri.flokkar]} · ${vefur.sidur.jurtir}` : vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
@@ -509,6 +518,7 @@ opinbert.get('/jurtir', async (c) => {
               ))}
             </nav>
           )}
+          {valinn === 'varist' && <p class="aukatexti">{vefur.verkfaeri.varistTexti}</p>}
           {listi.length === 0 ? <p class="aukatexti">{r.results.length === 0 ? vefur.ekkertEnn : vefur.verkfaeri.ekkertIFlokki}</p> : (
             <ul class="listi">
               {listi.map((x) => (
