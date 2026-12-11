@@ -4,7 +4,7 @@ import { Hono, type Context } from 'hono'
 import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
 import { enska, tungumal, manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n'
-import { erThyttSpil, thyda, thydaEina, thydaSpil } from '../lib/thydingar'
+import { erThyttSpil, thyda, thydaEfni, thydaEfnislista, thydaEina, thydaSpil } from '../lib/thydingar'
 import { escape } from '../lib/markdown'
 import { baekur, gamlarBaekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
@@ -88,7 +88,7 @@ opinbert.get('/', async (c) => {
   const [t, vm, greinar, tegundir, spilFjoldi, svar, upplysingasidur, tinslubil, minningar, fundir] = await Promise.all([
     saekjaTexta(db),
     saekjaVefmyndir(db),
-    db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC LIMIT 3").all<Rod>(),
+    db.prepare("SELECT id, slug, titill, flokkur, inngangur_md, forsidumynd_id FROM greinar WHERE stada = 'birt' ORDER BY birt_at DESC").all<Rod>().then((r) => ({ results: thydaEfnislista('greinar', r.results).slice(0, 3) })),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, tinsla_fra, tinsla_til, forsidumynd_id, sida FROM tegundir WHERE stada = 'birt' ORDER BY heiti").all<Rod>(),
     slembispil(db, 1).then((x) => ({ n: x.length })),
     db
@@ -184,7 +184,7 @@ opinbert.get('/', async (c) => {
         </div>
       </section>
 
-      {!en && <section class="flotur renna-inn">
+      {(!en || greinar.results.length > 0) && <section class="flotur renna-inn">
         <div class="innri kafli">
           <div>
             <p class="midi">§ II — {vefur.sidur.efni}</p>
@@ -225,7 +225,7 @@ opinbert.get('/', async (c) => {
         <div class="innri">
           <div class="kafli leikir-haus">
             <div>
-              <p class="midi">{`${en ? '§ II' : '§ III'} — ${vefur.valmyndarheiti.grasavis}`}</p>
+              <p class="midi">{`${en && greinar.results.length === 0 ? '§ II' : '§ III'} — ${vefur.valmyndarheiti.grasavis}`}</p>
               <h2>{t('forsida.grasavis_titill')}</h2>
             </div>
             <p class="inngangur">{t('forsida.grasavis_texti')}</p>
@@ -341,8 +341,8 @@ opinbert.get('/greinar', async (c) => {
   ])
   type Gerd = 'greinar' | 'uppskriftir'
   const allt: Rod[] = [
-    ...g.results.map((r: Rod) => ({ ...r, gerd: 'greinar' })),
-    ...u.results.map((r: Rod) => ({ ...r, gerd: 'uppskriftir' })),
+    ...thydaEfnislista('greinar', g.results).map((r: Rod) => ({ ...r, gerd: 'greinar' })),
+    ...thydaEfnislista('uppskriftir', u.results).map((r: Rod) => ({ ...r, gerd: 'uppskriftir' })),
   ]
   allt.sort((a, b) => String(b.birt_at ?? '').localeCompare(String(a.birt_at ?? '')))
   const qGerd = c.req.query('gerd')
@@ -407,9 +407,10 @@ opinbert.get('/greinar/:slug', async (c) => {
   const db = c.env.DB
   const [t, g] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT * FROM greinar WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
+    db.prepare("SELECT * FROM greinar WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>().then((x) => thydaEfni('greinar', x)),
   ])
   if (!g) return ekkiFundid(c, t)
+  const en = enska()
   const [myndir, teg, aths] = await Promise.all([
     myndirEftirId(db, [g.forsidumynd_id]),
     db.prepare("SELECT t.slug, t.heiti FROM grein_tegund gt JOIN tegundir t ON t.id = gt.tegund_id WHERE gt.grein_id = ? AND t.stada = 'birt' ORDER BY t.heiti").bind(g.id).all<Rod>(),
@@ -431,9 +432,9 @@ opinbert.get('/greinar/:slug', async (c) => {
         image: deilimynd(myndir.get(g.forsidumynd_id)) ? algild(deilimynd(myndir.get(g.forsidumynd_id))!) : undefined,
         datePublished: g.birt_at ?? g.created_at,
         dateModified: g.updated_at,
-        inLanguage: 'is',
+        inLanguage: tungumal(),
         author: hofundurVefs,
-        mainEntityOfPage: `${VEFUR}/greinar/${g.slug}`,
+        mainEntityOfPage: `${VEFUR}${en ? '/en' : ''}/greinar/${g.slug}`,
       }}
     >
       <article>
@@ -454,8 +455,8 @@ opinbert.get('/greinar/:slug', async (c) => {
                 <Md texti={g.heimildir_md} class="smatt" />
               </section>
             )}
-            <TegundaTenglar radir={teg.results} />
-            <Athugasemdir efni="grein" efniId={g.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
+            <TegundaTenglar radir={thyda(teg.results)} />
+            {!en && <Athugasemdir efni="grein" efniId={g.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />}
           </div>
         </div>
       </article>
@@ -784,9 +785,10 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
   const db = c.env.DB
   const [t, u] = await Promise.all([
     saekjaTexta(db),
-    db.prepare("SELECT * FROM uppskriftir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>(),
+    db.prepare("SELECT * FROM uppskriftir WHERE slug = ? AND stada = 'birt'").bind(c.req.param('slug')).first<Rod>().then((x) => thydaEfni('uppskriftir', x)),
   ])
   if (!u) return ekkiFundid(c, t)
+  const en = enska()
   const [myndir, teg, aths] = await Promise.all([
     myndirEftirId(db, [u.forsidumynd_id]),
     db.prepare("SELECT t.slug, t.heiti FROM uppskrift_tegund ut JOIN tegundir t ON t.id = ut.tegund_id WHERE ut.uppskrift_id = ? AND t.stada = 'birt' ORDER BY t.heiti").bind(u.id).all<Rod>(),
@@ -810,7 +812,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
         recipeIngredient: linurUrMd(u.hraefni_md),
         recipeInstructions: linurUrMd(u.adferd_md).map((text) => ({ '@type': 'HowToStep', text })),
         datePublished: u.birt_at ?? u.created_at,
-        inLanguage: 'is',
+        inLanguage: tungumal(),
         author: hofundurVefs,
       }}
     >
@@ -828,8 +830,8 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
             {u.hraefni_md && (<section class="meginmal"><h2>{vefur.hraefni}</h2><Md texti={u.hraefni_md} /></section>)}
             {u.adferd_md && (<section class="meginmal"><h2>{vefur.adferd}</h2><Md texti={u.adferd_md} /></section>)}
             {u.vinnubok_md && (<section class="meginmal"><h2>{vefur.vinnubok}</h2><Md texti={u.vinnubok_md} /></section>)}
-            <TegundaTenglar radir={teg.results} />
-            <Athugasemdir efni="uppskrift" efniId={u.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />
+            <TegundaTenglar radir={thyda(teg.results)} />
+            {!en && <Athugasemdir efni="uppskrift" efniId={u.id} radir={aths} opid={opidFyrirInnsendingum(c.env)} sitekey={c.env.TURNSTILE_SITEKEY} />}
           </div>
         </div>
       </article>
@@ -1517,17 +1519,17 @@ async function leitarskjol(db: D1Database): Promise<Skjal[]> {
     db.prepare("SELECT id, dags, stadur, texti_md, mynd_id FROM dagbok WHERE stada = 'birt'"),
   ])
   const t = (...a: (string | null | undefined)[]) => a.map(hreinnTexti).filter(Boolean).join(' ')
-  // Á ensku er aðeins leitað í tegundunum, á ensku, latínu og íslensku (önnur heiti).
+  // Á ensku er leitað í þýddu efni; tegundir líka eftir latínu og íslenskum heitum.
   const en = enska()
   return [
     ...thyda(teg.results).map((r): Skjal => ({
       flokkur: 'jurtir', slod: `/jurtir/${r.slug}`, titill: r.heiti, auka: [r.latneskt_heiti, r.onnur_heiti].filter(Boolean).join(' '),
       texti: t(r.stutt_lysing, r.inngangur_md, r.einkenni_md, r.busvaedi_md, r.varast_md, r.frodleikur_md), mynd_id: r.forsidumynd_id,
     })),
-    ...(en ? [] : upp.results).map((r): Skjal => ({
+    ...thydaEfnislista('uppskriftir', upp.results).map((r): Skjal => ({
       flokkur: 'uppskriftir', slod: `/uppskriftir/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.hraefni_md, r.adferd_md), mynd_id: r.forsidumynd_id,
     })),
-    ...(en ? [] : gr.results).map((r): Skjal => ({
+    ...thydaEfnislista('greinar', gr.results).map((r): Skjal => ({
       flokkur: 'greinar', slod: `/greinar/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.meginmal_md), mynd_id: r.forsidumynd_id,
     })),
     ...(en ? [] : dag.results).map((r): Skjal => ({

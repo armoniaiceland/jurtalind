@@ -51,6 +51,7 @@ export const landshlutar: Hluti<typeof is.landshlutar> = {
 export const valkostir: Hluti<typeof is.valkostir> = {
   riki: { jurt: 'Plant', sveppur: 'Mushroom' },
   hopur: { jurt: 'Herb', tre: 'Tree, shrub or heather', thorungur: 'Seaweed', flett: 'Lichen' },
+  flokkur: { grasafraedi: 'Botany', busvaedi: 'Habitats', arstidir: 'Seasons', sveppir: 'Mushrooms', saga: 'History', thjodtru: 'Folklore', pistill: 'Essay', annad: 'Other' },
   uppskriftartegund: { te: 'Tea', krydd: 'Spice', olia: 'Oil', smyrsl: 'Salve', bad: 'Bath', drykkur: 'Drink', annad: 'Other' },
   grunnur: { hefdbundin: 'Tradition', rannsokn: 'Supported by research' },
   nytjar: {
@@ -161,6 +162,7 @@ export const vefur: Hluti<typeof is.vefur> = {
     um: 'About Jurtalind',
     gottAdVita: 'Good to know',
     grasavis: 'Grasavís',
+    efni: 'Articles and recipes',
   },
   valmyndarheiti: { grasavis: 'Games' },
   forsidaLeikir: {
@@ -198,22 +200,26 @@ export const vefur: Hluti<typeof is.vefur> = {
     varistTexti:
       'Poisonous species that are not useful plants but are good to know, so you don’t pick them by mistake. They don’t appear in the other categories of the plant book.',
     ekkertIFlokki: 'No species in this category yet.',
+    efnisgerdir: { '': 'All', greinar: 'Articles', uppskriftir: 'Recipes' },
+    efnisgerdEintala: { greinar: 'Article', uppskriftir: 'Recipe' },
+    undirflokkarMerki: 'Category',
+    ekkertEfni: 'Nothing in this category yet.',
   },
   upplysingar: {
     fyrirvari: 'Disclaimer: this is information, not medical advice',
   },
   lesaMeira: 'Read more',
-  allar: { jurtir: 'The whole plant book' },
+  allar: { jurtir: 'The whole plant book', greinar: 'All articles and recipes' },
   ekkertEnn: 'Nothing here yet.',
   leit: {
     titill: 'Search',
     reitur: 'Search the plants',
     hnappur: 'Search',
-    inngangur: 'Search the plants and mushrooms by English, Latin or Icelandic name, or by what they are used for.',
+    inngangur: 'Search the plants, mushrooms, articles and recipes. Plants can be found by English, Latin or Icelandic name.',
     fjoldi: (n: number, q: string) => `${n} ${n === 1 ? 'result' : 'results'} for “${q}”`,
     ekkert: (q: string) => `Nothing found for “${q}”.`,
     abending: 'Try another or shorter word, for example the name of a plant.',
-    flokkar: { jurtir: 'Plant' },
+    flokkar: { jurtir: 'Plant', uppskriftir: 'Recipe', greinar: 'Article' },
   },
   skra: {
     sveppavarud:
@@ -363,6 +369,9 @@ export const vefur: Hluti<typeof is.vefur> = {
   busvaedi: 'Habitat',
   frodleikur: 'Lore',
   heimildir: 'Sources',
+  hraefni: 'Ingredients',
+  adferd: 'Method',
+  tengdarTegundir: 'Species',
   fannstEkki: 'Page not found',
   fannstEkkiTexti: 'Perhaps it has moved or is not ready yet.',
   aForsidu: 'Home',
@@ -398,6 +407,9 @@ export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lyki
   'forsida.tinsla_virding': 'Only pick where the plant is plentiful, and never more than a third of any plant.',
   'forsida.grasavis_titill': 'Cards and games',
   'forsida.grasavis_texti': 'Draw a card from Grasavís and receive advice and a question from the plants, or try the game and see how many plants you know.',
+  'forsida.greinar_titill': 'New articles',
+  'sidur.efni_inngangur':
+    'Articles on botany, nature, history and folklore, and recipes for teas, spices, oils, salves and baths from what nature provides.',
   'sidur.grasavis_inngangur':
     'Plant cards from Icelandic nature. Think of something on your mind and draw a card. The advice grows from something you can see on the plant itself, so you learn to recognise it at the same time.',
   'um.titill': 'About Jurtalind',

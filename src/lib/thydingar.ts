@@ -4,6 +4,8 @@
 
 import EN from '../data/tegundir-en.json'
 import SPIL from '../data/spil-en.json'
+import GREINAR from '../data/greinar-en.json'
+import UPPSKRIFTIR from '../data/uppskriftir-en.json'
 import { enska } from '../i18n'
 
 export type EnTegund = {
@@ -63,4 +65,34 @@ export function thydaSpil<T extends { slug?: unknown; tegund_slug?: unknown }>(s
   const teg = THYDINGAR[String(s.tegund_slug)]
   if (!e || !teg) return null
   return { ...s, ...e, heiti: teg.heiti }
+}
+
+// --- Greinar og uppskriftir ---------------------------------------------------------
+
+type EnEfni = Record<string, string>
+const EFNI: Record<'greinar' | 'uppskriftir', Record<string, EnEfni>> = {
+  greinar: GREINAR as Record<string, EnEfni>,
+  uppskriftir: UPPSKRIFTIR as Record<string, EnEfni>,
+}
+
+export const erThyttEfni = (gerd: 'greinar' | 'uppskriftir', slug: string) => slug in EFNI[gerd]
+
+/** Leggur enska titilinn og textann yfir grein eða uppskrift; null á ensku ef hún er óþýdd. */
+export function thydaEfni<T extends { slug?: unknown }>(gerd: 'greinar' | 'uppskriftir', r: T | null | undefined): T | null | undefined {
+  if (!r || !enska()) return r
+  const e = EFNI[gerd][String(r.slug)]
+  if (!e) return null
+  const ny: Record<string, unknown> = { ...r }
+  for (const [k, v] of Object.entries(e)) ny[k] = v
+  // Vinnubókin er aðeins á íslensku.
+  if ('vinnubok_md' in ny && !('vinnubok_md' in e)) ny.vinnubok_md = null
+  return ny as T
+}
+
+export function thydaEfnislista<T extends { slug?: unknown }>(gerd: 'greinar' | 'uppskriftir', radir: T[]): T[] {
+  if (!enska()) return radir
+  return radir.flatMap((r) => {
+    const t = thydaEfni(gerd, r)
+    return t ? [t] : []
+  })
 }

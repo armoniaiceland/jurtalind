@@ -23,7 +23,7 @@ import { baekur } from './lib/baekur'
 import { sitemapXml, VEFUR } from './lib/seo'
 import { ENSKAR_SLODIR } from './i18n'
 import { enSlod, TUNGUMALSHAUS } from './lib/tungumal'
-import { erThydd } from './lib/thydingar'
+import { erThydd, erThyttEfni } from './lib/thydingar'
 import type { Env } from './env'
 
 const app = new Hono<AppEnv>()
@@ -117,7 +117,12 @@ app.get('/sitemap.xml', async (c) => {
     ...spil,
   ]
   // Enski vefurinn (SPEC.md 4a): sömu síður undir /en, aðeins þýddar tegundir.
-  const enskar = faerslur.filter((f) => ENSKAR_SLODIR.test(f.slod) && (!f.slod.startsWith('/jurtir/') || erThydd(f.slod.slice(8))))
+  const thytt = (s: string) =>
+    s.startsWith('/jurtir/') ? erThydd(s.slice(8))
+    : s.startsWith('/greinar/') ? erThyttEfni('greinar', s.slice(9))
+    : s.startsWith('/uppskriftir/') ? erThyttEfni('uppskriftir', s.slice(13))
+    : true
+  const enskar = faerslur.filter((f) => ENSKAR_SLODIR.test(f.slod) && thytt(f.slod))
   faerslur.push(...enskar.map((f) => ({ ...f, slod: enSlod(f.slod) })))
   return c.body(sitemapXml(faerslur), 200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' })
 })
