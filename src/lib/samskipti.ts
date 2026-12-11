@@ -76,15 +76,16 @@ export async function innanMarka(db: D1Database, ip: string | undefined): Promis
   const lykill = await ipLykill(ip ?? 'othekkt')
   const fyrirKlst = new Date(Date.now() - 3600_000).toISOString().replace(/\.\d{3}Z$/, 'Z')
   const fyrirDag = new Date(Date.now() - 86400_000).toISOString().replace(/\.\d{3}Z$/, 'Z')
-  const [, fjoldi, bid] = await db.batch<{ n: number }>([
-    db.prepare('DELETE FROM innsendingatakmork WHERE timi < ?').bind(fyrirDag),
+  // Skrif í takmarkatöfluna mega ekki stöðva innsendingu, t.d. ef dagskvóti D1 fyrir skrif er búinn.
+  await db.prepare('DELETE FROM innsendingatakmork WHERE timi < ?').bind(fyrirDag).run().catch(() => {})
+  const [fjoldi, bid] = await db.batch<{ n: number }>([
     db.prepare('SELECT COUNT(*) AS n FROM innsendingatakmork WHERE lykill = ? AND timi >= ?').bind(lykill, fyrirKlst),
     db.prepare(
       "SELECT (SELECT COUNT(*) FROM innsendingar WHERE stada = 'bidur') + (SELECT COUNT(*) FROM spurningar WHERE stada = 'bidur') + (SELECT COUNT(*) FROM athugasemdir WHERE stada = 'bidur') AS n",
     ),
   ])
   if ((fjoldi.results[0]?.n ?? 0) >= A_KLUKKUSTUND || (bid.results[0]?.n ?? 0) >= MEST_I_BID) return false
-  await db.prepare('INSERT INTO innsendingatakmork (lykill) VALUES (?)').bind(lykill).run()
+  await db.prepare('INSERT INTO innsendingatakmork (lykill) VALUES (?)').bind(lykill).run().catch(() => {})
   return true
 }
 

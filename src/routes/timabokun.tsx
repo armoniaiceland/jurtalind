@@ -152,12 +152,16 @@ timabokun.post('/boka', async (c) => {
   const nidurstada = await lokaathugun(c, form, villur)
   if (nidurstada === 'gildra') return takkGildra(c, await saekjaTexta(db))
   if (nidurstada === 'villa') return bokunarsida(c, g, villur, 400)
-  await db
+  // Ef ekki tekst að vista (t.d. dagskvóti D1 búinn) fer óskin samt til Guðnýjar í tölvupósti.
+  const vistad = await db
     .prepare('INSERT INTO timabokanir (nafn, netfang, simi, hvernig, dagsetning, timi, dagar, erindi) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(nafn, netfang, simi, hvernig, dagsetning, g.timi!.join(',') || null, dagar, erindi)
     .run()
+    .then(() => true, () => false)
   const slod = new URL('/admin/timabokanir', c.req.url).toString()
-  await tilkynna(c, bokunarSkeyti({ nafn: nafn!, netfang: netfang!, simi, hvernig, dagsetning, timi: g.timi!, dagar, erindi: erindi! }, slod))
+  const skeyti = bokunarSkeyti({ nafn: nafn!, netfang: netfang!, simi, hvernig, dagsetning, timi: g.timi!, dagar, erindi: erindi! }, slod)
+  if (!vistad) skeyti.texti = `${T.tilkynning.ekkiVistad}\n\n${skeyti.texti}`
+  await tilkynna(c, skeyti)
   return c.redirect('/boka/takk', 303)
 })
 

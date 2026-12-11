@@ -362,6 +362,7 @@ export const vefur = {
     tilkynning: {
       efni: (nafn: string) => `Ný ósk um tíma – ${nafn}`,
       inngangur: 'Ný ósk um tíma barst á jurtalind.is:',
+      ekkiVistad: 'ATH: Ekki tókst að vista óskina í gagnagrunninum, svo hún sést ekki í admin. Hún er aðeins í þessum pósti.',
       dagur: 'Dagur',
       timi: 'Tími dags',
       erindi: 'Erindi',

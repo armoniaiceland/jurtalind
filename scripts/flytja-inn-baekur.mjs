@@ -1,6 +1,8 @@
 // Setur texta gömlu jurtabókanna (data/baekur/<slug>.json) í D1 (bokasidur) svo leita megi í þeim.
 // Hver skrá er listi af textum, einn á hverja síðu PDF-skrárinnar (fyrsta stak = síða 1).
-// Notkun: node scripts/flytja-inn-baekur.mjs --local | --remote
+// Notkun: node scripts/flytja-inn-baekur.mjs --local | --remote [bok ...]
+// Nefndu bókina sem á að skrifa: allar bækurnar saman eru um 1.400 síður, og leitarvísirinn
+// margfaldar skrifaðar raðir (D1 á fríáskrift leyfir 100.000 á dag).
 // Endurkeyranlegt: síður hverrar bókar eru fyrst teknar út og svo settar inn aftur.
 //
 // PDF-skrárnar sjálfar eru of stórar fyrir git. Þær eru settar beint í R2:
@@ -33,7 +35,8 @@ const leit = (s) =>
 
 const q = (v) => `'${String(v).replace(/'/g, "''")}'`
 const dir = mkdtempSync(join(tmpdir(), 'jurtalind-baekur-'))
-for (const f of readdirSync('data/baekur').filter((f) => f.endsWith('.json'))) {
+const adeins = new Set(process.argv.slice(3))
+for (const f of readdirSync('data/baekur').filter((f) => f.endsWith('.json') && (!adeins.size || adeins.has(f.replace(/\.json$/, ''))))) {
   const bok = f.replace(/\.json$/, '')
   const sidur = JSON.parse(readFileSync(join('data/baekur', f), 'utf8'))
   const sql = [`DELETE FROM bokasidur WHERE bok = ${q(bok)};`]
