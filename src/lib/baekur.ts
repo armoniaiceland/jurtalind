@@ -12,8 +12,10 @@ export type Bok = {
   mb: number
   sidur: number
   titilsida: { slod: string; breidd: number; haed: number; sida: number }
-  /** Hvar skönnunin er hýst: slóð og merki (`vefur.baekur.uppruni`). */
-  uppruni: { slod: string; merki: 'baekurIs' | 'archive' }
+  /** Hvar skönnunin er hýst: slóð og merki (`vefur.baekur.uppruni`). Ekki fyrir fræðirit. */
+  uppruni?: { slod: string; merki: 'baekurIs' | 'archive' }
+  /** Fræðirit og ritgerðir eru leitanleg eins og gömlu bækurnar en í eigin flipa Bókahillunnar. */
+  flokkur?: 'fraedirit'
 }
 
 export const baekur = [
@@ -59,7 +61,26 @@ export const baekur = [
     // Skönnun University of Toronto (Gerstein), hýst á archive.org.
     uppruni: { slod: 'https://archive.org/details/byggingoglfplant00jnss', merki: 'archive' },
   },
+  {
+    slug: 'raetur-thekkingar',
+    pdf: '/skjol/raetur-thekkingar.pdf',
+    mb: 7,
+    sidur: 160,
+    titilsida: { slod: '/myndir/kapa-raetur-thekkingar.webp', breidd: 300, haed: 424, sida: 1 },
+    flokkur: 'fraedirit',
+  },
+  {
+    slug: 'the-armonia-method',
+    pdf: '/skjol/the-armonia-method.pdf',
+    mb: 3,
+    sidur: 122,
+    titilsida: { slod: '/myndir/kapa-armonia-method.webp', breidd: 300, haed: 424, sida: 1 },
+    flokkur: 'fraedirit',
+  },
 ] as const satisfies readonly Bok[]
+
+/** Gömlu bækurnar (án fræðirita). */
+export const gamlarBaekur = baekur.filter((b) => !('flokkur' in b))
 
 export type BokSlug = (typeof baekur)[number]['slug']
 

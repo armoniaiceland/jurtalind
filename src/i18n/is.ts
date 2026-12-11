@@ -628,15 +628,15 @@ export const vefur = {
     flokkarMerki: 'Bókahillan',
     fraedirit: {
       titill: 'Fræðirit og ritgerðir',
-      inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan. Þau má lesa hér í heild sinni.',
-      opna: 'Lesa ritið (PDF)',
+      inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan. Þau má lesa hér í heild sinni og leita í þeim eins og í gömlu bókunum.',
+      opna: 'Lesa og leita í ritinu',
       listi: [
         {
           titill: 'Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir',
           hofundur: 'Guðný Lára Gunnarsdóttir',
           ar: '2026',
           lysing: 'Lokaverkefni Guðnýjar í grasalækningum hjá Skóla grasakonunnar (HerbWoman™ – The Living Materia Medica). Tíu íslenskar lækningajurtir, frá blóðbergi til burnirótar: grasafræði, saga, alþýðuhefð og nútímarannsóknir. Greinarnar um jurtirnar tíu hér á vefnum byggja á ritgerðinni.',
-          slod: '/skjol/raetur-thekkingar.pdf',
+          slod: '/baekur/raetur-thekkingar',
           hvar: '',
           mynd: '/myndir/kapa-raetur-thekkingar.webp',
           staerd: 'PDF, 160 síður, 7 MB',
@@ -646,7 +646,7 @@ export const vefur = {
           hofundur: 'Stefán Örn Viðarsson og Guðný Lára Gunnarsdóttir',
           ar: '2026',
           lysing: 'Leiðarvísir Armonia um vellíðan og sjálfsheilun, á ensku: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir kyrrðardvalir Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
-          slod: '/skjol/the-armonia-method.pdf',
+          slod: '/baekur/the-armonia-method',
           hvar: '',
           mynd: '/myndir/kapa-armonia-method.webp',
           staerd: 'PDF, 122 síður, 3 MB, á ensku',
@@ -778,6 +778,24 @@ export const vefur = {
         utgafa: 'Gefin út af Hinu íslenska bókmentafjelagi. Kaupmannahöfn 1906–1907, prentuð hjá S. L. Möller.',
         lysing:
           'Kennslubók Helga Jónssonar (1867–1925) grasafræðings um það hvernig plöntur eru byggðar og hvernig þær lifa: rætur, stönglar, blöð og blóm, næring, vöxtur og æxlun. Í formálanum segir hann að engin bók hafi áður verið til á íslensku um líf plantna og byggingu.',
+      },
+      'raetur-thekkingar': {
+        titill: 'Rætur þekkingar',
+        fulltHeiti: 'Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir',
+        hofundur: 'Guðný Lára Gunnarsdóttir',
+        ar: '2026',
+        utgafa: 'Lokaverkefni við Skóla grasakonunnar (HerbWoman™ – The Living Materia Medica), 20. október 2026.',
+        lysing:
+          'Materia medica um tíu íslenskar lækningajurtir: aðalbláber, blóðberg, brenninetlu, burnirót, fjallagrös, mjaðjurt, túnfífil, vallhumal, víði og ætihvönn. Hver jurt fær grasafræði, sögu, alþýðuhefð, nútímarannsóknir og öryggi. Greinarnar um jurtirnar tíu hér á vefnum byggja á ritgerðinni.',
+      },
+      'the-armonia-method': {
+        titill: 'The Armonia Method',
+        fulltHeiti: 'The Armonia Method: A Guide to Wellness and Self-Healing',
+        hofundur: 'Stefán Örn Viðarsson og Guðný Lára Gunnarsdóttir',
+        ar: '2026',
+        utgafa: 'Armonia ehf., Reykjavík 2026. Á ensku.',
+        lysing:
+          'Leiðarvísir Armonia um vellíðan og sjálfsheilun: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir kyrrðardvalir Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
       },
       'um-islenzkar-drykkurtir': {
         titill: 'Um íslenzkar drykkurtir',

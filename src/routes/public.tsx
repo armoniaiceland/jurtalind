@@ -5,7 +5,7 @@ import type { Child } from 'hono/jsx'
 import type { AppEnv } from '../env'
 import { manudir, manudirStutt, tinsluhlutar, sjalfgefidMyndband, sjalfgefinBakhlid, sjalfgefinUmMynd, valkostir, vefur, type VefmyndaLykill } from '../i18n/is'
 import { escape } from '../lib/markdown'
-import { baekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
+import { baekur, gamlarBaekur, bokaleitarord, bokaleitartexti, finnaBok, leitaIBokum, saekjaBokarsidu, saekjaBokartexta, type Bok, type BokSlug } from '../lib/baekur'
 import { hreinnTexti, leita, merkja, MEST_LEITARORD, type Hluti, type Skjal } from '../lib/leit'
 import { myndSlod, saekjaTexta, saekjaVefmyndir, type Mynd, type Textar } from '../lib/vefur'
 import { algild, linurUrMd, textiUrMd, VEFUR } from '../lib/seo'
@@ -261,7 +261,7 @@ opinbert.get('/', async (c) => {
           <div>
             <p class="inngangur">{t('forsida.baekur_texti')}</p>
             <div class="forsida-baekur">
-              {baekur.map((b) => (
+              {gamlarBaekur.map((b) => (
                 <a class="forsida-bok" href={`/baekur/${b.slug}`}>
                   <img src={b.titilsida.slod} alt={vefur.baekur.titilsida(vefur.baekur.um[b.slug].titill)} width={b.titilsida.breidd} height={b.titilsida.haed} loading="lazy" />
                   <span class="vidmot">
@@ -1225,9 +1225,11 @@ function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
               {B.saekja(bok.mb)}
             </a>
           )}
-          <a class="tengill vidmot" href={bok.uppruni.slod}>
-            {B.uppruni[bok.uppruni.merki]} →
-          </a>
+          {'uppruni' in bok && (
+            <a class="tengill vidmot" href={bok.uppruni.slod}>
+              {B.uppruni[bok.uppruni.merki]} →
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -1246,7 +1248,7 @@ opinbert.get('/baekur', async (c) => {
   const flipar = (
     <nav class="flipar vidmot" aria-label={B.flokkarMerki}>
       <a href="/baekur" aria-current={nyrri ? undefined : 'page'}>
-        {B.flokkar.gamlar} <span class="fjoldi">{baekur.length}</span>
+        {B.flokkar.gamlar} <span class="fjoldi">{gamlarBaekur.length}</span>
       </a>
       <a href="/baekur?flokkur=fraedirit" aria-current={listaflokkur === 'fraedirit' ? 'page' : undefined}>
         {B.flokkar.fraedirit} <span class="fjoldi">{B.fraedirit.listi.length}</span>
@@ -1309,7 +1311,7 @@ opinbert.get('/baekur', async (c) => {
       </section>
       <section class="flotur">
         <div class="innri baekur">
-          {baekur.map((b) => (
+          {gamlarBaekur.map((b) => (
             <Bokarspjald slug={b.slug} tengill />
           ))}
           <p class="smatt aukatexti">{B.heimild}</p>
@@ -1342,8 +1344,8 @@ opinbert.get('/baekur/:slug', async (c) => {
       <section class="flotur bok-svid">
         <div class="innri">
           <p class="vidmot">
-            <a class="tengill" href="/baekur">
-              ← {B.allar}
+            <a class="tengill" href={'flokkur' in bok ? '/baekur?flokkur=fraedirit' : '/baekur'}>
+              ← {'flokkur' in bok ? B.flokkar.fraedirit : B.allar}
             </a>
           </p>
           <Bokarspjald slug={bok.slug} />
