@@ -364,7 +364,11 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .fotur .utlina { font-size: var(--l-1); color: transparent; -webkit-text-stroke: 1.5px var(--krem);
   background: linear-gradient(var(--krem), var(--krem)) no-repeat 0 100% / 0 100%; -webkit-background-clip: text; background-clip: text; transition: background-size .9s var(--mjukt); }
 .fotur .utlina:hover { background-size: 100% 100%; }
-.fotur .dalkar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--b-5); margin-top: var(--b-5); }
+.fotur .dalkar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--b-5); margin-top: var(--b-3); align-items: start; }
+/* Allir dálkar byrja í sömu línu: lýsingin, valmyndin og fyrirsagnir hinna dálkanna. */
+.fotur .dalkar > p, .fotur .dalkar > div > p:first-child { margin-top: 0; }
+.fotur .dalkar .inngangur { margin: 0; line-height: 1.4; }
+.fotur .utlina { margin-bottom: 0; }
 .fotur ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--b-1); }
 .fotur a { text-decoration: none; }
 .fotur .nedst { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-6); padding-top: var(--b-3); border-top: 1px solid var(--strik-dokkt); color: var(--ljos); }
