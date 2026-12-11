@@ -53,10 +53,11 @@ for (const d of grasakarfan) {
   )
 }
 
-// Spil fá enga eigin mynd: spilasíðan notar þá forsíðumynd tegundarinnar.
+// Spil fá enga eigin mynd: spilasíðan notar þá forsíðumynd tegundarinnar. Spil með `stada: 'drog'`
+// fara inn sem drög, sem grasakonan les yfir og birtir í admin.
 for (const s of spil) {
   sql.push(
-    `INSERT INTO spil (slug, tegund_id, thema, sjon, heilraedi, spurning, stada, updated_at) SELECT ${[s.slug].map(q).join(', ')}, id, ${[s.thema, s.sjon, s.heilraedi, s.spurning].map(q).join(', ')}, 'birt', ${q(nuna)} FROM tegundir WHERE slug = ${q(s.tegund)} ON CONFLICT(slug) DO NOTHING;`,
+    `INSERT INTO spil (slug, tegund_id, thema, sjon, heilraedi, spurning, stada, updated_at) SELECT ${[s.slug].map(q).join(', ')}, id, ${[s.thema, s.sjon, s.heilraedi, s.spurning, s.stada ?? 'birt'].map(q).join(', ')}, ${q(nuna)} FROM tegundir WHERE slug = ${q(s.tegund)} ON CONFLICT(slug) DO NOTHING;`,
   )
 }
 

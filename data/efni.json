@@ -556,6 +556,114 @@
    "sjon": "Blá ber með daufri hélu sem þroskast hægt síðsumars, falin undir smáum, grænum blöðum.",
    "heilraedi": "Það besta þroskast hægt. Það sem þú bíður eftir gæti verið nær en þú heldur, falið undir laufinu.",
    "spurning": "Hvað er að þroskast hjá þér núna?"
+  },
+  {
+   "slug": "tungljurt-ad-opna",
+   "tegund": "tungljurt",
+   "thema": "Að opna",
+   "sjon": "Eitt blað sem klofnar í tvennt: grænir hálfmánar á annarri greininni, gylltir gróklasar á hinni.",
+   "heilraedi": "Þjóðtrúin sagði lásagrasið opna læsta lása. Stundum þarf ekki afl til að opna dyr, heldur réttan lykil á réttum tíma.",
+   "spurning": "Hvaða dyr bíða þess að þú opnir þær?",
+   "stada": "drog"
+  },
+  {
+   "slug": "bronugros-ad-elska",
+   "tegund": "bronugros",
+   "thema": "Að elska",
+   "sjon": "Bleik, dröfnótt blóm í þéttu axi, og undir moldinni tveir hnúðar, annar ljós og hinn dökkur.",
+   "heilraedi": "Ástin á sér bæði ljósa og dökka rót. Sá sem þekkir hvort tveggja elskar af meiri visku.",
+   "spurning": "Hvern elskar þú, og hvernig sýnir þú það?",
+   "stada": "drog"
+  },
+  {
+   "slug": "soldogg-ad-taka-a-moti",
+   "tegund": "soldogg",
+   "thema": "Að taka á móti",
+   "sjon": "Rauð blöð alsett hárum með glitrandi dropum sem skína eins og dögg í sólinni.",
+   "heilraedi": "Sóldöggin vex þar sem jarðvegurinn er snauður og tekur við því sem til hennar kemur. Það sem lífið færir þér getur nært þig, líka það sem þú bjóst ekki við.",
+   "spurning": "Hvað hefur borist til þín sem þú hefur ekki enn þegið?",
+   "stada": "drog"
+  },
+  {
+   "slug": "holtasoley-ad-snua-ser-ad-ljosinu",
+   "tegund": "holtasoley",
+   "thema": "Að snúa sér að ljósinu",
+   "sjon": "Stór, hvít blóm með gullnu hjarta sem fylgja sólinni yfir daginn, og fræin verða að silfruðum, snúnum lokkum.",
+   "heilraedi": "Holtasóleyin snýr krónunni á eftir sólinni og safnar hlýjunni í miðjuna. Þú mátt líka leita þangað sem birtan er.",
+   "spurning": "Hvað færir þér birtu þessa dagana?",
+   "stada": "drog"
+  },
+  {
+   "slug": "kraekilyng-ad-thrauka",
+   "tegund": "kraekilyng",
+   "thema": "Að þrauka",
+   "sjon": "Sígrænt, jarðlægt lyng með nálarmjóum blöðum og gljásvörtum berjum sem hanga á fram á vetur.",
+   "heilraedi": "Krækilyngið heldur grænum lit undir snjónum og ber sín í gegnum frostið. Þrautseigja er ekki hávær, hún heldur bara áfram.",
+   "spurning": "Hvað hjálpar þér að halda áfram þegar á reynir?",
+   "stada": "drog"
+  },
+  {
+   "slug": "hofsoley-ad-vakna",
+   "tegund": "hofsoley",
+   "thema": "Að vakna",
+   "sjon": "Gljáandi, gullgul blóm sem opnast í mýrinni snemma vors, á undan flestu öðru.",
+   "heilraedi": "Hófsóleyin bíður ekki eftir að allt sé tilbúið. Hún opnar sig í kaldri bleytunni og boðar að vorið sé komið.",
+   "spurning": "Hvað í þér er að vakna núna?",
+   "stada": "drog"
+  },
+  {
+   "slug": "fjorugros-ad-mykjast",
+   "tegund": "fjorugros",
+   "thema": "Að mýkjast",
+   "sjon": "Rauðbrúnir, kvíslgreindir þörungar sem velkjast í briminu og verða að mjúku hlaupi í potti.",
+   "heilraedi": "Fjörugrösin standast barning hafsins af því að þau gefa eftir. Hörkunni fylgir oft þörf fyrir mýkt.",
+   "spurning": "Hvar mætti hörkan víkja fyrir mýkt?",
+   "stada": "drog"
+  },
+  {
+   "slug": "kloelfting-ad-eldast",
+   "tegund": "kloelfting",
+   "thema": "Að eldast",
+   "sjon": "Liðskiptir, grænir stönglar með greinum í krönsum, eins og örsmá tré úr fornöld.",
+   "heilraedi": "Elftingar uxu á jörðinni löngu á undan blómunum. Það sem hefur lifað lengi kann þolinmæði sem hið nýja á eftir að læra.",
+   "spurning": "Hvað hefur aldurinn kennt þér?",
+   "stada": "drog"
+  },
+  {
+   "slug": "eyraros-ad-blomstra",
+   "tegund": "eyraros",
+   "thema": "Að blómstra",
+   "sjon": "Stór, skærbleik blóm sem breiða úr sér á gráum áreyrum, þar sem fátt annað vex.",
+   "heilraedi": "Eyrarrósin velur sér ekki besta staðinn, heldur blómstrar þar sem hún er. Fegurðin bíður ekki eftir betri aðstæðum.",
+   "spurning": "Hvar getur þú blómstrað, einmitt þar sem þú ert?",
+   "stada": "drog"
+  },
+  {
+   "slug": "lambagras-ad-halda-saman",
+   "tegund": "lambagras",
+   "thema": "Að halda saman",
+   "sjon": "Þéttur, grænn púði á berum mel, alsettur bleikum stjörnublómum.",
+   "heilraedi": "Í lambagrasinu hlífa þúsund smáir sprotar hver öðrum gegn vindi og kulda. Saman verða þeir skjól.",
+   "spurning": "Hver heldur utan um þig, og um hvern heldur þú?",
+   "stada": "drog"
+  },
+  {
+   "slug": "birki-ad-endurnyja",
+   "tegund": "birki",
+   "thema": "Að endurnýja",
+   "sjon": "Hvítur börkur sem flagnar í þunnum lögum og ilmandi, ljósgræn lauf á vorin.",
+   "heilraedi": "Birkið kastar af sér gömlum berki og laufgast á ný hvert vor. Það er hægt að byrja upp á nýtt, aftur og aftur.",
+   "spurning": "Hvað viltu leggja frá þér til að rýma fyrir hinu nýja?",
+   "stada": "drog"
+  },
+  {
+   "slug": "reynivid-ad-vernda",
+   "tegund": "reynivid",
+   "thema": "Að vernda",
+   "sjon": "Fjaðurskipt lauf og rauðir berjaklasar sem lýsa upp haustið og gefa fuglunum vetrarforða.",
+   "heilraedi": "Reynirinn var talinn verja hús og fólk fyrir illu. Það sem við hlúum að verndar okkur líka í staðinn.",
+   "spurning": "Hvað eða hverjum vilt þú veita skjól?",
+   "stada": "drog"
   }
  ]
 }
