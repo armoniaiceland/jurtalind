@@ -386,7 +386,7 @@ opinbert.get('/greinar', async (c) => {
                 <a class="spjald breitt" href={`/${r.gerd}/${r.slug}`}>
                   <div class="mynd"><MyndTag mynd={myndir.get(r.forsidumynd_id)} litil /></div>
                   <p class="smatt aukatexti">{`${V.efnisgerdEintala[r.gerd as Gerd]} · ${flokkaheiti(r.gerd as Gerd)[String(r.flokkur)] ?? ''}`}</p>
-                  <h3>{r.titill}</h3>
+                  <h2 class="spjald-titill">{r.titill}</h2>
                 </a>
               ))}
             </div>

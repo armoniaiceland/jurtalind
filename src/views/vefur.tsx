@@ -234,14 +234,20 @@ export function Md(props: { texti: string | null | undefined; class?: string }) 
   return <div class={props.class ?? 'meginmal'}>{raw(md(props.texti))}</div>
 }
 
-export function MyndTag(props: { mynd: Mynd | null | undefined; litil?: boolean; class?: string; lazy?: boolean }) {
+export function MyndTag(props: { mynd: Mynd | null | undefined; litil?: boolean; class?: string; lazy?: boolean; sizes?: string }) {
   const m = props.mynd
   if (!m) return null
   const key = props.litil && m.r2_key_litil ? m.r2_key_litil : m.r2_key
+  // Símar sækja 600 px útgáfuna í stað stóru myndarinnar.
+  const srcset = !props.litil && m.r2_key_litil && m.breidd && m.breidd > 600
+    ? `${myndSlod(m.r2_key_litil)} 600w, ${myndSlod(m.r2_key)} ${m.breidd}w` : undefined
   return (
     <img
       class={props.class}
       src={myndSlod(key)}
+      srcset={srcset}
+      sizes={srcset ? props.sizes ?? '(max-width: 760px) 100vw, 1200px' : undefined}
+      fetchpriority={props.lazy === false ? 'high' : undefined}
       alt={m.alt}
       width={props.litil ? undefined : m.breidd ?? undefined}
       height={props.litil ? undefined : m.haed ?? undefined}

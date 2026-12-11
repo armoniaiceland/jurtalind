@@ -52,6 +52,17 @@ app.use('*', async (c, next) => {
   await next()
 })
 
+// Hono JSX getur ekki skrifað <!DOCTYPE html>; án þess fer vafrinn í „quirks mode“.
+app.use('*', async (c, next) => {
+  await next()
+  if (!(c.res.headers.get('content-type') ?? '').startsWith('text/html')) return
+  const texti = await c.res.text()
+  if (texti.startsWith('<!DOCTYPE')) return
+  const haus = new Headers(c.res.headers)
+  haus.delete('content-length')
+  c.res = new Response('<!DOCTYPE html>' + texti, { status: c.res.status, headers: haus })
+})
+
 app.use('*', async (c, next) => {
   await next()
   c.header('Content-Security-Policy', CSP)

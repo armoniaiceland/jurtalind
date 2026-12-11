@@ -3,7 +3,8 @@ import { vefur } from '../i18n/is'
 /** Orðmerkið: „Jurtal“ + punktlaust i með SVG-dropa + „nd“. Sjá DESIGN.md. */
 export function Merki(props: { slod?: string }) {
   return (
-    <a href={props.slod ?? '/'} class="merki" aria-label={vefur.forsidaMerki}>
+    <a href={props.slod ?? '/'} class="merki">
+      <span class="visually-hidden">{vefur.forsidaMerki}</span>
       <span class="ord" aria-hidden="true">
         Jurtal
         <span class="i">
