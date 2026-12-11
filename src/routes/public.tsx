@@ -273,6 +273,7 @@ opinbert.get('/', async (c) => {
             <Bokaleit q="" merki={vefur.baekur.leitReitur} />
             <p class="forsida-bokatenglar">
               <a class="tengill vidmot" href="/baekur">{vefur.baekur.allar} →</a>
+              <a class="tengill vidmot" href="/baekur?flokkur=fraedirit">{vefur.baekur.flokkar.fraedirit} →</a>
               <a class="tengill vidmot" href="/baekur?flokkur=nyrri">{vefur.baekur.nyrri.titill} →</a>
             </p>
           </div>
@@ -1236,7 +1237,10 @@ function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
 opinbert.get('/baekur', async (c) => {
   const db = c.env.DB
   const B = vefur.baekur
-  const nyrri = c.req.query('flokkur') === 'nyrri'
+  const fl = c.req.query('flokkur')
+  const listaflokkur = fl === 'nyrri' || fl === 'fraedirit' ? fl : null
+  const nyrri = listaflokkur !== null
+  const L = listaflokkur ? B[listaflokkur] : B.nyrri
   const q = nyrri ? '' : (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
   const [t, svar] = await Promise.all([saekjaTexta(db), nyrri ? null : leitaIBokum(db, q)])
   const flipar = (
@@ -1244,25 +1248,28 @@ opinbert.get('/baekur', async (c) => {
       <a href="/baekur" aria-current={nyrri ? undefined : 'page'}>
         {B.flokkar.gamlar} <span class="fjoldi">{baekur.length}</span>
       </a>
-      <a href="/baekur?flokkur=nyrri" aria-current={nyrri ? 'page' : undefined}>
+      <a href="/baekur?flokkur=fraedirit" aria-current={listaflokkur === 'fraedirit' ? 'page' : undefined}>
+        {B.flokkar.fraedirit} <span class="fjoldi">{B.fraedirit.listi.length}</span>
+      </a>
+      <a href="/baekur?flokkur=nyrri" aria-current={listaflokkur === 'nyrri' ? 'page' : undefined}>
         {B.flokkar.nyrri} <span class="fjoldi">{B.nyrri.listi.length}</span>
       </a>
     </nav>
   )
   if (nyrri)
     return c.html(
-      <Rammi t={t} titill={B.nyrri.titill} lysing={B.nyrri.inngangur} virk="baekur">
+      <Rammi deila={listaflokkur === 'fraedirit' ? true : undefined} t={t} titill={L.titill} lysing={L.inngangur} virk="baekur">
         <section class="efnishaus">
           <div class="innri">
             {flipar}
-            <h1>{B.nyrri.titill}</h1>
-            <p class="inngangur">{B.nyrri.inngangur}</p>
+            <h1>{L.titill}</h1>
+            <p class="inngangur">{L.inngangur}</p>
           </div>
         </section>
         <section class="flotur">
           <div class="innri">
             <ul class="nyrri-baekur">
-              {B.nyrri.listi.map((b) => (
+              {(L.listi as readonly { titill: string; hofundur: string; ar: string; lysing: string; slod: string; hvar: string; mynd: string; staerd?: string }[]).map((b) => (
                 <li>
                   <a class="nyrri-kapa" href={b.slod} rel="noopener" tabindex={-1} aria-hidden="true">
                     <img src={b.mynd} alt="" loading="lazy" width="120" />
@@ -1279,7 +1286,7 @@ opinbert.get('/baekur', async (c) => {
                   <p>{b.lysing}</p>
                   <p class="vidmot smatt">
                     <a class="tengill" href={b.slod} rel="noopener">
-                      {B.nyrri.opna}: {b.hvar} ↗
+                      {L.opna}{b.hvar ? `: ${b.hvar} ↗` : b.staerd ? ` · ${b.staerd}` : ''}
                     </a>
                   </p>
                 </li>

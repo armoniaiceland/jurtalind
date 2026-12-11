@@ -24,6 +24,7 @@ const undirvalmynd: Partial<Record<keyof typeof vefur.sidur, [string, string][]>
   jurtir: jurtabokarVerkfaeri.filter((k) => k !== 'kort').map(tengill),
   baekur: [
     [vefur.baekur.flokkar.gamlar, '/baekur'],
+    [vefur.baekur.flokkar.fraedirit, '/baekur?flokkur=fraedirit'],
     [vefur.baekur.flokkar.nyrri, '/baekur?flokkur=nyrri'],
   ],
   grasavis: leikjaVerkfaeri.map(tengill),

@@ -624,8 +624,35 @@ export const vefur = {
     stor: 'Leitarniðurstöðurnar opna textann á réttri síðu. Þaðan má líka opna síðuna sjálfa í PDF-skránni, sem er stór.',
     grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
-    flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur' },
+    flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur', fraedirit: 'Fræðirit og ritgerðir' },
     flokkarMerki: 'Bókahillan',
+    fraedirit: {
+      titill: 'Fræðirit og ritgerðir',
+      inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan. Þau má lesa hér í heild sinni.',
+      opna: 'Lesa ritið (PDF)',
+      listi: [
+        {
+          titill: 'Rætur þekkingar: Materia medica um tíu íslenskar lækningajurtir',
+          hofundur: 'Guðný Lára Gunnarsdóttir',
+          ar: '2026',
+          lysing: 'Lokaverkefni Guðnýjar í grasalækningum hjá Skóla grasakonunnar (HerbWoman™ – The Living Materia Medica). Tíu íslenskar lækningajurtir, frá blóðbergi til burnirótar: grasafræði, saga, alþýðuhefð og nútímarannsóknir. Greinarnar um jurtirnar tíu hér á vefnum byggja á ritgerðinni.',
+          slod: '/skjol/raetur-thekkingar.pdf',
+          hvar: '',
+          mynd: '/myndir/kapa-raetur-thekkingar.webp',
+          staerd: 'PDF, 160 síður, 7 MB',
+        },
+        {
+          titill: 'The Armonia Method: A Guide to Wellness and Self-Healing',
+          hofundur: 'Stefán Örn Viðarsson og Guðný Lára Gunnarsdóttir',
+          ar: '2026',
+          lysing: 'Leiðarvísir Armonia um vellíðan og sjálfsheilun, á ensku: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir kyrrðardvalir Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
+          slod: '/skjol/the-armonia-method.pdf',
+          hvar: '',
+          mynd: '/myndir/kapa-armonia-method.webp',
+          staerd: 'PDF, 122 síður, 3 MB, á ensku',
+        },
+      ],
+    },
     nyrri: {
       titill: 'Nýrri bækur um íslenskar jurtir',
       inngangur:
