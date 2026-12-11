@@ -690,6 +690,15 @@ export const vefur = {
         lysing:
           'Kennslubók Helga Jónssonar (1867–1925) grasafræðings um það hvernig plöntur eru byggðar og hvernig þær lifa: rætur, stönglar, blöð og blóm, næring, vöxtur og æxlun. Í formálanum segir hann að engin bók hafi áður verið til á íslensku um líf plantna og byggingu.',
       },
+      'um-islenzkar-drykkurtir': {
+        titill: 'Um íslenzkar drykkurtir',
+        fulltHeiti: 'Um íslenzkar drykkurtir, söfnun þeirra, geymslu, nytsemi, verkanir og tilreiðslu',
+        hofundur: 'Alexander Bjarnason bóndi',
+        ar: '1860',
+        utgafa: 'Akureyri 1860. Prentað í prentsmiðju Norður- og Austurumdæmisins, hjá H. Helgasyni.',
+        lysing:
+          'Kver um íslenskar jurtir sem nota má í te og aðra drykki í stað kaffis: hvernig á að safna þeim, þurrka og geyma, hvernig drykkurinn er gerður og við hverju hver jurt var talin duga. Höfundurinn, Alexander Bjarnason bóndi, skrifaði það sumarið 1858 þegar hann lá fótlama og mátti ekki drekka kaffi. Hann byggir á Íslenzkri grasafræði Odds Hjaltalín og Grasnytjum Björns Halldórssonar. Aftast er registur yfir kvilla og hvaða jurtir eigi við þeim.',
+      },
     },
   },
   tinsla: 'Tínslutími',
@@ -764,7 +773,7 @@ export const breytanlegirTextar = [
   { lykill: 'forsida.baekur_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir gömlu bókunum', sjalfgefid: 'Gömlu bækurnar' },
   {
     lykill: 'forsida.baekur_texti', hopur: 'Forsíða', merki: 'Texti við gömlu bækurnar', langur: true,
-    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830, Flóra Íslands Stefáns Stefánssonar frá 1901 og Bygging og líf plantna eftir Helga Jónsson frá 1906, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
+    sjalfgefid: 'Grasnytjar séra Björns í Sauðlauksdal frá 1783, Íslenzk grasafræði Odds Hjaltalíns frá 1830, Um íslenzkar drykkurtir eftir Alexander Bjarnason frá 1860, Flóra Íslands Stefáns Stefánssonar frá 1901 og Bygging og líf plantna eftir Helga Jónsson frá 1906, í heild sinni. Lestu þær, sæktu þær eða leitaðu í þeim að jurtinni þinni.',
   },
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {

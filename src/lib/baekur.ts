@@ -1,5 +1,5 @@
 // Gamlar jurtabækur: Grasnytjar (1783), Íslenzk grasafræði (1830), Flóra Íslands (1901) og
-// Bygging og líf plantna (1906–1907).
+// Bygging og líf plantna (1906–1907), auk Um íslenzkar drykkurtir (1860).
 // PDF-skrárnar eru í R2 undir vefur/skjol/ (ekki í git, of stórar) og textinn í D1 (bokasidur).
 
 import { leitartexti } from './texti'
@@ -32,6 +32,14 @@ export const baekur = [
     sidur: 391,
     titilsida: { slod: '/myndir/titilsida-islenzk-grasafraedi.webp', breidd: 627, haed: 1162, sida: 8 },
     uppruni: { slod: 'https://baekur.is/bok/b9c7166a-7f9a-4ab8-8a17-2b6114c8372c/0/6/Islensk', merki: 'baekurIs' },
+  },
+  {
+    slug: 'um-islenzkar-drykkurtir',
+    pdf: '/skjol/um-islenzkar-drykkurtir-1860.pdf',
+    mb: 2,
+    sidur: 80,
+    titilsida: { slod: '/myndir/titilsida-um-islenzkar-drykkurtir.webp', breidd: 629, haed: 951, sida: 7 },
+    uppruni: { slod: 'https://baekur.is/bok/f73ac993-3f91-44f4-8bb2-658f47ef32dc/0/24/Um_islenzkar_drykkurtir', merki: 'baekurIs' },
   },
   {
     slug: 'flora-islands',
