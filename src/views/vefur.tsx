@@ -180,9 +180,11 @@ function Fotur(props: { t: Textar; breyta: string }) {
   return (
     <footer class="fotur korn">
       <div class="innri">
-        <p class="fyrirsogn utlina" aria-hidden="true">Jurtalind.</p>
         <div class="dalkar">
-          <p class="inngangur">{props.t('fotur.lysing')}</p>
+          <div class="fotur-merki">
+            <p class="fyrirsogn utlina" aria-hidden="true">Jurtalind.</p>
+            <p class="inngangur">{props.t('fotur.lysing')}</p>
+          </div>
           <Valmynd class="fotur-valmynd" atridi={[...valmynd.filter(([k]) => k !== 'takaThatt'), ['um', '/um']]} />
           <div>
             <p class="vidmot"><a href="/taktu-thatt">{f.takaThatt}</a></p>
