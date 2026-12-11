@@ -1508,18 +1508,20 @@ async function leitarskjol(db: D1Database): Promise<Skjal[]> {
     db.prepare("SELECT id, dags, stadur, texti_md, mynd_id FROM dagbok WHERE stada = 'birt'"),
   ])
   const t = (...a: (string | null | undefined)[]) => a.map(hreinnTexti).filter(Boolean).join(' ')
+  // Á ensku er aðeins leitað í tegundunum, á ensku, latínu og íslensku (önnur heiti).
+  const en = enska()
   return [
-    ...teg.results.map((r): Skjal => ({
+    ...thyda(teg.results).map((r): Skjal => ({
       flokkur: 'jurtir', slod: `/jurtir/${r.slug}`, titill: r.heiti, auka: [r.latneskt_heiti, r.onnur_heiti].filter(Boolean).join(' '),
       texti: t(r.stutt_lysing, r.inngangur_md, r.einkenni_md, r.busvaedi_md, r.varast_md, r.frodleikur_md), mynd_id: r.forsidumynd_id,
     })),
-    ...upp.results.map((r): Skjal => ({
+    ...(en ? [] : upp.results).map((r): Skjal => ({
       flokkur: 'uppskriftir', slod: `/uppskriftir/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.hraefni_md, r.adferd_md), mynd_id: r.forsidumynd_id,
     })),
-    ...gr.results.map((r): Skjal => ({
+    ...(en ? [] : gr.results).map((r): Skjal => ({
       flokkur: 'greinar', slod: `/greinar/${r.slug}`, titill: r.titill, texti: t(r.inngangur_md, r.meginmal_md), mynd_id: r.forsidumynd_id,
     })),
-    ...dag.results.map((r): Skjal => ({
+    ...(en ? [] : dag.results).map((r): Skjal => ({
       flokkur: 'grasakarfan', slod: `/grasakarfan#faersla-${r.id}`, titill: dagsetning(r.dags) + (r.stadur ? ` · ${r.stadur}` : ''),
       auka: r.stadur, texti: t(r.texti_md), mynd_id: r.mynd_id,
     })),
@@ -1545,7 +1547,7 @@ opinbert.get('/leit', async (c) => {
           </form>
           <p class="inngangur">{q ? (nidurstodur.length ? L.fjoldi(nidurstodur.length, q) : L.ekkert(q)) : L.inngangur}</p>
           {q && !nidurstodur.length && <p class="aukatexti">{L.abending}</p>}
-          {q && (
+          {q && !enska() && (
             <p>
               <a class="tengill vidmot" href={`/baekur?q=${encodeURIComponent(q)}`}>
                 {L.baekur(q)} →

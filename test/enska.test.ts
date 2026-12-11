@@ -27,7 +27,7 @@ describe('enski vefurinn undir /en', () => {
     expect(h).not.toContain('othydd-jurt')
     expect(h).toContain('hreflang="is" href="https://jurtalind.is/jurtir"')
     // Tungumálaskiptin vísa á íslensku síðuna, ekki /en.
-    expect(h).toMatch(/class="tungumal-tengill" href="\/jurtir"/)
+    expect(h).toMatch(/<a href="\/jurtir" hreflang="is"/)
   })
 
   it('tegundasíða á ensku, ættin á latínu og íslenska heitið með öðrum heitum', async () => {
@@ -44,7 +44,7 @@ describe('enski vefurinn undir /en', () => {
     expect(h).toContain('<html lang="is"')
     expect(h).toContain('Blóðberg')
     expect(h).toContain('Óþýdd')
-    expect(h).toMatch(/class="tungumal-tengill" href="\/en\/jurtir"/)
+    expect(h).toMatch(/<a href="\/en\/jurtir" hreflang="en"/)
   })
 
   it('síður sem eru ekki til á ensku vísa á íslensku síðuna', async () => {

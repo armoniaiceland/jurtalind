@@ -201,8 +201,13 @@ export const vefur: Hluti<typeof is.vefur> = {
   ekkertEnn: 'Nothing here yet.',
   leit: {
     titill: 'Search',
-    reitur: 'Search the site',
+    reitur: 'Search the plants',
     hnappur: 'Search',
+    inngangur: 'Search the plants and mushrooms by English, Latin or Icelandic name, or by what they are used for.',
+    fjoldi: (n: number, q: string) => `${n} ${n === 1 ? 'result' : 'results'} for “${q}”`,
+    ekkert: (q: string) => `Nothing found for “${q}”.`,
+    abending: 'Try another or shorter word, for example the name of a plant.',
+    flokkar: { jurtir: 'Plant' },
   },
   skra: {
     sveppavarud:

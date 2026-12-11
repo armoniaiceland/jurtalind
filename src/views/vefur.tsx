@@ -179,11 +179,14 @@ export function Rammi(props: {
         <div class="efsta-rond vidmot">
           <div class="innri">
             {isl.en && (
-              en ? (
-                <a class="tungumal-tengill" href={isl.is} hreflang="is" lang="is" data-is>Íslenska</a>
-              ) : (
-                <a class="tungumal-tengill" href={isl.en} hreflang="en" lang="en">English</a>
-              )
+              <nav class="tungumal" aria-label="Tungumál / Language">
+                <a href={isl.is} hreflang="is" lang="is" data-is aria-current={en ? undefined : 'true'}>
+                  <img src="/myndir/fani-is.svg" alt="Íslenska" width="25" height="18" />
+                </a>
+                <a href={isl.en} hreflang="en" lang="en" aria-current={en ? 'true' : undefined}>
+                  <img src="/myndir/fani-gb.svg" alt="English" width="25" height="18" />
+                </a>
+              </nav>
             )}
             <a class="boka-tengill" href="/boka" aria-current={props.virk === 'boka' ? 'page' : undefined}>
               {vefur.timabokun.hnappur} <span aria-hidden="true">→</span>
@@ -194,7 +197,7 @@ export function Rammi(props: {
           <div class="innri">
             <Merki />
             <Valmynd virk={props.virk} class="adal" />
-            {!en && <Leitarreitur class="adal" id="haus-leit" />}
+            <Leitarreitur class="adal" id="haus-leit" />
             <details class="valmynd-simi">
               <summary aria-label={vefur.valmynd}>
                 <svg class="hamborgari" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
@@ -203,7 +206,7 @@ export function Rammi(props: {
                 </svg>
               </summary>
               <div class="valmynd-simi-innri">
-                {!en && <Leitarreitur id="haus-leit-simi" />}
+                <Leitarreitur id="haus-leit-simi" />
                 <SimaValmynd virk={props.virk} />
               </div>
             </details>
