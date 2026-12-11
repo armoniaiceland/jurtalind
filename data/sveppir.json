@@ -247,7 +247,9 @@
     "latneskt_heiti": "Psilocybe semilanceata",
     "onnur_heiti": null,
     "aett": "Blínusveppsætt (Strophariaceae)",
-    "nytjar": [],
+    "nytjar": [
+      "laekningar"
+    ],
     "tinsla_fra": 9,
     "tinsla_til": 11,
     "stutt_lysing": "EITRAÐUR. Lítill, keilulaga brúnn sveppur í túnum og graslendi. Veldur ofskynjunum og má ekki borða.",
