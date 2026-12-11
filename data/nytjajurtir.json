@@ -155,7 +155,7 @@
     "inngangur_md": "Ung blöð eru tínd á vorin og borðuð fersk eða soðin. Súrur voru notaðar í skyrhræring og súrsaðar til vetrarins.",
     "varast_md": "Inniheldur oxalsýru. Borðið í hófi.",
     "frodleikur_md": "Súrur voru mikilvæg uppspretta C-vítamíns á vorin, þegar skyrbjúgur gerði vart við sig.",
-    "onnur_heiti": null
+    "onnur_heiti": "Vallarsúra"
   },
   {
     "slug": "njoli",
@@ -851,7 +851,7 @@
     "inngangur_md": "Rótin er grafin upp á haustin og þurrkuð. Hún var notuð í alþýðulækningum sem svefnmeðal.",
     "varast_md": "Getur aukið áhrif svefnlyfja og áfengis. Notið ekki á meðgöngu eða við akstur.",
     "frodleikur_md": null,
-    "onnur_heiti": "Valeriana"
+    "onnur_heiti": "Hagabrúða, Valeriana"
   },
   {
     "slug": "hvitsmari",
@@ -1625,7 +1625,7 @@
     "slug": "geldingahnappur",
     "heiti": "Geldingahnappur",
     "latneskt_heiti": "Armeria maritima",
-    "aett": "Geldingahnappsætt (Plumbaginaceae)",
+    "aett": "Gullintoppuætt (Plumbaginaceae)",
     "hopur": "jurt",
     "riki": "jurt",
     "nytjar": [
@@ -1919,7 +1919,7 @@
     "tinsla_til": 10,
     "stutt_lysing": "Muruætt við sjávarsíðuna með fjöðruð blöð, gul blóm og æta rót, náskyld tágamuru.",
     "einkenni_md": "Fjölær með löngum renglum. Blöðin eru fjöðruð með 5–9 tenntum smáblöðum, græn og nær hárlaus að ofan. Blómin eru gul, um 2 cm, með fimm krónublöðum. Hún líkist tágamuru en er minna silfurhærð.",
-    "busvaedi_md": "Á sjávarflæðum, leirum og strandengjum, einkum á vestanverðu og norðanverðu landinu.",
+    "busvaedi_md": "Vex eingöngu á sjávarfitjum, grónu landi við sjó sem flæðir yfir í stórstraumsflóði. Víða með ströndum á norðanverðu landinu, sjaldgæfari annars staðar.",
     "inngangur_md": "Eins og rót tágamuru er rót skeljamuru æt, soðin eða ristuð, og var safnað í hallærum. Á norðvesturströnd Ameríku var rót skyldrar tegundar mikilvæg vetrarfæða.",
     "varast_md": "Tínið aðeins þar sem nóg er af henni og skiljið eftir rætur.",
     "riki": "jurt",

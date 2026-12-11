@@ -1066,7 +1066,8 @@
       "heil"
     ],
     "haed": [
-      "midlungs"
+      "midlungs",
+      "ha"
     ],
     "busvaedi": [
       "tun"
@@ -1684,6 +1685,7 @@
   "gardahjalmgras": {
     "blomlitur": [
       "bleikur",
+      "fjolublar",
       "hvitur"
     ],
     "bladgerd": [
@@ -1769,7 +1771,7 @@
       "mjo"
     ],
     "haed": [
-      "midlungs"
+      "ha"
     ],
     "busvaedi": [
       "lakur",
@@ -1873,7 +1875,8 @@
       "hraun"
     ],
     "blomgun_manudur": [
-      "6"
+      "6",
+      "7"
     ]
   },
   "graenlilja": {
@@ -1897,7 +1900,8 @@
   },
   "fjalladunurt": {
     "blomlitur": [
-      "bleikur"
+      "bleikur",
+      "fjolublar"
     ],
     "bladgerd": [
       "heil"
