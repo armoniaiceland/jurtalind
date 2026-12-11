@@ -104,6 +104,10 @@ opinbert.get('/', async (c) => {
       .all<{ id: number; nafn: string | null; byggdarlag: string | null; texti: string | null; created_at: string; slug: string | null; heiti: string | null }>(),
     saekjaFundi(db, { tegund: '', manudur: null, blomgun: false }),
   ])
+  // Mynd í leikjareitnum: ný jurt á hverjum degi, úr jurtum sem hafa mynd.
+  const medMynd = tegundir.results.filter((r) => r.forsidumynd_id && r.sida)
+  const leikjurt = medMynd.length ? medMynd[Math.floor(Date.now() / 86400_000) % medMynd.length] : undefined
+  const leikmynd = leikjurt ? (await myndirEftirId(db, [leikjurt.forsidumynd_id as number])).get(leikjurt.forsidumynd_id as number) : undefined
   const fundareitir = new Map<string, number>()
   for (const f of fundir) if (f.reitur) fundareitir.set(f.reitur, (fundareitir.get(f.reitur) ?? 0) + 1)
   const tinsluJurtir: TinsluJurt[] = tegundir.results
@@ -215,17 +219,33 @@ opinbert.get('/', async (c) => {
       />
 
       <section class="flotur renna-inn">
-        <div class="innri kafli">
-          <div>
-            <p class="midi">§ III — {vefur.valmyndarheiti.grasavis}</p>
-            <h2>{t('forsida.grasavis_titill')}</h2>
-          </div>
-          <div>
-            <p class="inngangur">{t('forsida.grasavis_texti')}</p>
-            {spilFjoldi?.n ? <Dragaform texti={vefur.grasavis.dragaDagsins} stokkur class="drag-stokkur forsida-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
-            <div class="forsida-leikur">
-              <Verkfaerispjold merki={vefur.verkfaeri.leikir} atridi={['leikur']} />
+        <div class="innri">
+          <div class="kafli leikir-haus">
+            <div>
+              <p class="midi">§ III — {vefur.valmyndarheiti.grasavis}</p>
+              <h2>{t('forsida.grasavis_titill')}</h2>
             </div>
+            <p class="inngangur">{t('forsida.grasavis_texti')}</p>
+          </div>
+          <div class="leikjareitir">
+            <article class="leikjareitur spilareitur">
+              <p class="leikjareitur-merki vidmot">{vefur.sidur.grasavis}</p>
+              <h3>{vefur.grasavis.dragaDagsins}</h3>
+              {spilFjoldi?.n ? <Dragaform texti={vefur.forsidaLeikir.draga} stokkur class="drag-stokkur" bakmynd={vm.get('grasavis.bakhlid' as VefmyndaLykill)} /> : <p class="aukatexti">{vefur.grasavis.engin}</p>}
+            </article>
+            <article class="leikjareitur leikreitur">
+              <p class="leikjareitur-merki vidmot">{vefur.forsidaLeikir.leikur}</p>
+              <h3>{vefur.verkfaeri.leikur.titill}</h3>
+              <a class="leikur-gata" href="/leikur" tabindex={-1} aria-hidden="true">
+                {leikmynd ? <MyndTag mynd={leikmynd} litil /> : null}
+                <span class="leikur-gata-spurn">?</span>
+              </a>
+              <ol class="leikur-gata-stika" aria-hidden="true">
+                {Array.from({ length: 10 }, (_, i) => <li class={i < 3 ? 'rett' : i === 3 ? 'nu' : undefined} />)}
+              </ol>
+              <p class="leikjareitur-texti">{vefur.verkfaeri.leikur.lysing}</p>
+              <a class="takki" href="/leikur">{vefur.forsidaLeikir.byrja}</a>
+            </article>
           </div>
         </div>
       </section>

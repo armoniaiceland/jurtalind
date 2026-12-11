@@ -174,6 +174,11 @@ export const vefur = {
   /** Heiti í valmyndinni þar sem það er annað en heiti síðunnar. */
   valmyndarheiti: { grasavis: 'Leikir' } as Partial<Record<string, string>>,
   /** Spjöld efst í Jurtabókinni og á /taktu-thatt, og undirvalmyndin í síma. */
+  forsidaLeikir: {
+    draga: 'Draga spil',
+    leikur: 'Leikur',
+    byrja: 'Byrja leikinn',
+  },
   deila: {
     merki: 'Deila',
     deila: 'Deila…',
@@ -817,10 +822,10 @@ export const breytanlegirTextar = [
     lykill: 'forsida.tinsla_virding', hopur: 'Forsíða', merki: 'Áminning undir jurtum í tínslu', langur: true,
     sjalfgefid: 'Tíndu aðeins þar sem nóg er af jurtinni og aldrei meira en þriðjung af hverri plöntu.',
   },
-  { lykill: 'forsida.grasavis_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasavís', sjalfgefid: 'Jurt dagsins' },
+  { lykill: 'forsida.grasavis_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir Grasavís', sjalfgefid: 'Spil og leikir' },
   {
     lykill: 'forsida.grasavis_texti', hopur: 'Forsíða', merki: 'Texti við Grasavís', langur: true,
-    sjalfgefid: 'Hugsaðu um eitthvað sem liggur þér á hjarta og dragðu spil. Jurtin sem kemur upp hefur heilræði og spurningu handa þér.',
+    sjalfgefid: 'Dragðu spil úr Grasavís og fáðu heilræði og spurningu frá jurtunum, eða reyndu þig í leiknum og sjáðu hve margar jurtir þú þekkir.',
   },
   { lykill: 'forsida.thatt_titill', hopur: 'Forsíða', merki: 'Fyrirsögn yfir „Taktu þátt“', sjalfgefid: 'Spurðu grasakonuna' },
   {

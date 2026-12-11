@@ -895,8 +895,29 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .flipar.undir a { min-height: 0; padding: var(--b-1) 0; }
 .flipar a[aria-current="true"] { color: var(--mosi); box-shadow: inset 0 -2px 0 var(--mosi); }
 
-/* Leikurinn á forsíðunni, undir Grasavís (SPEC.md 6e). */
-.forsida-leikur .verkfaeri { grid-template-columns: minmax(0, 1fr); margin-top: var(--b-4); max-width: 32rem; }
+/* Spil og leikir á forsíðunni (SPEC.md 6e): tveir jafnstórir reitir hlið við hlið. */
+.leikjareitir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--b-3); margin-top: var(--b-5); }
+.leikjareitur { display: flex; flex-direction: column; align-items: center; gap: var(--b-3); padding: var(--b-5) var(--b-4); text-align: center; }
+.leikjareitur h3 { margin: 0; font-family: var(--letur-serif); font-size: var(--l-3); line-height: 1.1; font-weight: 400; }
+.leikjareitur-merki { margin: 0; color: var(--rau); }
+.leikjareitur > .takki { margin-top: auto; }
+.spilareitur .dragaform { flex: 1; justify-content: space-between; width: 100%; }
+.spilareitur { background: var(--krem-2); border: 1px solid var(--strik); }
+.spilareitur .stokkur-hnappur { width: min(100%, 13rem); max-width: none; margin-top: var(--b-3); }
+.leikreitur { background: var(--mosi); color: var(--krem); }
+.leikreitur .leikjareitur-merki { color: var(--sitrona); }
+.leikjareitur-texti { margin: 0; max-width: 26rem; }
+.leikur-gata { position: relative; display: block; width: min(100%, 15rem); aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--sitrona); background: var(--mosi-dokkur); }
+.leikur-gata img { width: 100%; height: 100%; object-fit: cover; filter: blur(7px) saturate(.8); transform: scale(1.12); transition: filter .9s var(--mjukt), transform .9s var(--mjukt); }
+.leikur-gata:hover img { filter: blur(2px); transform: scale(1.04); }
+.leikur-gata::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--mosi-dokkur); opacity: .35; }
+.leikur-gata-spurn { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; font-family: var(--letur-serif); font-size: calc(var(--l-3) * 2.6); color: var(--krem); }
+.leikur-gata-stika { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--b-1); }
+.leikur-gata-stika li { width: 1.4rem; height: 4px; background: var(--krem); opacity: .25; }
+.leikur-gata-stika li.rett { background: var(--sitrona); opacity: 1; }
+.leikur-gata-stika li.nu { opacity: 1; }
+@media (max-width: 760px) { .leikjareitir { grid-template-columns: minmax(0, 1fr); } .leikur-gata { width: min(100%, 11rem); } .spilareitur .stokkur-hnappur { width: min(100%, 10rem); } }
+@media (prefers-reduced-motion: reduce) { .leikur-gata img { transition: none; } }
 
 /* Deilitakkar (SPEC.md 6l): einföld lína neðst á efnissíðum. */
 .deila { padding: var(--b-4) 0; border-top: 1px solid var(--strik); }

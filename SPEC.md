@@ -608,7 +608,7 @@ Hvert spil hefur:
   - Framvindustika sýnir tíu reiti (rétt, rangt, núverandi), ásamt stigum og „í röð“. Engin jurt kemur tvisvar í sömu umferð.
   - Lokasíða: stig af 30, nafnbót (Fræ, Spíra, Knappur, Í fullum blóma, Grasaspekingur), besta umferð í þessari lotu, listi yfir jurtirnar tíu með tenglum og deilitakkar með stigunum.
   - Staðan (`erfidleiki`, `saga`, `rod`, `besta`) fer á milli síðna í földum reitum; ekkert er vistað á þjóninum.
-- **Valmyndin „Leikir“** (`/leikir`) vísar á bæði „Þekkirðu jurtina?“ og Grasavís; í símavalmyndinni eru báðir undirtenglar. Leikurinn er líka spjald á forsíðunni undir „Jurt dagsins“ en ekki lengur í verkfærum Jurtabókarinnar.
+- **Valmyndin „Leikir“** (`/leikir`) vísar á bæði „Þekkirðu jurtina?“ og Grasavís; í símavalmyndinni eru báðir undirtenglar. Á forsíðunni er kaflinn „Spil og leikir“ (§ III) með tveimur jafnstórum reitum: Grasavís (spilastokkur og „Draga spil“) og leikurinn (móðuð mynd af jurt dagsins með spurningarmerki, framvindustika og „Byrja leikinn“). Leikurinn er ekki lengur í verkfærum Jurtabókarinnar.
 
 ## 6f. Spjall (áfangi 3)
 
