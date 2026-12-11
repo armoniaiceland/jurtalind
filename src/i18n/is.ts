@@ -1077,7 +1077,7 @@ export const admin = {
     engarMyndir: 'Engar myndir enn.',
   },
   textar: {
-    hjalp: 'Tómur reitur þýðir að sjálfgefni textinn birtist.',
+    hjalp: 'Hver reitur sýnir textann eins og hann er á vefnum núna. Breyttu honum og vistaðu. Ef reitur er tæmdur birtist sjálfgefni textinn aftur.',
   },
   innflutningur: {
     titill: 'Flytja inn tegundaskrá',

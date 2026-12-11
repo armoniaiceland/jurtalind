@@ -95,6 +95,14 @@ describe('admin', () => {
     const t = await fetchW('/admin/textar', { method: 'POST', headers: h, body: new URLSearchParams({ 'forsida.titill_b': 'mosinn gefur' }).toString() })
     expect(t.status).toBe(303)
     expect(await (await fetchW('/')).text()).toContain('mosinn gefur')
+
+    // Reitirnir sýna núverandi texta: eigin texta eða sjálfgefinn
+    const textasida = await (await fetchW('/admin/textar', { headers: h })).text()
+    expect(textasida).toContain('value="mosinn gefur"')
+    expect(textasida).toContain('Íslenskur jurtavefur Guðnýjar Láru grasakonu.</textarea>')
+    // Óbreyttur sjálfgefinn texti er ekki vistaður
+    await fetchW('/admin/textar', { method: 'POST', headers: h, body: new URLSearchParams({ 'fotur.lysing': 'Íslenskur jurtavefur Guðnýjar Láru grasakonu.' }).toString() })
+    expect(await env.DB.prepare("SELECT COUNT(*) n FROM textar WHERE lykill = 'fotur.lysing'").first('n')).toBe(0)
   })
 
   it('hafnar ógildu formi án þess að vista', async () => {

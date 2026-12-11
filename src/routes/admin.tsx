@@ -108,15 +108,16 @@ adminApp.get('/textar', async (c) => {
                 .filter((t) => t.hopur === h)
                 .map((t) => {
                   const id = `t-${t.lykill.replace('.', '-')}`
-                  const v = gildi.get(t.lykill) ?? ''
+                  // Reiturinn sýnir núverandi texta, eigin eða sjálfgefinn, svo hægt sé að breyta honum.
+                  const v = gildi.get(t.lykill) ?? t.sjalfgefid
                   const marglina = 'langur' in t || 'md' in t
                   return (
                     <div class="reitur">
                       <label for={id}>{t.merki}</label>
                       {marglina ? (
-                        <textarea id={id} name={t.lykill} class={'md' in t ? 'md' : undefined} placeholder={t.sjalfgefid}>{v}</textarea>
+                        <textarea id={id} name={t.lykill} class={'md' in t ? 'md' : undefined}>{v}</textarea>
                       ) : (
-                        <input type="text" id={id} name={t.lykill} value={v} placeholder={t.sjalfgefid} maxlength={300} />
+                        <input type="text" id={id} name={t.lykill} value={v} maxlength={300} />
                       )}
                       {'md' in t && <span class="hjalp">{admin.form.mdHjalp}</span>}
                     </div>
@@ -139,7 +140,9 @@ adminApp.post('/textar', async (c) => {
   const skipanir: D1PreparedStatement[] = []
   for (const t of breytanlegirTextar) {
     const v = form[t.lykill]
-    const gildi = typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, 20_000) : ''
+    let gildi = typeof v === 'string' ? v.replace(/\r\n/g, '\n').trim().slice(0, 20_000) : ''
+    // Óbreyttur sjálfgefinn texti er ekki vistaður, svo síðari lagfæringar á honum skili sér.
+    if (gildi === t.sjalfgefid.trim()) gildi = ''
     skipanir.push(
       gildi
         ? db.prepare("INSERT INTO textar (lykill, gildi, updated_at) VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%SZ','now')) ON CONFLICT(lykill) DO UPDATE SET gildi = excluded.gildi, updated_at = excluded.updated_at").bind(t.lykill, gildi)
