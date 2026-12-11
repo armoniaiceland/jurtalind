@@ -186,8 +186,8 @@ export const vefur = {
   kynningar: {
     merki: 'Hjá Guðný Láru',
     atridi: [
-      { nafn: 'Armonia', slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'Slegið á gong í tónheilun', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
-      { nafn: 'Armonia Retreats', slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir á Suðurlandi, í kofanum við Kerið: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
+      { nafn: 'Armonia', logo: '/myndir/armonia-logo.svg', logoBreidd: 484, slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'Slegið á gong í tónheilun', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
+      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir á Suðurlandi, í kofanum við Kerið: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
     ],
   },
   verkfaeri: {

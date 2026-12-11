@@ -197,8 +197,7 @@ function Fotur(props: { t: Textar; breyta: string }) {
             <ul class="smatt">
               <li>
                 <a class="fotur-armonia" href="https://armonia.is">
-                  <img src="/myndir/armonia-merki.svg" alt="" width="28" height="28" />
-                  {f.fyrirtaeki}
+                  <img src="/myndir/armonia-logo-ljost.svg" alt={f.fyrirtaeki} width="484" height="120" />
                 </a>
               </li>
               <li>

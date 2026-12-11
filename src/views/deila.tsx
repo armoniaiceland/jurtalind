@@ -68,8 +68,7 @@ export function Kynningar() {
               <a class="kynning" href={a.slod}>
                 <img class="kynning-mynd" src={a.mynd} alt={a.myndTexti} width="800" height="420" loading="lazy" />
                 <span class="kynning-nafn">
-                  <img class="kynning-merki" src="/myndir/armonia-merki.svg" alt="" width="36" height="36" />
-                  {a.nafn}
+                  <img class="kynning-logo" src={a.logo} alt={a.nafn} width={a.logoBreidd} height="120" />
                 </span>
                 <span class="kynning-texti">{a.texti}</span>
                 <span class="kynning-or vidmot">{a.len} <span aria-hidden="true">→</span></span>
