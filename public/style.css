@@ -201,8 +201,8 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .takki.auka { background: transparent; color: inherit; border: 1px solid currentColor; }
 .takki.auka:hover { background: transparent; }
 .takki.haetta { background: transparent; color: var(--rau); border: 1px solid var(--rau); }
-.tengill { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .4s; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
-.tengill:hover { background-size: 100% 1px; }
+.tengill, .fotur-valmynd a { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .4s; border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.tengill:hover, .fotur-valmynd a:hover { background-size: 100% 1px; }
 
 /* --- Forsíða: tvískipt hetja ------------------------------------------- */
 .hetja { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; height: 78vh; max-height: 820px; overflow: hidden; }
@@ -375,7 +375,7 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .fotur a { text-decoration: none; }
 .fotur .nedst { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--b-2); margin-top: var(--b-6); padding-top: var(--b-3); border-top: 1px solid var(--strik-dokkt); color: var(--ljos); }
 .fotur .breyta { color: var(--sitrona); }
-.fotur nav { display: flex; flex-direction: column; gap: var(--b-1); }
+.fotur nav { display: flex; flex-direction: column; align-items: flex-start; gap: var(--b-1); }
 @media (max-width: 760px) { .fotur .dalkar { grid-template-columns: 1fr; gap: var(--b-4); } }
 
 /* --- Hreyfing ------------------------------------------------------------ */
@@ -855,35 +855,36 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 
 /* --- Verkfæraspjöld (Jurtabókin, Taktu þátt, forsíðan) ---------------- */
 .kafli .verkfaeri { margin-top: 0; align-self: start; }
-.verkfaeri { list-style: none; margin: var(--b-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--b-2); }
-@media (max-width: 900px) { .verkfaeri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.verkfaeri-spjald { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: var(--b-2); row-gap: var(--b-1); align-content: start; height: 100%; padding: var(--b-3); padding-right: var(--b-5); text-decoration: none; color: var(--krem); background: var(--mosi); border: 1px solid var(--mosi); transition: transform .5s var(--mjukt), border-color .3s; }
-/* Dekkri grænn flötur rís upp og sítrónulína teygir sig eftir botninum þegar bent er á spjaldið. */
-.verkfaeri-spjald::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--mosi-dokkur); transform: translateY(101%); transition: transform .6s var(--mjukt); }
-.verkfaeri-spjald::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sitrona); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--mjukt); }
-.verkfaeri-spjald:hover, .verkfaeri-spjald:focus-visible { transform: translateY(-4px); border-color: var(--sitrona); }
+/* Ritstjórnarleg röð: lína á milli, tákn í hring, titill og lýsing, ör sem rennur til hægri. */
+.verkfaeri { list-style: none; margin: var(--b-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--b-5); }
+.verkfaeri li { border-bottom: 1px solid var(--strik); }
+.verkfaeri li:nth-child(-n+2) { border-top: 1px solid var(--strik); }
+.verkfaeri-spjald { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--b-2); row-gap: 2px; align-items: center; align-content: center; height: 100%; padding: var(--b-3) var(--b-1); text-decoration: none; color: var(--blek); }
+/* Ljós flötur rennur inn frá vinstri þegar bent er á röðina. */
+.verkfaeri-spjald::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--krem-2); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--mjukt); }
 .verkfaeri-spjald:hover::before, .verkfaeri-spjald:focus-visible::before { transform: none; }
-.verkfaeri-spjald:hover::after, .verkfaeri-spjald:focus-visible::after { transform: scaleX(1); }
-.verkfaeri-takn { grid-row: span 2; color: var(--sitrona); transition: transform .6s var(--mjukt); animation: anda 5s ease-in-out infinite; }
-.verkfaeri li:nth-child(2) .verkfaeri-takn { animation-delay: -1s; }
-.verkfaeri li:nth-child(3) .verkfaeri-takn { animation-delay: -2s; }
-.verkfaeri li:nth-child(4) .verkfaeri-takn { animation-delay: -3s; }
-.verkfaeri li:nth-child(5) .verkfaeri-takn { animation-delay: -4s; }
-.verkfaeri-spjald:hover .verkfaeri-takn, .verkfaeri-spjald:focus-visible .verkfaeri-takn { transform: scale(1.15) rotate(-8deg); }
-.verkfaeri-titill { font-family: var(--letur-grotesk); font-weight: 700; font-size: var(--l-vidmot); line-height: 1.2; transition: color .3s; }
-.verkfaeri-spjald:hover .verkfaeri-titill, .verkfaeri-spjald:focus-visible .verkfaeri-titill { color: var(--sitrona); }
-.verkfaeri-lysing { font-size: var(--l-smatt); color: var(--ljos); line-height: 1.4; }
-.verkfaeri-or { position: absolute; top: var(--b-3); right: var(--b-3); font-family: var(--letur-grotesk); color: var(--sitrona); opacity: 0; transform: translateX(-10px); transition: opacity .3s, transform .5s var(--mjukt); }
-.verkfaeri-spjald:hover .verkfaeri-or, .verkfaeri-spjald:focus-visible .verkfaeri-or { opacity: 1; transform: none; }
-.dokkt .verkfaeri-spjald { background: var(--mosi-dokkur); border-color: var(--strik-dokkt); }
-.dokkt .verkfaeri-spjald::before { background: var(--mosi); }
+.verkfaeri-takn { grid-row: span 2; box-sizing: content-box; padding: 11px; border: 1px solid var(--mosi); border-radius: 50%; color: var(--mosi); transition: background-color .4s, color .4s, transform .6s var(--mjukt); }
+.verkfaeri-spjald:hover .verkfaeri-takn, .verkfaeri-spjald:focus-visible .verkfaeri-takn { background: var(--mosi); color: var(--sitrona); transform: rotate(-8deg); }
+.verkfaeri-titill { grid-column: 2; font-family: var(--letur-grotesk); font-weight: 700; font-size: var(--l-vidmot); line-height: 1.25; }
+.verkfaeri-lysing { grid-column: 2; font-size: var(--l-smatt); color: var(--blek-2); line-height: 1.4; }
+.verkfaeri-or { grid-column: 3; grid-row: 1 / span 2; font-family: var(--letur-grotesk); font-size: var(--l-vidmot); color: var(--mosi); transition: transform .5s var(--mjukt); }
+.verkfaeri-spjald:hover .verkfaeri-or, .verkfaeri-spjald:focus-visible .verkfaeri-or { transform: translateX(6px); }
+.dokkt .verkfaeri li { border-color: var(--strik-dokkt); }
+.dokkt .verkfaeri-spjald { color: var(--krem); }
+.dokkt .verkfaeri-spjald::before { background: var(--mosi-dokkur); }
+.dokkt .verkfaeri-takn { border-color: var(--sitrona); color: var(--sitrona); }
+.dokkt .verkfaeri-spjald:hover .verkfaeri-takn, .dokkt .verkfaeri-spjald:focus-visible .verkfaeri-takn { background: var(--sitrona); color: var(--mosi-dokkur); }
+.dokkt .verkfaeri-lysing { color: var(--ljos); }
+.dokkt .verkfaeri-or { color: var(--sitrona); }
+@media (max-width: 900px) {
+  .verkfaeri { grid-template-columns: minmax(0, 1fr); }
+  .verkfaeri li:nth-child(2) { border-top: 0; }
+}
 @media (max-width: 560px) {
   .verkfaeri { margin-top: var(--b-4); }
-  .verkfaeri-spjald { grid-template-columns: 1fr; padding: var(--b-2); }
-  .verkfaeri-or { display: none; }
-  .verkfaeri-takn { grid-row: auto; }
-  .verkfaeri-lysing { display: none; }
+  .verkfaeri-spjald { padding: var(--b-2) 0; }
 }
+@media (prefers-reduced-motion: reduce) { .verkfaeri-spjald::before, .verkfaeri-takn, .verkfaeri-or { transition: none; } }
 .valmynd-simi .undirvalmynd { list-style: none; margin: 0 0 var(--b-1); padding: 0 0 0 var(--b-3); border-left: 1px solid var(--strik-dokkt); font-size: var(--l-vidmot); }
 .valmynd-simi .undirvalmynd a { display: block; padding: calc(var(--b-1) * .75) 0; text-decoration: none; opacity: .85; }
 .valmynd-simi .undirvalmynd a:hover { opacity: 1; color: var(--sitrona); }
