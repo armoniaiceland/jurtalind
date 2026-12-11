@@ -379,6 +379,8 @@ export const vefur = {
     afskraHnappur: 'Afskrá mig',
     afskrad: 'Þú hefur verið afskráð(ur)',
     afskradTexti: 'Þú færð ekki fleiri pósta frá Jurtalind. Netfanginu þínu hefur verið eytt af listanum.',
+    biladTitill: 'Ekki tókst að skrá',
+    biladTexti: 'Eitthvað fór úrskeiðis hjá okkur og skráningin vistaðist ekki. Reyndu aftur eftir smástund.',
     ogildur: 'Tengillinn er ekki lengur gildur',
     ogildurTexti: 'Hann gæti hafa verið notaður nú þegar. Þú getur skráð þig aftur hér að neðan.',
     aForsidu: 'Á forsíðu →',

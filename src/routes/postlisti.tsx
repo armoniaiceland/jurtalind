@@ -19,7 +19,7 @@ const P = vefur.postlisti
 const UPPRUNAR = ['gluggi', 'sida', 'dagatal', 'fotur'] as const
 const LYKILL = /^[A-Za-z0-9_-]{20,64}$/
 
-async function sida(c: Context<AppEnv>, o: { titill: string; texti: string; form?: boolean; hnappur?: { action: string; texti: string }; villa?: boolean; stada?: 200 | 400 | 404 }) {
+async function sida(c: Context<AppEnv>, o: { titill: string; texti: string; form?: boolean; hnappur?: { action: string; texti: string }; villa?: boolean; stada?: 200 | 400 | 404 | 503 }) {
   const t = await saekjaTexta(c.env.DB)
   c.header('Cache-Control', 'no-store')
   return c.html(
@@ -45,6 +45,12 @@ async function sida(c: Context<AppEnv>, o: { titill: string; texti: string; form
     o.stada ?? 200,
   )
 }
+
+// Ef gagnagrunnurinn bregst (t.d. áður en töflurnar eru komnar) fær lesandinn skýr skilaboð, ekki villusíðu.
+postlisti.onError((villa, c) => {
+  console.error('Póstlisti:', villa)
+  return sida(c, { titill: P.biladTitill, texti: P.biladTexti, stada: 503 })
+})
 
 postlisti.get('/postlisti', (c) => sida(c, { titill: P.titill, texti: P.inngangur, form: true }))
 
