@@ -186,8 +186,8 @@ export const vefur = {
   kynningar: {
     merki: 'Hjá Guðný Láru',
     atridi: [
-      { nafn: 'Armonia', slod: 'https://armonia.is', len: 'armonia.is', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
-      { nafn: 'Armonia Retreats', slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', texti: 'Dagsferðir og lengri kyrrðardvalir á Suðurlandi, í kofanum við Kerið: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
+      { nafn: 'Armonia', slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'Slegið á gong í tónheilun', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
+      { nafn: 'Armonia Retreats', slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir á Suðurlandi, í kofanum við Kerið: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
     ],
   },
   verkfaeri: {
@@ -844,6 +844,10 @@ export const breytanlegirTextar = [
       'Rætur fjölskyldu minnar liggja á Austfjörðum, mamma er frá Seyðisfirði og pabbi frá Reyðarfirði, en ég ólst líka upp í Grímsnesi og þekki fjöllin þar eins og handarbakið á mér. Mamma vann við garðyrkju á Sólheimum og saman ræktuðum við tré, jurtir og blóm í brekku við sveitabæinn. Seinna vann ég sjálf við lífræna ræktun í Skjóli Skyggnis.',
       'Í kennaranáminu við Háskólann á Akureyri gerði ég mitt eigið herbaríum, sem ég á enn. Síðar sótti ég jurtagöngur og námskeið, kynnti mér kínverska læknisfræði og lærði loks í Skóla grasakonunnar (HerbWoman). Lokaverkefnið mitt þaðan, [Rætur þekkingar](/skjol/raetur-thekkingar.pdf), er materia medica um tíu íslenskar lækningajurtir, og [greinarnar um þær hér á vefnum](/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir) byggja á því.',
       'Ég er líka tónlistarkona, jógakennari (Nidra og Yin) og listakona. Með Stefáni Erni held ég kirtan, tónheilun og retreat í Grímsnesi. Nánar á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
+      '## Tónheilun, reiki og jóga',
+      'Auk grasafræðinnar er ég reikimeistari og tónheilari og kenni yoga nidra og yin yoga. Í tónheilun leik ég á gong og söngskálar á meðan þú liggur og hvílist, og hljóðið hjálpar líkama og huga að slaka á. Reiki er mild heilun með höndunum, og yoga nidra og yin yoga eru róleg, djúp slökun og teygjur. Í Armonia, skammt frá Kerinu, tökum við á móti einstaklingum og hópum í einkatíma, dagsferðir og lengri dvöl í náttúrunni.',
+      '## Bókaðu tíma',
+      'Í tíma hjá mér getum við rætt heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar, te, seyði og smyrsl úr íslenskum jurtum, tínslu, þurrkun og geymslu, eða átt saman stund í tónheilun og slökun. Tími hjá grasakonu kemur ekki í stað læknisþjónustu. [Sendu ósk um tíma](/boka) og ég hef samband.',
     ].join('\n\n'),
   },
   { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Íslenskar nytjajurtir og sveppir með sögu: jurtir sem fólk hefur tínt um aldir til matar, í te, til litunar og sér til heilsubótar og heilunar, eins og lýst er í gömlu bókunum og alþýðuhefðinni. Ein síða á hverja tegund: einkenni, búsvæði, tínslutími, gömul ráð og hvað ber að varast.' },

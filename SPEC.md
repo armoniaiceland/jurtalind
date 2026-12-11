@@ -682,7 +682,7 @@ Hvert spil hefur:
 ## 6l. Deilitakkar og kynningarpláss (11. desember 2026)
 
 - Neðst á greinum, uppskriftum, jurtasíðum, spilum, bókasíðum, Grasavís og leikjunum eru deilitakkar: Facebook, X, Pinterest (þegar síðan hefur mynd) og tölvupóstur. Þeir eru venjulegir tenglar og virka án JavaScript. Í vöfrum sem styðja Web Share API (aðallega símum) birtist líka „Deila…“ (`/deila.js`), sem opnar deiliglugga tækisins (Messenger, Instagram o.fl.). Lokasíða leiksins deilir stigunum.
-- Undir deilitökkunum og neðst á forsíðunni er kynningarpláss, „Hjá Guðný Láru“, með tenglum á armonia.is og retreatsiceland.com. Textinn er í `vefur.kynningar` í `src/i18n/is.ts`.
+- Undir deilitökkunum og neðst á forsíðunni er kynningarpláss, „Hjá Guðný Láru“, með tenglum á armonia.is og retreatsiceland.com. Textinn er í `vefur.kynningar` í `src/i18n/is.ts`. Hvort spjald hefur mynd af vef sínum (`public/myndir/kynning-*.webp`, úr og:image vefjanna). Deilitakkarnir hafa lítil merki miðlanna.
 
 ## 6k. Útbreiðslukort (10. desember 2026)
 
