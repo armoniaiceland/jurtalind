@@ -29,28 +29,40 @@ export type Notkunarfaersla = {
   sida: number
 }
 
-const VELJA = `SELECT n.id, n.kvilli, n.lysing_md, n.varud_md, n.heimild, n.grunnur, n.ema_slod, t.slug, t.heiti, t.sida
+const VELJA = `SELECT n.id, n.kvilli, n.kvilli_leit, n.lysing_md, n.varud_md, n.heimild, n.grunnur, n.ema_slod, t.slug, t.heiti, t.sida, t.leit
   FROM notkun n JOIN tegundir t ON t.id = n.tegund_id
   WHERE n.stada = 'birt' AND t.stada = 'birt'`
 
+/** Leitarorð úr fyrirspurn, eins og leitin notar þau. */
+function ordILeit(q: string): string[] {
+  return leitarord(leitartexti(q).split(' ').filter(Boolean)).slice(0, MEST_ORD)
+}
+
 /**
- * Birtar færslur þar sem öll leitarorðin finnast í kvillanum eða heiti tegundarinnar.
- * Orð má líka finna í gegnum samheiti (src/lib/kvillar.ts), t.d. „magaverkur“ → meltingartruflanir.
+ * Hvort færsla passar við öll leitarorðin: hvert orð finnst í kvillanum eða heiti tegundarinnar,
+ * eða samheiti þess í kvillanum (src/lib/kvillar.ts), t.d. „magaverkur“ → meltingartruflanir.
+ * Sama regla gildir um leitina og fjöldann í listanum „Allir kvillar“, svo talan þar sé alltaf
+ * jafn mörgum færslum og tengillinn sýnir.
  */
-export async function leitaNotkun(db: D1Database, q: string): Promise<Notkunarfaersla[]> {
-  const ord = leitarord(leitartexti(q).split(' ').filter(Boolean)).slice(0, MEST_ORD)
+function passar(ord: string[], f: { kvilli_leit: string | null; leit: string | null }): boolean {
+  const k = f.kvilli_leit ?? ''
+  const t = f.leit ?? ''
+  return ord.length > 0 && ord.every((o) => k.includes(o) || t.includes(o) || samheiti(o).some((s) => k.includes(s)))
+}
+
+type Rod = Notkunarfaersla & { kvilli_leit: string | null; leit: string | null }
+
+async function allarFaerslur(db: D1Database): Promise<Rod[]> {
+  return (await db.prepare(VELJA).all<Rod>()).results
+}
+
+/** Birtar færslur þar sem öll leitarorðin finnast (sjá `passar`). */
+export async function leitaNotkun(db: D1Database, q: string, allar?: Rod[]): Promise<Notkunarfaersla[]> {
+  const ord = ordILeit(q)
   if (!ord.length) return []
-  const gildi: string[] = []
-  const breyta = (v: string) => `?${gildi.push(`%${v}%`)}`
-  const skilyrdi = ord
-    .map((o) => {
-      const ord1 = breyta(o)
-      const auka = samheiti(o).map((k) => ` OR n.kvilli_leit LIKE ${breyta(k)}`).join('')
-      return ` AND (n.kvilli_leit LIKE ${ord1} OR t.leit LIKE ${ord1}${auka})`
-    })
-    .join('')
-  const { results } = await db.prepare(VELJA + skilyrdi).bind(...gildi).all<Notkunarfaersla>()
-  return results.sort((a, b) => islenskRod(a.kvilli, b.kvilli) || islenskRod(a.heiti, b.heiti))
+  return (allar ?? (await allarFaerslur(db)))
+    .filter((f) => passar(ord, f))
+    .sort((a, b) => islenskRod(a.kvilli, b.kvilli) || islenskRod(a.heiti, b.heiti))
 }
 
 export async function notkunTegundar(db: D1Database, tegundId: number): Promise<Notkunarfaersla[]> {
@@ -113,18 +125,14 @@ export function NotkunFaersla(props: { f: Notkunarfaersla; fyrirsogn: 'tegund' |
 notkun.get('/notkun', async (c) => {
   const db = c.env.DB
   const q = (c.req.query('q') ?? '').trim().slice(0, 100)
-  const [t, upplysingasidur, kvillar, radir] = await Promise.all([
-    saekjaTexta(db),
-    birtarSidur(db),
-    db
-      .prepare(
-        `SELECT n.kvilli, COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id
-         WHERE n.stada = 'birt' AND t.stada = 'birt' GROUP BY n.kvilli_leit`,
-      )
-      .all<{ kvilli: string; n: number }>(),
-    q ? leitaNotkun(db, q) : Promise.resolve([]),
-  ])
-  const listi = kvillar.results.sort((a, b) => islenskRod(a.kvilli, b.kvilli))
+  const [t, upplysingasidur, allar] = await Promise.all([saekjaTexta(db), birtarSidur(db), allarFaerslur(db)])
+  const radir = q ? await leitaNotkun(db, q, allar) : []
+  // Einn liður á hvern kvilla; fjöldinn er sá sem tengillinn (leit að heiti kvillans) sýnir.
+  const kvillar = new Map<string, string>()
+  for (const f of allar) if (f.kvilli_leit && !kvillar.has(f.kvilli_leit)) kvillar.set(f.kvilli_leit, f.kvilli)
+  const listi = [...kvillar.values()]
+    .map((kvilli) => ({ kvilli, n: allar.filter((f) => passar(ordILeit(kvilli), f)).length }))
+    .sort((a, b) => islenskRod(a.kvilli, b.kvilli))
   return c.html(
     <Rammi t={t} titill={q ? `${N.titill}: ${q}` : N.titill} virk="jurtir" breyta="/admin/notkun">
       <section class="efnishaus">
