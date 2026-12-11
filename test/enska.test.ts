@@ -13,6 +13,18 @@ beforeAll(async () => {
        (2, 'othydd-jurt', 'Óþýdd', NULL, NULL, NULL, 'jurt', 'jurt', 1, 'birt', 'othydd')`,
     ),
     env.DB.prepare("INSERT INTO nytjar (tegund_id, nytjar) VALUES (1, 'te'), (2, 'te')"),
+    env.DB.prepare('DELETE FROM spil'),
+    env.DB.prepare('DELETE FROM greinar'),
+    env.DB.prepare('DELETE FROM uppskriftir'),
+    env.DB.prepare(
+      `INSERT INTO greinar (slug, titill, flokkur, inngangur_md, meginmal_md, stada, birt_at) VALUES
+       ('jurtir-og-svefn', 'Jurtir og svefn', 'pistill', 'Svefninn.', 'Texti.', 'birt', '2026-01-01'),
+       ('othydd-grein', 'Óþýdd grein', 'saga', 'Inngangur.', 'Texti.', 'birt', '2026-01-02')`,
+    ),
+    env.DB.prepare("INSERT INTO uppskriftir (slug, titill, tegund, hraefni_md, adferd_md, stada) VALUES ('blodbergste', 'Blóðbergste', 'te', '- blóðberg', '1. Hellið', 'birt')"),
+    env.DB.prepare(
+      "INSERT INTO spil (slug, tegund_id, thema, sjon, heilraedi, spurning, stada) VALUES ('blodberg-ad-muna', 1, 'Að muna', 'Sjón.', 'Heilræði.', 'Spurning?', 'birt'), ('othytt-spil', 1, 'Óþýtt', 'S.', 'H.', 'S?', 'birt')",
+    ),
   ])
 })
 
@@ -48,9 +60,34 @@ describe('enski vefurinn undir /en', () => {
   })
 
   it('síður sem eru ekki til á ensku vísa á íslensku síðuna', async () => {
-    const r = await fetchW('/en/greinar')
+    const r = await fetchW('/en/baekur')
     expect(r.status).toBe(302)
-    expect(new URL(r.headers.get('location')!, 'https://jurtalind.test').pathname).toBe('/greinar')
+    expect(new URL(r.headers.get('location')!, 'https://jurtalind.test').pathname).toBe('/baekur')
+  })
+
+  it('greinar og uppskriftir á ensku, aðeins þær þýddu', async () => {
+    const listi = await (await fetchW('/en/greinar')).text()
+    expect(listi).toContain('Herbs and sleep')
+    expect(listi).toContain('href="/en/greinar/jurtir-og-svefn"')
+    expect(listi).toContain('href="/en/uppskriftir/blodbergste"')
+    expect(listi).not.toContain('othydd-grein')
+    const g = await (await fetchW('/en/greinar/jurtir-og-svefn')).text()
+    expect(g).toContain('<h1>Herbs and sleep</h1>')
+    expect(g).toContain('Valerian')
+    expect((await fetchW('/en/greinar/othydd-grein')).status).toBe(404)
+    const u = await (await fetchW('/en/uppskriftir/blodbergste')).text()
+    expect(u).toContain('<h1>Arctic thyme tea</h1>')
+    expect(u).toContain('<h2>Ingredients</h2>')
+  })
+
+  it('Grasavís-spilin á ensku', async () => {
+    const h = await (await fetchW('/en/grasavis/blodberg-ad-muna')).text()
+    expect(h).toContain('Remembering')
+    expect(h).toContain('Which scent carries you home?')
+    expect(h).toContain('Arctic thyme')
+    expect((await fetchW('/en/grasavis/othytt-spil')).status).toBe(404)
+    const r = await fetchW('/en/grasavis/draga', { method: 'POST' })
+    expect(new URL(r.headers.get('location')!, 'https://jurtalind.test').pathname).toBe('/en/grasavis/blodberg-ad-muna')
   })
 
   it('innri tungumálahausinn er hunsaður utan frá', async () => {
