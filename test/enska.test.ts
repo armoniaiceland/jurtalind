@@ -90,6 +90,13 @@ describe('enski vefurinn undir /en', () => {
     expect(new URL(r.headers.get('location')!, 'https://jurtalind.test').pathname).toBe('/en/grasavis/blodberg-ad-muna')
   })
 
+  it('bókunarsíðan á ensku, líka kaflinn um Guðný Láru', async () => {
+    const h = await (await fetchW('/en/boka')).text()
+    expect(h).toContain('About Guðný Lára')
+    expect(h).toContain('is a herbalist, Reiki master and sound healer')
+    expect(h).not.toContain('Hvað má ræða í tíma')
+  })
+
   it('innri tungumálahausinn er hunsaður utan frá', async () => {
     const h = await (await fetchW('/jurtir', { headers: { 'x-jurtalind-tungumal': 'en' } })).text()
     expect(h).toContain('<html lang="is"')

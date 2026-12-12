@@ -428,6 +428,7 @@ export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lyki
   ].join('\n\n'),
   'sidur.jurtir_inngangur':
     'Icelandic useful plants and mushrooms with a history: plants people have picked for centuries for food, tea, dyeing and for health and healing, as described in the old books and folk tradition. One page for each species: features, habitat, picking time, old remedies and what to beware of.',
+  'sidur.boka_um': vefur.timabokun!.um!,
   'sidur.boka_inngangur':
     'Would you like a session with Guðný Lára, herbalist? Do you have questions about health or the healing power of nature? Send a request and tell us briefly what you would like to talk about. Guðný Lára will contact you and you will find a day and time that suits you. Sessions can be held in English.',
   'sidur.personuvernd': [
