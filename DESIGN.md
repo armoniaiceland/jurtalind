@@ -23,18 +23,18 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 
 ## Litir
 
-Litaþemað er **Hraun og gull** (frá 12. desember 2026): næstum svartur hraunlitur á dökkum flötum, sandgyllt áhersla og hlýr moldarbrúnn litur fyrir merkimiða á ljósum grunni. Sítrónugult þótti of líkt Olís, dökkgrænt með gylltu of líkt grasakonan.is, og kórall gekk ekki. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--mosi` er nú hraunlitur og `--sitrona` sandgyllt.
+Litaþemað er **Mosabrúnt og gull** (frá 12. desember 2026): brúnn litur með grænum blæ á dökkum flötum, sandgyllt áhersla og hlýr moldarbrúnn litur fyrir merkimiða á ljósum grunni. Sítrónugult þótti of líkt Olís, dökkgrænt með gylltu of líkt grasakonan.is, kórall gekk ekki og hraunlitur var of dökkur. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--mosi` er nú mosabrúnt og `--sitrona` sandgyllt.
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
-| `--mosi` | `#2C2A27` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
-| `--mosi-dokkur` | `#211F1D` | Borðar, myndastaðgenglar, skuggaspjöld |
+| `--mosi` | `#3F4334` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
+| `--mosi-dokkur` | `#33362A` | Borðar, myndastaðgenglar, skuggaspjöld |
 | `--krem` | `#F2EADA` | Ljós grunnur og texti á dökkum flötum |
 | `--krem-2` | `#EDE4CC` | Ljós svæði sem þurfa að skera sig frá |
 | `--strik` | `#D9CDB2` | Fín strik milli atriða á ljósum grunni |
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
-| `--ljos` | `#C7C2B8` | Aukatexti á dökkum grunni |
+| `--ljos` | `#CFCBBE` | Aukatexti á dökkum grunni |
 | `--sitrona` | `#D8B46A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
 | `--rau` | `#7C5A2E` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
