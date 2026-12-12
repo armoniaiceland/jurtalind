@@ -23,7 +23,7 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 
 ## Litir
 
-Litaþemað heitir **Blóðberg** (frá 12. desember 2026): dökkur, gráleitur salvíugrænn grunnur með mjúkri ferskjulitri áherslu, eins og blóm blóðbergsins. Eldra þemað (skærgrænt með sítrónugulu) þótti of líkt Olís. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt svo ekki þyrfti að breyta öllum stílum; `--sitrona` er nú ferskjulitur.
+Litaþemað heitir **Blóðberg** (frá 12. desember 2026): dökkur, gráleitur salvíugrænn grunnur með sandgylltri áherslu (úr þemanu Fjöru). Eldra þemað (skærgrænt með sítrónugulu) þótti of líkt Olís. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt svo ekki þyrfti að breyta öllum stílum; `--sitrona` er nú sandgyllt.
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
@@ -35,7 +35,7 @@ Litaþemað heitir **Blóðberg** (frá 12. desember 2026): dökkur, gráleitur 
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
 | `--ljos` | `#BCCDC6` | Aukatexti á dökkum grunni |
-| `--sitrona` | `#EDAE8F` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
+| `--sitrona` | `#D8B46A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
 | `--rau` | `#A6452A` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
 

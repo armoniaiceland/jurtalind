@@ -82,7 +82,7 @@ export function stadfestingarpostur(netfang: string, lykill: string): Postur {
     P.stadfestingEfni,
     `<h1 style="font-family:Helvetica,Arial,sans-serif;font-size:26px;line-height:1.2;margin:0 0 16px">${esc(P.stadfestingEfni)}</h1>
 <p>${esc(P.stadfestingTexti)}</p>
-<p style="margin:24px 0"><a href="${slod}" style="display:inline-block;background:#EDAE8F;color:#1C1612;padding:12px 20px;font-family:Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none">${esc(P.stadfestaHnappur)}</a></p>
+<p style="margin:24px 0"><a href="${slod}" style="display:inline-block;background:#D8B46A;color:#1C1612;padding:12px 20px;font-family:Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none">${esc(P.stadfestaHnappur)}</a></p>
 <p style="font-size:14px;color:#5E5446">${esc(P.stadfestingEkki)}</p>`,
     esc(P.postFotur),
   )
