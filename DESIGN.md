@@ -23,20 +23,20 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 
 ## Litir
 
-Litaþemað er **Mosi og kórall** (frá 12. desember 2026): upphaflegi mosagræni liturinn með hlýrri kóral- eða ferskjulitri áherslu. Sítrónugula áherslan þótti of lík Olís og sandgyllt of lík grasakonan.is. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--sitrona` er nú kórallitur.
+Litaþemað er **Hraun og mosi** (frá 12. desember 2026): næstum svartur hraunlitur á dökkum flötum, ljós mosagræn áhersla og hlýr moldarbrúnn litur fyrir merkimiða á ljósum grunni. Sítrónugult þótti of líkt Olís, dökkgrænt með gylltu of líkt grasakonan.is, og kórall gekk ekki. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--mosi` er nú hraunlitur og `--sitrona` ljós mosi.
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
-| `--mosi` | `#1A4D2E` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
-| `--mosi-dokkur` | `#143D24` | Borðar, myndastaðgenglar, skuggaspjöld |
+| `--mosi` | `#2C2A27` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
+| `--mosi-dokkur` | `#211F1D` | Borðar, myndastaðgenglar, skuggaspjöld |
 | `--krem` | `#F2EADA` | Ljós grunnur og texti á dökkum flötum |
 | `--krem-2` | `#EDE4CC` | Ljós svæði sem þurfa að skera sig frá |
 | `--strik` | `#D9CDB2` | Fín strik milli atriða á ljósum grunni |
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
-| `--ljos` | `#B9CBBE` | Aukatexti á dökkum grunni |
-| `--sitrona` | `#F4A98A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
-| `--rau` | `#B83A1A` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
+| `--ljos` | `#C7C2B8` | Aukatexti á dökkum grunni |
+| `--sitrona` | `#A8BC7E` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
+| `--rau` | `#7C5A2E` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
 
 `--sitrona` er aldrei textalitur á ljósum grunni (of lítil skerpa). Á `--mosi` hefur hann nægilega skerpu fyrir texta. Engin dökk útgáfa er gerð sérstaklega, því vefurinn er þegar að hluta dökkur.

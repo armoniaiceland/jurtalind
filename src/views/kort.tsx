@@ -57,7 +57,7 @@ export function Utbreidslukort(props: { heiti: string; reitir: string[]; fundir?
 
 // Sjálfstæða SVG-skráin (/kort.svg) er notuð sem <input type="image"> í innsendingarforminu.
 // Hún getur ekki lesið CSS vefsins, svo litirnir eru hér, sömu gildi og í DESIGN.md.
-const LITIR = { mosi: '#1A4D2E', krem: '#F2EADA', strik: '#D9CDB2', sitrona: '#F4A98A', blek: '#1C1612' } as const
+const LITIR = { mosi: '#2C2A27', krem: '#F2EADA', strik: '#D9CDB2', sitrona: '#A8BC7E', blek: '#1C1612' } as const
 
 /** Smellikortið: Ísland með fínu reitaneti og völdum reit merktum. */
 export function smellikortSvg(valinn: string | null) {
