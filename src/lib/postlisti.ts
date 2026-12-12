@@ -69,7 +69,7 @@ function snid(titill: string, meginmal: string, nedst: string): string {
   return `<!DOCTYPE html><html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(titill)}</title></head>
 <body style="margin:0;padding:0;background:#F2EADA;color:#1C1612;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55">
 <div style="max-width:600px;margin:0 auto;padding:32px 24px">
-<p style="margin:0 0 24px;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:22px;color:#1A4D2E"><a href="${VEFUR}" style="color:#1A4D2E;text-decoration:none">Jurtalind</a></p>
+<p style="margin:0 0 24px;font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:22px;color:#2E4A42"><a href="${VEFUR}" style="color:#2E4A42;text-decoration:none">Jurtalind</a></p>
 ${meginmal}
 <hr style="border:0;border-top:1px solid #D9CDB2;margin:32px 0 16px">
 <p style="font-family:Helvetica,Arial,sans-serif;font-size:13px;color:#5E5446">${nedst}</p>
@@ -82,7 +82,7 @@ export function stadfestingarpostur(netfang: string, lykill: string): Postur {
     P.stadfestingEfni,
     `<h1 style="font-family:Helvetica,Arial,sans-serif;font-size:26px;line-height:1.2;margin:0 0 16px">${esc(P.stadfestingEfni)}</h1>
 <p>${esc(P.stadfestingTexti)}</p>
-<p style="margin:24px 0"><a href="${slod}" style="display:inline-block;background:#C8D400;color:#1C1612;padding:12px 20px;font-family:Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none">${esc(P.stadfestaHnappur)}</a></p>
+<p style="margin:24px 0"><a href="${slod}" style="display:inline-block;background:#EDAE8F;color:#1C1612;padding:12px 20px;font-family:Helvetica,Arial,sans-serif;font-weight:700;text-decoration:none">${esc(P.stadfestaHnappur)}</a></p>
 <p style="font-size:14px;color:#5E5446">${esc(P.stadfestingEkki)}</p>`,
     esc(P.postFotur),
   )
@@ -93,7 +93,7 @@ export function frettabrefspostur(netfang: string, lykill: string, titill: strin
   const afskra = `${VEFUR}/postlisti/afskra/${lykill}`
   const meginmal = algildirTenglar(md(efniMd))
     .replace(/<h2>/g, '<h2 style="font-family:Helvetica,Arial,sans-serif;font-size:21px;line-height:1.25;margin:28px 0 8px">')
-    .replace(/<a /g, '<a style="color:#1A4D2E" ')
+    .replace(/<a /g, '<a style="color:#2E4A42" ')
   const html = snid(
     titill,
     `<h1 style="font-family:Helvetica,Arial,sans-serif;font-size:28px;line-height:1.15;margin:0 0 16px">${esc(titill)}</h1>\n${meginmal}`,

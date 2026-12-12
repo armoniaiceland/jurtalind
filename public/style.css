@@ -8,17 +8,17 @@
 @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
 
 :root {
-  --mosi: #1A4D2E;
-  --mosi-dokkur: #143D24;
+  --mosi: #2E4A42;
+  --mosi-dokkur: #233A33;
   --krem: #F2EADA;
   --krem-2: #EDE4CC;
   --strik: #D9CDB2;
   --blek: #1C1612;
   --blek-2: #5E5446;
-  --ljos: #B9CBBE;
-  --sitrona: #C8D400;
-  --sitrona-ljos: #DCE84A;
-  --rau: #B83A1A;
+  --ljos: #BCCDC6;
+  --sitrona: #EDAE8F;
+  --sitrona-ljos: #F5C6AE;
+  --rau: #A6452A;
   --varud-ljos: #F6EEDF;
   --hvitt: #FFFFFF;
 
