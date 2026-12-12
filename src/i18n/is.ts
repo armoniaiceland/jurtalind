@@ -218,7 +218,7 @@ export const vefur = {
     merki: 'Hjá Guðný Láru',
     atridi: [
       { nafn: 'Armonia', logo: '/myndir/armonia-logo.svg', logoBreidd: 484, slod: 'https://armonia.is', len: 'armonia.is', mynd: '/myndir/kynning-armonia.webp', myndTexti: 'Slegið á gong í tónheilun', texti: 'Tónheilun, hugleiðsla og kirtan á Selfossi, fyrir einstaklinga og hópa. Einkatímar, dagsferðir og dvöl í náttúrunni.' },
-      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri kyrrðardvalir í Grímsnesi: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
+      { nafn: 'Armonia Retreats', logo: '/myndir/armonia-retreats-logo.svg', logoBreidd: 855, slod: 'https://www.retreatsiceland.com', len: 'retreatsiceland.com', mynd: '/myndir/kynning-retreats.webp', myndTexti: 'Norðurljós yfir jökullóni', texti: 'Dagsferðir og lengri retreat í Grímsnesi: tónheilun, hugleiðsla, kakó- og eldathafnir.' },
     ],
   },
   verkfaeri: {
@@ -711,7 +711,7 @@ export const vefur = {
           titill: 'The Armonia Method: A Guide to Wellness and Self-Healing',
           hofundur: 'Stefán Örn Viðarsson og Guðný Lára Gunnarsdóttir',
           ar: '2026',
-          lysing: 'Leiðarvísir Armonia um vellíðan og sjálfsheilun, á ensku: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir kyrrðardvalir Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
+          lysing: 'Leiðarvísir Armonia um vellíðan og sjálfsheilun, á ensku: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir retreat hjá Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
           slod: '/baekur/the-armonia-method',
           hvar: '',
           mynd: '/myndir/kapa-armonia-method.webp',
@@ -861,7 +861,7 @@ export const vefur = {
         ar: '2026',
         utgafa: 'Armonia ehf., Reykjavík 2026. Á ensku.',
         lysing:
-          'Leiðarvísir Armonia um vellíðan og sjálfsheilun: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir kyrrðardvalir Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
+          'Leiðarvísir Armonia um vellíðan og sjálfsheilun: hugleiðsla, öndun, jarðtenging, tónheilun, reiki, svefn, gufa og kalt vatn, lækningajurtir og íslenskar jurtir norðursins. Bókin varð til sem handbók fyrir retreat hjá Armonia. Nokkrar greinar hér á vefnum byggja á henni.',
       },
       'um-islenzkar-drykkurtir': {
         titill: 'Um íslenzkar drykkurtir',
