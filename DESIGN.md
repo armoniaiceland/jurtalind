@@ -23,7 +23,7 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 
 ## Litir
 
-Litaþemað er **Hraun og mosi** (frá 12. desember 2026): næstum svartur hraunlitur á dökkum flötum, ljós mosagræn áhersla og hlýr moldarbrúnn litur fyrir merkimiða á ljósum grunni. Sítrónugult þótti of líkt Olís, dökkgrænt með gylltu of líkt grasakonan.is, og kórall gekk ekki. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--mosi` er nú hraunlitur og `--sitrona` ljós mosi.
+Litaþemað er **Hraun og gull** (frá 12. desember 2026): næstum svartur hraunlitur á dökkum flötum, sandgyllt áhersla og hlýr moldarbrúnn litur fyrir merkimiða á ljósum grunni. Sítrónugult þótti of líkt Olís, dökkgrænt með gylltu of líkt grasakonan.is, og kórall gekk ekki. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--mosi` er nú hraunlitur og `--sitrona` sandgyllt.
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
@@ -35,7 +35,7 @@ Litaþemað er **Hraun og mosi** (frá 12. desember 2026): næstum svartur hraun
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
 | `--ljos` | `#C7C2B8` | Aukatexti á dökkum grunni |
-| `--sitrona` | `#A8BC7E` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
+| `--sitrona` | `#D8B46A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
 | `--rau` | `#7C5A2E` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
 
