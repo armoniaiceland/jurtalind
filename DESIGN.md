@@ -23,20 +23,20 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
 
 ## Litir
 
-Litaþemað heitir **Blóðberg** (frá 12. desember 2026): dökkur, gráleitur salvíugrænn grunnur með sandgylltri áherslu (úr þemanu Fjöru). Eldra þemað (skærgrænt með sítrónugulu) þótti of líkt Olís. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt svo ekki þyrfti að breyta öllum stílum; `--sitrona` er nú sandgyllt.
+Litaþemað er **Mosi og kórall** (frá 12. desember 2026): upphaflegi mosagræni liturinn með hlýrri kóral- eða ferskjulitri áherslu. Sítrónugula áherslan þótti of lík Olís og sandgyllt of lík grasakonan.is. Breytuheitin (`--mosi`, `--sitrona` o.s.frv.) héldust óbreytt; `--sitrona` er nú kórallitur.
 
 | Breyta | Gildi | Hlutverk |
 |---|---|---|
-| `--mosi` | `#2E4A42` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
-| `--mosi-dokkur` | `#233A33` | Borðar, myndastaðgenglar, skuggaspjöld |
+| `--mosi` | `#1A4D2E` | Aðallitur: haus, fótur, dökkir fletir, fyrirsagnir á ljósum grunni, tínsluræmur |
+| `--mosi-dokkur` | `#143D24` | Borðar, myndastaðgenglar, skuggaspjöld |
 | `--krem` | `#F2EADA` | Ljós grunnur og texti á dökkum flötum |
 | `--krem-2` | `#EDE4CC` | Ljós svæði sem þurfa að skera sig frá |
 | `--strik` | `#D9CDB2` | Fín strik milli atriða á ljósum grunni |
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
-| `--ljos` | `#BCCDC6` | Aukatexti á dökkum grunni |
-| `--sitrona` | `#D8B46A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
-| `--rau` | `#A6452A` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
+| `--ljos` | `#B9CBBE` | Aukatexti á dökkum grunni |
+| `--sitrona` | `#F4A98A` | Áhersla: aðaltakki, virkur tengill, núverandi mánuður, merkimiðar á dökkum grunni |
+| `--rau` | `#B83A1A` | Merkimiðar og upphafsstafir á ljósum grunni, rönd á varúðartexta |
 | `--varud-ljos` | `#F6EEDF` | Bakgrunnur varúðartexta |
 
 `--sitrona` er aldrei textalitur á ljósum grunni (of lítil skerpa). Á `--mosi` hefur hann nægilega skerpu fyrir texta. Engin dökk útgáfa er gerð sérstaklega, því vefurinn er þegar að hluta dökkur.
