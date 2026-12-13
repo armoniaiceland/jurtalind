@@ -21,6 +21,7 @@ export function AdminRammi(props: { titill: string; virk?: Sida; skilabod?: stri
         <title>{`${props.titill} · ${admin.titill}`}</title>
         <link rel="stylesheet" href="/style.css" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script src="/admin.js" defer></script>
       </head>
       <body class="admin">

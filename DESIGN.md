@@ -18,7 +18,7 @@ Rúnuð horn (nema hringpunktar), mjúkir skuggar, „pillur“ utan um flokka, 
   - Síðan glóir dropinn hægt og hristist á um 7 sekúndna fresti.
   - Undir bendli fellur dropinn aftur.
 - Enginn undirtitill í merkinu. Nafn Guðnýjar kemur fram á um-síðunni og í síðufæti.
-- **Lítið tákn (favicon, 16–48 px):** `--krem` J á `--mosi`-ferningi.
+- **Lítið tákn (favicon, 16–48 px):** ljós spíra með tveimur laufum og gylltum dropa (`--sitrona`) ofan á, á ávölum `--mosi`-ferningi (`public/favicon.svg`). Fyrir heimaskjá síma er sama tákn á ferningi án ávalra horna í `public/apple-touch-icon.png` (180 px), því iOS ávalar hornin sjálft.
 - Kyrrstæða merkið er teiknað sem SVG (`public/merki.svg`, `public/favicon.svg`). Í hausnum er merkið sett saman úr letri og SVG-dropa, svo hægt sé að hreyfa dropann.
 
 ## Litir

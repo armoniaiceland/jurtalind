@@ -173,6 +173,7 @@ export function Rammi(props: {
         ))}
         <link rel="stylesheet" href="/style.css" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="alternate" type="application/rss+xml" title={vefur.sidur.grasakarfan} href="/grasakarfan/rss.xml" />
       </head>
       <body>

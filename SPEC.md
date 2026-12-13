@@ -782,6 +782,7 @@ jurtalind/
 │  ├─ fonts/              # Schibsted Grotesk og Source Serif 4 (woff2)
 │  ├─ merki.svg           # orðmerkið
 │  ├─ favicon.svg
+│  ├─ apple-touch-icon.png
 │  ├─ admin.js            # myndminnkun, hljóðupptaka, forskoðun
 │  └─ kort.js             # áfangi 3
 └─ test/                  # vitest + @cloudflare/vitest-pool-workers
