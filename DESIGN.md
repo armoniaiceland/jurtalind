@@ -31,6 +31,7 @@ Litaþemað er **Mosabrúnt og gull** (frá 12. desember 2026): brúnn litur me�
 | `--mosi-dokkur` | `#33362A` | Borðar, myndastaðgenglar, skuggaspjöld |
 | `--krem` | `#F2EADA` | Ljós grunnur og texti á dökkum flötum |
 | `--krem-2` | `#EDE4CC` | Ljós svæði sem þurfa að skera sig frá |
+| `--krem-ljos` | `#FAF6EE` | Texti á dökkum flötum (haus, fótur, borðar): aðeins ljósari en `--krem`, en ekki hreinhvítur |
 | `--strik` | `#D9CDB2` | Fín strik milli atriða á ljósum grunni |
 | `--blek` | `#1C1612` | Meginmál á ljósum grunni |
 | `--blek-2` | `#5E5446` | Aukatexti á ljósum grunni |
