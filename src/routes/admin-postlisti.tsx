@@ -68,7 +68,11 @@ export async function buaTilDrog(db: D1Database, m: number): Promise<{ titill: s
 
 adminPostlisti.get('/', async (c) => {
   const db = c.env.DB
-  const [s, bref] = await Promise.all([stodur(db), db.prepare('SELECT * FROM frettabref ORDER BY created_at DESC LIMIT 100').all<Bref>()])
+  const [s, bref, askr] = await Promise.all([
+    stodur(db),
+    db.prepare('SELECT * FROM frettabref ORDER BY created_at DESC LIMIT 100').all<Bref>(),
+    db.prepare("SELECT netfang, uppruni, COALESCE(stadfest_at, created_at) AS skrad FROM askrifendur WHERE stada = 'stadfest' ORDER BY skrad DESC").all<{ netfang: string; uppruni: string | null; skrad: string }>(),
+  ])
   const m = postmanudur()
   const sk = c.req.query('s')
   return c.html(
@@ -76,7 +80,8 @@ adminPostlisti.get('/', async (c) => {
       <p class="inngangur">{A.inngangur}</p>
       {!c.env.RESEND_API_KEY && <p class="skilabod villa">{A.enginLykill}</p>}
       <p class="vidmot">
-        <strong>{A.askrifendur(s.stadfest)}</strong> · {A.obirtir(s.obirt)} · {A.afskradir(s.afskrad)}
+        <strong>{A.askrifendur(s.stadfest)}</strong>
+        {s.obirt > 0 && <> · {A.obirtir(s.obirt)}</>} · {A.afskradir(s.afskrad)}
       </p>
       <div class="admin-hnappar">
         <form method="post" action="/admin/postlisti/nyr">
@@ -100,6 +105,28 @@ adminPostlisti.get('/', async (c) => {
             </li>
           ))}
         </ul>
+      )}
+      <h2>{A.netfong}</h2>
+      {askr.results.length === 0 ? (
+        <p class="aukatexti">{A.engirAskrifendur}</p>
+      ) : (
+        <>
+          <p class="aukatexti smatt">{A.netfongSkyring}</p>
+          <table class="askrifendatafla vidmot">
+            <thead>
+              <tr><th scope="col">{A.netfong}</th><th scope="col">{A.skrad}</th><th scope="col">{A.uppruni}</th></tr>
+            </thead>
+            <tbody>
+              {askr.results.map((a) => (
+                <tr>
+                  <td><a class="tengill" href={`mailto:${a.netfang}`}>{a.netfang}</a></td>
+                  <td>{dagsetningStutt(a.skrad)}</td>
+                  <td>{a.uppruni ? (A.upprunar[a.uppruni] ?? a.uppruni) : ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
     </AdminRammi>,
   )

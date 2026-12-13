@@ -1034,3 +1034,9 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .postur-forskodun h1 { font-size: var(--l-3); margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .postlistagluggi[open] { animation: none; } }
 @media print { .postlistagluggi, .postlistablokk { display: none !important; } }
+
+/* Admin: netföng á póstlistanum. Netfangið brotnar frekar en að taflan flæði út í síma. */
+.askrifendatafla { width: 100%; border-collapse: collapse; font-size: var(--l-smatt); }
+.askrifendatafla th, .askrifendatafla td { text-align: left; padding: var(--b-1) var(--b-2) var(--b-1) 0; border-bottom: 1px solid var(--strik); vertical-align: top; }
+.askrifendatafla th { font-weight: 600; }
+.askrifendatafla td:first-child { overflow-wrap: anywhere; }

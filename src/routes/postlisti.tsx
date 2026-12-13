@@ -6,7 +6,7 @@
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
 import { vefur } from '../i18n'
-import { nyrLykill, sendaPosta, stadfestingarpostur } from '../lib/postlisti'
+import { nyrLykill } from '../lib/postlisti'
 import { hreinsa, innanMarka, netfangsreitur, type Villur } from '../lib/samskipti'
 import { saekjaTexta } from '../lib/vefur'
 import { sammaUppruni } from '../middleware/auth'
@@ -67,13 +67,10 @@ postlisti.post('/postlisti', sammaUppruni, async (c) => {
   const til = await db.prepare('SELECT id, lykill, stada, bodid_at FROM askrifendur WHERE netfang = ?').bind(netfang).first<{ id: number; lykill: string; stada: string; bodid_at: string | null }>()
   // Sama svar hvort sem netfangið er á listanum eða ekki, svo ekki sé hægt að fletta upp áskrifendum.
   if (til?.stada === 'stadfest') return c.redirect('/postlisti/takk', 303)
-  // Staðfestingarpóstur fer í mesta lagi einu sinni á sólarhring á hvert netfang.
-  if (til?.bodid_at && Date.now() - Date.parse(til.bodid_at) < 86400_000) return c.redirect('/postlisti/takk', 303)
-  const lykill = til?.lykill ?? nyrLykill()
+  // Engin tvöföld staðfesting: netfangið fer beint á listann.
   const nu = new Date().toISOString().slice(0, 19) + 'Z'
-  if (til) await db.prepare("UPDATE askrifendur SET stada = 'obirt', bodid_at = ?, uppruni = ?, afskrad_at = NULL WHERE id = ?").bind(nu, uppruni, til.id).run()
-  else await db.prepare('INSERT INTO askrifendur (netfang, lykill, uppruni, bodid_at) VALUES (?, ?, ?, ?)').bind(netfang, lykill, uppruni, nu).run()
-  await sendaPosta(c.env, [stadfestingarpostur(netfang, lykill)]).catch(() => false)
+  if (til) await db.prepare("UPDATE askrifendur SET stada = 'stadfest', stadfest_at = ?, uppruni = ?, afskrad_at = NULL WHERE id = ?").bind(nu, uppruni, til.id).run()
+  else await db.prepare("INSERT INTO askrifendur (netfang, lykill, uppruni, stada, stadfest_at) VALUES (?, ?, ?, 'stadfest', ?)").bind(netfang, nyrLykill(), uppruni, nu).run()
   return c.redirect('/postlisti/takk', 303)
 })
 

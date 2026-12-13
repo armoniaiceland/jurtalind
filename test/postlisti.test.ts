@@ -16,20 +16,16 @@ beforeAll(() => {
 })
 
 describe('mánaðarpósturinn', () => {
-  it('skráning sendir staðfestingarpóst; ekkert fyrr en staðfest', async () => {
+  it('skráning setur netfangið beint á listann, án staðfestingarpósts', async () => {
+    const fyrir = sendir.length
     const r = await posta('/postlisti', { netfang: 'Anna@Daemi.is', samthykki: '1', uppruni: 'gluggi' })
     expect(r.status).toBe(303)
     expect(r.headers.get('location')).toBe('/postlisti/takk')
-    const a = await env.DB.prepare("SELECT * FROM askrifendur WHERE netfang = 'anna@daemi.is'").first<{ stada: string; lykill: string; uppruni: string }>()
-    expect(a).toMatchObject({ stada: 'obirt', uppruni: 'gluggi' })
-    expect(sendir.at(-1)!.til).toBe('anna@daemi.is')
-    expect(sendir.at(-1)!.texti).toContain(`/postlisti/stadfesta/${a!.lykill}`)
-
-    // Tengillinn einn og sér staðfestir ekki (póstskannar), aðeins hnappurinn.
-    expect(await (await fetchW(`/postlisti/stadfesta/${a!.lykill}`)).text()).toContain('Staðfesta skráningu')
-    expect((await env.DB.prepare("SELECT stada FROM askrifendur WHERE lykill = ?").bind(a!.lykill).first<{ stada: string }>())!.stada).toBe('obirt')
-    await posta(`/postlisti/stadfesta/${a!.lykill}`, {})
-    expect((await env.DB.prepare("SELECT stada FROM askrifendur WHERE lykill = ?").bind(a!.lykill).first<{ stada: string }>())!.stada).toBe('stadfest')
+    const a = await env.DB.prepare("SELECT * FROM askrifendur WHERE netfang = 'anna@daemi.is'").first<{ stada: string; uppruni: string; stadfest_at: string }>()
+    expect(a).toMatchObject({ stada: 'stadfest', uppruni: 'gluggi' })
+    expect(a!.stadfest_at).toBeTruthy()
+    expect(sendir.length).toBe(fyrir)
+    expect(await (await fetchW('/postlisti/takk')).text()).toContain('Þú ert komin(n) á listann')
   })
 
   it('án samþykkis eða með ógilt netfang: villa, ekkert vistað', async () => {
@@ -38,11 +34,11 @@ describe('mánaðarpósturinn', () => {
     expect(await env.DB.prepare("SELECT id FROM askrifendur WHERE netfang = 'bjarni@daemi.is'").first()).toBeNull()
   })
 
-  it('staðfestingarpóstur ekki oftar en einu sinni á sólarhring', async () => {
-    const fyrir = sendir.length
+  it('sami maður tvisvar: ein lína á listanum', async () => {
     await posta('/postlisti', { netfang: 'kalli@daemi.is', samthykki: '1' })
     await posta('/postlisti', { netfang: 'kalli@daemi.is', samthykki: '1' })
-    expect(sendir.length - fyrir).toBe(1)
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM askrifendur WHERE netfang = 'kalli@daemi.is'").first<{ n: number }>()
+    expect(n!.n).toBe(1)
   })
 
   it('afskráning með einum smelli (RFC 8058) eyðir netfanginu', async () => {
