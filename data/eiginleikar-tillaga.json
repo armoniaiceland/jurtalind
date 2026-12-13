@@ -2382,5 +2382,95 @@
       "tun",
       "moi"
     ]
+  },
+  "gulbroddi": {
+    "hattlitur": [
+      "gulur"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
+  },
+  "lyngflosi": {
+    "hattlitur": [
+      "brunn"
+    ],
+    "fanir": [
+      "pipur"
+    ],
+    "busvaedi": [
+      "skogur",
+      "moi"
+    ]
+  },
+  "slimgompur": {
+    "hattlitur": [
+      "brunn",
+      "grar"
+    ],
+    "fanir": [
+      "fanir"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
+  },
+  "graenhnefla": {
+    "hattlitur": [
+      "graenn"
+    ],
+    "fanir": [
+      "fanir"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
+  },
+  "fotgima": {
+    "hattlitur": [
+      "hvitur",
+      "brunn"
+    ],
+    "fanir": [
+      "slett"
+    ],
+    "busvaedi": [
+      "skogur",
+      "tun"
+    ]
+  },
+  "perlufisi": {
+    "hattlitur": [
+      "hvitur"
+    ],
+    "fanir": [
+      "slett"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
+  },
+  "perufisi": {
+    "hattlitur": [
+      "hvitur",
+      "brunn"
+    ],
+    "fanir": [
+      "slett"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
+  },
+  "mjukfisi": {
+    "hattlitur": [
+      "brunn"
+    ],
+    "fanir": [
+      "slett"
+    ],
+    "busvaedi": [
+      "skogur"
+    ]
   }
 }

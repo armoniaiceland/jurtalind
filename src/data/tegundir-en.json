@@ -1502,5 +1502,75 @@
   "busvaedi_md": "Grown in gardens, ideally in shelter. They spread by suckers.",
   "varast_md": "Raspberry leaf tea during **pregnancy** only in consultation with a midwife or doctor.",
   "raektun_md": "- Plant canes or suckers in spring, 40–50 cm apart in a row, in a sheltered, sunny spot.\n- Tie the canes to a wire or stakes.\n- After harvest, cut the two-year-old canes that fruited down to the ground and keep the 6–8 strongest new canes.\n- Pick the berries when they come off the core easily.\n- Pull up suckers that spread outside the bed."
+ },
+ "gulbroddi": {
+  "heiti": "Hedgehog mushroom",
+  "onnur_heiti": "Wood hedgehog",
+  "stutt_lysing": "A pale yellow mushroom with spines under the cap instead of gills or pores. A good edible mushroom.",
+  "einkenni_md": "The cap is 3–10 cm, pale yellow or pale orange, irregular and often wavy. Underneath are dense, cream-white spines that break off easily. The stem is short and pale. The flesh is white and crisp.",
+  "busvaedi_md": "On the forest floor, especially under conifers, but also in birch woods.",
+  "inngangur_md": "The hedgehog mushroom is the only Icelandic mushroom with spines under the cap that is picked for food, which makes it easy to recognise. It is edible while the flesh is white. Old mushrooms turn bitter; the spines can then be scraped off.",
+  "varast_md": "Pick only young mushrooms with white flesh. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "lyngflosi": {
+  "heiti": "Suede bolete",
+  "onnur_heiti": "Yellow-cracked bolete",
+  "stutt_lysing": "A bolete with a velvety, olive-brown cap and yellow pores. Edible.",
+  "einkenni_md": "The cap is 4–10 cm, olive-brown or yellow-brown and velvety to the touch, often cracking in dry weather. The pores are yellow and wide and sometimes bruise slightly blue. The stem is slender and yellow-brown.",
+  "busvaedi_md": "Under conifers and in heather.",
+  "inngangur_md": "The suede bolete has pores, and according to Icelandic sources no poisonous boletes have been found in Iceland. It is a decent edible mushroom while young and firm, but soon turns soft and wormy.",
+  "varast_md": "Eat only young, firm mushrooms. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "slimgompur": {
+  "heiti": "Slimy spike-cap",
+  "onnur_heiti": "Spruce slimecap",
+  "stutt_lysing": "A mushroom with a slimy brown cap and grey gills. Grows under spruce and pine. Edible.",
+  "einkenni_md": "The cap is 4–10 cm, grey-brown or purple-brown and covered in thick slime. The gills are white on young mushrooms and turn grey and then black with age. On young mushrooms a slimy veil covers the gills. The stem is pale at the top but bright yellow at the base.",
+  "busvaedi_md": "Under conifers, especially spruce.",
+  "inngangur_md": "The slimy spike-cap is edible. Peel off the slime and cap skin before cooking. It darkens when cooked.",
+  "varast_md": "Mushrooms with gills can be poisonous. The yellow base of the stem and the slime are good features. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "graenhnefla": {
+  "heiti": "Green-cracking russula",
+  "onnur_heiti": "Quilted green russula",
+  "stutt_lysing": "A brittlegill with a green, cracked cap and white gills. A good edible mushroom, but brittlegills are many and hard to tell apart.",
+  "einkenni_md": "The cap is 5–12 cm, green or grey-green, matt and cracking into small patches. The gills are white and brittle. The stem is white and the flesh white and crisp, as in other brittlegills.",
+  "busvaedi_md": "In woods, usually with birch.",
+  "inngangur_md": "The green-cracking russula is considered one of the best brittlegills. Other brittlegills can be bitter or cause stomach upset.",
+  "varast_md": "**Brittlegills are many and hard to identify.** A greenish, smooth cap can also belong to the deadly death cap (*Amanita phalloides*), which has a ring on the stem and a sac at the base. The green-cracking russula has neither. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "fotgima": {
+  "heiti": "Pestle puffball",
+  "stutt_lysing": "A pear-shaped puffball on a thick stem. Edible when young, while white all the way through.",
+  "einkenni_md": "Pear- or bell-shaped, 8–15 cm tall, with a ball on top of a thick, tapering stem. Light brown or whitish and rough on the outside. When young it is white and firm all the way through.",
+  "busvaedi_md": "In woods, scrub and grassland, often under conifers.",
+  "inngangur_md": "Like other puffballs, the pestle puffball is edible while pure white and firm all the way through. It is sliced and fried.",
+  "varast_md": "Always cut each ball in half. It should be pure white and even all the way through. If you can see the outline of a cap or stem inside, it may be a young, deadly Amanita. Yellowish, green or brown balls are inedible. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "perlufisi": {
+  "heiti": "Common puffball",
+  "onnur_heiti": "Gem-studded puffball",
+  "stutt_lysing": "A small white puffball covered in tiny spines like pearls. Edible when young.",
+  "einkenni_md": "A ball or pear, 3–6 cm, on a short stem. White at first and covered in small, conical spines that rub off and leave a net of marks. It turns brown with age and opens at the top, where the spores puff out.",
+  "busvaedi_md": "On the forest floor and in scrub, often under conifers.",
+  "inngangur_md": "The common puffball is edible while white and firm all the way through. Remove the rough skin.",
+  "varast_md": "Always cut each ball in half. It should be pure white and even all the way through. If you can see the outline of a cap or stem inside, it may be a young, deadly Amanita. Yellowish, green or brown balls are inedible. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "perufisi": {
+  "heiti": "Stump puffball",
+  "onnur_heiti": "Pear-shaped puffball",
+  "stutt_lysing": "A pear-shaped puffball that grows in clusters on rotting wood. Edible when young.",
+  "einkenni_md": "Pear-shaped, 2–5 cm, often many together in dense clusters. White or light brown and almost smooth on the outside. At the base are white threads that attach it to the wood.",
+  "busvaedi_md": "On dead and rotting wood, stumps and branches in woods.",
+  "inngangur_md": "The stump puffball is the only Icelandic puffball that grows on wood, which makes it easy to recognise. It is edible while white and firm all the way through.",
+  "varast_md": "Always cut each ball in half. It should be pure white and even all the way through. If you can see the outline of a cap or stem inside, it may be a young, deadly Amanita. Yellowish, green or brown balls are inedible. Never eat a mushroom unless you are completely sure of the species."
+ },
+ "mjukfisi": {
+  "heiti": "Soft puffball",
+  "stutt_lysing": "A small, light brown puffball with soft, fine skin. Edible when young.",
+  "einkenni_md": "A ball or pear, 2–6 cm, light brown or greyish. The skin is covered in tiny, soft spines and feels soft to the touch. It darkens with age and opens at the top.",
+  "busvaedi_md": "On the forest floor and in scrub, often under conifers.",
+  "inngangur_md": "The soft puffball is edible while white and firm all the way through, like other puffballs.",
+  "varast_md": "Always cut each ball in half. It should be pure white and even all the way through. If you can see the outline of a cap or stem inside, it may be a young, deadly Amanita. Yellowish, green or brown balls are inedible. Never eat a mushroom unless you are completely sure of the species."
  }
 }

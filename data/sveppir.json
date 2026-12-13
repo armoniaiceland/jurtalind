@@ -277,5 +277,157 @@
     "inngangur_md": "Túnkempa er góður matsveppur sem má borða soðna, steikta og jafnvel hráa. Bragðið er líkt ræktuðum matsveppum en sterkara. Tínið unga og stinna sveppi.",
     "varast_md": "Ungar túnkempur má rugla saman við hvíta, banvæna sveppi. Fanir túnkempu eru alltaf bleikar eða brúnar, aldrei hvítar, og neðst á stafnum er engin slíðurskál. Kempur sem gulna þegar þær eru skornar eða lykta af bleki eru eitraðar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina. Ef grunur er um eitrun: Eitrunarmiðstöð Landspítala í síma 543 2222, eða 112.",
     "frodleikur_md": "Ræktuðu matsveppirnir í búðum eru af skyldri tegund, *Agaricus bisporus*."
+  },
+  {
+    "slug": "gulbroddi",
+    "riki": "sveppur",
+    "heiti": "Gulbroddi",
+    "latneskt_heiti": "Hydnum repandum",
+    "onnur_heiti": "Gullbroddi",
+    "aett": "Broddsveppaætt (Hydnaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Ljósgulur sveppur með gadda undir hattinum í stað fana eða pípna. Góður matsveppur.",
+    "einkenni_md": "Hatturinn er 3–10 cm, ljósgulur eða ljósappelsínugulur, óreglulegur og oft bylgjóttur. Á neðra borði eru þéttir, rjómahvítir gaddar sem brotna auðveldlega. Stafurinn er stuttur og ljós. Holdið er hvítt og stökkt.",
+    "busvaedi_md": "Í skógarbotni, einkum undir barrtrjám, en líka í birkiskógi.",
+    "inngangur_md": "Gulbroddi er eini íslenski sveppurinn með gadda undir hattinum sem er tíndur til matar, og því er auðvelt að þekkja hann. Hann er ætur meðan holdið er hvítt. Gamlir sveppir verða beiskir; þá má skafa gaddana af.",
+    "varast_md": "Tínið aðeins unga sveppi með hvítu holdi. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "lyngflosi",
+    "riki": "sveppur",
+    "heiti": "Lyngflosi",
+    "latneskt_heiti": "Xerocomus subtomentosus",
+    "onnur_heiti": "Flosungur",
+    "aett": "Pípusveppaætt (Boletaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Pípusveppur með flauelsmjúkum, ólífubrúnum hatti og gulum pípum. Ætur.",
+    "einkenni_md": "Hatturinn er 4–10 cm, ólífubrúnn eða gulbrúnn og flauelsmjúkur viðkomu, og springur oft í þurrki. Pípurnar eru gular og víðar og blána stundum lítillega við snertingu. Stafurinn er grannur og gulbrúnn.",
+    "busvaedi_md": "Undir barrtrjám og í lyngi.",
+    "inngangur_md": "Lyngflosi er pípusveppur, og samkvæmt íslenskum heimildum hafa engir eitraðir pípusveppir fundist hér á landi. Hann er ágætur matsveppur meðan hann er ungur og stinnur, en verður fljótt linur og maðkaður.",
+    "varast_md": "Borðið aðeins unga, stinna sveppi. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "slimgompur",
+    "riki": "sveppur",
+    "heiti": "Slímgompur",
+    "latneskt_heiti": "Gomphidius glutinosus",
+    "onnur_heiti": null,
+    "aett": "Slímgompsætt (Gomphidiaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Sveppur með slímugum, brúnum hatti og gráum fellingum. Vex undir greni og furu. Ætur.",
+    "einkenni_md": "Hatturinn er 4–10 cm, grábrúnn eða fjólubrúnn og þakinn þykku slími. Fellingarnar eru hvítar á ungum sveppum en verða gráar og síðan svartar með aldri. Á ungum sveppum þekur slímhula fellingarnar. Stafurinn er ljós að ofan en skærgulur neðst.",
+    "busvaedi_md": "Undir barrtrjám, einkum greni.",
+    "inngangur_md": "Slímgompur er ætur. Takið slímið og hattshúðina af áður en hann er eldaður. Hann verður dökkur við suðu.",
+    "varast_md": "Sveppir með fellingar geta verið eitraðir. Guli liturinn neðst á stafnum og slímið eru góð einkenni. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "graenhnefla",
+    "riki": "sveppur",
+    "heiti": "Grænhnefla",
+    "latneskt_heiti": "Russula virescens",
+    "onnur_heiti": null,
+    "aett": "Hnefluætt (Russulaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Hneflusveppur með grænum, flekkóttum hatti og hvítum fönum. Góður matsveppur, en hneflurnar eru margar og vandgreindar.",
+    "einkenni_md": "Hatturinn er 5–12 cm, grænn eða grágrænn, mattur og springur í litla flekki eða reiti. Fanirnar eru hvítar og stökkar. Stafurinn er hvítur og holdið hvítt og stökkt, eins og hjá öðrum hneflum.",
+    "busvaedi_md": "Í skógum, oftast með birki.",
+    "inngangur_md": "Grænhnefla er talin einn besti hneflusveppurinn. Aðrar hneflur geta verið beiskar eða valdið magaóþægindum.",
+    "varast_md": "**Hneflurnar eru margar og erfitt að greina þær.** Grænleitur, sléttur hattur getur líka verið á banvænum reifasvepp (grænserk, *Amanita phalloides*), sem hefur kraga á stafnum og poka við rótina. Grænhnefla hefur hvorugt. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "fotgima",
+    "riki": "sveppur",
+    "heiti": "Fótgíma",
+    "latneskt_heiti": "Calvatia excipuliformis",
+    "onnur_heiti": null,
+    "aett": "Físisveppaætt (Lycoperdaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Perulaga kúlusveppur á gildum fæti. Ætur ungur, meðan hann er hvítur í gegn.",
+    "einkenni_md": "Perulaga eða eins og bjalla, 8–15 cm á hæð, með kúlu ofan á gildum, mjókkandi fæti. Ljósbrúnn eða hvítleitur og hrjúfur að utan. Ungur er hann hvítur og stinnur í gegn.",
+    "busvaedi_md": "Í skógum, kjarri og graslendi, oft undir barrtrjám.",
+    "inngangur_md": "Eins og aðrir físisveppir er fótgíma æt meðan hún er alhvít og stinn í gegn. Hún er skorin í sneiðar og steikt.",
+    "varast_md": "Skerið alltaf hverja kúlu í tvennt. Hún á að vera alhvít og jöfn í gegn. Ef sést móta fyrir hatti eða staf inni í henni getur þetta verið ungur, banvænn reifasveppur. Gulleitar, grænar eða brúnar kúlur eru óætar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "perlufisi",
+    "riki": "sveppur",
+    "heiti": "Perlufísi",
+    "latneskt_heiti": "Lycoperdon perlatum",
+    "onnur_heiti": "Merarostur",
+    "aett": "Físisveppaætt (Lycoperdaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Lítill, hvítur kúlusveppur þakinn smáum göddum eins og perlum. Ætur ungur.",
+    "einkenni_md": "Kúla eða pera, 3–6 cm, á stuttum fæti. Hvítur í fyrstu og þakinn smáum, keilulaga göddum sem nuddast af og skilja eftir net af förum. Verður brúnn með aldri og opnast í toppinn þar sem gróin þyrlast út.",
+    "busvaedi_md": "Í skógarbotni og kjarri, oft undir barrtrjám.",
+    "inngangur_md": "Perlufísi er ætur meðan hann er hvítur og stinnur í gegn. Þá nefnast físisveppir merarostur. Fjarlægið hrjúfa húðina.",
+    "varast_md": "Skerið alltaf hverja kúlu í tvennt. Hún á að vera alhvít og jöfn í gegn. Ef sést móta fyrir hatti eða staf inni í henni getur þetta verið ungur, banvænn reifasveppur. Gulleitar, grænar eða brúnar kúlur eru óætar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "perufisi",
+    "riki": "sveppur",
+    "heiti": "Perufísi",
+    "latneskt_heiti": "Lycoperdon pyriforme",
+    "onnur_heiti": null,
+    "aett": "Físisveppaætt (Lycoperdaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 10,
+    "stutt_lysing": "Perulaga kúlusveppur sem vex í þyrpingum á fúnum viði. Ætur ungur.",
+    "einkenni_md": "Perulaga, 2–5 cm, oft margir saman í þéttum þyrpingum. Hvítur eða ljósbrúnn og nær sléttur að utan. Við fótinn eru hvítir sveppþræðir sem tengja hann við viðinn.",
+    "busvaedi_md": "Á dauðum og fúnum viði, trjástubbum og greinum í skógum.",
+    "inngangur_md": "Perufísi er eini íslenski físisveppurinn sem vex á viði, og því er auðvelt að þekkja hann. Hann er ætur meðan hann er hvítur og stinnur í gegn.",
+    "varast_md": "Skerið alltaf hverja kúlu í tvennt. Hún á að vera alhvít og jöfn í gegn. Ef sést móta fyrir hatti eða staf inni í henni getur þetta verið ungur, banvænn reifasveppur. Gulleitar, grænar eða brúnar kúlur eru óætar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "mjukfisi",
+    "riki": "sveppur",
+    "heiti": "Mjúkfísi",
+    "latneskt_heiti": "Lycoperdon molle",
+    "onnur_heiti": null,
+    "aett": "Físisveppaætt (Lycoperdaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Lítill, ljósbrúnn kúlusveppur með mjúkri, fíngerðri húð. Ætur ungur.",
+    "einkenni_md": "Kúla eða pera, 2–6 cm, ljósbrúnn eða gráleitur. Húðin er þakin örsmáum, mjúkum broddum og er mjúk viðkomu. Verður dekkri með aldri og opnast í toppinn.",
+    "busvaedi_md": "Í skógarbotni og kjarri, oft undir barrtrjám.",
+    "inngangur_md": "Mjúkfísi er ætur meðan hann er hvítur og stinnur í gegn, eins og aðrir físisveppir.",
+    "varast_md": "Skerið alltaf hverja kúlu í tvennt. Hún á að vera alhvít og jöfn í gegn. Ef sést móta fyrir hatti eða staf inni í henni getur þetta verið ungur, banvænn reifasveppur. Gulleitar, grænar eða brúnar kúlur eru óætar. Borðið aldrei svepp nema þið séuð alveg viss um tegundina.",
+    "frodleikur_md": null
   }
 ]
