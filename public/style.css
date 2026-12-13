@@ -732,6 +732,12 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .dagatal-tegundir { list-style: none; margin: var(--b-3) 0 0; padding: 0; border-top: 1px solid var(--strik); }
 .dagatal-tegundir li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--b-1) var(--b-3); align-items: center; padding: var(--b-2) 0; border-bottom: 1px solid var(--strik); }
 .dagatal-tegundir p { margin: 4px 0 0; }
+.raektun-raemur { display: grid; gap: 6px; }
+.raektun-raema { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: center; gap: var(--b-1); }
+.raektun-raema .tinsla span { height: 18px; font-size: 10px; }
+.raektun-raema.verk-tinsla .tinsla span.ja { background: var(--rau); }
+.raektun .eiginleikar .tinsla { margin-top: 4px; }
+@media (max-width: 700px) { .dagatal-tegundir.raektun-tegundir li { grid-template-columns: minmax(0, 1fr); } }
 .dagatal-flakk { padding: var(--b-2) 0; border-bottom: 1px solid var(--strik); }
 .dagatal-flakk .innri { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--b-2); }
 .dagatal-hluti { margin-bottom: var(--b-5); }

@@ -13,6 +13,7 @@ import { timabokun } from './routes/timabokun'
 import { postlisti } from './routes/postlisti'
 import { sidur } from './routes/sidur'
 import { dagatal } from './routes/dagatal'
+import { raektun } from './routes/raektun'
 import { greina } from './routes/greina'
 import { leikur } from './routes/leikur'
 import { kort } from './routes/kort'
@@ -93,7 +94,7 @@ for (const slod of KYRRAR_SLODIR) app.get(slod, (c) => kyrrt.fetch(c.req.raw, c.
 app.get('/robots.txt', (c) => c.text(`User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /eyda/\n\nSitemap: ${VEFUR}/sitemap.xml\n`))
 
 // Vefkort fyrir leitarvélar (SPEC.md 6j): fastar síður og allt birt efni.
-const FASTAR = ['/', '/jurtir', '/skra', '/greina', '/dagatal', '/notkun', '/kort', '/leikir', '/leikur', '/greinar', '/greinar?gerd=greinar', '/greinar?gerd=uppskriftir', '/baekur', '/baekur?flokkur=nyrri', '/grasavis', '/grasakarfan', '/taktu-thatt', '/spurningar', '/innsending', '/boka', '/um', '/s', '/personuvernd', '/myndaheimildir']
+const FASTAR = ['/', '/jurtir', '/skra', '/greina', '/dagatal', '/raektun', '/notkun', '/kort', '/leikir', '/leikur', '/greinar', '/greinar?gerd=greinar', '/greinar?gerd=uppskriftir', '/baekur', '/baekur?flokkur=nyrri', '/grasavis', '/grasakarfan', '/taktu-thatt', '/spurningar', '/innsending', '/boka', '/um', '/s', '/personuvernd', '/myndaheimildir']
 app.get('/sitemap.xml', async (c) => {
   const db = c.env.DB
   type R = { slod: string; breytt: string | null }
@@ -109,6 +110,7 @@ app.get('/sitemap.xml', async (c) => {
   const faerslur = [
     ...FASTAR.map((slod) => ({ slod })),
     ...Array.from({ length: 12 }, (_, i) => ({ slod: `/dagatal/${i + 1}` })),
+    ...Array.from({ length: 12 }, (_, i) => ({ slod: `/raektun/${i + 1}` })),
     ...baekur.map((b) => ({ slod: `/baekur/${b.slug}` })),
     ...teg,
     ...grein,
@@ -134,6 +136,7 @@ app.route('/', postlisti)
 app.route('/', sidur)
 app.route('/', greina)
 app.route('/', dagatal)
+app.route('/', raektun)
 app.route('/', leikur)
 app.route('/', kort)
 app.route('/', notkun)

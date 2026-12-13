@@ -17,6 +17,7 @@ export type EnTegund = {
   busvaedi_md?: string
   varast_md?: string
   frodleikur_md?: string
+  raektun_md?: string
 }
 
 const THYDINGAR = EN as Record<string, EnTegund>
@@ -36,6 +37,8 @@ export function thydaEina<T extends { slug?: unknown }>(r: T | null | undefined)
   const ny: Record<string, unknown> = { ...r }
   for (const [k, v] of Object.entries(e)) if (k in ny || k === 'heiti') ny[k] = v
   if (typeof ny.aett === 'string') ny.aett = enAett(ny.aett)
+  // Ræktunarráð sem eru ekki þýdd birtast ekki á íslensku á enska vefnum.
+  if ('raektun_md' in ny && !e.raektun_md) ny.raektun_md = null
   // Íslensku heitin eru gagnleg á ensku sem „önnur heiti“: þannig finnast þau líka.
   if ('onnur_heiti' in ny) ny.onnur_heiti = [(r as Record<string, unknown>).heiti as string, e.onnur_heiti].filter(Boolean).join(', ')
   return ny as T

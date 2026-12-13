@@ -18,6 +18,7 @@ import { saekjaFundi } from './kort'
 import { birtarSidur } from './sidur'
 import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
 import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
+import { Raektunarkafli } from '../views/raektun'
 import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
 import { Utbreidslukort } from '../views/kort'
@@ -544,7 +545,7 @@ opinbert.get('/jurtir', async (c) => {
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
           atridi={jurtabokarVerkfaeri.filter((k) =>
-            enska() && k !== 'greina' && k !== 'dagatal' ? false
+            enska() && k !== 'greina' && k !== 'dagatal' && k !== 'raektun' ? false
             : k === 'greina' ? (greinanlegar?.n ?? 0) > 0
             : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
             : k === 'dagatal' ? tinslubil.length > 0
@@ -563,6 +564,12 @@ opinbert.get('/jurtir', async (c) => {
             </nav>
           )}
           {valinn === 'varist' && <p class="aukatexti">{vefur.verkfaeri.varistTexti}</p>}
+          {valinn === 'gardur' && (
+            <p class="aukatexti">
+              {vefur.verkfaeri.gardurTexti}{' '}
+              <a class="tengill vidmot" href="/raektun">{`${vefur.raektun.sjaDagatal} →`}</a>
+            </p>
+          )}
           {listi.length === 0 ? <p class="aukatexti">{r.results.length === 0 ? vefur.ekkertEnn : vefur.verkfaeri.ekkertIFlokki}</p> : (
             <ul class="listi">
               {listi.map((x) => (
@@ -670,7 +677,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
               )}
               {tinslubil.length > 0 && (
                 <>
-                  <dt>{vefur.tinsla}</dt>
+                  <dt>{j.raektud ? vefur.raektun.uppskera : vefur.tinsla}</dt>
                   <dd>
                     <ul class="tinsla-hlutar">
                       {tinslubil.map((b) => {
@@ -715,6 +722,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
             )}
             {j.einkenni_md && (<section class="meginmal"><h2>{vefur.einkenni}</h2><Md texti={j.einkenni_md} /></section>)}
             {j.busvaedi_md && (<section class="meginmal"><h2>{vefur.busvaedi}</h2><Md texti={j.busvaedi_md} /></section>)}
+            {(j.raektud === 1 || !!j.raektun_md) && <Raektunarkafli j={j} />}
             {utbreidslureitir.length > 0 && (
               <section class="meginmal utbreidsla" id="utbreidsla">
                 <h2>{vefur.utbreidsla.titill}</h2>

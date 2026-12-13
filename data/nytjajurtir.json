@@ -1200,7 +1200,16 @@
     "inngangur_md": "Blöðin eru notuð fersk eða þurrkuð sem krydd í súpur, kjötsúpu og sósur, eins og sellerí en sterkari, svo lítið þarf. Fræin eru líka krydd. Tínið ung blöð snemmsumars.",
     "varast_md": "Skessujurt líkist öðrum sveipjurtum, sem sumar eru eitraðar. Tínið aðeins skessujurt sem þið vitið að hafi verið ræktuð, og notið hana í hófi. Þungaðar konur ættu ekki að nota hana sem lækningajurt.",
     "frodleikur_md": "Skessujurt var ræktuð í klausturgörðum á miðöldum, og rótin var notuð til lækninga.",
-    "onnur_heiti": "Lofstilkur"
+    "onnur_heiti": "Lofstilkur",
+    "saning_inni_fra": null,
+    "saning_inni_til": null,
+    "saning_uti_fra": null,
+    "saning_uti_til": null,
+    "utplontun_fra": 5,
+    "utplontun_til": 6,
+    "sol": "halfskuggi",
+    "vetrarthol": "fjolaer",
+    "raektun_md": "- Fáið plöntu eða rótarbút og gróðursetjið í maí–júní. Hún verður stór, 1,5–2 m, svo hún þarf pláss.\n- Hún er fjölær og mjög harðgerð og hefur vaxið í íslenskum görðum í aldir.\n- Hún vill raka, frjóa mold og þolir hálfskugga.\n- Ung blöð og stilkar eru best. Klippið hana niður um mitt sumar, þá vaxa ný, mild blöð."
   },
   {
     "slug": "spanarkerfill",
@@ -1987,7 +1996,16 @@
     "busvaedi_md": "Slæðingur við bæi, í görðum og á röskuðu landi, mest á sunnanverðu landinu. Hún er líka ræktuð.",
     "inngangur_md": "Kamilla er ekki upprunaleg í íslenskri flóru en vex hér sem slæðingur og er mikið ræktuð. Blómin eru notuð í te við meltingaróþægindum, kvefi og streitu, og í bakstra og bað á húð. Baldursbrá, sem er algeng hér, hefur verið notuð á svipaðan hátt en er mun veikari.",
     "varast_md": "Getur valdið **ofnæmi** hjá þeim sem hafa ofnæmi fyrir körfublómaætt. Notið aðeins blómin.",
-    "frodleikur_md": null
+    "frodleikur_md": null,
+    "saning_inni_fra": 4,
+    "saning_inni_til": 4,
+    "saning_uti_fra": 5,
+    "saning_uti_til": 6,
+    "utplontun_fra": 6,
+    "utplontun_til": 6,
+    "sol": "sol",
+    "vetrarthol": "einaer",
+    "raektun_md": "- Kamilla er einær. Sáið inni í apríl eða beint úti í maí–júní. Fræin eru smá og þurfa birtu til að spíra: þrýstið þeim á moldina en hyljið ekki.\n- Plantið út í júní, 20 cm á milli, á sólríkan stað.\n- Tínið blómin þegar þau eru nýútsprungin og þurrkið á grisju í skugga.\n- Ef nokkur blóm fá að fella fræ sáir hún sér sjálf fyrir næsta ár."
   },
   {
     "slug": "raudberjalyng",

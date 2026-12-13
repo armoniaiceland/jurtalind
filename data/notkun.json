@@ -518,6 +518,83 @@
       "lysing_md": "Te af netlublöðum hefur verið drukkið til að auka þvaglát við vægum þvagfærakvillum, eins og af brenninetlu.",
       "varud_md": "- **Ekki** við bjúg vegna hjarta- eða nýrnabilunar.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Leitið læknis** við hita, blóði í þvagi eða verkjum.",
       "heimild": "Hefð; EMA/HMPC, einrit um Urticae folium (brenninetla)."
+    },
+    {
+      "tegund": "morgunfru",
+      "kvilli": "Húðerting og smá sár",
+      "lysing_md": "Morgunfrú hefur lengi verið notuð í smyrsl, olíur og bakstra á húð. Blómin eru lögð í olíu sem síðan er notuð í smyrsl.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun morgunfrúarblóma við vægum húðbólgum, til dæmis sólbruna, og til að styðja við að smá sár grói.",
+      "varud_md": "- Ekki nota ef þú hefur **ofnæmi fyrir körfublómaætt**.\n- Leitaðu læknis ef sár er djúpt, sýkt eða grær ekki á viku.",
+      "heimild": "European Medicines Agency, HMPC (2018). European Union herbal monograph on Calendula officinalis L., flos."
+    },
+    {
+      "tegund": "hjartafro",
+      "kvilli": "Streita og svefnleysi",
+      "lysing_md": "Hjartafró (sítrónumelissa) er gamalt róandi te, oft drukkið á kvöldin eða við spennu og óróa.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hennar við vægum einkennum streitu og til að auðvelda svefn.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- Getur aukið áhrif svefnlyfja og róandi lyfja.\n- Fólk með **vanvirkan skjaldkirtil** ætti að ræða við lækni fyrst.",
+      "heimild": "European Medicines Agency, HMPC (2013). Community herbal monograph on Melissa officinalis L., folium."
+    },
+    {
+      "tegund": "hjartafro",
+      "kvilli": "Meltingaróþægindi og vindgangur",
+      "lysing_md": "Hjartafró hefur verið notuð í te eftir mat við uppþembu og vindgangi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hennar við vægum meltingaróþægindum, svo sem uppþembu og vindgangi.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- Leitaðu læknis ef einkenni vara lengur en tvær vikur.",
+      "heimild": "European Medicines Agency, HMPC (2013). Community herbal monograph on Melissa officinalis L., folium."
+    },
+    {
+      "tegund": "lofnarblom",
+      "kvilli": "Taugaspenna og svefnleysi",
+      "lysing_md": "Lofnarblóm (lavender) hafa lengi verið notuð í te, bað og ilmpoka við óróa og svefnleysi.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun lofnarblóma við vægum einkennum streitu og þreytu og til að auðvelda svefn.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- **Ilmkjarnaolía er ekki te** og á ekki að taka inn nema í samráði við fagfólk.",
+      "heimild": "European Medicines Agency, HMPC (2012). Community herbal monograph on Lavandula angustifolia Miller, flos."
+    },
+    {
+      "tegund": "solhattur",
+      "kvilli": "Kvef",
+      "lysing_md": "Sólhattur (echinacea) er ein vinsælasta jurtin við kvefi. Hann er oftast tekinn sem dropar eða safi strax við fyrstu einkenni.\n\nLyfjastofnun Evrópu (EMA) viðurkennir notkun safa úr ferskri, blómstrandi jurt *Echinacea purpurea* til skamms tíma við kvefi. Rannsóknir benda til lítilla áhrifa, en niðurstöður eru misvísandi.",
+      "varud_md": "- Ekki nota ef þú hefur **ofnæmi fyrir körfublómaætt**.\n- Ekki fyrir fólk með **sjálfsofnæmissjúkdóma** eða á ónæmisbælandi lyfjum.\n- Ekki lengur en 10 daga í senn.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "European Medicines Agency, HMPC (2015). European Union herbal monograph on Echinacea purpurea (L.) Moench, herba recens."
+    },
+    {
+      "tegund": "isopur",
+      "kvilli": "Hósti og kvef",
+      "lysing_md": "Ísópur er gömul lækningajurt úr klausturgörðum. Te af honum hefur verið drukkið við hósta, kvefi og slími í brjósti.\n\nÞetta byggir á hefð. Engar traustar rannsóknir eru til á virkni hans.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- Ekki fyrir börn eða fólk með **flogaveiki**: olía jurtarinnar getur valdið krömpum í stórum skömmtum.\n- **Ilmkjarnaolía er ekki te** og á ekki að taka inn.",
+      "heimild": "Hefðbundin evrópsk notkun. Sjá t.d. Grieve, M. (1931). A Modern Herbal."
+    },
+    {
+      "tegund": "hvitlaukur",
+      "kvilli": "Kvef",
+      "lysing_md": "Hvítlaukur hefur verið notaður við kvefi og sýkingum um aldir, hrár eða í mat.\n\nRannsóknir á því hvort hann stytti eða fyrirbyggi kvef eru fáar og veikar.",
+      "varud_md": "- Getur aukið **blæðingarhættu** með blóðþynningarlyfjum og fyrir aðgerðir.\n- Hrár hvítlaukur getur ert maga og húð.",
+      "heimild": "Lissiman E. o.fl. (2014). Garlic for the common cold. Cochrane Database of Systematic Reviews."
+    },
+    {
+      "tegund": "hvitlaukur",
+      "kvilli": "Æðakölkun",
+      "lysing_md": "Hvítlaukur hefur lengi verið talinn góður fyrir hjarta og æðar.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hvítlauksdufts til að draga úr æðakölkun, en hann kemur ekki í stað lyfja sem læknir ávísar.",
+      "varud_md": "- Getur aukið **blæðingarhættu** með blóðþynningarlyfjum og fyrir aðgerðir.\n- Getur haft áhrif á sum HIV-lyf.\n- Ekki hætta á lyfjum án samráðs við lækni.",
+      "heimild": "European Medicines Agency, HMPC (2016). European Union herbal monograph on Allium sativum L., bulbus."
+    },
+    {
+      "tegund": "rosmarin",
+      "kvilli": "Meltingaróþægindi og vindgangur",
+      "lysing_md": "Rósmarín er ekki bara krydd: te af blöðunum hefur verið drukkið við meltingaróþægindum.\n\nLyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun rósmarínblaða við vægum meltingaróþægindum og krampa.",
+      "varud_md": "- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.\n- Ekki fyrir fólk með **gallsteina** nema í samráði við lækni.",
+      "heimild": "European Medicines Agency, HMPC (2010). Community herbal monograph on Rosmarinus officinalis L., folium."
+    },
+    {
+      "tegund": "dill",
+      "kvilli": "Vindgangur og uppþemba",
+      "lysing_md": "Dillfræ hafa verið notuð í te við vindgangi og uppþembu, og dillvatn var gefið ungbörnum við kveisu.\n\nÞetta byggir á hefð. Rannsóknir eru fáar.",
+      "varud_md": "- Ekki gefa ungbörnum dillvatn án samráðs við lækni eða ljósmóður.\n- **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+      "heimild": "Hefðbundin evrópsk notkun. Sjá t.d. Grieve, M. (1931). A Modern Herbal."
+    },
+    {
+      "tegund": "gardamynta",
+      "kvilli": "Meltingaróþægindi",
+      "lysing_md": "Garðamynta (spearmint) er mildari en piparmynta og hefur verið drukkin sem te eftir mat.\n\nÞetta byggir á hefð. Rannsóknir á garðamyntu eru fáar, ólíkt piparmyntu.",
+      "varud_md": "- Getur aukið **brjóstsviða** hjá þeim sem hafa bakflæði.",
+      "heimild": "Hefðbundin evrópsk notkun."
     }
   ]
 }
