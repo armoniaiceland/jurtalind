@@ -691,7 +691,7 @@ Hvert spil hefur:
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 
-- **Skráning** á `/postlisti`, neðst á mánaðarsíðum dagatalsins, í síðufætinum (tengill) og í sprettiglugga. Form: netfang, samþykki og gildra; takmörk á IP-tölu eins og önnur form, en ekki Turnstile. Netföng eru vistuð í lágstöfum í töflunni `askrifendur` (flutningur 0013).
+- **Skráning** á `/postlisti`, neðst á mánaðarsíðum dagatalsins, neðarlega á forsíðunni (á eftir bókakaflanum, `uppruni = 'forsida'`), í síðufætinum (tengill) og í sprettiglugga. Form: netfang, samþykki og gildra; takmörk á IP-tölu eins og önnur form, en ekki Turnstile. Netföng eru vistuð í lágstöfum í töflunni `askrifendur` (flutningur 0013).
 - **Engin tvöföld staðfesting** (frá 13. desember 2026, að ósk notanda): skráning setur netfangið beint á listann (`stada = 'stadfest'`) og enginn staðfestingarpóstur er sendur. Flutningur 0015 færði þá sem höfðu skráð sig en ekki staðfest á listann. Svarið er hið sama hvort sem netfangið er þegar á listanum eða ekki. Gamlir staðfestingartenglar (`/postlisti/stadfesta/:lykill`) virka áfram.
 - **Afskráning:** tengill neðst í hverjum pósti (`/postlisti/afskra/:lykill`, hnappur) og hausarnir `List-Unsubscribe` og `List-Unsubscribe-Post` (RFC 8058, einn smellur í póstforritum; þessi POST er utan `sammaUppruni`). Við afskráningu er netfanginu skipt út fyrir lykilinn.
 - **Sprettigluggi:** `<dialog>` á síðum með deilitökkum, sem `/postlisti.js` opnar einu sinni eftir 25 sekúndur eða hálfa leið niður síðuna. Lokun er munuð í 60 daga og skráning að eilífu, í `localStorage` (engin vafrakaka). Án JavaScript opnast hann aldrei. Engin vafrakaka er notuð á opinbera vefnum, svo enginn kökuborði er þörf; persónuverndarsíðan segir frá þessu.

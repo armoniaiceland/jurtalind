@@ -19,6 +19,7 @@ import { birtarSidur } from './sidur'
 import { Fyrirvari, NotkunFaersla, notkunTegundar } from './notkun'
 import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
 import { Raektunarkafli } from '../views/raektun'
+import { Skraningarform } from '../views/postlisti'
 import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
 import { Utbreidslukort } from '../views/kort'
@@ -283,6 +284,17 @@ opinbert.get('/', async (c) => {
           </div>
         </div>
       </section>}
+
+      {!en && (
+        <section class="flotur dokkt korn postlistablokk">
+          <div class="innri">
+            <p class="midi">{vefur.postlisti.titill}</p>
+            <h2>{vefur.postlisti.gluggiTitill}</h2>
+            <p class="inngangur">{vefur.postlisti.stutt}</p>
+            <Skraningarform uppruni="forsida" />
+          </div>
+        </section>
+      )}
 
       <Kynningar />
     </Rammi>,

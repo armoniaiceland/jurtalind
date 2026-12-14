@@ -16,7 +16,7 @@ import { Skraningarform } from '../views/postlisti'
 export const postlisti = new Hono<AppEnv>()
 
 const P = vefur.postlisti
-const UPPRUNAR = ['gluggi', 'sida', 'dagatal', 'fotur'] as const
+const UPPRUNAR = ['gluggi', 'sida', 'dagatal', 'fotur', 'forsida'] as const
 const LYKILL = /^[A-Za-z0-9_-]{20,64}$/
 
 async function sida(c: Context<AppEnv>, o: { titill: string; texti: string; form?: boolean; hnappur?: { action: string; texti: string }; villa?: boolean; stada?: 200 | 400 | 404 | 503 }) {

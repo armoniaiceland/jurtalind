@@ -5,7 +5,7 @@ import { vefur } from '../i18n'
 
 const P = vefur.postlisti
 
-export function Skraningarform(props: { uppruni: 'gluggi' | 'sida' | 'dagatal' | 'fotur'; villa?: boolean; litid?: boolean }) {
+export function Skraningarform(props: { uppruni: 'gluggi' | 'sida' | 'dagatal' | 'fotur' | 'forsida'; villa?: boolean; litid?: boolean }) {
   const id = `pl-${props.uppruni}`
   return (
     <form class={`postlistaform${props.litid ? ' litid' : ''}`} method="post" action="/postlisti">

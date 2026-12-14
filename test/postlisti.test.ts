@@ -50,6 +50,15 @@ describe('mánaðarpósturinn', () => {
     expect(eftir!.netfang).not.toContain('anna')
   })
 
+  it('skráningarform neðarlega á forsíðunni', async () => {
+    const h = await (await fetchW('/')).text()
+    expect(h).toContain('name="uppruni" value="forsida"')
+    expect(h.indexOf('value="forsida"')).toBeGreaterThan(h.indexOf('§ V'))
+    const r = await posta('/postlisti', { netfang: 'forsida@daemi.is', samthykki: '1', uppruni: 'forsida' })
+    expect(r.status).toBe(303)
+    expect((await env.DB.prepare("SELECT uppruni FROM askrifendur WHERE netfang = 'forsida@daemi.is'").first<{ uppruni: string }>())!.uppruni).toBe('forsida')
+  })
+
   it('gluggi á efnissíðum en ekki á skráningarsíðunni; form virkar án JavaScript', async () => {
     await env.DB.prepare("INSERT INTO greinar (slug, titill, flokkur, stada, birt_at) VALUES ('g-postur', 'Grein', 'annad', 'birt', '2026-01-01')").run()
     const g = await (await fetchW('/greinar/g-postur')).text()

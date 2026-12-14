@@ -1096,7 +1096,7 @@ export const admin = {
     engirAskrifendur: 'Enginn hefur skráð sig enn.',
     skrad: 'Skráð',
     uppruni: 'Hvar',
-    upprunar: { gluggi: 'Sprettigluggi', sida: 'Skráningarsíða', dagatal: 'Dagatal', fotur: 'Síðufótur' } as Record<string, string>,
+    upprunar: { gluggi: 'Sprettigluggi', sida: 'Skráningarsíða', dagatal: 'Dagatal', fotur: 'Síðufótur', forsida: 'Forsíða' } as Record<string, string>,
     afskradir: (n: number) => `${n} afskráðir`,
     enginLykill: 'Póstsending er ekki virk: RESEND_API_KEY vantar. Skráningar vistast, en enginn póstur fer út.',
     nyr: 'Nýr póstur',
