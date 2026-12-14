@@ -17,7 +17,7 @@ describe('Samfélagið á forsíðunni', () => {
     const h = await (await fetchW('/')).text()
     expect(h).toContain('class="innri samfelag-rod"')
     expect(h).toContain('Engin minning komin enn')
-    expect(h).toContain('Engir fundir skráðir enn')
+    expect(h).toContain('Enginn hefur merkt jurt á kortið enn')
     expect(h).toContain('class="islandskort"')
   })
 
@@ -36,7 +36,7 @@ describe('Samfélagið á forsíðunni', () => {
     expect(h).toContain('Amma tíndi fjallagrös á heiðinni.')
     expect(h).toContain('Sigga · Vestfirðir')
     expect(h).not.toContain('Óbirt minning')
-    expect(h).toContain('2 fundir skráðir')
+    expect(h).toContain('2 merkingar á kortinu')
     expect(h).toContain('href="/kort?reitur=656_-91#reitur"')
   })
 })

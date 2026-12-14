@@ -89,25 +89,25 @@ describe('reitir og landshlutar', () => {
 describe('/kort', () => {
   it('sýnir birta fundi, ekki bið, drög eða faldar tegundir', async () => {
     const h = await html('/kort')
-    expect(h).toContain('4 fundir')
+    expect(h).toContain('4 merkingar')
     expect(h).toContain('Blóðberg')
     expect(h).not.toContain('Sjaldgæf')
     expect(h).not.toContain('Leynijurt')
     expect(h.match(/class="kort-reitur /g)).toHaveLength(2)
-    expect(h).toContain('2 fundir í reitnum')
+    expect(h).toContain('2 merkingar í reitnum')
     // Fundur án reits er samt í töflunni eftir landshlutum.
     expect(h).toContain('<th scope="row">Austurland</th>')
     expect(h).not.toContain('<th scope="row">Vesturland</th>')
   })
 
   it('síur: tegund, mánuður, blómgun og reitur', async () => {
-    expect(await html('/kort?tegund=mjadurt')).toContain('2 fundir')
-    expect(await html('/kort?manudur=7')).toContain('2 fundir')
-    expect(await html('/kort?blomgun=1&tegund=blodberg')).toContain('1 fundur')
+    expect(await html('/kort?tegund=mjadurt')).toContain('2 merkingar')
+    expect(await html('/kort?manudur=7')).toContain('2 merkingar')
+    expect(await html('/kort?blomgun=1&tegund=blodberg')).toContain('1 merking')
     const r = await html('/kort?reitur=641_-110')
     expect(r).toContain('Í þessum reit')
     expect(r).toContain('class="kort-reitur stig-2 valinn"')
-    expect(await html('/kort?tegund=sjaldgaef')).toContain('Engir fundir passa')
+    expect(await html('/kort?tegund=sjaldgaef')).toContain('Engar merkingar passa')
   })
 
   it('jurtasíða tengir á fundi, nema tegundin sé falin', async () => {

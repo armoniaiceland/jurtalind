@@ -41,7 +41,7 @@ describe('Tilkynningar í tölvupósti', () => {
     expect(texti).toContain('Ný athugasemd barst')
     expect(texti).toContain('Um: Vallhumall')
     expect(texti).toContain('Fín grein!')
-    expect(lesendaSkeyti({ gerd: 'fundur', nafn: 'Jón', netfang: null, texti: 'x', slod: '' }).texti).toContain('Nýr fundur barst')
+    expect(lesendaSkeyti({ gerd: 'fundur', nafn: 'Jón', netfang: null, texti: 'x', slod: '' }).texti).toContain('Ný merking á kortið barst')
   })
 
   it('sendir á hvert netfang, sleppir ef tengingu vantar og kastar aldrei', async () => {
