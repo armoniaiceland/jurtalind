@@ -1040,3 +1040,11 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .askrifendatafla th, .askrifendatafla td { text-align: left; padding: var(--b-1) var(--b-2) var(--b-1) 0; border-bottom: 1px solid var(--strik); vertical-align: top; }
 .askrifendatafla th { font-weight: 600; }
 .askrifendatafla td:first-child { overflow-wrap: anywhere; }
+
+/* Kynningarmyndband bókar: smámynd á vefnum sem vísar á YouTube (ekkert sótt þaðan fyrr en smellt er). */
+.myndband { margin: var(--b-5) 0 0; max-width: 40rem; }
+.myndband > a { position: relative; display: block; }
+.myndband img { display: block; width: 100%; height: auto; }
+.myndband-spila { position: absolute; inset: 0; margin: auto; width: 4rem; height: 4rem; display: grid; place-items: center; border-radius: 50%; background: var(--mosi); color: var(--krem-ljos); transition: transform .2s ease, background .2s ease; }
+.myndband > a:hover .myndband-spila, .myndband > a:focus-visible .myndband-spila { transform: scale(1.08); background: var(--sitrona); color: var(--blek); }
+.myndband figcaption { margin-top: var(--b-1); }

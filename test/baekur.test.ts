@@ -108,3 +108,14 @@ describe('/baekur', () => {
     expect((await fetchW('/baekur/ekki-til')).status).toBe(404)
   })
 })
+
+describe('kynningarmyndband', () => {
+  it('Rætur þekkingar sýnir smámynd sem vísar á YouTube, án iframe', async () => {
+    const h = await (await (exports as any).default.fetch(new Request('https://jurtalind.test/baekur/raetur-thekkingar'))).text()
+    expect(h).toContain('class="myndband"')
+    expect(h).toContain('href="https://www.youtube.com/watch?v=7qAHT8xSEdI"')
+    expect(h).toContain('src="/myndir/myndband-raetur-thekkingar.webp"')
+    expect(h).not.toContain('<iframe')
+  })
+})
+

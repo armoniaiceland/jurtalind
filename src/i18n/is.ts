@@ -696,6 +696,21 @@ export const vefur = {
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
     flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur', fraedirit: 'Fræðirit og ritgerðir' },
     flokkarMerki: 'Bókahillan',
+    myndband: {
+      merki: 'Kynning',
+      horfa: 'Horfa á kynninguna',
+      aYoutube: 'Opnast á YouTube',
+      // Myndbönd eftir slug bókar. Smámyndin er geymd á vefnum, svo ekkert er sótt frá YouTube fyrr en smellt er.
+      listi: {
+        'raetur-thekkingar': {
+          titill: 'Guðný Lára kynnir Rætur þekkingar',
+          slod: 'https://www.youtube.com/watch?v=7qAHT8xSEdI',
+          mynd: '/myndir/myndband-raetur-thekkingar.webp',
+          breidd: 960,
+          haed: 465,
+        },
+      } as Record<string, { titill: string; slod: string; mynd: string; breidd: number; haed: number }>,
+    },
     fraedirit: {
       titill: 'Fræðirit og ritgerðir',
       inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan. Þau má lesa hér í heild sinni og leita í þeim eins og í gömlu bókunum.',

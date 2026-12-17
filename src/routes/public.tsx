@@ -1222,6 +1222,26 @@ function Bokarnidurstodur(props: { q: string; svar: Awaited<ReturnType<typeof le
   )
 }
 
+/** Kynningarmyndband bókar: smámynd sem vísar á YouTube. Ekkert er sótt frá YouTube nema smellt sé. */
+function Kynningarmyndband(props: { slug: string }) {
+  const M = vefur.baekur.myndband
+  const m = M.listi[props.slug]
+  if (!m) return null
+  return (
+    <figure class="myndband">
+      <a href={m.slod} rel="noopener" target="_blank" aria-label={`${M.horfa}: ${m.titill} (${M.aYoutube})`}>
+        <img src={m.mynd} alt="" width={m.breidd} height={m.haed} loading="lazy" />
+        <span class="myndband-spila" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+        </span>
+      </a>
+      <figcaption class="vidmot smatt">
+        <span class="midi">{M.merki}</span> {m.titill} · <a class="tengill" href={m.slod} rel="noopener" target="_blank">{M.aYoutube} ↗</a>
+      </figcaption>
+    </figure>
+  )
+}
+
 function Bokarspjald(props: { slug: BokSlug; tengill?: boolean }) {
   const B = vefur.baekur
   const bok = finnaBok(props.slug)!
@@ -1330,6 +1350,14 @@ opinbert.get('/baekur', async (c) => {
                       {L.opna}{b.hvar ? `: ${b.hvar} ↗` : b.staerd ? ` · ${b.staerd}` : ''}
                     </a>
                   </p>
+                  {(() => {
+                    const m = vefur.baekur.myndband.listi[b.slod.replace('/baekur/', '')]
+                    return m ? (
+                      <p class="vidmot smatt">
+                        <a class="tengill" href={m.slod} rel="noopener" target="_blank">{`▶ ${vefur.baekur.myndband.horfa} (${vefur.baekur.myndband.aYoutube}) ↗`}</a>
+                      </p>
+                    ) : null
+                  })()}
                 </li>
               ))}
             </ul>
@@ -1388,6 +1416,7 @@ opinbert.get('/baekur/:slug', async (c) => {
             </a>
           </p>
           <Bokarspjald slug={bok.slug} />
+          <Kynningarmyndband slug={bok.slug} />
         </div>
       </section>
       <section class="flotur ljost-2">
