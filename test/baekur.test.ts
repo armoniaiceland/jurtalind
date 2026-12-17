@@ -114,7 +114,7 @@ describe('kynningarmyndband', () => {
     const h = await (await (exports as any).default.fetch(new Request('https://jurtalind.test/baekur/raetur-thekkingar'))).text()
     expect(h).toContain('class="myndband"')
     expect(h).toContain('href="https://www.youtube.com/watch?v=7qAHT8xSEdI"')
-    expect(h).toContain('src="/myndir/myndband-raetur-thekkingar.webp"')
+    expect(h).toContain('src="/myndir/myndband-raetur-thekkingar-2.webp"')
     expect(h).not.toContain('<iframe')
   })
 })

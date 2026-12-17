@@ -705,9 +705,9 @@ export const vefur = {
         'raetur-thekkingar': {
           titill: 'Guðný Lára kynnir Rætur þekkingar',
           slod: 'https://www.youtube.com/watch?v=7qAHT8xSEdI',
-          mynd: '/myndir/myndband-raetur-thekkingar.webp',
+          mynd: '/myndir/myndband-raetur-thekkingar-2.webp',
           breidd: 960,
-          haed: 465,
+          haed: 710,
         },
       } as Record<string, { titill: string; slod: string; mynd: string; breidd: number; haed: number }>,
     },
