@@ -1042,7 +1042,7 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .askrifendatafla td:first-child { overflow-wrap: anywhere; }
 
 /* Kynningarmyndband bókar: smámynd á vefnum sem vísar á YouTube (ekkert sótt þaðan fyrr en smellt er). */
-.myndband { margin: var(--b-5) 0 0; max-width: 40rem; }
+.myndband { margin: var(--b-5) 0; max-width: 40rem; }
 .myndband > a { position: relative; display: block; }
 .myndband img { display: block; width: 100%; height: auto; }
 .myndband-spila { position: absolute; inset: 0; margin: auto; width: 5.5rem; height: 5.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--mosi); color: var(--krem-ljos); box-shadow: 0 0 0 4px var(--krem-ljos); transition: transform .2s ease, background .2s ease; }

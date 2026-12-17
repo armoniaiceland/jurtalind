@@ -117,5 +117,12 @@ describe('kynningarmyndband', () => {
     expect(h).toContain('src="/myndir/myndband-raetur-thekkingar-2.webp"')
     expect(h).not.toContain('<iframe')
   })
+
+  it('birtist líka í greininni um Rætur þekkingar', async () => {
+    await env.DB.prepare("INSERT INTO greinar (slug, titill, flokkur, stada, birt_at, meginmal_md) VALUES ('raetur-thekkingar-tiu-islenskar-laekningajurtir', 'Rætur þekkingar', 'annad', 'birt', '2026-01-01', 'Texti.')").run()
+    const h = await (await (exports as any).default.fetch(new Request('https://jurtalind.test/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir'))).text()
+    expect(h).toContain('class="myndband"')
+    expect(h).toContain('youtube.com/watch?v=7qAHT8xSEdI')
+  })
 })
 

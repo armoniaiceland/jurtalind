@@ -710,6 +710,8 @@ export const vefur = {
           haed: 710,
         },
       } as Record<string, { titill: string; slod: string; mynd: string; breidd: number; haed: number }>,
+      // Greinar sem sýna kynningarmyndband bókar: slug greinar → slug bókar.
+      greinar: { 'raetur-thekkingar-tiu-islenskar-laekningajurtir': 'raetur-thekkingar' } as Record<string, string>,
     },
     fraedirit: {
       titill: 'Fræðirit og ritgerðir',

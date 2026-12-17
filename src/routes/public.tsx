@@ -461,6 +461,7 @@ opinbert.get('/greinar/:slug', async (c) => {
         <Adalmynd mynd={myndir.get(g.forsidumynd_id)} />
         <div class="flotur">
           <div class="innri">
+            {!enska() && vefur.baekur.myndband.greinar[g.slug] && <Kynningarmyndband slug={vefur.baekur.myndband.greinar[g.slug]} />}
             <Md texti={g.meginmal_md} />
             {g.heimildir_md && (
               <section class="meginmal">

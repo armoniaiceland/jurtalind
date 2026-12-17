@@ -312,7 +312,7 @@ Bækurnar sjálfar (heiti, höfundur, lýsing, slóðir) eru fastar í `src/lib/
 
 
 **Kynningarmyndband** (17. desember 2026): á síðu *Rætur þekkingar* og í flipanum „Fræðirit og ritgerðir“ er kynning Guðnýjar á YouTube. Hún er smámynd sem geymd er á vefnum (`/myndir/myndband-raetur-thekkingar-2.webp`) með spilunarhnappi og tengli á YouTube, ekki innfellt myndband: ekkert er sótt frá YouTube fyrr en smellt er, svo vefurinn er áfram án vafrakaka og CSP óbreytt. Myndböndin eru skráð eftir slug bókar í `vefur.baekur.myndband.listi`.
-### Viðbætur í áfanga 2
+### Viðbætur í áfanga 2 Myndbandið birtist líka efst í greininni `raetur-thekkingar-tiu-islenskar-laekningajurtir` (íslensku útgáfunni); kortið `vefur.baekur.myndband.greinar` í `is.ts` tengir slug greinar við slug bókar.
 
 Bætt við í nýjum flutningi. Engri töflu úr `0001` er breytt. (`0002_access.sql` fjarlægði töfluna `innskraningar`, sem var notuð í stuttan tíma fyrir lykilorðsinnskráningu.)
 
