@@ -1042,9 +1042,9 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .askrifendatafla td:first-child { overflow-wrap: anywhere; }
 
 /* Kynningarmyndband bókar: smámynd á vefnum sem vísar á YouTube (ekkert sótt þaðan fyrr en smellt er). */
-.myndband { margin: var(--b-5) 0; max-width: 40rem; }
-.myndband > a { position: relative; display: block; }
-.myndband img { display: block; width: 100%; height: auto; }
-.myndband-spila { position: absolute; inset: 0; margin: auto; width: 5.5rem; height: 5.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--mosi); color: var(--krem-ljos); box-shadow: 0 0 0 4px var(--krem-ljos); transition: transform .2s ease, background .2s ease; }
-.myndband > a:hover .myndband-spila, .myndband > a:focus-visible .myndband-spila { transform: scale(1.08); background: var(--sitrona); color: var(--blek); }
-.myndband figcaption { margin-top: var(--b-1); }
+.kynningarmyndband { margin: var(--b-5) 0; max-width: 40rem; }
+.kynningarmyndband > a { position: relative; display: block; }
+.kynningarmyndband img { display: block; width: 100%; height: auto; }
+.kynningarmyndband-spila { position: absolute; inset: 0; margin: auto; width: 5.5rem; height: 5.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--mosi); color: var(--krem-ljos); box-shadow: 0 0 0 4px var(--krem-ljos); transition: transform .2s ease, background .2s ease; }
+.kynningarmyndband > a:hover .kynningarmyndband-spila, .kynningarmyndband > a:focus-visible .kynningarmyndband-spila { transform: scale(1.08); background: var(--sitrona); color: var(--blek); }
+.kynningarmyndband figcaption { margin-top: var(--b-1); }

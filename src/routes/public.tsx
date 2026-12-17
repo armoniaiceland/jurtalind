@@ -1229,10 +1229,10 @@ function Kynningarmyndband(props: { slug: string }) {
   const m = M.listi[props.slug]
   if (!m) return null
   return (
-    <figure class="myndband">
+    <figure class="kynningarmyndband">
       <a href={m.slod} rel="noopener" target="_blank" aria-label={`${M.horfa}: ${m.titill} (${M.aYoutube})`}>
         <img src={m.mynd} alt="" width={m.breidd} height={m.haed} loading="lazy" />
-        <span class="myndband-spila" aria-hidden="true">
+        <span class="kynningarmyndband-spila" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="40" height="40"><path d="M9 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
         </span>
       </a>
