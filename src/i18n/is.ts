@@ -801,6 +801,15 @@ export const vefur = {
           mynd: '/myndir/kapa-lifgros.webp',
         },
         {
+          titill: 'Grasnytjar á Íslandi: Þjóðtrú og saga',
+          hofundur: 'Guðrún Bjarnadóttir og Jóhann Óli Hilmarsson',
+          ar: '2018',
+          lysing: 'Hvernig Íslendingar nýttu villtan gróður til matar, fóðurs, litunar, húsagerðar og lækninga, og þjóðtrúin sem fylgdi jurtunum. Ljósmyndir Jóhanns Óla og teikningar Bjarna Guðmundssonar. Kom einnig út á ensku sem Plants of Iceland.',
+          slod: 'https://www.penninn.is/is/book/grasnytjar-islandi',
+          hvar: 'Penninn',
+          mynd: '/myndir/kapa-grasnytjar.webp',
+        },
+        {
           titill: 'Ljúfmeti úr lækningajurtum',
           hofundur: 'Albert Eiríksson og Anna Rósa Róbertsdóttir',
           ar: '',
