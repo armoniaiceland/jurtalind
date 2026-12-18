@@ -31,7 +31,8 @@ type Fundur = {
   sida: number
 }
 
-export type Sia = { tegund: string; manudur: number | null; blomgun: boolean; reitur: string | null }
+export type Syna = 'baedi' | 'vex' | 'merkt'
+export type Sia = { tegund: string; manudur: number | null; blomgun: boolean; reitur: string | null; syna: Syna }
 
 export function lesaSiu(q: (k: string) => string | undefined): Sia {
   const m = Number(q('manudur'))
@@ -41,11 +42,12 @@ export function lesaSiu(q: (k: string) => string | undefined): Sia {
     manudur: Number.isInteger(m) && m >= 1 && m <= 12 ? m : null,
     blomgun: q('blomgun') === '1',
     reitur: REITUR.test(reitur) ? reitur : null,
+    syna: q('syna') === 'vex' || q('syna') === 'merkt' ? (q('syna') as Syna) : 'baedi',
   }
 }
 
 /** Birtir fundir á birtum tegundum sem eru ekki faldar af kortinu, eftir síu (án reits). */
-export async function saekjaFundi(db: D1Database, s: Omit<Sia, 'reitur'>) {
+export async function saekjaFundi(db: D1Database, s: Omit<Sia, 'reitur' | 'syna'>) {
   const skilyrdi = ["i.tegund = 'fundur'", "i.stada = 'birt'", "t.stada = 'birt'", 't.fela_a_korti = 0']
   const bind: (string | number)[] = []
   if (s.tegund) {
@@ -78,7 +80,11 @@ kort.get('/kort.svg', (c) => {
 kort.get('/kort', async (c) => {
   const db = c.env.DB
   const s = lesaSiu((k) => c.req.query(k))
-  const [t, fundir, tegundir, utbr] = await Promise.all([
+  // Útbreiðsla (skráningar NÍ á GBIF) og merkingar lesenda eru tvö lög; „syna“ velur hvort eða bæði.
+  const vex = s.syna !== 'merkt'
+  // Án valinnar jurtar sýnir útbreiðslulagið hve margar tegundir vaxa í hverjum reit.
+  const UTBR_SKILYRDI = "JOIN tegundir t ON t.id = u.tegund_id WHERE t.stada = 'birt' AND t.fela_a_korti = 0"
+  const [t, fundir, tegundir, utbr, thett, iReitVex] = await Promise.all([
     saekjaTexta(db),
     saekjaFundi(db, s),
     db
@@ -88,18 +94,24 @@ kort.get('/kort', async (c) => {
            OR EXISTS (SELECT 1 FROM utbreidsla u WHERE u.tegund_id = t.id))`,
       )
       .all<{ slug: string; heiti: string }>(),
-    s.tegund
+    s.tegund && vex
       ? db
           .prepare("SELECT u.reitur FROM utbreidsla u JOIN tegundir t ON t.id = u.tegund_id WHERE t.slug = ? AND t.stada = 'birt' AND t.fela_a_korti = 0")
           .bind(s.tegund)
           .all<{ reitur: string }>()
       : null,
+    !s.tegund && vex ? db.prepare(`SELECT u.reitur, COUNT(*) AS n FROM utbreidsla u ${UTBR_SKILYRDI} GROUP BY u.reitur`).all<{ reitur: string; n: number }>() : null,
+    !s.tegund && vex && s.reitur
+      ? db.prepare(`SELECT t.slug, t.heiti, t.sida FROM utbreidsla u ${UTBR_SKILYRDI} AND u.reitur = ?`).bind(s.reitur).all<{ slug: string; heiti: string; sida: number }>()
+      : null,
   ])
   const utbreidsla = utbr?.results.map((r) => r.reitur) ?? []
+  const thettleiki = thett && thett.results.length ? new Map(thett.results.map((r) => [r.reitur, r.n])) : undefined
+  const vexIReit = (iReitVex?.results ?? []).sort((a, b) => islenskRod(a.heiti, b.heiti))
   tegundir.results.sort((a, b) => islenskRod(a.heiti, b.heiti))
 
   const reitir = new Map<string, number>()
-  for (const f of fundir) if (f.reitur) reitir.set(f.reitur, (reitir.get(f.reitur) ?? 0) + 1)
+  if (s.syna !== 'vex') for (const f of fundir) if (f.reitur) reitir.set(f.reitur, (reitir.get(f.reitur) ?? 0) + 1)
   const tafla = new Map<Landshluti, number[]>(LANDSHLUTAR.map((l) => [l, Array(12).fill(0)]))
   for (const f of fundir) {
     const m = f.dags_athugunar ? Number(f.dags_athugunar.slice(5, 7)) : 0
@@ -115,11 +127,12 @@ kort.get('/kort', async (c) => {
     if (s.tegund) p.set('tegund', s.tegund)
     if (s.manudur) p.set('manudur', String(s.manudur))
     if (s.blomgun) p.set('blomgun', '1')
+    if (s.syna !== 'baedi') p.set('syna', s.syna)
     if (reitur) p.set('reitur', reitur)
     const q = p.toString()
     return `/kort${q ? `?${q}` : ''}${reitur ? '#reitur' : ''}`
   }
-  const siad = !!(s.tegund || s.manudur || s.blomgun)
+  const siad = !!(s.tegund || s.manudur || s.blomgun || s.syna !== 'baedi')
 
   return c.html(
     <Rammi t={t} titill={K.titill} virk="takaThatt" lysing={K.inngangur}>
@@ -157,19 +170,41 @@ kort.get('/kort', async (c) => {
               <input type="checkbox" name="blomgun" value="1" checked={s.blomgun} />
               <span>{K.blomgun}</span>
             </label>
+            <fieldset class="kort-syna">
+              <legend>{K.synaTitill}</legend>
+              {(['baedi', 'vex', 'merkt'] as const).map((k) => (
+                <label class="gatreitur">
+                  <input type="radio" name="syna" value={k} checked={s.syna === k} />
+                  <span>{K.synaVal[k]}</span>
+                </label>
+              ))}
+            </fieldset>
             <button class="takki" type="submit">{K.syna}</button>
             {siad && <a class="tengill" href="/kort">{K.hreinsa}</a>}
           </form>
           <p class="skra-fjoldi" role="status">{fundir.length ? K.fjoldi(fundir.length) : siad ? K.ekkert : K.ekkertEnn}</p>
           <div class="kort-grind">
             <figure class="kort-mynd">
-              <Islandskort reitir={reitir} valinn={s.reitur} slod={slod} utbreidsla={utbreidsla.length ? utbreidsla : undefined} />
-              {utbreidsla.length > 0 && (
+              <Islandskort reitir={reitir} valinn={s.reitur} slod={slod} utbreidsla={utbreidsla.length ? utbreidsla : undefined} thettleiki={thettleiki} />
+              {(utbreidsla.length > 0 || thettleiki) && (
                 <figcaption>
-                  <ul class="kort-skyring vidmot smatt">
-                    <li class="s-utbreidsla">{vefur.utbreidsla.skyringUtbreidsla}</li>
-                    <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>
-                  </ul>
+                  {thettleiki && (
+                    <>
+                      <p class="smatt vidmot">{K.thettleikiSkyring}</p>
+                      <ul class="kort-skyring vidmot smatt">
+                        {K.thettleikiBil.map((b, i) => (
+                          <li class={`s-th-${i + 1}`}>{b}</li>
+                        ))}
+                        {s.syna !== 'vex' && <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>}
+                      </ul>
+                    </>
+                  )}
+                  {utbreidsla.length > 0 && (
+                    <ul class="kort-skyring vidmot smatt">
+                      <li class="s-utbreidsla">{vefur.utbreidsla.skyringUtbreidsla}</li>
+                      {s.syna !== 'vex' && <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>}
+                    </ul>
+                  )}
                   <p class="smatt aukatexti">{vefur.utbreidsla.heimild}</p>
                 </figcaption>
               )}
@@ -186,11 +221,25 @@ kort.get('/kort', async (c) => {
                 </>
               ) : (
                 <>
-                  <h2>{K.nyjustu}</h2>
-                  {reitir.size > 0 && <p class="aukatexti vidmot">{K.smelltu}</p>}
+                  <h2>{thettleiki ? K.hvadVex : K.nyjustu}</h2>
+                  {thettleiki ? <p class="aukatexti vidmot">{K.smelltuVex}</p> : reitir.size > 0 && <p class="aukatexti vidmot">{K.smelltu}</p>}
                 </>
               )}
-              {synd.length > 0 ? (
+              {vexIReit.length > 0 && (
+                <>
+                  <h3 class="kort-undirfyrirsogn">{K.vaxaIReitnum(vexIReit.length)}</h3>
+                  <p class="kort-vex-listi">
+                    {vexIReit.map((x, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        {x.sida ? <a class="tengill" href={`/jurtir/${x.slug}`}>{x.heiti}</a> : x.heiti}
+                      </>
+                    ))}
+                  </p>
+                  {s.syna !== 'vex' && <h3 class="kort-undirfyrirsogn">{K.merkingarIReitnum}</h3>}
+                </>
+              )}
+              {s.syna === 'vex' ? null : synd.length > 0 ? (
                 <ol class="kort-fundir">
                   {synd.map((f) => (
                     <li>

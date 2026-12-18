@@ -110,6 +110,34 @@ describe('/kort', () => {
     expect(await html('/kort?tegund=sjaldgaef')).toContain('Engar merkingar passa')
   })
 
+  it('útbreiðsla og merkingar eru lög sem má velja; reitur sýnir hvað vex þar', async () => {
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO utbreidsla (tegund_id, reitur, fjoldi) VALUES (1, '641_-110', 3), (2, '641_-110', 1), (2, '656_-91', 2), (3, '641_-110', 5)"),
+    ])
+    try {
+      const baedi = await html('/kort')
+      expect(baedi.match(/class="kort-vex /g)).toHaveLength(2)
+      expect(baedi).toContain('2 tegundir vaxa í reitnum')
+      expect(baedi.match(/class="kort-reitur /g)).toHaveLength(2)
+      const vex = await html('/kort?syna=vex')
+      expect(vex.match(/class="kort-vex /g)).toHaveLength(2)
+      expect(vex).not.toContain('class="kort-reitur ')
+      const merkt = await html('/kort?syna=merkt')
+      expect(merkt).not.toContain('class="kort-vex ')
+      expect(merkt.match(/class="kort-reitur /g)).toHaveLength(2)
+      // Í reitnum: tegundirnar sem vaxa þar (falda tegundin ekki), og merkingarnar.
+      const r = await html('/kort?reitur=641_-110')
+      expect(r).toContain('2 tegundir vaxa í reitnum')
+      expect(r).toContain('href="/jurtir/mjadurt">Mjaðurt</a>')
+      expect(r).not.toContain('Sjaldgæf')
+      expect(r).toContain('Merkingar lesenda</h3>')
+      // Með valda jurt sést útbreiðsla hennar eins og áður.
+      expect(await html('/kort?tegund=mjadurt')).toContain('class="kort-utbreidsla"')
+    } finally {
+      await env.DB.prepare('DELETE FROM utbreidsla').run()
+    }
+  })
+
   it('jurtasíða tengir á fundi, nema tegundin sé falin', async () => {
     expect(await html('/jurtir/blodberg')).toContain('href="/kort?tegund=blodberg"')
     expect(await html('/jurtir/sjaldgaef')).not.toContain('/kort?tegund=')

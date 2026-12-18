@@ -599,6 +599,8 @@ Hvert spil hefur:
 
 ---
 
+**Lög á kortinu** (18. desember 2026): kortið sameinar útbreiðslu (skráningar NÍ á GBIF, kafli 6k) og merkingar lesenda. Valið „Sýna á kortinu“ (`?syna=baedi|vex|merkt`, sjálfgefið bæði) ræður hvort lagið sést eða bæði. Án valinnar jurtar sýnir útbreiðslulagið hve margar tegundir vaxa í hverjum reit, í fjórum þrepum (1–19, 20–39, 40–59, 60+), og hver reitur er tengill: þá listar hliðardálkurinn tegundirnar sem vaxa þar, með tenglum, og merkingar lesenda í reitnum. Með valda jurt sést útbreiðsla hennar undir merkingunum eins og áður. Tegundir með `fela_a_korti` koma hvergi fram.
+
 ## 6e. Leikurinn (áfangi 2)
 
 - „Hvaða jurt er þetta?“: ein mynd og þrír til fjórir svarmöguleikar. Spurningarnar verða sjálfkrafa til úr birtum tegundum sem hafa mynd.

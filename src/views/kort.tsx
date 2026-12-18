@@ -8,13 +8,35 @@ const K = vefur.kort
 /** Styrkleiki reits eftir fjölda funda: 1, 2–4 eða 5+. */
 const stig = (n: number) => (n >= 5 ? 3 : n >= 2 ? 2 : 1)
 
+/** Þrep tegundafjölda í reit (sjá vefur.kort.thettleikiBil): 1–19, 20–39, 40–59, 60+. */
+const threp = (n: number) => (n >= 60 ? 4 : n >= 40 ? 3 : n >= 20 ? 2 : 1)
+
 /** Kortið á /kort: reitir með fundum, hver reitur tengill á lista funda í honum. */
-export function Islandskort(props: { reitir: Map<string, number>; valinn?: string | null; slod: (reitur: string) => string; utbreidsla?: string[] }) {
+export function Islandskort(props: {
+  reitir: Map<string, number>
+  valinn?: string | null
+  slod: (reitur: string) => string
+  utbreidsla?: string[]
+  /** Fjöldi tegunda sem vaxa í hverjum reit; hver reitur er tengill á listann yfir þær. */
+  thettleiki?: Map<string, number>
+}) {
   return (
-    <svg class={props.utbreidsla?.length ? 'islandskort utbreidslukort' : 'islandskort'} viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
+    <svg class={props.utbreidsla?.length || props.thettleiki ? 'islandskort utbreidslukort' : 'islandskort'} viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
       <title id="kort-titill">{K.kortTitill(props.reitir.size)}</title>
       <path class="kort-land" d={UTLINA} />
       {props.utbreidsla && <Utbreidslureitir reitir={props.utbreidsla} />}
+      {props.thettleiki &&
+        [...props.thettleiki].map(([reitur, n]) => {
+          const h = reitHorn(reitur)
+          if (!h) return null
+          return (
+            <a href={props.slod(reitur)} aria-label={K.vexHer(n)}>
+              <rect class={`kort-vex th-${threp(n)}${reitur === props.valinn ? ' valinn' : ''}`} x={h[0].toFixed(1)} y={h[1].toFixed(1)} width={h[2].toFixed(1)} height={h[3].toFixed(1)}>
+                <title>{K.vexHer(n)}</title>
+              </rect>
+            </a>
+          )
+        })}
       {[...props.reitir].map(([reitur, n]) => {
         const h = reitHorn(reitur)
         if (!h) return null
