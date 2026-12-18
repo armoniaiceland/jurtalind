@@ -12,9 +12,46 @@ function leyfdSlod(href: string): boolean {
   return /^https:\/\//i.test(href) || /^mailto:/i.test(href) || (/^\/(?!\/)/.test(href) && !href.includes('\\'))
 }
 
+// Skáletraður bókatitill (*Grasnytjar*, *The Armonia Method: A Guide…*) verður tengill á
+// bókasíðuna á vefnum, nema hann sé þegar inni í tengli. Sjá src/lib/baekur.ts.
+const BOKATITLAR: [string, string][] = [
+  ['Grasnytjar', 'grasnytjar'],
+  ['Íslenzk grasafræði', 'islenzk-grasafraedi'],
+  ['Um íslenzkar drykkurtir', 'um-islenzkar-drykkurtir'],
+  ['Flóra Íslands', 'flora-islands'],
+  ['Bygging og líf plantna', 'bygging-og-lif-plantna'],
+  ['Rætur þekkingar', 'raetur-thekkingar'],
+  ['The Armonia Method', 'the-armonia-method'],
+]
+
+function bokaslod(texti: string): string | null {
+  const t = texti.trim()
+  for (const [titill, slug] of BOKATITLAR) if (t === titill || t.startsWith(titill + ':')) return `/baekur/${slug}`
+  return null
+}
+
+type Tok = Tokens.Generic & { iTengli?: boolean }
+
+function merkjaITengli(tokens: Tok[] | undefined) {
+  for (const t of tokens ?? []) {
+    t.iTengli = true
+    merkjaITengli(t.tokens as Tok[] | undefined)
+  }
+}
+
 const marked = new Marked({
   gfm: true,
   breaks: false,
+  walkTokens(t) {
+    const tok = t as Tok
+    if (tok.type === 'link') return merkjaITengli(tok.tokens as Tok[])
+    if (tok.type !== 'em' || tok.iTengli) return
+    const href = bokaslod(tok.text)
+    if (!href) return
+    const em: Tok = { type: 'em', raw: tok.raw, text: tok.text, tokens: tok.tokens, iTengli: true }
+    merkjaITengli(em.tokens as Tok[])
+    Object.assign(tok, { type: 'link', href, title: null, text: tok.text, tokens: [em], iTengli: true })
+  },
   renderer: {
     html(t: Tokens.HTML | Tokens.Tag) {
       return escape(t.text)

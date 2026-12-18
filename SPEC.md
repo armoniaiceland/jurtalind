@@ -701,6 +701,7 @@ Hvert spil hefur:
 - **Https:** Workerinn vísar http á https og www á jurtalind.is í einu 301-skrefi (localhost undanskilið) og sendir `Strict-Transport-Security` (eitt ár) á https.
 - **Spurt og svarað á tegundasíðum** (`src/lib/spurt.ts`): allt að fjórar spurningar búnar til úr gögnum tegundarinnar, á íslensku og ensku: hvenær hún er í tínslu (úr `tinsla` eða `tinsla_fra/til`), hvar hún vex (`busvaedi_md`), hvernig hún nýtist (`nytjar`) og hvað þarf að varast (`varast_md`). Spurning birtist aðeins ef gögnin eru til. Kaflinn er neðarlega á síðunni og sömu spurningar fara í `FAQPage`-gögn. Heiti í fleirtölu (fjallagrös, bláber, söl) fá sögn í fleirtölu.
 - **Myndastærðir og deilimerki:** forsíðan notar 268 px titilsíður (`titilsida-*-268.webp`) og skorna spilabakhlið (`gras-bakhlid.webp`); enski fáninn er í hlutföllunum 25:18. Hver síða hefur `twitter:title`, `twitter:description` og `twitter:image`. Staðbundið notar `wrangler dev` https (`dev.upstream_protocol`) svo http→https-reglan vísi ekki í hring.
+- **Bókatenglar:** skáletraður titill bókar eða ritgerðar sem er á vefnum (*Grasnytjar*, *Rætur þekkingar*, *The Armonia Method* o.fl.), líka í heimildaskrá og með undirtitli eftir tvípunkt, verður sjálfkrafa tengill á `/baekur/<slug>` þegar Markdown er birt (`BOKATITLAR` í src/lib/markdown.ts). Titill sem er þegar inni í tengli er látinn vera.
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 
