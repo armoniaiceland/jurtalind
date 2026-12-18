@@ -700,6 +700,7 @@ Hvert spil hefur:
 - **Tegundasíður:** titillinn fær leitarorð eftir töflunni `nytjar` (t.d. „Vallhumall (Achillea millefolium) – lækningajurt“; matsveppur, jurtate, villt matjurt, litunarjurt eða nytjajurt), og lýsingin fær „Útlit, búsvæði, tínslutími og hefðbundin notkun.“ aftan við ef hún rúmast innan 160 stafa. Tegundir án nytja (t.d. eitraðir sveppir) fá hvorugt.
 - **Https:** Workerinn vísar http á https og www á jurtalind.is í einu 301-skrefi (localhost undanskilið) og sendir `Strict-Transport-Security` (eitt ár) á https.
 - **Spurt og svarað á tegundasíðum** (`src/lib/spurt.ts`): allt að fjórar spurningar búnar til úr gögnum tegundarinnar, á íslensku og ensku: hvenær hún er í tínslu (úr `tinsla` eða `tinsla_fra/til`), hvar hún vex (`busvaedi_md`), hvernig hún nýtist (`nytjar`) og hvað þarf að varast (`varast_md`). Spurning birtist aðeins ef gögnin eru til. Kaflinn er neðarlega á síðunni og sömu spurningar fara í `FAQPage`-gögn. Heiti í fleirtölu (fjallagrös, bláber, söl) fá sögn í fleirtölu.
+- **Myndastærðir og deilimerki:** forsíðan notar 268 px titilsíður (`titilsida-*-268.webp`) og skorna spilabakhlið (`gras-bakhlid.webp`); enski fáninn er í hlutföllunum 25:18. Hver síða hefur `twitter:title`, `twitter:description` og `twitter:image`. Staðbundið notar `wrangler dev` https (`dev.upstream_protocol`) svo http→https-reglan vísi ekki í hring.
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 

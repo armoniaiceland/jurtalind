@@ -269,7 +269,7 @@ opinbert.get('/', async (c) => {
             <div class="forsida-baekur">
               {gamlarBaekur.map((b) => (
                 <a class="forsida-bok" href={`/baekur/${b.slug}`}>
-                  <img src={b.titilsida.slod} alt={vefur.baekur.titilsida(vefur.baekur.um[b.slug].titill)} width={b.titilsida.breidd} height={b.titilsida.haed} loading="lazy" />
+                  <img src={b.titilsida.slod.replace(/\.webp$/, '-268.webp')} alt={vefur.baekur.titilsida(vefur.baekur.um[b.slug].titill)} width={268} height={Math.round((b.titilsida.haed * 268) / b.titilsida.breidd)} loading="lazy" />
                   <span class="vidmot">
                     {vefur.baekur.um[b.slug].titill} · {vefur.baekur.um[b.slug].ar}
                   </span>

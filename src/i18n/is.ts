@@ -1266,7 +1266,7 @@ export const sjalfgefidMyndband = {
 }
 
 /** Sjálfgefin ljósmynd á bakhlið Grasavís-spilanna (kyrrmynd úr forsíðumyndbandinu). */
-export const sjalfgefinBakhlid = { slod: '/myndir/gras-poster.jpg', alt: 'Bakhlið Grasavís-spilsins: fíflar í grasi' }
+export const sjalfgefinBakhlid = { slod: '/myndir/gras-bakhlid.webp', alt: 'Bakhlið Grasavís-spilsins: fíflar í grasi' }
 
 /** Sjálfgefin mynd á Um-síðunni ef engin er valin í admin. */
 export const sjalfgefinUmMynd = {
