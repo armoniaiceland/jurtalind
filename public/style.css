@@ -840,6 +840,7 @@ blockquote.lesendatexti { padding-left: var(--b-2); border-left: 3px solid var(-
 .kort-vex.th-3, .kort-skyring .s-th-3::before { fill: color-mix(in srgb, var(--mosi) 80%, var(--krem)); background: color-mix(in srgb, var(--mosi) 80%, var(--krem)); }
 .kort-vex.th-4, .kort-skyring .s-th-4::before { fill: var(--mosi-dokkur); background: var(--mosi-dokkur); }
 .kort-vex.valinn { stroke: var(--blek); stroke-width: 3; }
+.kort-strond { fill: none; stroke: var(--mosi-dokkur); stroke-width: 1.5; pointer-events: none; }
 .islandskort a:hover .kort-vex, .islandskort a:focus .kort-vex { fill: var(--sitrona-ljos); }
 .kort-syna { display: flex; flex-wrap: wrap; gap: var(--b-1) var(--b-3); border: 0; padding: 0; margin: 0; flex-basis: 100%; }
 .kort-syna legend { padding: 0; margin-bottom: 4px; }

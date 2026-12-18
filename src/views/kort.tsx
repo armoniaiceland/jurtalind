@@ -25,8 +25,16 @@ export function Islandskort(props: {
       <title id="kort-titill">{K.kortTitill(props.reitir.size)}</title>
       <path class="kort-land" d={UTLINA} />
       {props.utbreidsla && <Utbreidslureitir reitir={props.utbreidsla} />}
-      {props.thettleiki &&
-        [...props.thettleiki].map(([reitur, n]) => {
+      {props.thettleiki && (
+        <defs>
+          <clipPath id="kort-landid">
+            <path d={UTLINA} />
+          </clipPath>
+        </defs>
+      )}
+      {props.thettleiki && (
+        <g clip-path="url(#kort-landid)">
+          {[...props.thettleiki].map(([reitur, n]) => {
           const h = reitHorn(reitur)
           if (!h) return null
           return (
@@ -36,7 +44,10 @@ export function Islandskort(props: {
               </rect>
             </a>
           )
-        })}
+          })}
+        </g>
+      )}
+      {props.thettleiki && <path class="kort-strond" d={UTLINA} />}
       {[...props.reitir].map(([reitur, n]) => {
         const h = reitHorn(reitur)
         if (!h) return null
