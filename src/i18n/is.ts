@@ -448,6 +448,25 @@ export const vefur = {
     loka: 'Loka',
     seinna: 'Ekki núna',
   },
+  /** Spurt og svarað á tegundasíðum, búið til úr gögnunum (SPEC.md 6j). */
+  tegundSpurt: {
+    titill: 'Spurt og svarað',
+    /** Heiti í fleirtölu (fjallagrös, bláber, söl) fá sögn í fleirtölu. */
+    fleirtala: (heiti: string) => /(grös|ertur|krókar|ber)$/i.test(heiti) || heiti === 'Söl',
+    /** Plöntuheiti eru skrifuð með litlum staf inni í setningu. */
+    iSetningu: (heiti: string) => heiti.charAt(0).toLowerCase() + heiti.slice(1),
+    hvenaer: (heiti: string, ft: boolean) => `Hvenær ${ft ? 'eru' : 'er'} ${heiti} í tínslu?`,
+    hvenaerSvar: (bil: string) => `${bil}. Tínsludagatalið sýnir hvað er í tínslu í hverjum mánuði.`,
+    hvar: (heiti: string, ft: boolean) => `Hvar ${ft ? 'vaxa' : 'vex'} ${heiti}?`,
+    nytjar: (heiti: string, ft: boolean) => `Hvernig ${ft ? 'nýtast' : 'nýtist'} ${heiti}?`,
+    nytjarSvar: (gerd: string, nytjar: string) =>
+      `${gerd === 'sveppur' ? 'Sveppurinn hefur verið notaður' : gerd === 'flett' ? 'Fléttan hefur verið notuð' : gerd === 'thorungur' ? 'Þörungurinn hefur verið notaður' : 'Jurtin hefur verið notuð'} ${nytjar}.`,
+    /** Mánaðaheiti eru með litlum staf inni í setningu. */
+    manudur: (m: string) => m.toLowerCase(),
+    nytjaord: { laekningar: 'til lækninga', te: 'í te', matur: 'til matar', krydd: 'sem krydd', litun: 'til litunar', fodur: 'í fóður', bad: 'í böð' } as Record<string, string>,
+    og: 'og',
+    varast: 'Hvað þarf að varast?',
+  },
   /** Leitarorð aftan við titil tegundasíðu og viðbót við lýsingu hennar (SPEC.md 6j). */
   tegundLeit: {
     laekningajurt: 'lækningajurt',
@@ -1247,7 +1266,7 @@ export const sjalfgefidMyndband = {
 }
 
 /** Sjálfgefin ljósmynd á bakhlið Grasavís-spilanna (kyrrmynd úr forsíðumyndbandinu). */
-export const sjalfgefinBakhlid = { slod: '/myndir/gras-poster.jpg' }
+export const sjalfgefinBakhlid = { slod: '/myndir/gras-poster.jpg', alt: 'Bakhlið Grasavís-spilsins: fíflar í grasi' }
 
 /** Sjálfgefin mynd á Um-síðunni ef engin er valin í admin. */
 export const sjalfgefinUmMynd = {

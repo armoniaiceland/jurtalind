@@ -21,6 +21,7 @@ import { Manadarkafli, TinsluRaema, type TinsluJurt } from '../views/dagatal'
 import { Raektunarkafli } from '../views/raektun'
 import { Skraningarform } from '../views/postlisti'
 import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
+import { spurtUmTegund } from '../lib/spurt'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
 import { Utbreidslukort } from '../views/kort'
 
@@ -656,6 +657,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
       : nytjaflokkar.has('litun') ? L.litunarjurt
       : nytjaflokkar.size > 0 ? L.nytjajurt
       : null
+  const spurt = spurtUmTegund(j as { heiti: string; riki: string; hopur?: string | null; busvaedi_md?: string | null; varast_md?: string | null }, tinslubil, [...nytjaflokkar])
   const grunntitill = j.latneskt_heiti ? `${j.heiti} (${j.latneskt_heiti})` : j.heiti
   const leitarlysing = j.stutt_lysing && nytjaflokkar.size > 0 && j.stutt_lysing.length + L.lysingVidbot.length < 160 ? `${j.stutt_lysing} ${L.lysingVidbot}` : (j.stutt_lysing ?? undefined)
   return c.html(
@@ -667,7 +669,7 @@ opinbert.get('/jurtir/:slug', async (c) => {
       breyta={`/admin/tegundir/${j.id}`}
       mynd={deilimynd(mynd)}
       gerd="article"
-      gogn={{
+      gogn={[{
         '@type': 'Article',
         headline: j.heiti,
         alternativeHeadline: j.latneskt_heiti ?? undefined,
@@ -678,7 +680,10 @@ opinbert.get('/jurtir/:slug', async (c) => {
         author: hofundurVefs,
         about: { '@type': 'Taxon', name: j.latneskt_heiti ?? j.heiti, alternateName: j.heiti },
         mainEntityOfPage: `${VEFUR}/jurtir/${j.slug}`,
-      }}
+      },
+      ...(spurt.length > 0
+        ? [{ '@type': 'FAQPage', mainEntity: spurt.map((x) => ({ '@type': 'Question', name: x.s, acceptedAnswer: { '@type': 'Answer', text: x.svar } })) }]
+        : [])]}
     >
       <article>
         <header class="efnishaus dokkt korn">
@@ -789,6 +794,17 @@ opinbert.get('/jurtir/:slug', async (c) => {
                     <NotkunFaersla f={f} fyrirsogn="kvilli" />
                   ))}
                 </ol>
+              </section>
+            )}
+            {spurt.length > 0 && (
+              <section class="meginmal spurt" id="spurt">
+                <h2>{vefur.tegundSpurt.titill}</h2>
+                {spurt.map((x) => (
+                  <>
+                    <h3>{x.s}</h3>
+                    <p>{x.svar}</p>
+                  </>
+                ))}
               </section>
             )}
             {!en && upp.results.length > 0 && (
@@ -969,7 +985,7 @@ function Bakhlid(props: { mynd?: Mynd }) {
   const m = props.mynd
   return (
     <div class="spil-hlid spil-bakhlid" aria-hidden="true">
-      {m ? <MyndTag mynd={m} litil lazy={false} /> : <img src={sjalfgefinBakhlid.slod} alt="" />}
+      {m ? <MyndTag mynd={m} litil lazy={false} /> : <img src={sjalfgefinBakhlid.slod} alt={sjalfgefinBakhlid.alt} />}
       <span class="spil-bakmerki">{vefur.sidur.grasavis}</span>
     </div>
   )

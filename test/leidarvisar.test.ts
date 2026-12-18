@@ -57,3 +57,25 @@ describe('leiðarvísar á ensku', () => {
     expect(h).toContain('href="/nytjajurtir"')
   })
 })
+
+describe('spurt og svarað á tegundasíðum', () => {
+  it('býr til spurningar úr búsvæði og nytjum, með FAQPage-gögnum', async () => {
+    await env.DB.prepare("UPDATE tegundir SET busvaedi_md = 'Algengur um allt land.', varast_md = 'Getur valdið ofnæmi.' WHERE slug = 'vallhumall'").run()
+    const h = await (await fetchW('/jurtir/vallhumall')).text()
+    expect(h).toContain('<h3>Hvar vex vallhumall?</h3>')
+    expect(h).toContain('<h3>Hvernig nýtist vallhumall?</h3>')
+    expect(h).toContain('Jurtin hefur verið notuð til lækninga.')
+    expect(h).toContain('<h3>Hvað þarf að varast?</h3>')
+    expect(h).toContain('"@type":"FAQPage"')
+  })
+})
+
+describe('https', () => {
+  it('http og www vísa á https://jurtalind í einu skrefi', async () => {
+    const r = await (exports as any).default.fetch(new Request('http://www.jurtalind.test/jurtir?flokkur=sveppir', { redirect: 'manual' }))
+    expect(r.status).toBe(301)
+    expect(r.headers.get('location')).toBe('https://jurtalind.test/jurtir?flokkur=sveppir')
+    const s = await fetchW('/')
+    expect(s.headers.get('strict-transport-security')).toContain('max-age=')
+  })
+})

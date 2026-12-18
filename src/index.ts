@@ -53,11 +53,15 @@ const CSP = [
   "frame-ancestors 'none'",
 ].join('; ')
 
-// www.jurtalind.is vísar á jurtalind.is
+// www.jurtalind.is vísar á jurtalind.is og http á https, í einu skrefi (staðbundin þróun undanskilin).
+const STADBUNDID = new Set(['localhost', '127.0.0.1'])
 app.use('*', async (c, next) => {
   const url = new URL(c.req.url)
-  if (url.hostname.startsWith('www.')) {
-    url.hostname = url.hostname.slice(4)
+  const www = url.hostname.startsWith('www.')
+  const http = url.protocol === 'http:' && !STADBUNDID.has(url.hostname)
+  if (www || http) {
+    if (www) url.hostname = url.hostname.slice(4)
+    if (http) url.protocol = 'https:'
     return c.redirect(url.toString(), 301)
   }
   await next()
@@ -80,6 +84,7 @@ app.use('*', async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff')
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
   c.header('X-Frame-Options', 'DENY')
+  if (new URL(c.req.url).protocol === 'https:') c.header('Strict-Transport-Security', 'max-age=31536000')
 })
 
 app.use('/admin/*', sammaUppruni)

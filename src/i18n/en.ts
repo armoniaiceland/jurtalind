@@ -127,6 +127,20 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
 }
 
 export const vefur: Hluti<typeof is.vefur> = {
+  tegundSpurt: {
+    titill: 'Questions and answers',
+    fleirtala: () => false,
+    iSetningu: (heiti: string) => (/^Iceland/.test(heiti) ? heiti : heiti.charAt(0).toLowerCase() + heiti.slice(1)),
+    hvenaer: (heiti: string) => `When can you pick ${heiti}?`,
+    hvenaerSvar: (bil: string) => `${bil}. The foraging calendar shows what can be picked each month.`,
+    hvar: (heiti: string) => `Where can you find ${heiti} in Iceland?`,
+    nytjar: (heiti: string) => `How has ${heiti} been used?`,
+    nytjarSvar: (_gerd: string, nytjar: string) => `It has been used ${nytjar}.`,
+    manudur: (m: string) => m,
+    nytjaord: { laekningar: 'in folk medicine', te: 'in tea', matur: 'as food', krydd: 'as a spice', litun: 'for dyeing', fodur: 'as fodder', bad: 'in baths' },
+    og: 'and',
+    varast: 'What should you watch out for?',
+  },
   tegundLeit: {
     laekningajurt: 'medicinal plant',
     tejurt: 'herbal tea',

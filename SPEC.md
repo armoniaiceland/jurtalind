@@ -698,6 +698,8 @@ Hvert spil hefur:
 - **`/grasalaeknir`** (`src/routes/leidarvisar.tsx`): hvað grasalæknir gerir, grasalækningar á Íslandi, tími hjá Guðnýju Láru og „Spurt og svarað“ með `FAQPage`- og `Person`-gögnum. Tengt úr fæti og af `/boka`. Líka á ensku (`/en/grasalaeknir`).
 - **`/nytjajurtir`**: nytjajurtir flokkaðar eftir notkun (lækningajurtir, jurtate, villtur matur, ber, krydd, litunarjurtir, úr fjörunni, matsveppir). Flokkarnir og tegundirnar í þeim eru valdar handvirkt í `vefur.nytjajurtir.flokkar`. Spjald í verkfærum Jurtabókarinnar (líka á enskri forsíðu) og tengill í fæti. Líka á ensku (`/en/nytjajurtir`), með ensku heitunum úr `tegundir-en.json`.
 - **Tegundasíður:** titillinn fær leitarorð eftir töflunni `nytjar` (t.d. „Vallhumall (Achillea millefolium) – lækningajurt“; matsveppur, jurtate, villt matjurt, litunarjurt eða nytjajurt), og lýsingin fær „Útlit, búsvæði, tínslutími og hefðbundin notkun.“ aftan við ef hún rúmast innan 160 stafa. Tegundir án nytja (t.d. eitraðir sveppir) fá hvorugt.
+- **Https:** Workerinn vísar http á https og www á jurtalind.is í einu 301-skrefi (localhost undanskilið) og sendir `Strict-Transport-Security` (eitt ár) á https.
+- **Spurt og svarað á tegundasíðum** (`src/lib/spurt.ts`): allt að fjórar spurningar búnar til úr gögnum tegundarinnar, á íslensku og ensku: hvenær hún er í tínslu (úr `tinsla` eða `tinsla_fra/til`), hvar hún vex (`busvaedi_md`), hvernig hún nýtist (`nytjar`) og hvað þarf að varast (`varast_md`). Spurning birtist aðeins ef gögnin eru til. Kaflinn er neðarlega á síðunni og sömu spurningar fara í `FAQPage`-gögn. Heiti í fleirtölu (fjallagrös, bláber, söl) fá sögn í fleirtölu.
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 
