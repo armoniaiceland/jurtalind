@@ -122,6 +122,8 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
     lysing: 'Which plants, berries and mushrooms you can pick in Iceland each month, and which part of the plant to take.',
   },
   '/boka': { titill: 'Book a session with herbalist Guðný Lára' },
+  '/grasalaeknir': { titill: 'Herbalist in Iceland – herbal medicine and Icelandic medicinal plants' },
+  '/nytjajurtir': { titill: 'Icelandic useful plants – for food, tea, dyeing and medicine' },
 }
 
 export const vefur: Hluti<typeof is.vefur> = {
@@ -219,6 +221,7 @@ export const vefur: Hluti<typeof is.vefur> = {
   },
   verkfaeri: {
     jurtabokVerkfaeri: 'Plant book tools',
+    nytjajurtir: { titill: 'Icelandic useful plants', lysing: 'Medicinal plants, herbal teas, wild food, berries, spices and dye plants, sorted by use.' },
     greina: { titill: 'What plant is this?', lysing: 'Tick what you see and get the most likely species.' },
     dagatal: { titill: 'Foraging calendar', lysing: 'What can be picked each month, by part of the plant.' },
     raektun: { titill: 'The growing calendar', lysing: 'When to sow, plant out and harvest in the garden and on the windowsill.' },
@@ -259,6 +262,67 @@ export const vefur: Hluti<typeof is.vefur> = {
   skra: {
     sveppavarud:
       'Never eat a mushroom identified from a website or a photo. Many edible mushrooms have poisonous look-alikes. Have an experienced mycologist confirm the identification before eating anything.',
+  },
+  grasalaeknir: {
+    titill: 'Herbalist and herbal medicine',
+    lysing:
+      'What does a herbalist do? Herbal medicine in Iceland, its long tradition, and sessions with herbalist Guðný Lára in Grímsnes, by phone or by video call.',
+    inngangur:
+      'A herbalist uses medicinal plants to support health and wellbeing. Here you can read about herbal medicine, its Icelandic tradition and sessions with herbalist Guðný Lára.',
+    meginmal: [
+      '## What does a herbalist do?',
+      'A herbalist works with medicinal plants: teas, decoctions, tinctures, salves and compresses. Herbal medicine looks at the whole person, diet, sleep, stress and way of life, and chooses plants that support what that person needs.',
+      'A herbalist does not diagnose illness and does not replace a doctor, but can work with people alongside conventional healthcare.',
+      '## Herbal medicine in Iceland',
+      'Icelanders have long used plants as medicine. Björn Halldórsson wrote *Grasnytjar* (On the uses of plants) in 1783, and many of the plants he describes are still used today: [yarrow](/jurtir/vallhumall), [arctic thyme](/jurtir/blodberg), [angelica](/jurtir/aetihvonn), [lady’s mantle](/jurtir/mariustakkur) and [Iceland moss](/jurtir/fjallagros).',
+      '[Icelandic useful plants](/nytjajurtir) sorts the plants by use, and the [plant book](/jurtir) describes each one with its foraging season and traditional uses.',
+      '## A session with Guðný Lára',
+      'Guðný Lára Gunnarsdóttir completed a two-year training in herbal medicine at the HerbWoman™ school of herbalism. Her final project, [*Roots of knowledge*](/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir), compares traditional knowledge of ten Icelandic medicinal plants with modern research.',
+      'In a session you can talk about health and wellbeing in relation to plants: teas, decoctions and salves from Icelandic plants, and how to pick, dry and store them. You can meet in Grímsnes in South Iceland, by phone or by video call, so it does not matter where you live.',
+    ].join('\n\n'),
+    boka: 'Book a session with Guðný Lára',
+    tengill: 'What does a herbalist do? →',
+    spurtTitill: 'Questions and answers',
+    spurt: [
+      {
+        s: 'Does a herbalist replace a doctor?',
+        svar: 'No. A herbalist does not diagnose illness or prescribe medicines. If you have an illness, are pregnant or take medication, talk to your doctor before using herbs, as some plants can affect how medicines work.',
+      },
+      {
+        s: 'What is natural medicine?',
+        svar: 'Natural medicine is a broad term for approaches based on nature, such as diet, exercise, time outdoors and plants. Herbal medicine is the part of it that works with plants.',
+      },
+      {
+        s: 'Can I book a session from abroad?',
+        svar: 'Yes. Sessions can be in person in Grímsnes, by phone or by video call.',
+      },
+      {
+        s: 'Can I pick medicinal plants in Iceland?',
+        svar: 'Most Icelandic medicinal plants can be picked in moderation for your own use. The foraging calendar shows when each plant is best picked. Never take more than you need, respect protected areas and never pick a plant you cannot identify with certainty.',
+      },
+      {
+        s: 'What does the Icelandic word grasalæknir mean?',
+        svar: 'Grasalæknir is the Icelandic word for a herbalist. It means literally “herb doctor”: the word gras used to mean plants and herbs in general.',
+      },
+    ],
+  },
+  nytjajurtir: {
+    titill: 'Icelandic useful plants',
+    tengill: 'Icelandic useful plants by use →',
+    lysing:
+      'A guide to Iceland’s useful wild plants by use: medicinal plants, herbal teas, wild food, berries, spices, dye plants, seaweed and edible mushrooms.',
+    inngangur:
+      'Icelanders have used wild plants for food, tea, dyeing and medicine since the settlement. Here the useful plants are sorted by what they have been used for. Click a plant to read about its appearance, habitat, foraging season and traditional use.',
+    flokkar: [
+      { lykill: 'laekning', titill: 'Medicinal plants', texti: 'Plants used in Icelandic folk medicine. Each plant’s page describes its traditional uses and what research says.', slugs: ['vallhumall', 'blodberg', 'aetihvonn', 'mariustakkur', 'fjallagros', 'burnirot', 'mjadurt', 'brenninetla', 'horbladka', 'vegbreida', 'sortulyng', 'einir', 'baldursbra', 'tunfifill', 'blodkollur', 'augnfro'] },
+      { lykill: 'te', titill: 'Herbal teas', texti: 'Plants dried for tea, often called Icelandic herbal tea.', slugs: ['blodberg', 'holtasoley', 'mariustakkur', 'vallhumall', 'birki', 'mjadurt', 'vatnamynta', 'fjallagros', 'kloelfting'] },
+      { lykill: 'matur', titill: 'Wild food', texti: 'Leaves, stems, roots and lichens that have been eaten, often to stretch flour and for fresh greens in spring.', slugs: ['fjallagros', 'aetihvonn', 'skarfakal', 'hundasura', 'olafssura', 'njoli', 'tunfifill', 'brenninetla', 'villilaukur', 'melgresi', 'kornsura'] },
+      { lykill: 'ber', titill: 'Berries', texti: 'The berries picked in late summer and autumn.', slugs: ['blaber', 'adalblaber', 'kraekilyng', 'hrutaber', 'jardarber', 'reynivid'] },
+      { lykill: 'krydd', titill: 'Spices', texti: 'Wild plants that add flavour to food.', slugs: ['kumen', 'blodberg', 'einir', 'villilaukur', 'vatnamynta', 'ilmreyr'] },
+      { lykill: 'litun', titill: 'Dye plants', texti: 'Plants used to dye yarn and cloth.', slugs: ['litunarjafni', 'gulmadra', 'beitilyng', 'sortulyng', 'birki', 'mjadurt'] },
+      { lykill: 'fjara', titill: 'From the shore', texti: 'Seaweed and shore plants used for food and fodder.', slugs: ['sol', 'fjorugros', 'beltisthari', 'marinkjarni', 'purpurahimna', 'skarfakal'] },
+      { lykill: 'sveppir', titill: 'Edible mushrooms', texti: 'Edible mushrooms that grow wild in Iceland. Read about their poisonous look-alikes before you pick. [All mushrooms](/jurtir?flokkur=sveppir).', slugs: ['kantarella', 'furusveppur', 'lerkisveppur', 'kongssveppur', 'gulbroddi', 'kualubbi', 'gorkula'] },
+    ],
   },
   timabokun: {
     hnappur: 'Book a session with Guðný Lára',

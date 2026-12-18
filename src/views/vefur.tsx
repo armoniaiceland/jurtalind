@@ -28,7 +28,7 @@ function valmynd(): Atridi[] {
     return [
       ['jurtir', vefur.sidur.jurtir, '/jurtir'],
       ['dagatal', vefur.verkfaeri.dagatal.titill, '/dagatal'],
-      ['greina', vefur.verkfaeri.greina.titill, '/greina'],
+      ['nytjajurtir', vefur.verkfaeri.nytjajurtir.titill, '/nytjajurtir'],
       ['efni', vefur.sidur.efni, '/greinar'],
       ['grasavis', vefur.valmyndarheiti.grasavis ?? 'Games', '/leikir'],
     ]
@@ -265,16 +265,12 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li>
                 <a class="tengill" href="/boka">{vefur.timabokun.hnappur}</a>
               </li>
-              {!enska() && (
-                <>
-                  <li>
-                    <a class="tengill" href="/grasalaeknir">{vefur.grasalaeknir.titill}</a>
-                  </li>
-                  <li>
-                    <a class="tengill" href="/nytjajurtir">{vefur.nytjajurtir.titill}</a>
-                  </li>
-                </>
-              )}
+              <li>
+                <a class="tengill" href="/grasalaeknir">{vefur.grasalaeknir.titill}</a>
+              </li>
+              <li>
+                <a class="tengill" href="/nytjajurtir">{vefur.nytjajurtir.titill}</a>
+              </li>
             </ul>
           </div>
         </div>

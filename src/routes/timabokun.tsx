@@ -4,7 +4,7 @@
 
 import { Hono, type Context } from 'hono'
 import type { AppEnv } from '../env'
-import { enska, sjalfgefinUmMynd, vefur } from '../i18n'
+import { sjalfgefinUmMynd, vefur } from '../i18n'
 import { HAMARK, hreinsa, netfangsreitur, opidFyrirInnsendingum, textareitur, type Villur } from '../lib/samskipti'
 import { textiUrMd, VEFUR } from '../lib/seo'
 import { bokunarSkeyti, tilkynna } from '../lib/tilkynning'
@@ -63,11 +63,9 @@ async function bokunarsida(c: Context<AppEnv>, g: Gildi, villur: Villur, stada: 
             <img src={sjalfgefinUmMynd.slod} alt={sjalfgefinUmMynd.alt} width={sjalfgefinUmMynd.breidd} height={sjalfgefinUmMynd.haed} loading="lazy" />
             <h2>{T.umTitill}</h2>
             <Md texti={t('sidur.boka_um')} />
-            {!enska() && (
-              <p class="vidmot">
-                <a class="tengill" href="/grasalaeknir">{vefur.grasalaeknir.tengill}</a>
-              </p>
-            )}
+            <p class="vidmot">
+              <a class="tengill" href="/grasalaeknir">{vefur.grasalaeknir.tengill}</a>
+            </p>
           </aside>
           <div>
           {Object.keys(villur).length > 0 && <p class="skilabod villa" role="alert">{S.villur.form}</p>}

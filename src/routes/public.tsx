@@ -182,7 +182,7 @@ opinbert.get('/', async (c) => {
             <p class="inngangur">{t('forsida.jurtabok_texti')}</p>
             <p class="vidmot"><a class="tengill" href="/jurtir">{`${vefur.verkfaeri.opnaJurtabokina} →`}</a></p>
           </div>
-          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={en ? ['greina', 'dagatal', 'leikur'] : jurtabokarVerkfaeri} />
+          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={en ? ['nytjajurtir', 'dagatal', 'leikur'] : jurtabokarVerkfaeri} />
         </div>
       </section>
 
@@ -520,10 +520,9 @@ opinbert.get('/leikir', async (c) => {
 
 opinbert.get('/jurtir', async (c) => {
   const db = c.env.DB
-  const [t, r, greinanlegar, notkunFjoldi, tinslubil] = await Promise.all([
+  const [t, r, notkunFjoldi, tinslubil] = await Promise.all([
     saekjaTexta(db),
     db.prepare("SELECT id, slug, heiti, latneskt_heiti, stutt_lysing, tinsla_fra, tinsla_til, forsidumynd_id, riki, hopur, raektud FROM tegundir WHERE stada = 'birt' AND sida = 1").all<Rod>(),
-    db.prepare("SELECT COUNT(DISTINCT e.tegund_id) AS n FROM eiginleikar e JOIN tegundir t ON t.id = e.tegund_id WHERE t.stada = 'birt'").first<{ n: number }>(),
     db.prepare("SELECT COUNT(*) AS n FROM notkun n JOIN tegundir t ON t.id = n.tegund_id WHERE n.stada = 'birt' AND t.stada = 'birt'").first<{ n: number }>(),
     saekjaTinslu(db),
   ])
@@ -558,8 +557,7 @@ opinbert.get('/jurtir', async (c) => {
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
           atridi={jurtabokarVerkfaeri.filter((k) =>
-            enska() && k !== 'greina' && k !== 'dagatal' && k !== 'raektun' ? false
-            : k === 'greina' ? (greinanlegar?.n ?? 0) > 0
+            enska() && k !== 'nytjajurtir' && k !== 'dagatal' && k !== 'raektun' ? false
             : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
             : k === 'dagatal' ? tinslubil.length > 0
             : true)}

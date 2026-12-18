@@ -41,3 +41,20 @@ describe('leiðarvísar og leitarvélatitlar', () => {
     expect(h).toContain('Vallhumall (Achillea millefolium) – lækningajurt · Jurtalind</title>')
   })
 })
+
+describe('leiðarvísar á ensku', () => {
+  it('/en/grasalaeknir og /en/nytjajurtir eru á ensku', async () => {
+    const g = await (await fetchW('/en/grasalaeknir')).text()
+    expect(g).toContain('Herbalist and herbal medicine')
+    expect(g).toContain('Does a herbalist replace a doctor?')
+    const n = await (await fetchW('/en/nytjajurtir')).text()
+    expect(n).toContain('Icelandic useful plants')
+    expect(n).toContain('href="/en/jurtir/vallhumall"')
+  })
+
+  it('greiningarspjaldið er ekki lengur í Jurtabókinni', async () => {
+    const h = await (await fetchW('/jurtir')).text()
+    expect(h).not.toContain('href="/greina"')
+    expect(h).toContain('href="/nytjajurtir"')
+  })
+})

@@ -1,10 +1,11 @@
 // Leiðarvísar fyrir leitarvélar og lesendur (SPEC.md 6j): /grasalaeknir um grasalækningar og
 // tíma hjá Guðnýju Láru, og /nytjajurtir þar sem nytjajurtirnar eru flokkaðar eftir notkun.
-// Aðeins á íslensku.
+// Báðar síðurnar eru líka á ensku undir /en.
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { vefur } from '../i18n'
+import { enska, vefur } from '../i18n'
+import { thyda } from '../lib/thydingar'
 import { textiUrMd, VEFUR } from '../lib/seo'
 import { saekjaTexta } from '../lib/vefur'
 import { Md, MyndTag, Rammi } from '../views/vefur'
@@ -30,11 +31,11 @@ leidarvisar.get('/grasalaeknir', async (c) => {
         {
           '@type': 'Person',
           name: 'Guðný Lára Gunnarsdóttir',
-          jobTitle: 'Grasalæknir',
+          jobTitle: enska() ? 'Herbalist' : 'Grasalæknir',
           description: textiUrMd(T.inngangur, 300),
           image: `${VEFUR}/myndir/gudny-lara.webp`,
-          url: `${VEFUR}/grasalaeknir`,
-          knowsAbout: ['Grasalækningar', 'Íslenskar lækningajurtir', 'Jurtate', 'Nytjajurtir'],
+          url: `${VEFUR}${enska() ? '/en' : ''}/grasalaeknir`,
+          knowsAbout: enska() ? ['Herbal medicine', 'Icelandic medicinal plants', 'Herbal tea'] : ['Grasalækningar', 'Íslenskar lækningajurtir', 'Jurtate', 'Nytjajurtir'],
           worksFor: { '@type': 'Organization', name: 'Armonia', url: 'https://armonia.is' },
         },
       ]}
@@ -80,7 +81,7 @@ leidarvisar.get('/nytjajurtir', async (c) => {
       .bind(...allir)
       .all<Jurt>(),
   ])
-  const eftirSlug = new Map(r.results.map((x) => [x.slug, x]))
+  const eftirSlug = new Map(thyda(r.results).map((x) => [x.slug, x]))
   const myndir = await myndirEftirId(db, r.results.map((x) => x.forsidumynd_id))
   return c.html(
     <Rammi t={t} titill={T.titill} lysing={T.lysing} virk="jurtir" deila>
