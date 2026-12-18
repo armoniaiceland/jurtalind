@@ -405,7 +405,7 @@ export const vefur = {
     hnappurStuttur: 'Bóka tíma',
     titill: 'Bóka tíma hjá Guðný Láru',
     inngangur:
-      'Viltu bóka tíma hjá Guðný Láru grasakonu og grasalækni? Ertu með spurningar um heilsu eða lækningamátt náttúrunnar? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar þér.',
+      'Viltu bóka tíma hjá Guðný Láru grasalækni? Ertu með spurningar um heilsu eða lækningamátt náttúrunnar? Sendu ósk um tíma og segðu í stuttu máli um hvað þú vilt tala. Guðný Lára hefur samband og þið finnið dag og tíma sem hentar þér.',
     nafn: 'Nafn',
     netfang: 'Netfang',
     simi: 'Sími (valfrjálst)',
@@ -426,12 +426,12 @@ export const vefur = {
     aForsidu: 'Aftur á forsíðuna',
     umTitill: 'Um Guðný Láru',
     um: [
-      'Guðný Lára Gunnarsdóttir er grasakona, reikimeistari og tónheilari, og kennir yoga nidra og yin yoga. Hún lauk tveggja ára námi í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
+      'Guðný Lára Gunnarsdóttir er grasalæknir, reikimeistari og tónheilari, og kennir yoga nidra og yin yoga. Hún lauk tveggja ára námi í grasalækningum hjá Skóla grasakonunnar (HerbWoman™) og skrifaði þar lokaverkefnið [*Rætur þekkingar*](/skjol/raetur-thekkingar.pdf), materia medica um tíu íslenskar lækningajurtir, þar sem gömul þekking er borin saman við nútímarannsóknir. Áður var hún í kennaranámi við Háskólann á Akureyri, gerði sitt eigið herbaríum, sótti jurtagöngur og námskeið og kynnti sér kínverska læknisfræði.',
       'Áhuginn á jurtum nær aftur til bernskunnar: amma hennar kenndi henni að þekkja blóðberg, birki og fjallagrös, og hún ólst upp við garðyrkju og sveitalíf í Grímsnesi, með rætur á Austfjörðum.',
       'Guðný rekur Armonia með Stefáni í Grímsnesi á Suðurlandi. Þar bjóða þau tónheilun með gongum og söngskálum, Reiki, hugleiðslu og dvöl í íslenskri náttúru, á [armonia.is](https://armonia.is) og [retreatsiceland.com](https://retreatsiceland.com).',
       '## Hvað má ræða í tíma',
       '- Heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar\n- Te, seyði og smyrsl úr íslenskum jurtum\n- Tínslu, þurrkun og geymslu\n- Tónheilun og slökun',
-      'Tími hjá grasakonu kemur ekki í stað læknisþjónustu.',
+      'Tími hjá grasalækni kemur ekki í stað hefðbundinnar læknisþjónustu.',
     ].join('\n\n'),
     /** Tilkynning í tölvupósti til Guðnýjar þegar ósk berst (SPEC.md 6i). */
     tilkynning: {
@@ -1000,7 +1000,7 @@ export const breytanlegirTextar = [
   { lykill: 'um.titill', hopur: 'Um-síðan', merki: 'Fyrirsögn', sjalfgefid: 'Um Jurtalind' },
   {
     lykill: 'um.inngangur', hopur: 'Um-síðan', merki: 'Inngangur', langur: true,
-    sjalfgefid: 'Persónulegur jurtavefur Guðnýjar Láru Gunnarsdóttur grasakonu, þar sem þú kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima.',
+    sjalfgefid: 'Persónulegur jurtavefur Guðnýjar Láru Gunnarsdóttur grasalæknis, þar sem þú kynnist jurt á göngu og prófar svo að búa eitthvað til úr henni heima.',
   },
   {
     lykill: 'um.meginmal', hopur: 'Um-síðan', merki: 'Meginmál', md: true,
@@ -1013,7 +1013,7 @@ export const breytanlegirTextar = [
       '## Tónheilun, reiki og jóga',
       'Auk grasafræðinnar er ég reikimeistari og tónheilari og kenni yoga nidra og yin yoga. Í tónheilun leik ég á gong og söngskálar á meðan þú liggur og hvílist, og hljóðið hjálpar líkama og huga að slaka á. Reiki er mild heilun með höndunum, og yoga nidra og yin yoga eru róleg, djúp slökun og teygjur. Í Armonia í Grímsnesi tökum við á móti einstaklingum og hópum í einkatíma, dagsferðir og lengri dvöl í náttúrunni.',
       '## Bókaðu tíma',
-      'Í tíma hjá mér getum við rætt heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar, te, seyði og smyrsl úr íslenskum jurtum, tínslu, þurrkun og geymslu, eða átt saman stund í tónheilun og slökun. Tími hjá grasakonu kemur ekki í stað læknisþjónustu. [Sendu ósk um tíma](/boka) og ég hef samband.',
+      'Í tíma hjá mér getum við rætt heilsu og vellíðan í tengslum við jurtir og lækningamátt náttúrunnar, te, seyði og smyrsl úr íslenskum jurtum, tínslu, þurrkun og geymslu, eða átt saman stund í tónheilun og slökun. Tími hjá grasalækni kemur ekki í stað hefðbundinnar læknisþjónustu. [Sendu ósk um tíma](/boka) og ég hef samband.',
     ].join('\n\n'),
   },
   { lykill: 'sidur.jurtir_inngangur', hopur: 'Inngangar síðna', merki: 'Jurtabókin', langur: true, sjalfgefid: 'Íslenskar nytjajurtir og sveppir með sögu: jurtir sem fólk hefur tínt um aldir til matar, í te, til litunar og sér til heilsubótar og heilunar, eins og lýst er í gömlu bókunum og alþýðuhefðinni. Ein síða á hverja tegund: einkenni, búsvæði, tínslutími, gömul ráð og hvað ber að varast.' },
@@ -1053,7 +1053,7 @@ export const breytanlegirTextar = [
       'Vikulegt afrit af gagnagrunninum er geymt í þrjá mánuði. Það sem þú eyðir hverfur úr afritunum innan þess tíma.',
     ].join('\n\n'),
   },
-  { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasakonu.' },
+  { lykill: 'fotur.lysing', hopur: 'Síðufótur', merki: 'Lýsing í síðufæti', langur: true, sjalfgefid: 'Íslenskur jurtavefur Guðnýjar Láru grasalæknis.' },
   // Staðfesting í Google Search Console og Bing Webmaster Tools: lykillinn úr meta-merkinu (eða allt merkið).
   { lykill: 'seo.google', hopur: 'Leitarvélar', merki: 'Google Search Console: staðfestingarkóði (google-site-verification)', sjalfgefid: '' },
   { lykill: 'seo.bing', hopur: 'Leitarvélar', merki: 'Bing Webmaster Tools: staðfestingarkóði (msvalidate.01)', sjalfgefid: '' },

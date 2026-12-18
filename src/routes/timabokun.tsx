@@ -42,7 +42,7 @@ async function bokunarsida(c: Context<AppEnv>, g: Gildi, villur: Villur, stada: 
       gogn={{
         '@type': 'Person',
         name: 'Guðný Lára Gunnarsdóttir',
-        jobTitle: 'Grasakona og grasalæknir',
+        jobTitle: 'Grasalæknir',
         description: textiUrMd(t('sidur.boka_um'), 300),
         image: `${VEFUR}/myndir/gudny-lara.webp`,
         url: `${VEFUR}/boka`,

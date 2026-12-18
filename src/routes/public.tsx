@@ -414,7 +414,7 @@ opinbert.get('/greinar', async (c) => {
 })
 
 const deilimynd = (m: Mynd | undefined) => (m ? myndSlod(m.r2_key) : undefined)
-const hofundurVefs = { '@type': 'Person', name: 'Guðný Lára Gunnarsdóttir', jobTitle: 'Grasakona', url: `${VEFUR}/um` }
+const hofundurVefs = { '@type': 'Person', name: 'Guðný Lára Gunnarsdóttir', jobTitle: 'Grasalæknir', url: `${VEFUR}/um` }
 
 opinbert.get('/greinar/:slug', async (c) => {
   const db = c.env.DB

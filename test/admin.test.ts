@@ -99,9 +99,9 @@ describe('admin', () => {
     // Reitirnir sýna núverandi texta: eigin texta eða sjálfgefinn
     const textasida = await (await fetchW('/admin/textar', { headers: h })).text()
     expect(textasida).toContain('value="mosinn gefur"')
-    expect(textasida).toContain('Íslenskur jurtavefur Guðnýjar Láru grasakonu.</textarea>')
+    expect(textasida).toContain('Íslenskur jurtavefur Guðnýjar Láru grasalæknis.</textarea>')
     // Óbreyttur sjálfgefinn texti er ekki vistaður
-    await fetchW('/admin/textar', { method: 'POST', headers: h, body: new URLSearchParams({ 'fotur.lysing': 'Íslenskur jurtavefur Guðnýjar Láru grasakonu.' }).toString() })
+    await fetchW('/admin/textar', { method: 'POST', headers: h, body: new URLSearchParams({ 'fotur.lysing': 'Íslenskur jurtavefur Guðnýjar Láru grasalæknis.' }).toString() })
     expect(await env.DB.prepare("SELECT COUNT(*) n FROM textar WHERE lykill = 'fotur.lysing'").first('n')).toBe(0)
   })
 

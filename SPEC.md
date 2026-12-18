@@ -2,7 +2,7 @@
 
 *Fyrri vinnuheiti: Grasamál, Grasagudda.*
 
-Íslenskur jurtavefur Guðnýjar (grasakona). Stefán er tæknimaðurinn og smíðar vefinn og bakendann.
+Íslenskur jurtavefur Guðnýjar (grasalæknir, útskrifuð eftir tveggja ára nám hjá Skóla grasakonunnar). Starfsheitið á vefnum er „grasalæknir“, en þjónustan heldur nafninu „Spurðu grasakonuna“. Stefán er tæknimaðurinn og smíðar vefinn og bakendann.
 Þetta skjal er grunnurinn fyrir vinnu í Claude Code. `CLAUDE.md` vísar í það.
 
 ---
