@@ -58,5 +58,6 @@ describe('greining', () => {
     expect(h).not.toContain('<b>eitruðum</b>')
     expect(h).not.toContain('Aldrei má borða svepp')
     expect(await (await fetchW('/greina?hattlitur=gulur')).text()).toContain('Aldrei má borða svepp')
+    expect(await (await fetchW('/jurtir')).text()).toContain('href="/greina"')
   })
 })

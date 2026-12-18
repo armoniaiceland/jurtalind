@@ -24,7 +24,7 @@ export const slodir: Record<Verkfaeri, string> = {
   spurdu: '/spurningar', segduFra: '/innsending',
 }
 
-export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'nytjajurtir', 'dagatal', 'raektun', 'notkun', 'kort']
+export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'nytjajurtir', 'greina', 'dagatal', 'raektun', 'notkun', 'kort']
 export const leikjaVerkfaeri: Verkfaeri[] = ['leikur', 'grasavis']
 export const thatttakaVerkfaeri: Verkfaeri[] = ['spurdu', 'segduFra', 'kort']
 

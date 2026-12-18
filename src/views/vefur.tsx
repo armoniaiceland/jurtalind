@@ -28,7 +28,7 @@ function valmynd(): Atridi[] {
     return [
       ['jurtir', vefur.sidur.jurtir, '/jurtir'],
       ['dagatal', vefur.verkfaeri.dagatal.titill, '/dagatal'],
-      ['nytjajurtir', vefur.verkfaeri.nytjajurtir.titill, '/nytjajurtir'],
+      ['greina', vefur.verkfaeri.greina.titill, '/greina'],
       ['efni', vefur.sidur.efni, '/greinar'],
       ['grasavis', vefur.valmyndarheiti.grasavis ?? 'Games', '/leikir'],
     ]

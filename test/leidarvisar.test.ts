@@ -52,9 +52,8 @@ describe('leiðarvísar á ensku', () => {
     expect(n).toContain('href="/en/jurtir/vallhumall"')
   })
 
-  it('greiningarspjaldið er ekki lengur í Jurtabókinni', async () => {
+  it('Jurtabókin sýnir nytjajurtaspjaldið', async () => {
     const h = await (await fetchW('/jurtir')).text()
-    expect(h).not.toContain('href="/greina"')
     expect(h).toContain('href="/nytjajurtir"')
   })
 })
