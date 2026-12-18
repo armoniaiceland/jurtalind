@@ -128,7 +128,7 @@ const fjoldiOrd = ['', 'ein', 'tvær', 'þrjár', 'fjórar', 'fimm', 'sex', 'sj�
  */
 export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string }> = {
   '/': {
-    titill: 'Jurtalind – íslenskar lækningajurtir, nytjajurtir og grasalækningar',
+    titill: 'Jurtalind – lækningajurtir, nytjajurtir og grasalækningar',
     lysing:
       'Íslenskar lækningajurtir og nytjajurtir: tínsla, jurtate, smyrsl og gömul grasalækningahefð, með myndum og heimildum. Jurtavefur Guðnýjar Láru grasalæknis.',
   },

@@ -105,7 +105,7 @@ const fjoldiOrd = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 /** Search titles and descriptions (see is.ts). Paths without an entry keep their page title. */
 export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string }> = {
   '/': {
-    titill: 'Jurtalind – Icelandic medicinal plants, wild herbs and herbalism',
+    titill: 'Jurtalind – Icelandic medicinal plants and herbalism',
     lysing:
       'Icelandic medicinal and useful wild plants: foraging, herbal teas, salves and old herbal tradition, with photos and sources. By herbalist Guðný Lára.',
   },
