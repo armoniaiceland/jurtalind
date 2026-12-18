@@ -195,7 +195,7 @@ kort.get('/kort', async (c) => {
                         {K.thettleikiBil.map((b, i) => (
                           <li class={`s-th-${i + 1}`}>{b}</li>
                         ))}
-                        {s.syna !== 'vex' && <li class="s-fundir">{vefur.utbreidsla.skyringFundir}</li>}
+                        {s.syna !== 'vex' && <li class="s-fundir s-fundir-dokk">{vefur.utbreidsla.skyringFundir}</li>}
                       </ul>
                     </>
                   )}

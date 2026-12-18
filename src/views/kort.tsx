@@ -21,7 +21,7 @@ export function Islandskort(props: {
   thettleiki?: Map<string, number>
 }) {
   return (
-    <svg class={props.utbreidsla?.length || props.thettleiki ? 'islandskort utbreidslukort' : 'islandskort'} viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
+    <svg class={props.thettleiki ? 'islandskort utbreidslukort thettleikakort' : props.utbreidsla?.length ? 'islandskort utbreidslukort' : 'islandskort'} viewBox={`0 0 ${KORT.breidd} ${KORT.haed}`} role="img" aria-labelledby="kort-titill">
       <title id="kort-titill">{K.kortTitill(props.reitir.size)}</title>
       <path class="kort-land" d={UTLINA} />
       {props.utbreidsla && <Utbreidslureitir reitir={props.utbreidsla} />}

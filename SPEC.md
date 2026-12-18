@@ -599,7 +599,7 @@ Hvert spil hefur:
 
 ---
 
-**Lög á kortinu** (18. desember 2026): kortið sameinar útbreiðslu (skráningar NÍ á GBIF, kafli 6k) og merkingar lesenda. Valið „Sýna á kortinu“ (`?syna=baedi|vex|merkt`, sjálfgefið bæði) ræður hvort lagið sést eða bæði. Án valinnar jurtar sýnir útbreiðslulagið hve margar tegundir vaxa í hverjum reit, í fjórum þrepum (1–19, 20–39, 40–59, 60+), og hver reitur er tengill: þá listar hliðardálkurinn tegundirnar sem vaxa þar, með tenglum, og merkingar lesenda í reitnum. Með valda jurt sést útbreiðsla hennar undir merkingunum eins og áður. Tegundir með `fela_a_korti` koma hvergi fram.
+**Lög á kortinu** (18. desember 2026): kortið sameinar útbreiðslu (skráningar NÍ á GBIF, kafli 6k) og merkingar lesenda. Valið „Sýna á kortinu“ (`?syna=baedi|vex|merkt`, sjálfgefið bæði) ræður hvort lagið sést eða bæði. Án valinnar jurtar sýnir útbreiðslulagið hve margar tegundir vaxa í hverjum reit, í fjórum þrepum (1–19, 20–39, 40–59, 60+), frá sandlit yfir í gull og brúnt, klippt að strandlínunni; merkingar lesenda eru þá dökkar með ljósum ramma. Hver reitur er tengill: þá listar hliðardálkurinn tegundirnar sem vaxa þar, með tenglum, og merkingar lesenda í reitnum. Með valda jurt sést útbreiðsla hennar undir merkingunum eins og áður. Tegundir með `fela_a_korti` koma hvergi fram.
 
 ## 6e. Leikurinn (áfangi 2)
 
