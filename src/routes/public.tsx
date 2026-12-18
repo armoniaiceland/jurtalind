@@ -183,7 +183,7 @@ opinbert.get('/', async (c) => {
             <p class="inngangur">{t('forsida.jurtabok_texti')}</p>
             <p class="vidmot"><a class="tengill" href="/jurtir">{`${vefur.verkfaeri.opnaJurtabokina} →`}</a></p>
           </div>
-          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={en ? ['greina', 'nytjajurtir', 'dagatal', 'leikur'] : jurtabokarVerkfaeri} />
+          <Verkfaerispjold merki={vefur.verkfaeri.jurtabokVerkfaeri} atridi={en ? ['greina', 'skra', 'dagatal', 'leikur'] : jurtabokarVerkfaeri} />
         </div>
       </section>
 
@@ -559,7 +559,7 @@ opinbert.get('/jurtir', async (c) => {
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
           atridi={jurtabokarVerkfaeri.filter((k) =>
-            enska() && k !== 'greina' && k !== 'nytjajurtir' && k !== 'dagatal' && k !== 'raektun' ? false
+            enska() && k !== 'greina' && k !== 'skra' && k !== 'dagatal' && k !== 'raektun' ? false
             : k === 'greina' ? (greinanlegar?.n ?? 0) > 0
             : k === 'notkun' ? (notkunFjoldi?.n ?? 0) > 0
             : k === 'dagatal' ? tinslubil.length > 0

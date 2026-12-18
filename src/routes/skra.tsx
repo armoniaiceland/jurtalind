@@ -3,7 +3,8 @@
 
 import { Hono } from 'hono'
 import type { AppEnv } from '../env'
-import { manudir, manudirStutt, tinsluhlutar, valkostir, vefur } from '../i18n'
+import { enska, manudir, manudirStutt, tinsluhlutar, valkostir, vefur } from '../i18n'
+import { enAett, thyda } from '../lib/thydingar'
 import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Rammi } from '../views/vefur'
@@ -26,6 +27,7 @@ export type Skrarod = {
   slug: string
   heiti: string
   latneskt_heiti: string | null
+  onnur_heiti: string | null
   aett: string | null
   riki: Riki
   sida: number
@@ -72,7 +74,7 @@ export async function saekjaSkra(db: D1Database, s: Sia): Promise<Skrarod[]> {
   if (s.riki) skilyrdi.push(`t.riki = ${b(s.riki)}`)
   const { results } = await db
     .prepare(
-      `SELECT t.id, t.slug, t.heiti, t.latneskt_heiti, t.aett, t.riki, t.sida, t.tinsla_fra, t.tinsla_til,
+      `SELECT t.id, t.slug, t.heiti, t.latneskt_heiti, t.onnur_heiti, t.aett, t.riki, t.sida, t.tinsla_fra, t.tinsla_til,
               (SELECT group_concat(nytjar) FROM nytjar n WHERE n.tegund_id = t.id) AS nytjar
        FROM tegundir t WHERE ${skilyrdi.join(' AND ')}`,
     )
@@ -107,14 +109,27 @@ function slod(s: Sia, breyta: Partial<Sia>): string {
 skra.get('/skra', async (c) => {
   const db = c.env.DB
   const s = lesaSiu((k) => c.req.query(k))
-  const [t, radir, aettir, upplysingasidur, tinslubil] = await Promise.all([
+  const en = enska()
+  // Á ensku er leitað í ensku heitunum eftir þýðingu (íslensku heitin fylgja sem önnur heiti).
+  const [t, islenskar, aettir, upplysingasidur, tinslubil] = await Promise.all([
     saekjaTexta(db),
-    saekjaSkra(db, s),
+    saekjaSkra(db, en ? { ...s, q: '' } : s),
     db.prepare("SELECT DISTINCT aett FROM tegundir WHERE stada = 'birt' AND aett IS NOT NULL AND aett != ''").all<{ aett: string }>(),
     birtarSidur(db),
     saekjaTinslu(db),
   ])
-  const aettalisti = aettir.results.map((r) => r.aett).sort(islenskRod)
+  let radir = islenskar
+  if (en) {
+    const ord = leitartexti(s.q).split(' ').filter(Boolean)
+    radir = thyda(islenskar)
+      .filter((r) => {
+        const h = leitartexti([r.heiti, r.onnur_heiti, r.latneskt_heiti].filter(Boolean).join(' '))
+        return ord.every((o) => h.includes(o))
+      })
+      .sort((a, b) => a.heiti.localeCompare(b.heiti, 'en'))
+  }
+  const aettaheiti = (a: string) => (en ? enAett(a) : a)
+  const aettalisti = aettir.results.map((r) => r.aett).sort((a, b) => islenskRod(aettaheiti(a), aettaheiti(b)))
   const S = vefur.skra
   const sidur = Math.max(1, Math.ceil(radir.length / SIDUSTAERD))
   const bls = Math.min(s.bls, sidur)
@@ -162,7 +177,7 @@ skra.get('/skra', async (c) => {
               <select id="skra-aett" name="aett">
                 <option value="">{S.allar}</option>
                 {aettalisti.map((a) => (
-                  <option value={a} selected={a === s.aett}>{a}</option>
+                  <option value={a} selected={a === s.aett}>{aettaheiti(a)}</option>
                 ))}
               </select>
             </div>
@@ -190,7 +205,7 @@ skra.get('/skra', async (c) => {
             {sveppir && (
               <p class="varud">
                 {S.sveppavarud}
-                {upplysingasidur.has('sveppir-varud') && (
+                {!en && upplysingasidur.has('sveppir-varud') && (
                   <>
                     {' '}
                     <a class="tengill" href="/s/sveppir-varud">{`${vefur.upplysingar.sveppavarud} →`}</a>

@@ -81,4 +81,13 @@ describe('https', () => {
     const s = await fetchW('/')
     expect(s.headers.get('strict-transport-security')).toContain('max-age=')
   })
+  it('Nytjajurtaskráin er líka á ensku, með ensku heitunum', async () => {
+    const h = await (await fetchW('/en/skra?q=yarrow')).text()
+    expect(h).toContain('<html lang="en"')
+    expect(h).toContain('Plant catalogue')
+    expect(h).toContain('<h3>Yarrow</h3>')
+    expect(h).toContain('action="/en/skra"')
+    const is = await (await fetchW('/en/skra?q=vallhumall')).text()
+    expect(is).toContain('Yarrow')
+  })
 })

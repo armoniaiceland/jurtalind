@@ -109,6 +109,10 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
     lysing:
       'Icelandic medicinal and useful wild plants: foraging, herbal teas, salves and old herbal tradition, with photos and sources. By herbalist Guðný Lára.',
   },
+  '/skra': {
+    titill: 'Plant catalogue – Icelandic useful plants and mushrooms',
+    lysing: 'Every Icelandic useful plant and mushroom on Jurtalind, searchable by name and filterable by use, foraging month and family.',
+  },
   '/jurtir': {
     titill: 'Plant book – Icelandic wild plants, medicinal herbs and mushrooms',
     lysing: 'Icelandic wild plants, medicinal herbs, useful plants and edible mushrooms: appearance, habitat, foraging season and traditional use.',
@@ -208,6 +212,7 @@ export const vefur: Hluti<typeof is.vefur> = {
   valmynd: 'Menu',
   sidur: {
     jurtir: 'Plant book',
+    skra: 'Plant catalogue',
     um: 'About Jurtalind',
     gottAdVita: 'Good to know',
     grasavis: 'Grasavís',
@@ -235,6 +240,7 @@ export const vefur: Hluti<typeof is.vefur> = {
   },
   verkfaeri: {
     jurtabokVerkfaeri: 'Plant book tools',
+    skra: { titill: 'Plant catalogue', lysing: 'Every plant and mushroom, searchable by use, foraging season and family, or sorted by use.' },
     nytjajurtir: { titill: 'Icelandic useful plants', lysing: 'Medicinal plants, herbal teas, wild food, berries, spices and dye plants, sorted by use.' },
     greina: { titill: 'What plant is this?', lysing: 'Tick what you see and get the most likely species.' },
     dagatal: { titill: 'Foraging calendar', lysing: 'What can be picked each month, by part of the plant.' },
@@ -274,6 +280,26 @@ export const vefur: Hluti<typeof is.vefur> = {
     flokkar: { jurtir: 'Plant', uppskriftir: 'Recipe', greinar: 'Article' },
   },
   skra: {
+    fyrirsogn: 'Plant catalogue',
+    eftirNotkun: 'Sorted by use:',
+    leit: 'Search by name',
+    leitHjalp: 'English, Latin or Icelandic name',
+    nytjar: 'Uses',
+    manudur: 'In season in',
+    aett: 'Family',
+    riki: 'Plants or mushrooms',
+    allt: 'All',
+    allar: 'All',
+    hvenaer: 'Any time',
+    sia: 'Filter',
+    hreinsa: 'Clear filters',
+    fjoldi: (n: number) => (n === 1 ? '1 species' : `${n} species`),
+    ekkert: 'No species match these filters.',
+    abending: 'Try removing a filter or searching for part of the name.',
+    sveppur: 'Mushroom',
+    sidaAf: (s: number, af: number) => `Page ${s} of ${af}`,
+    fyrri: 'Previous page',
+    naesta: 'Next page',
     sveppavarud:
       'Never eat a mushroom identified from a website or a photo. Many edible mushrooms have poisonous look-alikes. Have an experienced mycologist confirm the identification before eating anything.',
   },
@@ -557,6 +583,8 @@ export const textar: Partial<Record<(typeof is.breytanlegirTextar)[number]['lyki
     '## Book a session',
     'In a session we can talk about health and wellbeing in connection with plants and the healing power of nature; teas, decoctions and salves from Icelandic plants; picking, drying and storing – or share a moment of sound healing and relaxation. A session with a herbalist does not replace medical care. [Send a request](/boka) and I will be in touch.',
   ].join('\n\n'),
+  'sidur.skra_inngangur':
+    'Every plant and mushroom in Jurtalind. Search by English, Latin or Icelandic name, or filter by use, foraging month and family.',
   'sidur.jurtir_inngangur':
     'Icelandic useful plants and mushrooms with a history: plants people have picked for centuries for food, tea, dyeing and for health and healing, as described in the old books and folk tradition. One page for each species: features, habitat, picking time, old remedies and what to beware of.',
   'sidur.boka_um': vefur.timabokun!.um!,
