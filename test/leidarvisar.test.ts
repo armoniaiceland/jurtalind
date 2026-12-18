@@ -53,9 +53,11 @@ describe('leiðarvísar á ensku', () => {
     expect(n).toContain('href="/en/jurtir/vallhumall"')
   })
 
-  it('Jurtabókin sýnir nytjajurtaspjaldið', async () => {
-    const h = await (await fetchW('/jurtir')).text()
-    expect(h).toContain('href="/nytjajurtir"')
+  it('nytjaflokkarnir eru tengdir úr Nytjajurtaskránni, ekki sem sér spjald', async () => {
+    const h = await (await fetchW('/skra')).text()
+    expect(h).toContain('href="/nytjajurtir#laekning"')
+    const j = await (await fetchW('/jurtir')).text()
+    expect(j).not.toContain('class="verkfaeri-titill">Íslenskar nytjajurtir')
   })
 })
 

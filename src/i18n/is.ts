@@ -273,7 +273,7 @@ export const vefur = {
   verkfaeri: {
     jurtabokVerkfaeri: 'Verkfæri Jurtabókarinnar',
     nytjajurtir: { titill: 'Íslenskar nytjajurtir', lysing: 'Lækningajurtir, jurtate, villtur matur, ber, krydd og litunarjurtir, flokkað eftir notkun.' },
-    skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt.' },
+    skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt, eða flokkuð eftir notkun.' },
     greina: { titill: 'Hvaða jurt er þetta?', lysing: 'Hakaðu við það sem þú sérð og fáðu líklegustu tegundirnar.' },
     dagatal: { titill: 'Tínsludagatalið', lysing: 'Hvað er í tínslu í hverjum mánuði, eftir hlutum jurtarinnar.' },
     raektun: { titill: 'Ræktunardagatalið', lysing: 'Hvenær á að sá, planta út og uppskera í garðinum og gluggakistunni.' },
@@ -328,6 +328,7 @@ export const vefur = {
   skra: {
     // Mjúkt bandstrik svo langa orðið brotni á mjóum skjá.
     fyrirsogn: 'Nytjajurta\u00ADskráin',
+    eftirNotkun: 'Flokkað eftir notkun:',
     leit: 'Leita að heiti',
     leitHjalp: 'Íslenskt, latneskt eða gamalt heiti',
     nytjar: 'Nytjar',

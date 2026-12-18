@@ -128,6 +128,12 @@ skra.get('/skra', async (c) => {
         <div class="innri">
           <h1>{S.fyrirsogn}</h1>
           <p class="inngangur">{t('sidur.skra_inngangur')}</p>
+          <nav class="skra-notkun vidmot" aria-label={S.eftirNotkun}>
+            <span>{S.eftirNotkun}</span>
+            {vefur.nytjajurtir.flokkar.map((f) => (
+              <a class="tengill" href={`/nytjajurtir#${f.lykill}`}>{f.titill}</a>
+            ))}
+          </nav>
           <form class="skra-sia vidmot" action="/skra" method="get" role="search">
             <div class="skra-reitur skra-q">
               <label for="skra-q">{S.leit}</label>
