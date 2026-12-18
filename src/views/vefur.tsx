@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 import { raw } from 'hono/html'
-import { enska, manudirStutt, onnurSlod, tungumal, vefur } from '../i18n'
+import { enska, leitarvelarSidurEn, leitarvelarSidurIs, manudirStutt, onnurSlod, tungumal, vefur } from '../i18n'
 import { md } from '../lib/markdown'
 import { getContext } from 'hono/context-storage'
 import { aEkkiAdSkra, algild, jsonISkriftu, kanoniskSlod, SJALFGEFIN_MYND, VEFUR } from '../lib/seo'
@@ -130,8 +130,6 @@ export function Rammi(props: {
   deila?: true | string
   children: Child
 }) {
-  const titill = props.titill ? `${props.titill} · ${vefur.nafn}` : vefur.nafn
-  const lysing = props.lysing ?? props.t('forsida.inngangur')
   let url: string | undefined
   try {
     url = getContext().req.url
@@ -140,6 +138,11 @@ export function Rammi(props: {
   }
   const en = enska()
   const innriSlod = url ? new URL(url).pathname : '/'
+  // Leitarvélatitill og -lýsing yfirlitssíðu, aðeins án leitarstrengs (?flokkur=… o.s.frv.).
+  const leit = url && !new URL(url).search ? (en ? leitarvelarSidurEn : leitarvelarSidurIs)[innriSlod] : undefined
+  const sidutitill = leit?.titill ?? props.titill
+  const titill = !sidutitill ? vefur.nafn : sidutitill.startsWith(vefur.nafn) ? sidutitill : `${sidutitill} · ${vefur.nafn}`
+  const lysing = leit?.lysing ?? props.lysing ?? props.t('forsida.inngangur')
   // Á enska vefnum er síðan á /en…; innri slóðin er án þess.
   const kanonisk = url ? (en ? `${VEFUR}${innriSlod === '/' ? '/en' : `/en${innriSlod}`}${kanoniskSlod(url).slice(VEFUR.length + innriSlod.length)}` : kanoniskSlod(url)) : undefined
   const enskSlod = onnurSlod(innriSlod, 'is')
@@ -161,7 +164,7 @@ export function Rammi(props: {
         {isl.en && <link rel="alternate" hreflang="en" href={algild(isl.en)} />}
         {isl.en && <link rel="alternate" hreflang="x-default" href={algild(isl.is)} />}
         <meta property="og:type" content={props.gerd ?? 'website'} />
-        <meta property="og:title" content={props.titill ?? vefur.nafn} />
+        <meta property="og:title" content={sidutitill ?? vefur.nafn} />
         <meta property="og:description" content={lysing} />
         {kanonisk && <meta property="og:url" content={kanonisk} />}
         <meta property="og:image" content={algild(props.mynd ?? SJALFGEFIN_MYND)} />
@@ -262,6 +265,16 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li>
                 <a class="tengill" href="/boka">{vefur.timabokun.hnappur}</a>
               </li>
+              {!enska() && (
+                <>
+                  <li>
+                    <a class="tengill" href="/grasalaeknir">{vefur.grasalaeknir.titill}</a>
+                  </li>
+                  <li>
+                    <a class="tengill" href="/nytjajurtir">{vefur.nytjajurtir.titill}</a>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>

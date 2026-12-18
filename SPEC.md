@@ -433,6 +433,8 @@ CREATE TABLE thydingar (
 | `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
 | `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
 | `/raektun` | Ræktunardagatalið: ræktaðar tegundir með ræmum fyrir forræktun inni, sáningu úti, útplöntun og uppskeru | 2 |
+| `/grasalaeknir` | Grasalæknir og grasalækningar: leiðarvísir, tími hjá Guðnýju Láru, spurt og svarað (6j) | 2 |
+| `/nytjajurtir` | Íslenskar nytjajurtir flokkaðar eftir notkun (6j) | 2 |
 | `/raektun/:manudur` | Einn mánuður (`1`–`12`): hvað á að sá, planta út og uppskera, flokkað eftir verkum | 2 |
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |
 | `/s` | „Gott að vita“: listi yfir birtar upplýsingasíður (tengill í síðufæti) | 2 (komið) |
@@ -690,6 +692,12 @@ Hvert spil hefur:
 - **`/sitemap.xml`:** fastar síður, mánuðir dagatalsins, gömlu bækurnar og allt birt efni (jurtir með síðu, greinar, uppskriftir, upplýsingasíður, spil) með `lastmod`. `robots.txt` vísar á það.
 - Eftir deploy: senda sitemap.xml inn í Google Search Console og Bing Webmaster Tools (krefst staðfestingar á léninu, sem eigandinn gerir).
 - **Staðfesting:** í admin, „Textar vefsins“ → „Leitarvélar“, má líma kóðann úr HTML-merkinu frá Google Search Console (`google-site-verification`) og Bing Webmaster Tools (`msvalidate.01`), eða allt merkið. Merkið birtist þá í `<head>` á öllum síðum; ógildir kóðar eru hunsaðir.
+
+**Leitarorð** (18. desember 2026): markmiðið er að ná ofar á „grasalæknir“, „jurtalæknir“, „náttúrulækningar“, „nytjajurtir“, „lækningajurtir“ og „jurtate“.
+- **Titlar og lýsingar yfirlitssíðna:** `leitarvelarSidur` í `src/i18n/is.ts` (og `en.ts`) gefur forsíðu, `/jurtir`, `/notkun`, `/greinar`, `/dagatal`, `/greina`, `/spurningar`, `/um`, `/boka`, `/grasalaeknir` og `/nytjajurtir` eigin `<title>` og meta-lýsingu. Það gildir aðeins á slóðinni sjálfri án leitarstrengs; h1 síðunnar er óbreytt.
+- **`/grasalaeknir`** (`src/routes/leidarvisar.tsx`): hvað grasalæknir gerir, grasalækningar á Íslandi, tími hjá Guðnýju Láru og „Spurt og svarað“ með `FAQPage`- og `Person`-gögnum. Tengt úr fæti og af `/boka`. Aðeins á íslensku.
+- **`/nytjajurtir`**: nytjajurtir flokkaðar eftir notkun (lækningajurtir, jurtate, villtur matur, ber, krydd, litunarjurtir, úr fjörunni, matsveppir). Flokkarnir og tegundirnar í þeim eru valdar handvirkt í `vefur.nytjajurtir.flokkar`. Spjald í verkfærum Jurtabókarinnar og tengill í fæti. Aðeins á íslensku.
+- **Tegundasíður:** titillinn fær leitarorð eftir töflunni `nytjar` (t.d. „Vallhumall (Achillea millefolium) – lækningajurt“; matsveppur, jurtate, villt matjurt, litunarjurt eða nytjajurt), og lýsingin fær „Útlit, búsvæði, tínslutími og hefðbundin notkun.“ aftan við ef hún rúmast innan 160 stafa. Tegundir án nytja (t.d. eitraðir sveppir) fá hvorugt.
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 

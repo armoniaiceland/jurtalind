@@ -102,7 +102,38 @@ export const eiginleikaSvid: Hluti<typeof is.eiginleikaSvid> = {
 const fleirtala = (n: number, eintala: string, ft: string) => `${n} ${n === 1 ? eintala : ft}`
 const fjoldiOrd = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
+/** Search titles and descriptions (see is.ts). Paths without an entry keep their page title. */
+export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string }> = {
+  '/': {
+    titill: 'Jurtalind – Icelandic medicinal plants, wild herbs and herbalism',
+    lysing:
+      'Icelandic medicinal and useful wild plants: foraging, herbal teas, salves and old herbal tradition, with photos and sources. By herbalist Guðný Lára.',
+  },
+  '/jurtir': {
+    titill: 'Plant book – Icelandic wild plants, medicinal herbs and mushrooms',
+    lysing: 'Icelandic wild plants, medicinal herbs, useful plants and edible mushrooms: appearance, habitat, foraging season and traditional use.',
+  },
+  '/greinar': {
+    titill: 'Articles and recipes – herbal teas, salves and Icelandic herbalism',
+    lysing: 'Articles on Icelandic medicinal plants and herbalism, with recipes for herbal teas, infusions, salves and food from Icelandic nature.',
+  },
+  '/dagatal': {
+    titill: 'Foraging calendar – when to pick Icelandic plants',
+    lysing: 'Which plants, berries and mushrooms you can pick in Iceland each month, and which part of the plant to take.',
+  },
+  '/boka': { titill: 'Book a session with herbalist Guðný Lára' },
+}
+
 export const vefur: Hluti<typeof is.vefur> = {
+  tegundLeit: {
+    laekningajurt: 'medicinal plant',
+    tejurt: 'herbal tea',
+    matjurt: 'edible wild plant',
+    litunarjurt: 'dye plant',
+    nytjajurt: 'useful plant',
+    matsveppur: 'edible mushroom',
+    lysingVidbot: 'Appearance, habitat, foraging season and traditional use.',
+  },
   dagatal: {
     hringur: (manudur: string, forn: string) => `Foraging calendar · ${manudur} · ${forn} · `,
     haegt: (manudur: string) => `In ${manudur} you can pick`,

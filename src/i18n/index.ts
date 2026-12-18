@@ -67,4 +67,6 @@ export const sjalfgefinUmMynd = proxy(['sjalfgefinUmMynd'], is.sjalfgefinUmMynd)
 // Admin og stillingar eru aðeins á íslensku.
 export { admin, breytanlegirTextar, vefmyndaRaufar, sjalfgefidMyndband, sjalfgefinBakhlid } from './is'
 export type { Tinsluhluti, Landshluti, Valkostir, EiginleikaSvid, TextaLykill, VefmyndaLykill } from './is'
+export { leitarvelarSidur as leitarvelarSidurIs } from './is'
+export { leitarvelarSidur as leitarvelarSidurEn } from './en'
 export { enska, tungumal, onnurSlod, ENSKAR_SLODIR, type Tungumal } from './tungumal'

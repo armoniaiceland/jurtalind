@@ -5,6 +5,7 @@ const V = vefur.verkfaeri
 /** Lítil línutákn (24×24) fyrir verkfæraspjöldin. Liturinn kemur úr `currentColor`. */
 const takn = {
   skra: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',
+  nytjajurtir: 'M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7',
   greina: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20M10.5 8v3M10.5 13.5v.5',
   dagatal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2',
   raektun: 'M12 21v-9M12 14c-4 0-7-3-7-8 4 0 7 3 7 8zM12 12c4 0 7-3 7-8-4 0-7 3-7 8zM4 21h16',
@@ -19,11 +20,11 @@ const takn = {
 export type Verkfaeri = keyof typeof takn
 
 export const slodir: Record<Verkfaeri, string> = {
-  skra: '/skra', greina: '/greina', dagatal: '/dagatal', raektun: '/raektun', notkun: '/notkun', kort: '/kort', leikur: '/leikur', grasavis: '/grasavis',
+  skra: '/skra', nytjajurtir: '/nytjajurtir', greina: '/greina', dagatal: '/dagatal', raektun: '/raektun', notkun: '/notkun', kort: '/kort', leikur: '/leikur', grasavis: '/grasavis',
   spurdu: '/spurningar', segduFra: '/innsending',
 }
 
-export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'greina', 'dagatal', 'raektun', 'notkun', 'kort']
+export const jurtabokarVerkfaeri: Verkfaeri[] = ['skra', 'nytjajurtir', 'greina', 'dagatal', 'raektun', 'notkun', 'kort']
 export const leikjaVerkfaeri: Verkfaeri[] = ['leikur', 'grasavis']
 export const thatttakaVerkfaeri: Verkfaeri[] = ['spurdu', 'segduFra', 'kort']
 

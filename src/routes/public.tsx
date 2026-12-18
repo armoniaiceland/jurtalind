@@ -644,12 +644,26 @@ opinbert.get('/jurtir/:slug', async (c) => {
   const utbreidslureitir = utbr ? utbr[0].results.map((r) => r.reitur) : []
   const gbifKey = utbr?.[1]?.gbif_key
   const mynd = myndir.get(j.forsidumynd_id)
+  // Leitarorð í <title> og viðbót við lýsingu (SPEC.md 6j): t.d. „– lækningajurt“.
+  const nytjaflokkar = new Set(nyt.results.map((n) => n.nytjar as string))
+  const L = vefur.tegundLeit
+  const leitarord =
+    j.riki === 'sveppur'
+      ? nytjaflokkar.has('matur') ? L.matsveppur : null
+      : nytjaflokkar.has('laekningar') ? L.laekningajurt
+      : nytjaflokkar.has('te') ? L.tejurt
+      : nytjaflokkar.has('matur') ? L.matjurt
+      : nytjaflokkar.has('litun') ? L.litunarjurt
+      : nytjaflokkar.size > 0 ? L.nytjajurt
+      : null
+  const grunntitill = j.latneskt_heiti ? `${j.heiti} (${j.latneskt_heiti})` : j.heiti
+  const leitarlysing = j.stutt_lysing && nytjaflokkar.size > 0 && j.stutt_lysing.length + L.lysingVidbot.length < 160 ? `${j.stutt_lysing} ${L.lysingVidbot}` : (j.stutt_lysing ?? undefined)
   return c.html(
     <Rammi deila
       t={t}
-      titill={j.latneskt_heiti ? `${j.heiti} (${j.latneskt_heiti})` : j.heiti}
+      titill={leitarord ? `${grunntitill} – ${leitarord}` : grunntitill}
       virk="jurtir"
-      lysing={j.stutt_lysing ?? undefined}
+      lysing={leitarlysing}
       breyta={`/admin/tegundir/${j.id}`}
       mynd={deilimynd(mynd)}
       gerd="article"

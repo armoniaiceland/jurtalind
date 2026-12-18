@@ -121,6 +121,53 @@ export type EiginleikaSvid = keyof typeof eiginleikaSvid
 const fjoldiOrd = ['', 'ein', 'tvær', 'þrjár', 'fjórar', 'fimm', 'sex', 'sjö', 'átta', 'níu', 'tíu',
   'ellefu', 'tólf', 'þrettán', 'fjórtán', 'fimmtán', 'sextán', 'sautján', 'átján', 'nítján', 'tuttugu']
 
+/**
+ * Titlar (<title>) og lýsingar (meta description) yfirlitssíðna fyrir leitarvélar
+ * (SPEC.md 6j). Gilda aðeins á slóðinni sjálfri án leitarstrengs; fyrirsögn síðunnar
+ * (h1) er óbreytt. Titill sem byrjar ekki á „Jurtalind“ fær „ · Jurtalind“ aftan við.
+ */
+export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string }> = {
+  '/': {
+    titill: 'Jurtalind – íslenskar lækningajurtir, nytjajurtir og grasalækningar',
+    lysing:
+      'Íslenskar lækningajurtir og nytjajurtir: tínsla, jurtate, smyrsl og gömul grasalækningahefð, með myndum og heimildum. Jurtavefur Guðnýjar Láru grasalæknis.',
+  },
+  '/jurtir': {
+    titill: 'Jurtabókin – íslenskar jurtir, lækningajurtir og nytjajurtir',
+    lysing:
+      'Íslenskar villijurtir, lækningajurtir, nytjajurtir og matsveppir: útlit, búsvæði, tínslutími og hefðbundin notkun, með myndum og heimildum.',
+  },
+  '/notkun': {
+    titill: 'Náttúrulækningar – íslenskar jurtir eftir kvillum',
+    lysing:
+      'Hvaða íslenskar jurtir hafa verið notaðar við kvefi, svefnleysi, meltingartruflunum og fleiru? Hefðbundin notkun og það sem rannsóknir segja, með varúð og heimildum.',
+  },
+  '/greinar': {
+    titill: 'Greinar og uppskriftir – jurtate, smyrsl og grasalækningar',
+    lysing:
+      'Greinar um íslenskar lækningajurtir og grasalækningar, og uppskriftir að jurtate, seyði, smyrslum og mat úr íslenskri náttúru.',
+  },
+  '/dagatal': {
+    titill: 'Tínsludagatalið – hvenær á að tína íslenskar jurtir',
+    lysing: 'Hvaða jurtir, ber og sveppi má tína í hverjum mánuði á Íslandi, og hvaða hluta jurtarinnar á að taka.',
+  },
+  '/greina': {
+    titill: 'Hvaða jurt er þetta? Greindu íslenskar plöntur',
+    lysing: 'Greindu íslenska jurt eða svepp eftir blómlit, blaðgerð, hæð, búsvæði og blómgunartíma.',
+  },
+  '/spurningar': {
+    titill: 'Spurðu grasakonuna – spurningar um íslenskar jurtir',
+    lysing: 'Sendu Guðnýju Láru grasalækni spurningu um jurtir, tínslu, jurtate eða gamlan fróðleik. Svörin birtast hér á vefnum.',
+  },
+  '/um': {
+    lysing:
+      'Jurtalind er íslenskur jurtavefur Guðnýjar Láru Gunnarsdóttur grasalæknis um lækningajurtir, nytjajurtir, tínslu og gamlar grasalækningar, með heimildum.',
+  },
+  '/boka': { titill: 'Bóka tíma hjá grasalækni – Guðný Lára' },
+  '/grasalaeknir': { titill: 'Grasalæknir – grasalækningar og íslenskar lækningajurtir' },
+  '/nytjajurtir': { titill: 'Íslenskar nytjajurtir – til matar, tes, litunar og lækninga' },
+}
+
 export const vefur = {
   nafn: 'Jurtalind',
   dagatal: {
@@ -225,6 +272,7 @@ export const vefur = {
   },
   verkfaeri: {
     jurtabokVerkfaeri: 'Verkfæri Jurtabókarinnar',
+    nytjajurtir: { titill: 'Íslenskar nytjajurtir', lysing: 'Lækningajurtir, jurtate, villtur matur, ber, krydd og litunarjurtir, flokkað eftir notkun.' },
     skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt.' },
     greina: { titill: 'Hvaða jurt er þetta?', lysing: 'Hakaðu við það sem þú sérð og fáðu líklegustu tegundirnar.' },
     dagatal: { titill: 'Tínsludagatalið', lysing: 'Hvað er í tínslu í hverjum mánuði, eftir hlutum jurtarinnar.' },
@@ -399,6 +447,119 @@ export const vefur = {
     gluggiTexti: 'Fáðu mánaðarpóst um hvað er í tínslu, nýjar greinar og spil mánaðarins.',
     loka: 'Loka',
     seinna: 'Ekki núna',
+  },
+  /** Leitarorð aftan við titil tegundasíðu og viðbót við lýsingu hennar (SPEC.md 6j). */
+  tegundLeit: {
+    laekningajurt: 'lækningajurt',
+    tejurt: 'jurtate',
+    matjurt: 'villt matjurt',
+    litunarjurt: 'litunarjurt',
+    nytjajurt: 'nytjajurt',
+    matsveppur: 'matsveppur',
+    lysingVidbot: 'Útlit, búsvæði, tínslutími og hefðbundin notkun.',
+  },
+  /** Leiðarvísir um grasalækningar (/grasalaeknir), SPEC.md 6j. */
+  grasalaeknir: {
+    titill: 'Grasalæknir og grasalækningar',
+    lysing:
+      'Hvað gerir grasalæknir (jurtalæknir)? Um grasalækningar, íslensku hefðina og tíma hjá Guðnýju Láru grasalækni í Grímsnesi, á staðnum, í síma eða í fjarfundi.',
+    inngangur:
+      'Grasalæknir nýtir lækningajurtir til að styðja við heilsu og vellíðan. Hér segir frá grasalækningum, íslenskri hefð þeirra og tíma hjá Guðnýju Láru grasalækni.',
+    meginmal: [
+      '## Hvað gerir grasalæknir?',
+      'Grasalæknir, stundum kallaður jurtalæknir, vinnur með lækningajurtir: te, seyði, veigar, smyrsl og bakstra. Í grasalækningum er horft á manneskjuna í heild, mataræði, svefn, streitu og lífsvenjur, og jurtir valdar sem styðja við það sem hún þarf.',
+      'Grasalæknir greinir ekki sjúkdóma og kemur ekki í stað læknis, en getur unnið með fólki samhliða hefðbundinni heilbrigðisþjónustu.',
+      '## Grasalækningar á Íslandi',
+      'Íslendingar hafa lengi notað jurtir til lækninga. Björn Halldórsson skrifaði [*Grasnytjar*](/baekur/grasnytjar) árið 1783, og margar jurtanna sem hann lýsir eru enn notaðar: [vallhumall](/jurtir/vallhumall), [blóðberg](/jurtir/blodberg), [ætihvönn](/jurtir/aetihvonn), [maríustakkur](/jurtir/mariustakkur) og [fjallagrös](/jurtir/fjallagros).',
+      '[Leita eftir kvillum](/notkun) segir hvaða íslenskar jurtir hafa verið notaðar við algengum kvillum og hvað rannsóknir segja um þær, og [Íslenskar nytjajurtir](/nytjajurtir) flokkar jurtirnar eftir notkun. Í [gömlu jurtabókunum](/baekur) má lesa hefðina í heild.',
+      '## Tími hjá Guðnýju Láru',
+      'Guðný Lára Gunnarsdóttir lauk tveggja ára námi í grasalækningum hjá Skóla grasakonunnar (HerbWoman™). Lokaverkefnið hennar, [*Rætur þekkingar*](/greinar/raetur-thekkingar-tiu-islenskar-laekningajurtir), ber saman gamla þekkingu á tíu íslenskum lækningajurtum og nútímarannsóknir.',
+      'Í tíma er rætt um heilsu og vellíðan í tengslum við jurtir: te, seyði og smyrsl úr íslenskum jurtum, tínslu, þurrkun og geymslu. Þið getið hist í Grímsnesi á Suðurlandi, í síma eða í fjarfundi, svo búseta skiptir ekki máli.',
+    ].join('\n\n'),
+    boka: 'Bóka tíma hjá Guðnýju Láru',
+    tengill: 'Hvað gerir grasalæknir? →',
+    spurtTitill: 'Spurt og svarað',
+    spurt: [
+      {
+        s: 'Er grasalæknir það sama og jurtalæknir?',
+        svar: 'Já, orðin eru notuð um það sama. Grasalæknir er eldra og algengara orð: „gras“ merkti áður jurtir almennt, eins og í grasakona og grasaferð.',
+      },
+      {
+        s: 'Kemur grasalæknir í stað læknis?',
+        svar: 'Nei. Grasalæknir greinir ekki sjúkdóma og ávísar ekki lyfjum. Ef þú ert með sjúkdóm, ert barnshafandi eða tekur lyf skaltu ræða jurtanotkun við lækni, því sumar jurtir geta haft áhrif á verkun lyfja.',
+      },
+      {
+        s: 'Hvað eru náttúrulækningar?',
+        svar: 'Náttúrulækningar er víðtækt orð yfir aðferðir sem byggja á náttúrunni, svo sem mataræði, hreyfingu, útiveru og jurtum. Grasalækningar eru sá hluti þeirra sem snýr að jurtum.',
+      },
+      {
+        s: 'Þarf ég að búa nálægt Grímsnesi?',
+        svar: 'Nei. Tímar geta verið á staðnum í Grímsnesi, í síma eða í fjarfundi.',
+      },
+      {
+        s: 'Má ég tína lækningajurtir sjálf eða sjálfur?',
+        svar: 'Flestar íslenskar lækningajurtir má tína í hófi til eigin nota. Tínsludagatalið segir hvenær best er að tína hverja jurt. Taktu aldrei meira en þú þarft, gættu að friðlýstum svæðum og tíndu ekki jurt sem þú þekkir ekki með vissu.',
+      },
+    ],
+  },
+  /** Leiðarvísir um íslenskar nytjajurtir eftir notkun (/nytjajurtir), SPEC.md 6j. */
+  nytjajurtir: {
+    titill: 'Íslenskar nytjajurtir',
+    tengill: 'Íslenskar nytjajurtir eftir notkun →',
+    lysing:
+      'Leiðarvísir um íslenskar nytjajurtir eftir notkun: lækningajurtir, jurtate, villtur matur, ber, krydd, litunarjurtir, þari og matsveppir.',
+    inngangur:
+      'Íslendingar hafa nýtt villtar jurtir til matar, tes, litunar og lækninga frá landnámi. Hér eru nytjajurtirnar flokkaðar eftir því til hvers þær hafa verið notaðar. Smelltu á jurt til að lesa um útlit hennar, búsvæði, tínslutíma og hefðbundna notkun.',
+    flokkar: [
+      {
+        lykill: 'laekning',
+        titill: 'Lækningajurtir',
+        texti: 'Jurtir sem hafa verið notaðar í íslenskum grasalækningum. [Leita eftir kvillum](/notkun) segir hvað þær hafa verið notaðar við og hvað rannsóknir segja.',
+        slugs: ['vallhumall', 'blodberg', 'aetihvonn', 'mariustakkur', 'fjallagros', 'burnirot', 'mjadurt', 'brenninetla', 'horbladka', 'vegbreida', 'sortulyng', 'einir', 'baldursbra', 'tunfifill', 'blodkollur', 'augnfro'],
+      },
+      {
+        lykill: 'te',
+        titill: 'Jurtate',
+        texti: 'Jurtir sem hafa verið þurrkaðar í te, oft kallað íslenskt jurtate eða grasate.',
+        slugs: ['blodberg', 'holtasoley', 'mariustakkur', 'vallhumall', 'birki', 'mjadurt', 'vatnamynta', 'fjallagros', 'kloelfting'],
+      },
+      {
+        lykill: 'matur',
+        titill: 'Villtur matur',
+        texti: 'Blöð, stönglar, rætur og fléttur sem hafa verið borðaðar, oft til að drýgja mjöl og fá ferskmeti á vorin.',
+        slugs: ['fjallagros', 'aetihvonn', 'skarfakal', 'hundasura', 'olafssura', 'njoli', 'tunfifill', 'brenninetla', 'villilaukur', 'melgresi', 'kornsura'],
+      },
+      {
+        lykill: 'ber',
+        titill: 'Ber',
+        texti: 'Berin sem tínd eru síðsumars og á haustin.',
+        slugs: ['blaber', 'adalblaber', 'kraekilyng', 'hrutaber', 'jardarber', 'reynivid'],
+      },
+      {
+        lykill: 'krydd',
+        titill: 'Krydd',
+        texti: 'Villtar jurtir sem gefa mat bragð.',
+        slugs: ['kumen', 'blodberg', 'einir', 'villilaukur', 'vatnamynta', 'ilmreyr'],
+      },
+      {
+        lykill: 'litun',
+        titill: 'Litunarjurtir',
+        texti: 'Jurtir sem hafa verið notaðar til að lita band og voð.',
+        slugs: ['litunarjafni', 'gulmadra', 'beitilyng', 'sortulyng', 'birki', 'mjadurt'],
+      },
+      {
+        lykill: 'fjara',
+        titill: 'Úr fjörunni',
+        texti: 'Þari og fjörujurtir sem hafa verið nýttar til matar og fóðurs.',
+        slugs: ['sol', 'fjorugros', 'beltisthari', 'marinkjarni', 'purpurahimna', 'skarfakal'],
+      },
+      {
+        lykill: 'sveppir',
+        titill: 'Matsveppir',
+        texti: 'Ætir sveppir sem vaxa villtir á Íslandi. Lestu um eitraða tvífara þeirra áður en þú tínir. [Allir sveppirnir](/jurtir?flokkur=sveppir).',
+        slugs: ['kantarella', 'furusveppur', 'lerkisveppur', 'kongssveppur', 'gulbroddi', 'kualubbi', 'gorkula'],
+      },
+    ],
   },
   timabokun: {
     hnappur: 'Bóka tíma hjá Guðný Láru',
