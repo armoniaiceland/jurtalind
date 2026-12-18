@@ -433,7 +433,7 @@ CREATE TABLE thydingar (
 | `/dagatal` | Tínsludagatalið: yfirlit yfir árið, núverandi mánuður efst | 2 |
 | `/dagatal/:manudur` | Einn mánuður (`1`–`12`): hvað er í tínslu, eftir hlutum jurtarinnar | 2 |
 | `/raektun` | Ræktunardagatalið: ræktaðar tegundir með ræmum fyrir forræktun inni, sáningu úti, útplöntun og uppskeru | 2 |
-| `/grasalaeknir` | Grasalæknir og grasalækningar: leiðarvísir, tími hjá Guðnýju Láru, spurt og svarað (6j) | 2 |
+| `/grasalaeknir` | Grasalækningar: leiðarvísir, tími hjá Guðnýju Láru, spurt og svarað (6j) | 2 |
 | `/nytjajurtir` | Íslenskar nytjajurtir flokkaðar eftir notkun (6j) | 2 |
 | `/raektun/:manudur` | Einn mánuður (`1`–`12`): hvað á að sá, planta út og uppskera, flokkað eftir verkum | 2 |
 | `/leikur` | Spurning: mynd og svarmöguleikar (`POST /leikur`), svarsíða með einkenni og tengli. `no-store`. | 2 |

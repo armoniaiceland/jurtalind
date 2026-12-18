@@ -46,7 +46,7 @@ describe('leiðarvísar og leitarvélatitlar', () => {
 describe('leiðarvísar á ensku', () => {
   it('/en/grasalaeknir og /en/nytjajurtir eru á ensku', async () => {
     const g = await (await fetchW('/en/grasalaeknir')).text()
-    expect(g).toContain('Herbalist and herbal medicine')
+    expect(g).toContain('<h1>Herbal medicine</h1>')
     expect(g).toContain('Does a herbalist replace a doctor?')
     const n = await (await fetchW('/en/nytjajurtir')).text()
     expect(n).toContain('Icelandic useful plants')

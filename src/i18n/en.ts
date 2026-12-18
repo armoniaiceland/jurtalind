@@ -304,7 +304,7 @@ export const vefur: Hluti<typeof is.vefur> = {
       'Never eat a mushroom identified from a website or a photo. Many edible mushrooms have poisonous look-alikes. Have an experienced mycologist confirm the identification before eating anything.',
   },
   grasalaeknir: {
-    titill: 'Herbalist and herbal medicine',
+    titill: 'Herbal medicine',
     lysing:
       'What does a herbalist do? Herbal medicine in Iceland, its long tradition, and sessions with herbalist Guðný Lára in Grímsnes, by phone or by video call.',
     inngangur:

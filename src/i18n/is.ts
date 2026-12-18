@@ -480,7 +480,7 @@ export const vefur = {
   },
   /** Leiðarvísir um grasalækningar (/grasalaeknir), SPEC.md 6j. */
   grasalaeknir: {
-    titill: 'Grasalæknir og grasalækningar',
+    titill: 'Grasalækningar',
     lysing:
       'Hvað gerir grasalæknir (jurtalæknir)? Um grasalækningar, íslensku hefðina og tíma hjá Guðnýju Láru grasalækni í Grímsnesi, á staðnum, í síma eða í fjarfundi.',
     inngangur:
