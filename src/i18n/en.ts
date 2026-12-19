@@ -128,6 +128,7 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   '/boka': { titill: 'Book a session with herbalist Guðný Lára' },
   '/grasalaeknir': { titill: 'Herbalist in Iceland – herbal medicine and Icelandic medicinal plants' },
   '/nytjajurtir': { titill: 'Icelandic useful plants – for food, tea, dyeing and medicine' },
+  '/eitradar-plontur': { titill: 'Poisonous plants in Iceland – plants and mushrooms to avoid' },
 }
 
 export const vefur: Hluti<typeof is.vefur> = {
@@ -345,6 +346,77 @@ export const vefur: Hluti<typeof is.vefur> = {
         svar: 'Grasalæknir is the Icelandic word for a herbalist. It means literally “herb doctor”: the word gras used to mean plants and herbs in general.',
       },
     ],
+  },
+  eitradar: {
+    titill: 'Poisonous plants in Iceland',
+    lysing:
+      'Poisonous plants and mushrooms in Iceland: which wild plants and fungi are poisonous, what is easily confused, what is toxic to dogs and cats, and what to do if poisoning is suspected.',
+    inngangur:
+      'Few wild plants in Iceland are very poisonous, but some are, and some mushrooms can be deadly. These are the species in the plant book that are poisonous or resemble poisonous species, so you can recognise them and avoid mistakes. Click a species for photos, features and what to watch out for.',
+    neydTitill: 'If poisoning is suspected',
+    neyd: 'Call the **Poison Information Centre at Landspítali, +354 543 2222**, or **112** if the person is very unwell. Bring the plant or mushroom, or a photo of it, if you can. If an animal has eaten something suspicious, contact a vet.',
+    flokkar: [
+      {
+        lykill: 'jurtir',
+        titill: 'Poisonous wild plants',
+        texti: 'These plants grow wild in Iceland and are poisonous, at least in part. In Nootka lupin it is the seeds and pods. Meadow buttercup also irritates the skin.',
+        slugs: ['ferlaufungur', 'brennisoley', 'hofsoley', 'helluhnodri', 'lupina', 'litunarjafni'],
+      },
+      {
+        lykill: 'sveppir',
+        titill: 'Poisonous mushrooms',
+        texti: 'Funeral bell is deadly and fly agaric causes serious poisoning. Common ink cap is poisonous if alcohol is taken with it, even several days later. Never eat a mushroom unless you are sure what it is.',
+        slugs: ['vidarkveif', 'berserkjasveppur', 'slottblekill', 'trjonupedla'],
+      },
+      {
+        lykill: 'sveipjurtir',
+        titill: 'Umbellifers: easily confused',
+        texti: 'Angelicas, caraway and lovage are useful plants of the carrot family, but some umbellifers are poisonous and some deadly abroad. Never pick a wild umbellifer unless you are sure. The sap of garden angelica and wild angelica can also cause sunburn-like skin reactions (phototoxicity).',
+        slugs: ['aetihvonn', 'geithvonn', 'saehvonn', 'kumen', 'skessujurt'],
+      },
+      {
+        lykill: 'likjast',
+        titill: 'Edible mushrooms with poisonous lookalikes',
+        texti: 'These mushrooms are edible but can resemble poisonous or deadly ones. A young puffball can look like a young Amanita, a green-cracking russula like a death cap, and a shaggy ink cap like a common ink cap. Read the features carefully on each mushroom’s page.',
+        slugs: ['fotgima', 'perlufisi', 'perufisi', 'mjukfisi', 'graenhnefla', 'tunkempa', 'ullserkur'],
+      },
+      {
+        lykill: 'gardur',
+        titill: 'In the garden and kitchen',
+        texti: 'Some vegetables are partly poisonous: green potatoes, sprouts, potato leaves and berries, rhubarb leaves and bitter courgettes.',
+        slugs: ['kartafla', 'rabarbari', 'kurbitur'],
+      },
+      {
+        lykill: 'dyr',
+        titill: 'Toxic to dogs and cats',
+        texti: 'Onion-family plants are toxic to dogs and cats, whether wild or grown.',
+        slugs: ['villilaukur', 'graslaukur', 'matlaukur'],
+      },
+    ],
+    spurtTitill: 'Questions and answers',
+    spurt: [
+      {
+        s: 'Which plants are poisonous in Iceland?',
+        svar: 'Among wild plants, herb paris, meadow buttercup, marsh marigold, biting stonecrop and alpine clubmoss are poisonous, as are the seeds and pods of Nootka lupin. Among mushrooms, the funeral bell is deadly, and fly agaric, common ink cap and liberty cap are poisonous. The list covers species in the plant book, not every poisonous plant in the country, for example not ornamental garden plants or houseplants.',
+      },
+      {
+        s: 'What should I do if poisoning is suspected?',
+        svar: 'Call the Poison Information Centre at Landspítali on +354 543 2222, or 112 if the person is very unwell. Bring the plant or mushroom, or a photo of it, if you can.',
+      },
+      {
+        s: 'Which mushrooms are poisonous in Iceland?',
+        svar: 'The funeral bell is deadly, and fly agaric, common ink cap and liberty cap are poisonous. Common ink cap causes poisoning if alcohol is taken with it. Some edible mushrooms, such as puffballs and green-cracking russula, can resemble deadly Amanitas.',
+      },
+      {
+        s: 'Is lupin poisonous?',
+        svar: 'The seeds and pods of Nootka lupin are poisonous because of bitter lupin alkaloids, which can cause nausea, dizziness and heart rhythm disturbances.',
+      },
+      {
+        s: 'Which plants are toxic to dogs and cats?',
+        svar: 'Onion-family plants such as chives, onions and field garlic are toxic to dogs and cats. Many ornamental plants and houseplants are too. If your animal has eaten something suspicious, it is best to contact a vet.',
+      },
+    ],
+    fyrirvari: 'The list is not complete and is no substitute for medical advice. It covers species in the plant book.',
   },
   nytjajurtir: {
     titill: 'Icelandic useful plants',

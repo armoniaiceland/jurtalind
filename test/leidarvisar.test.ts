@@ -37,6 +37,26 @@ describe('leiðarvísar og leitarvélatitlar', () => {
     expect(h).toContain('href="/jurtir/vallhumall"')
   })
 
+  it('/eitradar-plontur sýnir eitraðar tegundir, neyðarnúmer og spurt og svarað', async () => {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO tegundir (slug, riki, heiti, latneskt_heiti, leit, stutt_lysing, stada) VALUES ('brennisoley', 'jurt', 'Brennisóley', 'Ranunculus acris', 'brennisoley', 'Eitruð.', 'birt')",
+    ).run()
+    const h = await (await fetchW('/eitradar-plontur')).text()
+    expect(h).toContain('<h1>Eitraðar plöntur á Íslandi</h1>')
+    expect(h).toContain('Eitraðar plöntur á Íslandi – jurtir og sveppir sem ber að varast · Jurtalind</title>')
+    expect(h).toContain('543 2222')
+    expect(h).toContain('id="jurtir"')
+    expect(h).toContain('href="/jurtir/brennisoley"')
+    expect(h).toContain('"@type":"FAQPage"')
+    // Flokkur án birtra tegunda birtist ekki
+    expect(h).not.toContain('id="dyr"')
+    const e = await (await fetchW('/en/eitradar-plontur')).text()
+    expect(e).toContain('<h1>Poisonous plants in Iceland</h1>')
+    expect(e).toContain('href="/en/jurtir/brennisoley"')
+    expect(await (await fetchW('/sitemap.xml')).text()).toContain('/eitradar-plontur</loc>')
+    expect(await (await fetchW('/')).text()).toContain('href="/eitradar-plontur"')
+  })
+
   it('tegundasíða fær leitarorð eftir nytjum', async () => {
     const h = await (await fetchW('/jurtir/vallhumall')).text()
     expect(h).toContain('Vallhumall (Achillea millefolium) – lækningajurt · Jurtalind</title>')

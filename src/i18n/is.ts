@@ -166,6 +166,7 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   '/boka': { titill: 'Bóka tíma hjá grasalækni – Guðný Lára' },
   '/grasalaeknir': { titill: 'Grasalæknir – grasalækningar og íslenskar lækningajurtir' },
   '/nytjajurtir': { titill: 'Íslenskar nytjajurtir – til matar, tes, litunar og lækninga' },
+  '/eitradar-plontur': { titill: 'Eitraðar plöntur á Íslandi – jurtir og sveppir sem ber að varast' },
   '/skra': {
     titill: 'Plöntuskrá – íslenskar jurtir og sveppir eftir nytjum og ætt',
     lysing: 'Plöntuskrá með öllum íslenskum jurtum og sveppum á Jurtalind: leitaðu að heiti, latnesku heiti eða samheiti, eða síaðu eftir nytjum, tínslumánuði og ætt.',
@@ -525,6 +526,78 @@ export const vefur = {
         svar: 'Flestar íslenskar lækningajurtir má tína í hófi til eigin nota. Tínsludagatalið segir hvenær best er að tína hverja jurt. Taktu aldrei meira en þú þarft, gættu að friðlýstum svæðum og tíndu ekki jurt sem þú þekkir ekki með vissu.',
       },
     ],
+  },
+  /** Eitraðar plöntur og sveppir á Íslandi (/eitradar-plontur), SPEC.md 6j. */
+  eitradar: {
+    titill: 'Eitraðar plöntur á Íslandi',
+    lysing:
+      'Eitraðar plöntur og sveppir á Íslandi: hvaða villtu jurtir og sveppir eru eitraðir, hverju má rugla saman, hvað er eitrað hundum og köttum og hvað á að gera ef grunur er um eitrun.',
+    inngangur:
+      'Fáar villtar plöntur á Íslandi eru mjög eitraðar, en nokkrar eru það, og sumir sveppir geta verið banvænir. Hér eru þær tegundir í Jurtabókinni sem eru eitraðar eða líkjast eitruðum tegundum, svo þú getir þekkt þær og forðast misgrip. Smelltu á tegund til að sjá myndir, einkenni og hvað ber að varast.',
+    neydTitill: 'Ef grunur er um eitrun',
+    neyd: 'Hringdu í **Eitrunarmiðstöð Landspítala í síma 543 2222**, eða í **112** ef viðkomandi er mjög veikur. Hafðu plöntuna eða sveppinn með þér, eða mynd af honum, ef hægt er. Ef dýr hefur étið eitthvað grunsamlegt skaltu hafa samband við dýralækni.',
+    flokkar: [
+      {
+        lykill: 'jurtir',
+        titill: 'Eitraðar villtar jurtir',
+        texti: 'Þessar jurtir vaxa villtar á Íslandi og eru eitraðar, að minnsta kosti að hluta. Hjá alaskalúpínu eru það fræin og belgirnir. Brennisóley ertir líka húðina.',
+        slugs: ['ferlaufungur', 'brennisoley', 'hofsoley', 'helluhnodri', 'lupina', 'litunarjafni'],
+      },
+      {
+        lykill: 'sveppir',
+        titill: 'Eitraðir sveppir',
+        texti: 'Viðarkveif er banvæn og berserkjasveppur veldur alvarlegri eitrun. Slöttblekill er eitraður ef áfengis er neytt með honum, jafnvel nokkrum dögum síðar. Borðaðu aldrei svepp nema þú þekkir hann með vissu.',
+        slugs: ['vidarkveif', 'berserkjasveppur', 'slottblekill', 'trjonupedla'],
+      },
+      {
+        lykill: 'sveipjurtir',
+        titill: 'Sveipjurtir: varist að ruglast',
+        texti: 'Hvannir, kúmen og skessujurt eru nytjajurtir af sveipjurtaætt, en sumar sveipjurtir eru eitraðar og sumar baneitraðar erlendis. Tíndu aldrei villta sveipjurt nema þú sért viss. Safi ætihvannar og geithvannar getur auk þess valdið sólbruna á húð (ljósnæmi).',
+        slugs: ['aetihvonn', 'geithvonn', 'saehvonn', 'kumen', 'skessujurt'],
+      },
+      {
+        lykill: 'likjast',
+        titill: 'Matsveppir sem líkjast eitruðum',
+        texti: 'Þessir sveppir eru ætir, en geta líkst eitruðum eða banvænum sveppum. Ungur físi getur líkst ungum reifasveppi, grænhnefla grænserk og ullserkur slöttblekli. Lestu einkennin vel á síðu hvers svepps.',
+        slugs: ['fotgima', 'perlufisi', 'perufisi', 'mjukfisi', 'graenhnefla', 'tunkempa', 'ullserkur'],
+      },
+      {
+        lykill: 'gardur',
+        titill: 'Í garðinum og eldhúsinu',
+        texti: 'Sumar matjurtir eru eitraðar að hluta: grænar kartöflur, spírur, kartöflugras og ber, rabarbarablöð og beiskur kúrbítur.',
+        slugs: ['kartafla', 'rabarbari', 'kurbitur'],
+      },
+      {
+        lykill: 'dyr',
+        titill: 'Eitrað hundum og köttum',
+        texti: 'Laukjurtir eru eitraðar hundum og köttum, hvort sem þær eru villtar eða ræktaðar.',
+        slugs: ['villilaukur', 'graslaukur', 'matlaukur'],
+      },
+    ],
+    spurtTitill: 'Spurt og svarað',
+    spurt: [
+      {
+        s: 'Hvaða plöntur eru eitraðar á Íslandi?',
+        svar: 'Af villtum jurtum eru ferlaufungur, brennisóley, hófsóley, helluhnoðri og litunarjafni eitruð, og fræ og belgir alaskalúpínu. Af sveppum er viðarkveif banvæn, og berserkjasveppur, slöttblekill og trjónupeðla eru eitraðir. Listinn nær til tegunda í Jurtabókinni, ekki allra eitraðra plantna á landinu, t.d. ekki skrautplantna í görðum og inniplantna.',
+      },
+      {
+        s: 'Hvað á að gera ef grunur er um eitrun?',
+        svar: 'Hringdu í Eitrunarmiðstöð Landspítala í síma 543 2222, eða í 112 ef viðkomandi er mjög veikur. Hafðu plöntuna eða sveppinn með þér, eða mynd af honum, ef hægt er.',
+      },
+      {
+        s: 'Hvaða sveppir eru eitraðir á Íslandi?',
+        svar: 'Viðarkveif er banvæn, og berserkjasveppur, slöttblekill og trjónupeðla eru eitraðir. Slöttblekill veldur eitrun ef áfengis er neytt með honum. Sumir matsveppir, eins og físar og grænhnefla, geta líkst banvænum reifasveppum.',
+      },
+      {
+        s: 'Er lúpína eitruð?',
+        svar: 'Fræ og belgir alaskalúpínu eru eitruð vegna beiskra lúpínualkalóíða, sem geta valdið ógleði, svima og hjartsláttartruflunum.',
+      },
+      {
+        s: 'Hvaða plöntur eru eitraðar hundum og köttum?',
+        svar: 'Laukjurtir, eins og graslaukur, matlaukur og villilaukur, eru eitraðar hundum og köttum. Margar skrautplöntur og inniplöntur eru það líka. Ef dýrið hefur étið eitthvað grunsamlegt er best að hafa samband við dýralækni.',
+      },
+    ],
+    fyrirvari: 'Listinn er ekki tæmandi og kemur ekki í stað læknisráða. Hann nær til tegunda í Jurtabókinni.',
   },
   /** Leiðarvísir um íslenskar nytjajurtir eftir notkun (/nytjajurtir), SPEC.md 6j. */
   nytjajurtir: {

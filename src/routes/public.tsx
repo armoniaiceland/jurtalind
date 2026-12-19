@@ -578,7 +578,12 @@ opinbert.get('/jurtir', async (c) => {
               ))}
             </nav>
           )}
-          {valinn === 'varist' && <p class="aukatexti">{vefur.verkfaeri.varistTexti}</p>}
+          {valinn === 'varist' && (
+            <p class="aukatexti">
+              {vefur.verkfaeri.varistTexti}{' '}
+              <a class="tengill" href="/eitradar-plontur">{vefur.eitradar.titill} →</a>
+            </p>
+          )}
           {valinn === 'gardur' && (
             <p class="aukatexti">
               {vefur.verkfaeri.gardurTexti}{' '}
