@@ -25,29 +25,7 @@ export function Islandskort(props: {
       <title id="kort-titill">{K.kortTitill(props.reitir.size)}</title>
       <path class="kort-land" d={UTLINA} />
       {props.utbreidsla && <Utbreidslureitir reitir={props.utbreidsla} />}
-      {props.thettleiki && (
-        <defs>
-          <clipPath id="kort-landid">
-            <path d={UTLINA} />
-          </clipPath>
-        </defs>
-      )}
-      {props.thettleiki && (
-        <g clip-path="url(#kort-landid)">
-          {[...props.thettleiki].map(([reitur, n]) => {
-          const h = reitHorn(reitur)
-          if (!h) return null
-          return (
-            <a href={props.slod(reitur)} aria-label={K.vexHer(n)}>
-              <rect class={`kort-vex th-${threp(n)}${reitur === props.valinn ? ' valinn' : ''}`} x={h[0].toFixed(1)} y={h[1].toFixed(1)} width={h[2].toFixed(1)} height={h[3].toFixed(1)}>
-                <title>{K.vexHer(n)}</title>
-              </rect>
-            </a>
-          )
-          })}
-        </g>
-      )}
-      {props.thettleiki && <path class="kort-strond" d={UTLINA} />}
+      {props.thettleiki && <Thettleikalag thettleiki={props.thettleiki} valinn={props.valinn} slod={props.slod} />}
       {[...props.reitir].map(([reitur, n]) => {
         const h = reitHorn(reitur)
         if (!h) return null
@@ -63,14 +41,53 @@ export function Islandskort(props: {
   )
 }
 
-/** Útbreiðsla sem daufir reitir, undir fundum lesenda. Einn slóði, svo kortið haldist létt. */
-function Utbreidslureitir(props: { reitir: string[] }) {
-  const d = props.reitir
+/** Reitir sem einn SVG-slóði, svo kortið haldist létt. */
+function reitaslodi(reitir: string[]): string {
+  return reitir
     .map(reitHorn)
     .filter((h): h is [number, number, number, number] => !!h)
     .map(([x, y, b, h]) => `M${x.toFixed(1)},${y.toFixed(1)}h${b.toFixed(1)}v${h.toFixed(1)}h${(-b).toFixed(1)}z`)
     .join('')
-  return <path class="kort-utbreidsla" d={d} shape-rendering="crispEdges" />
+}
+
+/** Útbreiðsla sem daufir reitir, undir fundum lesenda. */
+function Utbreidslureitir(props: { reitir: string[] }) {
+  return <path class="kort-utbreidsla" d={reitaslodi(props.reitir)} shape-rendering="crispEdges" />
+}
+
+/**
+ * Tegundafjöldi í reitum. Litirnir eru fjórir slóðar klipptir að strandlínunni; ofan á þeim eru
+ * ósýnilegir, óklipptir smellireitir, því klipping sker líka af svæðið sem tekur við smelli.
+ */
+function Thettleikalag(props: { thettleiki: Map<string, number>; valinn?: string | null; slod: (reitur: string) => string }) {
+  const threpin: string[][] = [[], [], [], []]
+  for (const [reitur, n] of props.thettleiki) threpin[threp(n) - 1].push(reitur)
+  return (
+    <>
+      <defs>
+        <clipPath id="kort-landid">
+          <path d={UTLINA} />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#kort-landid)">
+        {threpin.map((r, i) => (
+          <path class={`kort-vex th-${i + 1}`} d={reitaslodi(r)} shape-rendering="crispEdges" />
+        ))}
+      </g>
+      <path class="kort-strond" d={UTLINA} />
+      {[...props.thettleiki].map(([reitur, n]) => {
+        const h = reitHorn(reitur)
+        if (!h) return null
+        return (
+          <a href={props.slod(reitur)} aria-label={K.vexHer(n)}>
+            <rect class={`kort-vex-smellur${reitur === props.valinn ? ' valinn' : ''}`} x={h[0].toFixed(1)} y={h[1].toFixed(1)} width={h[2].toFixed(1)} height={h[3].toFixed(1)}>
+              <title>{K.vexHer(n)}</title>
+            </rect>
+          </a>
+        )
+      })}
+    </>
+  )
 }
 
 /** Lítið útbreiðslukort fyrir síðu tegundar. */

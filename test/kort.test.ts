@@ -116,14 +116,14 @@ describe('/kort', () => {
     ])
     try {
       const baedi = await html('/kort')
-      expect(baedi.match(/class="kort-vex /g)).toHaveLength(2)
+      expect(baedi.match(/class="kort-vex-smellur/g)).toHaveLength(2)
       expect(baedi).toContain('2 tegundir vaxa í reitnum')
       expect(baedi.match(/class="kort-reitur /g)).toHaveLength(2)
       const vex = await html('/kort?syna=vex')
-      expect(vex.match(/class="kort-vex /g)).toHaveLength(2)
+      expect(vex.match(/class="kort-vex-smellur/g)).toHaveLength(2)
       expect(vex).not.toContain('class="kort-reitur ')
       const merkt = await html('/kort?syna=merkt')
-      expect(merkt).not.toContain('class="kort-vex ')
+      expect(merkt).not.toContain('kort-vex')
       expect(merkt.match(/class="kort-reitur /g)).toHaveLength(2)
       // Í reitnum: tegundirnar sem vaxa þar (falda tegundin ekki), og merkingarnar.
       const r = await html('/kort?reitur=641_-110')
