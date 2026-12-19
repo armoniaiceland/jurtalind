@@ -157,6 +157,36 @@ app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))
  * til á ensku vísa á íslensku síðuna.
  */
 async function afgreida(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  return ytriTenglar(await afgreidaMal(req, env, ctx))
+}
+
+/**
+ * Tenglar á aðra vefi opnast í nýjum glugga (SPEC.md 4). Þetta er gert hér, á öllum
+ * HTML-síðum, svo ekki þurfi að muna það í hverju sniðmáti eða Markdown-texta.
+ */
+const EIGIN_VEFIR = /^(www\.)?jurtalind\.is$/
+export function ytriTenglar(svar: Response): Response {
+  if (!(svar.headers.get('content-type') ?? '').startsWith('text/html')) return svar
+  return new HTMLRewriter()
+    .on('a[href^="http://"], a[href^="https://"]', {
+      element(e: Element) {
+        let hysill: string
+        try {
+          hysill = new URL(e.getAttribute('href') ?? '').hostname
+        } catch {
+          return
+        }
+        if (EIGIN_VEFIR.test(hysill) || hysill === 'localhost') return
+        e.setAttribute('target', '_blank')
+        const rel = new Set((e.getAttribute('rel') ?? '').split(/\s+/).filter(Boolean))
+        rel.add('noopener')
+        e.setAttribute('rel', [...rel].join(' '))
+      },
+    })
+    .transform(svar)
+}
+
+async function afgreidaMal(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const url = new URL(req.url)
   const haus = new Headers(req.headers)
   haus.delete(TUNGUMALSHAUS)

@@ -130,12 +130,12 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   '/': {
     titill: 'Jurtalind – lækningajurtir, nytjajurtir og grasalækningar',
     lysing:
-      'Íslenskar lækningajurtir og nytjajurtir: tínsla, jurtate, smyrsl og gömul grasalækningahefð, með myndum og heimildum. Jurtavefur Guðnýjar Láru grasalæknis.',
+      'Íslenskar jurtir og plöntur, lækningajurtir og nytjajurtir: tínsla, jurtate, smyrsl og gömul grasalækningahefð, með myndum og heimildum. Jurtavefur Guðnýjar Láru grasalæknis.',
   },
   '/jurtir': {
-    titill: 'Jurtabókin – íslenskar jurtir, lækningajurtir og nytjajurtir',
+    titill: 'Jurtabókin – íslenskar plöntur, lækningajurtir og nytjajurtir',
     lysing:
-      'Íslenskar villijurtir, lækningajurtir, nytjajurtir og matsveppir: útlit, búsvæði, tínslutími og hefðbundin notkun, með myndum og heimildum.',
+      'Íslenskar jurtir og villtar plöntur, lækningajurtir, nytjajurtir og matsveppir: útlit, búsvæði, tínslutími og hefðbundin notkun, með myndum og heimildum.',
   },
   '/notkun': {
     titill: 'Náttúrulækningar – íslenskar jurtir eftir kvillum',
@@ -152,8 +152,8 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
     lysing: 'Hvaða jurtir, ber og sveppi má tína í hverjum mánuði á Íslandi, og hvaða hluta jurtarinnar á að taka.',
   },
   '/greina': {
-    titill: 'Hvaða jurt er þetta? Greindu íslenskar plöntur',
-    lysing: 'Greindu íslenska jurt eða svepp eftir blómlit, blaðgerð, hæð, búsvæði og blómgunartíma.',
+    titill: 'Hvaða planta er þetta? Greiningarlykill fyrir íslenskar plöntur',
+    lysing: 'Einfaldur greiningarlykill: greindu íslenska plöntu, jurt eða svepp eftir blómlit, blaðgerð, hæð, búsvæði og blómgunartíma.',
   },
   '/spurningar': {
     titill: 'Spurðu grasakonuna – spurningar um íslenskar jurtir',
@@ -161,11 +161,15 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   },
   '/um': {
     lysing:
-      'Jurtalind er íslenskur jurtavefur Guðnýjar Láru Gunnarsdóttur grasalæknis um lækningajurtir, nytjajurtir, tínslu og gamlar grasalækningar, með heimildum.',
+      'Jurtalind er íslenskur jurta- og plöntuvefur Guðnýjar Láru Gunnarsdóttur grasalæknis um lækningajurtir, nytjajurtir, tínslu og gamlar grasalækningar, með heimildum.',
   },
   '/boka': { titill: 'Bóka tíma hjá grasalækni – Guðný Lára' },
   '/grasalaeknir': { titill: 'Grasalæknir – grasalækningar og íslenskar lækningajurtir' },
   '/nytjajurtir': { titill: 'Íslenskar nytjajurtir – til matar, tes, litunar og lækninga' },
+  '/skra': {
+    titill: 'Plöntuskrá – íslenskar jurtir og sveppir eftir nytjum og ætt',
+    lysing: 'Plöntuskrá með öllum íslenskum jurtum og sveppum á Jurtalind: leitaðu að heiti, latnesku heiti eða samheiti, eða síaðu eftir nytjum, tínslumánuði og ætt.',
+  },
 }
 
 export const vefur = {
@@ -273,7 +277,7 @@ export const vefur = {
   verkfaeri: {
     jurtabokVerkfaeri: 'Verkfæri Jurtabókarinnar',
     nytjajurtir: { titill: 'Íslenskar nytjajurtir', lysing: 'Lækningajurtir, jurtate, villtur matur, ber, krydd og litunarjurtir, flokkað eftir notkun.' },
-    skra: { titill: 'Nytjajurtaskráin', lysing: 'Allar jurtir og sveppir, leitarhæf eftir nytjum, tínslutíma og ætt, eða flokkuð eftir notkun.' },
+    skra: { titill: 'Nytjajurtaskráin', lysing: 'Plöntuskrá með öllum jurtum og sveppum, leitarhæf eftir nytjum, tínslutíma og ætt, eða flokkuð eftir notkun.' },
     greina: { titill: 'Hvaða jurt er þetta?', lysing: 'Hakaðu við það sem þú sérð og fáðu líklegustu tegundirnar.' },
     dagatal: { titill: 'Tínsludagatalið', lysing: 'Hvað er í tínslu í hverjum mánuði, eftir hlutum jurtarinnar.' },
     raektun: { titill: 'Ræktunardagatalið', lysing: 'Hvenær á að sá, planta út og uppskera í garðinum og gluggakistunni.' },

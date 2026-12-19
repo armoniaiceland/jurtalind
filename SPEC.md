@@ -707,6 +707,8 @@ Hvert spil hefur:
 - **Nytjajurtaskráin á ensku** (`/en/skra`): allar þýddar tegundir með ensku heitunum og latnesku ættarheiti. Leitin fer í gegnum ensk, latnesk og íslensk heiti eftir þýðingu (í JS, ekki SQL), og síur nytja, mánaða og ætta virka eins og á íslensku. Tengillinn á íslensku sveppavarúðarsíðuna er falinn á ensku.
 - **Jurtavefir** (`/baekur?flokkur=vefir`, 19. desember 2026): fjórða hillan í Bókahillunni, með tenglum á aðra jurtavefi (`vefur.baekur.vefir.listi`): Plöntur (Náttúrufræðistofnun), Tímarit.is, Bækur.is, Natural History of Iceland, Grasagarður Reykjavíkur, Plöntuheiti.is, Plöntuvefurinn (Menntamálastofnun), Náttúra Reykjavíkur, Plöntuskoðun (Landvernd) og Yndisgróður (LbhÍ). Aðeins fróðleiksvefir: engar verslanir eða vefir annarra grasalækna. Tengill á hilluna er líka á forsíðunni.
 - **Ritgerðir Harðar Kristinssonar í Fræðiritum** (19. desember 2026): *Fléttunytjar* (Flóra 1968) og *Útbreiðslumynstur og aldur íslensku flórunnar* (Náttúrufræðingurinn 2015) eru í `vefur.baekur.fraedirit.listi` með kápumynd en tengjast PDF-skjali á floraislands.is (`hvar`), ekki í lesara vefsins.
+- **Tenglar á aðra vefi** opnast í nýjum glugga (`target="_blank" rel="noopener"`). Það er gert á einum stað, `ytriTenglar()` í `src/index.ts` (HTMLRewriter á öllum HTML-svörum), svo það gildir líka um tengla í Markdown-greinum. Tenglar á jurtalind.is eru látnir vera.
+- **Plöntu-orð í leitarvélatitlum** (19. desember 2026): leitargögn sýndu að fólk leitar meira að „plöntum“ en vefurinn notaði. „Jurt“ er áfram orð vefsins, en „plöntur“, „plöntuskrá“, „greiningarlykill“ og „hvaða planta er þetta“ eru í titlum og lýsingum forsíðu, /jurtir, /greina, /skra og /um (`leitarvelarSidur`).
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 

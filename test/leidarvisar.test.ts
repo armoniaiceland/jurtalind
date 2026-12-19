@@ -18,8 +18,8 @@ describe('leiðarvísar og leitarvélatitlar', () => {
     expect(h).toContain('<title>Jurtalind – lækningajurtir, nytjajurtir og grasalækningar</title>')
     expect(h).toContain('<meta name="twitter:title"')
     const j = await (await fetchW('/jurtir')).text()
-    expect(j).toContain('Jurtabókin – íslenskar jurtir, lækningajurtir og nytjajurtir · Jurtalind</title>')
-    expect(j).toContain('content="Íslenskar villijurtir, lækningajurtir')
+    expect(j).toContain('Jurtabókin – íslenskar plöntur, lækningajurtir og nytjajurtir · Jurtalind</title>')
+    expect(j).toContain('content="Íslenskar jurtir og villtar plöntur, lækningajurtir')
   })
 
   it('/grasalaeknir sýnir spurt og svarað með FAQPage-gögnum', async () => {
@@ -93,7 +93,7 @@ describe('https', () => {
   it('Bókahillan hefur hilluna Jurtavefir með tenglum á aðra vefi', async () => {
     const h = await (await fetchW('/baekur?flokkur=vefir')).text()
     expect(h).toContain('<h1>Jurtavefir</h1>')
-    expect(h).toContain('href="https://plontuheiti.is" rel="noopener"')
+    expect(h).toContain('href="https://plontuheiti.is" rel="noopener" target="_blank"')
     expect(h).not.toContain('jurtaapotek')
     expect(h).toContain('natt.is ↗')
     expect(await (await fetchW('/baekur')).text()).toContain('href="/baekur?flokkur=vefir"')
@@ -102,6 +102,9 @@ describe('https', () => {
   it('Fræðirit vísa á ritgerðir Harðar Kristinssonar á floraislands.is', async () => {
     const h = await (await fetchW('/baekur?flokkur=fraedirit')).text()
     expect(h).toContain('Fléttunytjar')
+    // Innri tenglar opnast í sama glugga
+    expect(h).toMatch(/<a class="tengill" href="\/baekur\/raetur-thekkingar"[^>]*>/)
+    expect(h).not.toMatch(/href="\/baekur\/raetur-thekkingar"[^>]*target=/)
     expect(h).toContain('href="http://www.floraislands.is/utbreidslukort/utbrkort.pdf"')
     expect(h).toContain('kapa-flettunytjar.webp')
     expect(await (await fetchW('/baekur?flokkur=vefir')).text()).not.toContain('rannsokna-og-voktunarverkefni')
