@@ -100,7 +100,7 @@ for (const slod of KYRRAR_SLODIR) app.get(slod, (c) => kyrrt.fetch(c.req.raw, c.
 app.get('/robots.txt', (c) => c.text(`User-agent: *\nDisallow: /admin\nDisallow: /api\nDisallow: /eyda/\n\nSitemap: ${VEFUR}/sitemap.xml\n`))
 
 // Vefkort fyrir leitarvélar (SPEC.md 6j): fastar síður og allt birt efni.
-const FASTAR = ['/', '/jurtir', '/nytjajurtir', '/eitradar-plontur', '/grasalaeknir', '/skra', '/greina', '/dagatal', '/raektun', '/notkun', '/kort', '/leikir', '/leikur', '/greinar', '/greinar?gerd=greinar', '/greinar?gerd=uppskriftir', '/baekur', '/baekur?flokkur=nyrri', '/grasavis', '/grasakarfan', '/taktu-thatt', '/spurningar', '/innsending', '/boka', '/um', '/s', '/personuvernd', '/myndaheimildir']
+const FASTAR = ['/', '/jurtir', '/nytjajurtir', '/eitradar-plontur', '/fridadar-plontur', '/grasalaeknir', '/skra', '/greina', '/dagatal', '/raektun', '/notkun', '/kort', '/leikir', '/leikur', '/greinar', '/greinar?gerd=greinar', '/greinar?gerd=uppskriftir', '/baekur', '/baekur?flokkur=nyrri', '/grasavis', '/grasakarfan', '/taktu-thatt', '/spurningar', '/innsending', '/boka', '/um', '/s', '/personuvernd', '/myndaheimildir']
 app.get('/sitemap.xml', async (c) => {
   const db = c.env.DB
   type R = { slod: string; breytt: string | null }

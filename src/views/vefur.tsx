@@ -277,6 +277,9 @@ function Fotur(props: { t: Textar; breyta: string }) {
               <li>
                 <a class="tengill" href="/eitradar-plontur">{vefur.eitradar.titill}</a>
               </li>
+              <li>
+                <a class="tengill" href="/fridadar-plontur">{vefur.fridadar.titill}</a>
+              </li>
             </ul>
           </div>
         </div>

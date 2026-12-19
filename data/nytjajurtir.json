@@ -2016,14 +2016,14 @@
     "nytjar": [
       "matur"
     ],
-    "tinsla_fra": 8,
-    "tinsla_til": 9,
+    "tinsla_fra": null,
+    "tinsla_til": null,
     "onnur_heiti": "Týtuber",
     "stutt_lysing": "Sígrænn smárunni með gljáandi blöðum og rauðum, súrum berjum. Sjaldgæft á Íslandi, mest á Austfjörðum.",
     "einkenni_md": "Sígrænn, jarðlægur smárunni, 5–15 cm. Blöðin eru leðurkennd, gljáandi og dökkgræn að ofan, ljósari og með dökkum dílum að neðan, og jaðrarnir sveigjast niður. Blómin eru hvít eða ljósbleik bjöllur í litlum klösum. Berin eru rauð, súr og safarík. Líkist sortulyngi, en blöð sortulyngs eru dílalaus að neðan og ber þess mélkennd.",
     "busvaedi_md": "Í mólendi og kjarri. Sjaldgæft, mest á Austfjörðum frá Berufirði norður að Reyðarfirði, og á fáeinum stöðum öðrum.",
     "inngangur_md": "Rauðberjalyng er sama tegund og týtuber Norðurlanda, sem þar eru soðin í sultu og borin fram með kjöti. Hér á landi er það svo sjaldgæft að það skiptir litlu sem matjurt, en það er gaman að þekkja það.",
-    "varast_md": "Lyngið er **sjaldgæft** hér á landi. Tínið aðeins fá ber þar sem nóg er af því og skemmið ekki lyngið.",
+    "varast_md": "**Rauðberjalyng er friðað** samkvæmt auglýsingu nr. 1385/2021 og það má ekki tína villt, hvorki lyng né ber. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur).",
     "frodleikur_md": null,
     "riki": "jurt"
   },
@@ -2098,14 +2098,14 @@
     "nytjar": [
       "matur"
     ],
-    "tinsla_fra": 6,
-    "tinsla_til": 8,
+    "tinsla_fra": null,
+    "tinsla_til": null,
     "onnur_heiti": null,
     "stutt_lysing": "Lítil jurt með smáralaga blöð og hvít blóm. Blöðin eru súr eins og súrur. Mjög sjaldgæf hér.",
     "einkenni_md": "Fjölær, 5–15 cm, með skriðulan jarðstöngul. Blöðin eru þrífingruð eins og smári, smáblöðin hjartalaga og leggjast saman í myrkri og regni. Blómin eru stök, hvít með fjólubláum æðum.",
     "busvaedi_md": "Í valllendi, mólendi og skóglendi. Mjög sjaldgæf, aðeins á örfáum stöðum á Austfjörðum.",
     "inngangur_md": "Blöðin hafa ferskt, súrt bragð og eru borðuð í smáum skömmtum í salat víða í Evrópu. Hér er hún svo sjaldgæf að hún ætti að fá að vera í friði.",
-    "varast_md": "Inniheldur **oxalsýru** eins og súrur og rabarbari. Borðið aðeins lítið í senn, og ekki ef þið hafið nýrnasteina eða þvagsýrugigt. **Sjaldgæf:** tínið hana ekki villta.",
+    "varast_md": "**Súrsmæra er friðuð** samkvæmt auglýsingu nr. 1385/2021 og hana má ekki tína villta. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur). Hún inniheldur líka **oxalsýru**, eins og súrur og rabarbari.",
     "frodleikur_md": null,
     "riki": "jurt"
   },

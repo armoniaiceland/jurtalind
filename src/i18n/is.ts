@@ -167,6 +167,7 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   '/grasalaeknir': { titill: 'Grasalæknir – grasalækningar og íslenskar lækningajurtir' },
   '/nytjajurtir': { titill: 'Íslenskar nytjajurtir – til matar, tes, litunar og lækninga' },
   '/eitradar-plontur': { titill: 'Eitraðar plöntur á Íslandi – jurtir og sveppir sem ber að varast' },
+  '/fridadar-plontur': { titill: 'Friðaðar plöntur á Íslandi – listi yfir friðaðar tegundir' },
   '/skra': {
     titill: 'Plöntuskrá – íslenskar jurtir og sveppir eftir nytjum og ætt',
     lysing: 'Plöntuskrá með öllum íslenskum jurtum og sveppum á Jurtalind: leitaðu að heiti, latnesku heiti eða samheiti, eða síaðu eftir nytjum, tínslumánuði og ætt.',
@@ -526,6 +527,71 @@ export const vefur = {
         svar: 'Flestar íslenskar lækningajurtir má tína í hófi til eigin nota. Tínsludagatalið segir hvenær best er að tína hverja jurt. Taktu aldrei meira en þú þarft, gættu að friðlýstum svæðum og tíndu ekki jurt sem þú þekkir ekki með vissu.',
       },
     ],
+  },
+  /** Friðaðar plöntur á Íslandi (/fridadar-plontur), SPEC.md 6j. Gögnin eru í src/data/fridadar-plontur.ts. */
+  fridadar: {
+    titill: 'Friðaðar plöntur á Íslandi',
+    lysing:
+      'Hvaða plöntur eru friðaðar á Íslandi? Listi yfir allar 47 friðaðar æðplöntur samkvæmt auglýsingu nr. 1385/2021, með válistaflokki og vaxtarstöðum, og hvað friðunin þýðir fyrir tínslu.',
+    inngangur:
+      'Á Íslandi eru 47 tegundir æðplantna friðaðar með lögum, auk 45 tegunda mosa og 62 tegunda fléttna. Þetta eru sjaldgæfar tegundir með fáa vaxtarstaði sem eru í hættu samkvæmt válista. Friðunin gildir alls staðar þar sem þær vaxa villtar.',
+    hvadTitill: 'Hvað þýðir friðun?',
+    hvad: 'Öllum er heimilt að fara um vaxtarstaði friðaðra plantna, en **bannað er að skaða þær**: að slíta af þeim sprota, blöð, blóm eða rætur, traðka á þeim eða grafa þær upp. Friðaðar plöntur á því aldrei að tína, hvorki til matar, tes né lækninga. Ef þú ert ekki viss um hvaða jurt þú ert með, láttu hana vera.',
+    aJurtalind: 'Friðaðar tegundir í Jurtabókinni',
+    aJurtalindTexti: 'Tvær friðaðar tegundir eru í Jurtabókinni, því þær hafa verið nýttar áður fyrr. Þær má ekki tína villtar.',
+    listiTitill: 'Allar friðaðar æðplöntur',
+    listiTexti: 'Listinn er úr viðauka I við auglýsingu nr. 1385/2021. Válistaflokkarnir eru skýrðir neðar á síðunni.',
+    dalkar: { tegund: 'Tegund', algengi: 'Algengi', valisti: 'Válisti', vaxtarstadir: 'Vaxtarstaðir' },
+    algengi: {
+      mjogSjaldgaef: 'Mjög sjaldgæf',
+      sjaldgaef: 'Sjaldgæf',
+      nokkudSjaldgaef: 'Nokkuð sjaldgæf',
+      likleguSjaldgaef: 'Líklega sjaldgæf',
+      takmorkud: 'Takmörkuð útbreiðsla',
+    },
+    valisti: {
+      IBH: 'Í bráðri hættu',
+      IH: 'Í hættu',
+      IYH: 'Í yfirvofandi hættu',
+      INH: 'Í nokkurri hættu',
+      UO: 'Upplýsingar ófullnægjandi',
+    },
+    valistiStutt: { IBH: 'ÍBH', IH: 'ÍH', IYH: 'ÍYH', INH: 'ÍNH', UO: 'UÓ' },
+    mosarTitill: 'Friðaðir mosar og fléttur',
+    mosar: (mosar: number, flettur: number) =>
+      `Auk æðplantnanna eru ${mosar} tegundir mosa og ${flettur} tegundir fléttna friðaðar, flestar mjög sjaldgæfar og margar við jarðhita, á birki eða á klettum. Fjallagrös og aðrar algengar nytjafléttur eru ekki á listanum. Allan listann má lesa í auglýsingunni sjálfri.`,
+    valistiTitill: 'Válistinn',
+    valistiTexti:
+      'Náttúrufræðistofnun gefur út válista yfir tegundir sem eiga undir högg að sækja, eftir viðmiðum Alþjóðanáttúruverndarsambandsins (IUCN). Válisti æðplantna kom síðast út 2018. Flokkarnir í töflunni eru:',
+    heimildirTitill: 'Heimildir',
+    heimildir: [
+      { texti: 'Auglýsing nr. 1385/2021 um friðun æðplantna, mosa og fléttna', slod: 'https://ust.is/library/sida/Nattura/Pl%c3%b6ntufri%c3%b0un.pdf' },
+      { texti: 'Válistar og friðun – Náttúrufræðistofnun', slod: 'https://www.natt.is/is/grodur/valistar-og-fridun' },
+    ],
+    spurtTitill: 'Spurt og svarað',
+    spurt: [
+      {
+        s: 'Hvaða plöntur eru friðaðar á Íslandi?',
+        svar: '47 tegundir æðplantna eru friðaðar samkvæmt auglýsingu nr. 1385/2021, t.d. rauðberjalyng, súrsmæra, þyrnirós, blæösp, ljósalyng, maríulykill, munkahetta og burstajafni, og margir sjaldgæfir burknar og starir. Auk þess eru 45 tegundir mosa og 62 tegundir fléttna friðaðar.',
+      },
+      {
+        s: 'Má tína friðaðar plöntur?',
+        svar: 'Nei. Bannað er að slíta af friðuðum plöntum sprota, blöð, blóm eða rætur, traðka á þeim, grafa þær upp eða skaða þær á annan hátt. Það má hins vegar fara um vaxtarstaði þeirra.',
+      },
+      {
+        s: 'Er rauðberjalyng friðað?',
+        svar: 'Já. Rauðberjalyng er friðað á Íslandi og er í nokkurri hættu samkvæmt válista. Það vex villt á fáum stöðum, mest á Austurlandi, og það á ekki að tína.',
+      },
+      {
+        s: 'Hvað er válisti?',
+        svar: 'Válisti er skrá Náttúrufræðistofnunar yfir lífverur sem eiga undir högg að sækja, eru í útrýmingarhættu eða hefur verið útrýmt. Válisti æðplantna kom síðast út 2018 og byggir á viðmiðum IUCN.',
+      },
+      {
+        s: 'Eru fjallagrös friðuð?',
+        svar: 'Nei, fjallagrös eru algeng og ekki friðuð. Friðuðu fléttutegundirnar eru sjaldgæfar tegundir, flestar á birki, klettum eða við jarðhita.',
+      },
+    ],
+    fyrirvari: 'Listinn er eftir auglýsingu nr. 1385/2021. Náttúrufræðistofnun veitir nánari upplýsingar um tegundirnar.',
   },
   /** Eitraðar plöntur og sveppir á Íslandi (/eitradar-plontur), SPEC.md 6j. */
   eitradar: {

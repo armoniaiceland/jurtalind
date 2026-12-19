@@ -129,6 +129,7 @@ export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string
   '/grasalaeknir': { titill: 'Herbalist in Iceland – herbal medicine and Icelandic medicinal plants' },
   '/nytjajurtir': { titill: 'Icelandic useful plants – for food, tea, dyeing and medicine' },
   '/eitradar-plontur': { titill: 'Poisonous plants in Iceland – plants and mushrooms to avoid' },
+  '/fridadar-plontur': { titill: 'Protected plants in Iceland – list of protected species' },
 }
 
 export const vefur: Hluti<typeof is.vefur> = {
@@ -346,6 +347,70 @@ export const vefur: Hluti<typeof is.vefur> = {
         svar: 'Grasalæknir is the Icelandic word for a herbalist. It means literally “herb doctor”: the word gras used to mean plants and herbs in general.',
       },
     ],
+  },
+  fridadar: {
+    titill: 'Protected plants in Iceland',
+    lysing:
+      'Which plants are protected in Iceland? A list of all 47 protected vascular plants under notice no. 1385/2021, with Red List category and habitats, and what protection means for foraging.',
+    inngangur:
+      'In Iceland, 47 species of vascular plants are protected by law, along with 45 species of moss and 62 species of lichen. They are rare species with few sites that are threatened according to the Red List. The protection applies wherever they grow in the wild.',
+    hvadTitill: 'What does protection mean?',
+    hvad: 'Anyone may walk where protected plants grow, but **harming them is forbidden**: breaking off shoots, leaves, flowers or roots, trampling them or digging them up. Protected plants should never be picked, whether for food, tea or medicine. If you are not sure which plant you have, leave it be.',
+    aJurtalind: 'Protected species in the plant book',
+    aJurtalindTexti: 'Two protected species are in the plant book, because they have been used in the past. They must not be picked in the wild.',
+    listiTitill: 'All protected vascular plants',
+    listiTexti: 'The list is from Annex I of notice no. 1385/2021. Plant names are in Icelandic and Latin. The Red List categories are explained further down.',
+    dalkar: { tegund: 'Species', algengi: 'Frequency', valisti: 'Red List', vaxtarstadir: 'Habitat' },
+    algengi: {
+      mjogSjaldgaef: 'Very rare',
+      sjaldgaef: 'Rare',
+      nokkudSjaldgaef: 'Fairly rare',
+      likleguSjaldgaef: 'Probably rare',
+      takmorkud: 'Limited distribution',
+    },
+    valisti: {
+      IBH: 'Critically endangered',
+      IH: 'Endangered',
+      IYH: 'Vulnerable',
+      INH: 'Near threatened',
+      UO: 'Data deficient',
+    },
+    valistiStutt: { IBH: 'CR', IH: 'EN', IYH: 'VU', INH: 'NT', UO: 'DD' },
+    mosarTitill: 'Protected mosses and lichens',
+    mosar: (mosar: number, flettur: number) =>
+      `In addition to the vascular plants, ${mosar} species of moss and ${flettur} species of lichen are protected, most of them very rare and many growing by geothermal heat, on birch or on rocks. Iceland moss and other common useful lichens are not on the list. The full list is in the notice itself.`,
+    valistiTitill: 'The Red List',
+    valistiTexti:
+      'The Icelandic Institute of Natural History publishes a Red List of species under threat, following the criteria of the International Union for Conservation of Nature (IUCN). The vascular plant Red List was last published in 2018. The categories in the table are:',
+    heimildirTitill: 'Sources',
+    heimildir: [
+      { texti: 'Notice no. 1385/2021 on the protection of vascular plants, mosses and lichens (in Icelandic)', slod: 'https://ust.is/library/sida/Nattura/Pl%c3%b6ntufri%c3%b0un.pdf' },
+      { texti: 'Red Lists and protection – Icelandic Institute of Natural History (in Icelandic)', slod: 'https://www.natt.is/is/grodur/valistar-og-fridun' },
+    ],
+    spurtTitill: 'Questions and answers',
+    spurt: [
+      {
+        s: 'Which plants are protected in Iceland?',
+        svar: '47 species of vascular plants are protected under notice no. 1385/2021, for example lingonberry, wood sorrel, burnet rose, aspen, bog rosemary, Primula stricta, ragged robin and stag’s-horn clubmoss, and many rare ferns and sedges. In addition, 45 species of moss and 62 species of lichen are protected.',
+      },
+      {
+        s: 'May protected plants be picked?',
+        svar: 'No. Breaking off shoots, leaves, flowers or roots of protected plants, trampling them, digging them up or harming them in any other way is forbidden. You may, however, walk where they grow.',
+      },
+      {
+        s: 'Is lingonberry protected in Iceland?',
+        svar: 'Yes. Lingonberry is protected in Iceland and listed as near threatened. It grows wild in only a few places, mostly in East Iceland, and should not be picked.',
+      },
+      {
+        s: 'What is the Red List?',
+        svar: 'The Red List is the Icelandic Institute of Natural History’s register of organisms that are under threat, endangered or extinct. The vascular plant Red List was last published in 2018 and follows IUCN criteria.',
+      },
+      {
+        s: 'Is Iceland moss protected?',
+        svar: 'No, Iceland moss is common and not protected. The protected lichens are rare species, most of them on birch, on rocks or by geothermal heat.',
+      },
+    ],
+    fyrirvari: 'The list follows notice no. 1385/2021. The Icelandic Institute of Natural History provides further information on the species.',
   },
   eitradar: {
     titill: 'Poisonous plants in Iceland',

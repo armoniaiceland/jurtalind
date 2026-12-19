@@ -57,6 +57,25 @@ describe('leiðarvísar og leitarvélatitlar', () => {
     expect(await (await fetchW('/')).text()).toContain('href="/eitradar-plontur"')
   })
 
+  it('/fridadar-plontur sýnir allar 47 friðaðar æðplöntur og tengir á tegundasíður', async () => {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO tegundir (slug, riki, heiti, latneskt_heiti, leit, stutt_lysing, stada) VALUES ('raudberjalyng', 'jurt', 'Rauðberjalyng', 'Vaccinium vitis-idaea', 'raudberjalyng', 'Friðað.', 'birt')",
+    ).run()
+    const h = await (await fetchW('/fridadar-plontur')).text()
+    expect(h).toContain('<h1>Friðaðar plöntur á Íslandi</h1>')
+    expect(h.match(/<tr><th scope="row">/g)).toHaveLength(47)
+    expect(h).toContain('<a class="tengill" href="/jurtir/raudberjalyng">Rauðberjalyng</a>')
+    // Súrsmæra er ekki í prófunargrunninum og fær því engan tengil
+    expect(h).toContain('<th scope="row">Súrsmæra<br/>')
+    expect(h).toContain('<abbr title="Í bráðri hættu">ÍBH</abbr>')
+    expect(h).toContain('"@type":"FAQPage"')
+    const e = await (await fetchW('/en/fridadar-plontur')).text()
+    expect(e).toContain('<h1>Protected plants in Iceland</h1>')
+    expect(e).toContain('<abbr title="Critically endangered">CR</abbr>')
+    expect(e).toContain('Heath and birch woodland')
+    expect(await (await fetchW('/sitemap.xml')).text()).toContain('/fridadar-plontur</loc>')
+  })
+
   it('tegundasíða fær leitarorð eftir nytjum', async () => {
     const h = await (await fetchW('/jurtir/vallhumall')).text()
     expect(h).toContain('Vallhumall (Achillea millefolium) – lækningajurt · Jurtalind</title>')
