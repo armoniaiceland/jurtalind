@@ -872,7 +872,7 @@ function uppskriftarGogn(u: Rod, jurtir: Rod[], mynd: string | undefined) {
     ...sameiginlegt,
     recipeCategory: flokkur,
     recipeCuisine: enska() ? 'Icelandic' : 'Íslensk',
-    keywords: [flokkur, ...jurtir.map((j) => j.heiti as string), enska() ? 'Icelandic herbs' : 'íslenskar jurtir'].join(', '),
+    keywords: [...(u.tegund === 'annad' ? [] : [flokkur]), ...jurtir.map((j) => j.heiti as string), enska() ? 'Icelandic herbs' : 'íslenskar jurtir'].join(', '),
     recipeIngredient: hraefni,
     recipeInstructions: skref,
     prepTime: undirb,
