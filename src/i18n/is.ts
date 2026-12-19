@@ -905,7 +905,7 @@ export const vefur = {
     },
     fraedirit: {
       titill: 'Fræðirit og ritgerðir',
-      inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan. Þau má lesa hér í heild sinni og leita í þeim eins og í gömlu bókunum.',
+      inngangur: 'Rit eftir Guðný Láru og Armonia um íslenskar lækningajurtir, heilun og vellíðan, sem lesa má hér í heild sinni og leita í eins og í gömlu bókunum. Auk þess ritgerðir annarra um íslenska flóru og nytjar hennar, sem opnast á vef höfundar.',
       opna: 'Lesa og leita í ritinu',
       listi: [
         {
@@ -928,6 +928,24 @@ export const vefur = {
           mynd: '/myndir/kapa-armonia-method.webp',
           staerd: 'PDF, 122 síður, 3 MB, á ensku',
         },
+        {
+          titill: 'Fléttunytjar',
+          hofundur: 'Hörður Kristinsson',
+          ar: '1968',
+          lysing: 'Grein úr tímaritinu Flóru um hvernig fléttur hafa verið nýttar, á Íslandi og víðar: fjallagrös og aðrar fléttur til manneldis og skepnufóðurs, til litunar og lækninga.',
+          slod: 'http://www.floraislands.is/Ritgerdir/Fl%C3%A9ttunytjar.pdf',
+          hvar: 'floraislands.is (PDF)',
+          mynd: '/myndir/kapa-flettunytjar.webp',
+        },
+        {
+          titill: 'Útbreiðslumynstur og aldur íslensku flórunnar',
+          hofundur: 'Hörður Kristinsson',
+          ar: '2015',
+          lysing: 'Ritrýnd grein í Náttúrufræðingnum um hvar plönturnar vaxa á landinu og hvað útbreiðslan segir um loftslag, landnám tegundanna og aldur flórunnar. Byggir á sama 10×10 km reitakerfi og kortið hér á vefnum.',
+          slod: 'http://www.floraislands.is/utbreidslukort/utbrkort.pdf',
+          hvar: 'floraislands.is (PDF)',
+          mynd: '/myndir/kapa-utbreidslumynstur.webp',
+        },
       ],
     },
     vefir: {
@@ -935,12 +953,6 @@ export const vefur = {
       inngangur: 'Aðrir fróðleiksvefir um íslenskar jurtir sem við mælum með: heimildir um flóruna, plöntuheiti, gömul rit á stafrænu formi, námsefni og staðir þar sem jurtirnar sjást lifandi.',
       opna: 'Opna vefinn',
       listi: [
-        {
-          titill: 'Flóra Íslands',
-          hver: 'Náttúrufræðistofnun',
-          slod: 'https://www.natt.is/is/rannsoknir/rannsokna-og-voktunarverkefni/flora-islands',
-          lysing: 'Flóruverkefni Náttúrufræðistofnunar: skráning tegunda og útbreiðslu plantna á Íslandi og plöntusafn stofnunarinnar. Útbreiðslan á kortinu hér byggir á skráningum hennar.',
-        },
         {
           titill: 'Tímarit.is',
           hver: 'Landsbókasafn Íslands – Háskólabókasafn',

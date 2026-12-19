@@ -98,4 +98,12 @@ describe('https', () => {
     expect(h).toContain('natt.is ↗')
     expect(await (await fetchW('/baekur')).text()).toContain('href="/baekur?flokkur=vefir"')
   })
+
+  it('Fræðirit vísa á ritgerðir Harðar Kristinssonar á floraislands.is', async () => {
+    const h = await (await fetchW('/baekur?flokkur=fraedirit')).text()
+    expect(h).toContain('Fléttunytjar')
+    expect(h).toContain('href="http://www.floraislands.is/utbreidslukort/utbrkort.pdf"')
+    expect(h).toContain('kapa-flettunytjar.webp')
+    expect(await (await fetchW('/baekur?flokkur=vefir')).text()).not.toContain('rannsokna-og-voktunarverkefni')
+  })
 })
