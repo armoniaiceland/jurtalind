@@ -299,7 +299,7 @@ export const vefur = {
     flokkarMerki: 'Sýna',
     gardurTexti: 'Lækninga-, te- og kryddjurtir, grænmeti og ber sem hægt er að rækta á Íslandi, í garði eða gluggakistu. Á hverri síðu eru ræktunarráð og hvenær á að sá, planta út og uppskera.',
     varistTexti:
-      'Eitraðar tegundir sem eru ekki nytjajurtir en gott er að þekkja, svo þú tínir þær ekki í misgripum. Þær birtast ekki í öðrum flokkum Jurtabókarinnar.',
+      'Eitraðar jurtir og sveppir sem gott er að þekkja, svo þú tínir þær ekki í misgripum, og friðaðar tegundir sem má ekki tína villtar.',
     ekkertIFlokki: 'Engin tegund í þessum flokki enn.',
     efnisgerdir: { '': 'Allt', greinar: 'Greinar', uppskriftir: 'Uppskriftir' },
     efnisgerdEintala: { greinar: 'Grein', uppskriftir: 'Uppskrift' },

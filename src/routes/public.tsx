@@ -24,6 +24,7 @@ import { manudirIBilum, saekjaTinslu } from '../lib/tinsla'
 import { spurtUmTegund } from '../lib/spurt'
 import { Adalmynd, Md, MyndTag, MyndTilvisun, Rammi } from '../views/vefur'
 import { Utbreidslukort } from '../views/kort'
+import { FRIDADAR_AEDPLONTUR } from '../data/fridadar-plontur'
 
 export const opinbert = new Hono<AppEnv>()
 
@@ -531,18 +532,23 @@ opinbert.get('/jurtir', async (c) => {
   ])
   r.results = thyda(r.results)
   r.results.sort((a, b) => islenskRod(String(a.heiti), String(b.heiti)))
-  // „Varist“: tegundir án nytja (eitraðar tegundir sem eru hafðar með til viðvörunar). Þær eru
-  // aðeins í þeim flipa, ekki í „Allt“ né öðrum flokkum.
+  // „Varist“: eitraðar villtar jurtir og sveppir (sömu og á /eitradar-plontur) og friðaðar tegundir.
+  // Tegundir án nytja eru aðeins í þeim flipa; hinar eru líka í sínum venjulega flokki.
   const medNytjar = new Set(
     (await db.prepare('SELECT DISTINCT tegund_id FROM nytjar').all<{ tegund_id: number }>()).results.map((x) => x.tegund_id),
   )
-  const varist = (x: Rod) => !medNytjar.has(x.id as number)
+  const varastSlug = new Set([
+    ...vefur.eitradar.flokkar.filter((f) => f.lykill === 'jurtir' || f.lykill === 'sveppir').flatMap((f) => f.slugs),
+    ...FRIDADAR_AEDPLONTUR.flatMap((x) => (x.slug ? [x.slug] : [])),
+  ])
+  const anNytja = (x: Rod) => !medNytjar.has(x.id as number)
+  const varist = (x: Rod) => anNytja(x) || varastSlug.has(String(x.slug))
   // Flokkar Jurtabókarinnar: sveppir eftir ríki, ber eftir tínslu hlutans „ber“, ræktaðar jurtir í
   // „Garðinum“ (ekki með villtum jurtum, nema berjunum), annað eftir `hopur`.
   const berId = new Set(tinslubil.filter((b) => b.hluti === 'ber').map((b) => b.tegund_id))
   const iFlokki = (x: Rod, f: string) =>
     f === 'varist' ? varist(x)
-    : varist(x) ? false
+    : anNytja(x) ? false
     : f === '' ? true
     : f === 'sveppur' ? x.riki === 'sveppur'
     : f === 'ber' ? berId.has(x.id as number)

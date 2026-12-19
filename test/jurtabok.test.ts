@@ -20,9 +20,11 @@ beforeAll(async () => {
     ),
     env.DB.prepare("INSERT INTO tegundir (id, slug, heiti, riki, hopur, raektud, sida, stada, leit) VALUES (8, 'rabarbari', 'Rabarbari', 'jurt', 'jurt', 1, 1, 'birt', 'rabarbari')"),
     env.DB.prepare("INSERT INTO tegundir (id, slug, heiti, riki, hopur, sida, stada, leit) VALUES (9, 'brennisoley', 'Brennisóley', 'jurt', 'jurt', 1, 'birt', 'brennisoley')"),
+    // Rauðberjalyng (10) er friðað: í „Varist“ en líka í sínum flokki, því það hefur nytjar.
+    env.DB.prepare("INSERT INTO tegundir (id, slug, heiti, riki, hopur, sida, stada, leit) VALUES (10, 'raudberjalyng', 'Rauðberjalyng', 'jurt', 'jurt', 1, 'birt', 'raudberjalyng')"),
     env.DB.prepare("INSERT INTO tinsla (tegund_id, hluti, fra, til) VALUES (2, 'ber', 8, 9), (6, 'ber', 8, 9), (3, 'blod', 5, 6)"),
     // Brennisóley (9) hefur engar nytjar og fer því aðeins í „Varist“.
-    env.DB.prepare("INSERT INTO nytjar (tegund_id, nytjar) VALUES (1, 'te'), (2, 'matur'), (3, 'annad'), (4, 'matur'), (5, 'matur'), (6, 'matur'), (8, 'matur')"),
+    env.DB.prepare("INSERT INTO nytjar (tegund_id, nytjar) VALUES (1, 'te'), (2, 'matur'), (3, 'annad'), (4, 'matur'), (5, 'matur'), (6, 'matur'), (8, 'matur'), (10, 'matur')"),
   ])
 })
 
@@ -36,14 +38,14 @@ describe('/jurtir?flokkur=', () => {
     expect(await heiti('/jurtir?flokkur=tre')).toEqual(['birki', 'blaber'])
     expect(await heiti('/jurtir?flokkur=thorungur')).toEqual(['sol'])
     expect(await heiti('/jurtir?flokkur=sveppur')).toEqual(['kualubbi'])
-    expect(await heiti('/jurtir?flokkur=jurt')).toEqual(['blodberg', 'hrutaber']) // ræktaðar jurtir ekki með villtum
+    expect(await heiti('/jurtir?flokkur=jurt')).toEqual(['blodberg', 'hrutaber', 'raudberjalyng']) // ræktaðar jurtir ekki með villtum
     expect(await heiti('/jurtir?flokkur=gardur')).toEqual(['rabarbari'])
-    expect(await heiti('/jurtir?flokkur=varist')).toEqual(['brennisoley'])
+    expect(await heiti('/jurtir?flokkur=varist')).toEqual(['brennisoley', 'raudberjalyng'])
     expect(await heiti('/jurtir')).not.toContain('brennisoley') // eitraðar tegundir ekki í „Allt“
   })
 
   it('hunsar óþekktan flokk og merkir valinn flipa', async () => {
-    expect(await heiti('/jurtir?flokkur=<script>')).toHaveLength(7)
+    expect(await heiti('/jurtir?flokkur=<script>')).toHaveLength(8)
     expect(await (await fetchW('/jurtir?flokkur=ber')).text()).toContain('href="/jurtir?flokkur=ber#tegundir" aria-current="page"')
   })
 })

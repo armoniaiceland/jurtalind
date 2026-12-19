@@ -258,7 +258,7 @@ export const vefur: Hluti<typeof is.vefur> = {
     flokkarMerki: 'Show',
     gardurTexti: 'Medicinal herbs, tea and culinary herbs, vegetables and berries that can be grown in Iceland, in a garden or on a windowsill. Each page has growing tips and when to sow, plant out and harvest.',
     varistTexti:
-      'Poisonous species that are not useful plants but are good to know, so you don’t pick them by mistake. They don’t appear in the other categories of the plant book.',
+      'Poisonous plants and fungi that are good to know, so you don’t pick them by mistake, and protected species that must not be picked in the wild.',
     ekkertIFlokki: 'No species in this category yet.',
     efnisgerdir: { '': 'All', greinar: 'Articles', uppskriftir: 'Recipes' },
     efnisgerdEintala: { greinar: 'Article', uppskriftir: 'Recipe' },
