@@ -281,6 +281,7 @@ opinbert.get('/', async (c) => {
               <a class="tengill vidmot" href="/baekur">{vefur.baekur.allar} →</a>
               <a class="tengill vidmot" href="/baekur?flokkur=fraedirit">{vefur.baekur.flokkar.fraedirit} →</a>
               <a class="tengill vidmot" href="/baekur?flokkur=nyrri">{vefur.baekur.nyrri.titill} →</a>
+              <a class="tengill vidmot" href="/baekur?flokkur=vefir">{vefur.baekur.vefir.titill} →</a>
             </p>
           </div>
         </div>
@@ -1331,7 +1332,8 @@ opinbert.get('/baekur', async (c) => {
   const B = vefur.baekur
   const fl = c.req.query('flokkur')
   const listaflokkur = fl === 'nyrri' || fl === 'fraedirit' ? fl : null
-  const nyrri = listaflokkur !== null
+  const vefir = fl === 'vefir'
+  const nyrri = listaflokkur !== null || vefir
   const L = listaflokkur ? B[listaflokkur] : B.nyrri
   const q = nyrri ? '' : (c.req.query('q') ?? '').trim().slice(0, MEST_LEITARORD)
   const [t, svar] = await Promise.all([saekjaTexta(db), nyrri ? null : leitaIBokum(db, q)])
@@ -1346,8 +1348,41 @@ opinbert.get('/baekur', async (c) => {
       <a href="/baekur?flokkur=nyrri" aria-current={listaflokkur === 'nyrri' ? 'page' : undefined}>
         {B.flokkar.nyrri} <span class="fjoldi">{B.nyrri.listi.length}</span>
       </a>
+      <a href="/baekur?flokkur=vefir" aria-current={vefir ? 'page' : undefined}>
+        {B.flokkar.vefir} <span class="fjoldi">{B.vefir.listi.length}</span>
+      </a>
     </nav>
   )
+  if (vefir)
+    return c.html(
+      <Rammi t={t} titill={B.vefir.titill} lysing={B.vefir.inngangur} virk="baekur">
+        <section class="efnishaus">
+          <div class="innri">
+            {flipar}
+            <h1>{B.vefir.titill}</h1>
+            <p class="inngangur">{B.vefir.inngangur}</p>
+          </div>
+        </section>
+        <section class="flotur">
+          <div class="innri">
+            <ul class="jurtavefir">
+              {B.vefir.listi.map((v) => (
+                <li>
+                  <h2>
+                    <a class="tengill" href={v.slod} rel="noopener">{v.titill}</a>
+                  </h2>
+                  <p class="vidmot smatt aukatexti">{v.hver}</p>
+                  <p>{v.lysing}</p>
+                  <p class="vidmot smatt">
+                    <a class="tengill" href={v.slod} rel="noopener">{`${B.vefir.opna}: ${new URL(v.slod).hostname.replace(/^www\./, '')} ↗`}</a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </Rammi>,
+    )
   if (nyrri)
     return c.html(
       <Rammi deila={listaflokkur === 'fraedirit' ? true : undefined} t={t} titill={L.titill} lysing={L.inngangur} virk="baekur">

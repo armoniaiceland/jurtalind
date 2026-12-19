@@ -467,6 +467,10 @@ h3 { font-size: var(--l-3); line-height: 1.1; }
 .forsida-bok:hover img { transform: translateY(-4px) rotate(-1deg); }
 @media (max-width: 760px) { .forsida-baekur { grid-template-columns: repeat(3, 1fr); } }
 .baekur { display: grid; gap: var(--b-6); }
+.jurtavefir { list-style: none; padding: 0; margin: var(--b-4) 0 0; display: grid; gap: var(--b-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.jurtavefir li { border-top: 1px solid var(--strik); padding-top: var(--b-4); }
+.jurtavefir h2 { margin: 0 0 var(--b-1); font-size: var(--l-3); line-height: 1.1; }
+.jurtavefir p { margin: 0 0 var(--b-2); }
 .nyrri-baekur { list-style: none; padding: 0; margin: var(--b-4) 0 0; display: grid; gap: var(--b-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
 .nyrri-baekur li { border-top: 1px solid var(--strik); padding-top: var(--b-4); display: grid; grid-template-columns: 7.5rem 1fr; column-gap: var(--b-4); align-content: start; }
 .nyrri-baekur li > :not(.nyrri-kapa) { grid-column: 2; }

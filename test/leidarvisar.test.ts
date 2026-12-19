@@ -90,4 +90,11 @@ describe('https', () => {
     const is = await (await fetchW('/en/skra?q=vallhumall')).text()
     expect(is).toContain('Yarrow')
   })
+  it('Bókahillan hefur hilluna Jurtavefir með tenglum á aðra vefi', async () => {
+    const h = await (await fetchW('/baekur?flokkur=vefir')).text()
+    expect(h).toContain('<h1>Jurtavefir</h1>')
+    expect(h).toContain('href="https://jurtaapotek.is" rel="noopener"')
+    expect(h).toContain('natt.is ↗')
+    expect(await (await fetchW('/baekur')).text()).toContain('href="/baekur?flokkur=vefir"')
+  })
 })

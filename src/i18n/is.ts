@@ -884,7 +884,7 @@ export const vefur = {
     stor: 'Leitarniðurstöðurnar opna textann á réttri síðu. Þaðan má líka opna síðuna sjálfa í PDF-skránni, sem er stór.',
     grein: 'Lestu um bækurnar og hvað þær segja um tíu algengar lækningajurtir',
     jurtILeit: (heiti: string) => `Leita að „${heiti}“ í gömlu jurtabókunum`,
-    flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur', fraedirit: 'Fræðirit og ritgerðir' },
+    flokkar: { gamlar: 'Gömlu bækurnar', nyrri: 'Nýrri bækur', fraedirit: 'Fræðirit og ritgerðir', vefir: 'Jurtavefir' },
     flokkarMerki: 'Bókahillan',
     myndband: {
       merki: 'Kynning',
@@ -927,6 +927,49 @@ export const vefur = {
           hvar: '',
           mynd: '/myndir/kapa-armonia-method.webp',
           staerd: 'PDF, 122 síður, 3 MB, á ensku',
+        },
+      ],
+    },
+    vefir: {
+      titill: 'Jurtavefir',
+      inngangur: 'Aðrir vefir um íslenskar jurtir sem við mælum með: heimildir um flóruna, gömul rit á stafrænu formi og staðir þar sem jurtirnar sjást lifandi.',
+      opna: 'Opna vefinn',
+      listi: [
+        {
+          titill: 'Flóra Íslands',
+          hver: 'Náttúrufræðistofnun',
+          slod: 'https://www.natt.is/is/rannsoknir/rannsokna-og-voktunarverkefni/flora-islands',
+          lysing: 'Flóruverkefni Náttúrufræðistofnunar: skráning tegunda og útbreiðslu plantna á Íslandi og plöntusafn stofnunarinnar. Útbreiðslan á kortinu hér byggir á skráningum hennar.',
+        },
+        {
+          titill: 'Tímarit.is',
+          hver: 'Landsbókasafn Íslands – Háskólabókasafn',
+          slod: 'https://timarit.is',
+          lysing: 'Íslensk blöð og tímarit á stafrænu formi, mörg hver aldagömul. Þar má leita að greinum um jurtir, grasalækningar og gömul húsráð.',
+        },
+        {
+          titill: 'Bækur.is',
+          hver: 'Landsbókasafn Íslands – Háskólabókasafn',
+          slod: 'https://baekur.is',
+          lysing: 'Gamlar íslenskar bækur á stafrænu formi. Gömlu jurtabækurnar í Bókahillunni, eins og Grasnytjar og Íslenzk grasafræði, koma þaðan.',
+        },
+        {
+          titill: 'Natural History of Iceland',
+          hver: 'iceland-nh.net',
+          slod: 'https://iceland-nh.net',
+          lysing: 'Enskur vefur með ljósmyndum og lýsingum á íslenskum plöntum og dýrum. Gagnlegur til að greina jurtir og fyrir erlenda gesti.',
+        },
+        {
+          titill: 'Grasagarður Reykjavíkur',
+          hver: 'Reykjavíkurborg',
+          slod: 'https://reykjavik.is/grasagardur',
+          lysing: 'Safn lifandi plantna undir berum himni í Laugardal, þar á meðal íslenskra jurta. Garðurinn er alltaf opinn.',
+        },
+        {
+          titill: 'Jurtaapótekið',
+          hver: 'Kolbrún grasalæknir',
+          slod: 'https://jurtaapotek.is',
+          lysing: 'Jurtir og jurtavörur, og ráðgjöf hjá Kolbrúnu grasalækni.',
         },
       ],
     },
