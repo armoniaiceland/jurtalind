@@ -932,7 +932,7 @@ export const vefur = {
     },
     vefir: {
       titill: 'Jurtavefir',
-      inngangur: 'Aðrir vefir um íslenskar jurtir sem við mælum með: heimildir um flóruna, gömul rit á stafrænu formi og staðir þar sem jurtirnar sjást lifandi.',
+      inngangur: 'Aðrir fróðleiksvefir um íslenskar jurtir sem við mælum með: heimildir um flóruna, plöntuheiti, gömul rit á stafrænu formi, námsefni og staðir þar sem jurtirnar sjást lifandi.',
       opna: 'Opna vefinn',
       listi: [
         {
@@ -966,10 +966,40 @@ export const vefur = {
           lysing: 'Safn lifandi plantna undir berum himni í Laugardal, þar á meðal íslenskra jurta. Garðurinn er alltaf opinn.',
         },
         {
-          titill: 'Jurtaapótekið',
-          hver: 'Kolbrún grasalæknir',
-          slod: 'https://jurtaapotek.is',
-          lysing: 'Jurtir og jurtavörur, og ráðgjöf hjá Kolbrúnu grasalækni.',
+          titill: 'Plöntur',
+          hver: 'Náttúrufræðistofnun',
+          slod: 'https://www.natt.is/is/grodur/plontur',
+          lysing: 'Yfirlit Náttúrufræðistofnunar um plönturíkið: æðplöntur, mosa, þörunga, sveppi og fléttur, ásamt válistum, friðun og ágengum plöntum.',
+        },
+        {
+          titill: 'Plöntuheiti.is',
+          hver: 'Orðalisti yfir íslensk plöntuheiti',
+          slod: 'https://plontuheiti.is',
+          lysing: 'Orðaskrá með yfir 18.000 íslenskum plöntuheitum, latneskum heitum og samheitum, með myndum og útbreiðslukortum. Gott til að finna hvað jurt heitir á íslensku.',
+        },
+        {
+          titill: 'Plöntuvefurinn',
+          hver: 'Menntamálastofnun',
+          slod: 'https://www1.mms.is/flora/',
+          lysing: 'Fróðleikur og myndir um yfir hundrað íslenskar plöntur, einfaldur greiningarlykill og leikir. Hentar vel fyrir börn og skóla.',
+        },
+        {
+          titill: 'Náttúra Reykjavíkur',
+          hver: 'Sólrún Harðardóttir',
+          slod: 'https://natturareykjavikur.is/sogusvidid/thurrlendi/grodur/',
+          lysing: 'Námsefni um náttúruna í Reykjavík, meðal annars gróður og plöntur á þurrlendi borgarinnar.',
+        },
+        {
+          titill: 'Plöntuskoðun',
+          hver: 'Landvernd – Grænfáninn',
+          slod: 'https://landvernd.is/plontuskodun/',
+          lysing: 'Verkefni fyrir skóla um að skoða og greina plöntur í nærumhverfinu.',
+        },
+        {
+          titill: 'Yndisgróður',
+          hver: 'Landbúnaðarháskóli Íslands',
+          slod: 'https://yndisgrodur.lbhi.is/plontur/',
+          lysing: 'Upplýsingar um harðgerðar garðplöntur sem reynst hafa vel á Íslandi. Gagnlegt fyrir þá sem rækta sjálfir.',
         },
       ],
     },
