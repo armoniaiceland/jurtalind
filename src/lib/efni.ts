@@ -13,6 +13,7 @@ export type Gerd =
   | 'slug'
   | 'val' // fellilisti úr `valkostir`
   | 'manudur' // 1–12
+  | 'minutur' // heil tala, mínútur (0–100.000)
   | 'dags' // YYYY-MM-DD
   | 'mynd' // mynd_id
   | 'tegund' // tegund_id
@@ -133,6 +134,8 @@ export const efnisgerdir: Record<Efnisgerd['lykill'], Efnisgerd> = {
       { nafn: 'hraefni_md', gerd: 'md' },
       { nafn: 'adferd_md', gerd: 'md' },
       { nafn: 'vinnubok_md', gerd: 'md' },
+      { nafn: 'undirbuningur_min', gerd: 'minutur' },
+      { nafn: 'eldun_min', gerd: 'minutur' },
       { nafn: 'stada', gerd: 'stada' },
     ],
     tegundaTengsl: { tafla: 'uppskrift_tegund', dalkur: 'uppskrift_id' },
@@ -242,6 +245,8 @@ function reitaSkema(r: Reitur): z.ZodTypeAny {
       const s = z.enum(lyklar, { error: r.skylda ? 'skylda' : 'ogilt' })
       return r.skylda ? s : z.preprocess(tomtSemNull, s.nullable())
     }
+    case 'minutur':
+      return z.preprocess(tomtSemNull, z.coerce.number({ error: 'ogilt' }).int('ogilt').min(0, 'ogilt').max(100_000, 'ogilt').nullable())
     case 'manudur':
       return z.preprocess(tomtSemNull, z.coerce.number({ error: 'ogilt' }).int('ogilt').min(1, 'ogilt').max(12, 'ogilt').nullable())
     case 'dags': {

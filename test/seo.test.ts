@@ -53,6 +53,20 @@ describe('Leitarvélar', () => {
     const g = jsonld(await (await fetchW('/uppskriftir/seo-te')).text())
     expect(g[0]).toMatchObject({ '@type': 'Recipe', name: 'Prufute', description: 'Gott te við kvefi.', recipeIngredient: ['1 tsk blóðberg', '2 dl vatn'] })
     expect(g[0].recipeInstructions).toHaveLength(2)
+    expect(g[0].keywords).toContain('íslenskar jurtir')
+    expect(g[0].prepTime).toBeUndefined()
+  })
+
+  it('uppskrift fær tíma úr mínútum, og smyrsl verða HowTo', async () => {
+    await env.DB.prepare("UPDATE uppskriftir SET undirbuningur_min = 10, eldun_min = 80 WHERE slug = 'seo-te'").run()
+    const g = jsonld(await (await fetchW('/uppskriftir/seo-te')).text())
+    expect(g[0]).toMatchObject({ prepTime: 'PT10M', cookTime: 'PT1H20M', totalTime: 'PT1H30M' })
+    await env.DB.prepare("UPDATE uppskriftir SET tegund = 'smyrsl' WHERE slug = 'seo-te'").run()
+    const h = jsonld(await (await fetchW('/uppskriftir/seo-te')).text())
+    expect(h[0]).toMatchObject({ '@type': 'HowTo', name: 'Prufute', totalTime: 'PT1H30M' })
+    expect(h[0].supply).toHaveLength(2)
+    expect(h[0].step).toHaveLength(2)
+    await env.DB.prepare("UPDATE uppskriftir SET tegund = 'te', undirbuningur_min = NULL, eldun_min = NULL WHERE slug = 'seo-te'").run()
   })
 
   it('leitarsíður eru ekki skráðar en hafa lýsingu', async () => {

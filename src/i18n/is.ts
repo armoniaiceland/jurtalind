@@ -1592,6 +1592,8 @@ export const admin = {
     hraefni_md: 'Hráefni',
     adferd_md: 'Aðferð',
     vinnubok_md: 'Úr vinnubókinni',
+    undirbuningur_min: 'Undirbúningur (mínútur)',
+    eldun_min: 'Eldun eða suða (mínútur)',
     dags: 'Dagsetning',
     stadur: 'Staður (byggðarlag, aldrei nákvæm hnit)',
     texti_md: 'Texti',

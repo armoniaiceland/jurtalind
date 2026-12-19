@@ -124,6 +124,9 @@ export function Reitur(props: { reitur: Reitur; gildi: unknown; villa?: string; 
         </select>
       )
       break
+    case 'minutur':
+      inntak = <input type="number" inputmode="numeric" min="0" step="1" {...almennt} value={gildi} />
+      break
     case 'dags':
       inntak = <input type="date" {...almennt} value={gildi} required={r.skylda} />
       break

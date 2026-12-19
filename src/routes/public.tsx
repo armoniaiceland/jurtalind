@@ -835,6 +835,52 @@ opinbert.get('/jurtir/:slug', async (c) => {
   )
 })
 
+/** Tími á ISO 8601-sniði (PT1H30M) úr mínútum, eða ekkert. */
+const isoTimi = (min: unknown) => {
+  if (typeof min !== 'number' || !Number.isFinite(min) || min <= 0) return undefined
+  const k = Math.floor(min / 60)
+  const m = min % 60
+  return `PT${k ? `${k}H` : ''}${m ? `${m}M` : ''}`
+}
+
+/** Uppskriftartegundir sem eru ekki matur eða drykkur: birtar sem HowTo, ekki Recipe (Google Recipe er fyrir mat). */
+const EKKI_MATUR = new Set(['smyrsl', 'olia', 'bad'])
+
+/**
+ * Structured data uppskriftar (SPEC.md 6j). Matur og drykkir fá Recipe með leitarorðum og tímum;
+ * smyrsl, olíur og böð fá HowTo. Myndir eða myndbönd við hvert skref eru ekki til, svo þau vantar.
+ */
+function uppskriftarGogn(u: Rod, jurtir: Rod[], mynd: string | undefined) {
+  const flokkur = valkostir.uppskriftartegund[u.tegund as keyof typeof valkostir.uppskriftartegund]
+  const skref = linurUrMd(u.adferd_md).map((text) => ({ '@type': 'HowToStep', text }))
+  const hraefni = linurUrMd(u.hraefni_md)
+  const undirb = isoTimi(u.undirbuningur_min)
+  const eldun = isoTimi(u.eldun_min)
+  const samtals = isoTimi(((u.undirbuningur_min as number | null) ?? 0) + ((u.eldun_min as number | null) ?? 0))
+  const sameiginlegt = {
+    name: u.titill,
+    description: textiUrMd(u.inngangur_md) ?? undefined,
+    image: mynd ? algild(mynd) : undefined,
+    datePublished: u.birt_at ?? u.created_at,
+    inLanguage: tungumal(),
+    author: hofundurVefs,
+  }
+  if (EKKI_MATUR.has(u.tegund as string))
+    return { '@type': 'HowTo', ...sameiginlegt, supply: hraefni.map((name) => ({ '@type': 'HowToSupply', name })), step: skref, totalTime: samtals }
+  return {
+    '@type': 'Recipe',
+    ...sameiginlegt,
+    recipeCategory: flokkur,
+    recipeCuisine: enska() ? 'Icelandic' : 'Íslensk',
+    keywords: [flokkur, ...jurtir.map((j) => j.heiti as string), enska() ? 'Icelandic herbs' : 'íslenskar jurtir'].join(', '),
+    recipeIngredient: hraefni,
+    recipeInstructions: skref,
+    prepTime: undirb,
+    cookTime: eldun,
+    totalTime: samtals,
+  }
+}
+
 // Uppskriftir eru á sameiginlegu síðunni með greinum.
 opinbert.get('/uppskriftir', (c) => c.redirect('/greinar?gerd=uppskriftir', 301))
 
@@ -860,18 +906,7 @@ opinbert.get('/uppskriftir/:slug', async (c) => {
       lysing={textiUrMd(u.inngangur_md) ?? textiUrMd(u.adferd_md)}
       mynd={deilimynd(myndir.get(u.forsidumynd_id))}
       gerd="article"
-      gogn={{
-        '@type': 'Recipe',
-        name: u.titill,
-        description: textiUrMd(u.inngangur_md) ?? undefined,
-        image: deilimynd(myndir.get(u.forsidumynd_id)) ? algild(deilimynd(myndir.get(u.forsidumynd_id))!) : undefined,
-        recipeCategory: valkostir.uppskriftartegund[u.tegund as keyof typeof valkostir.uppskriftartegund],
-        recipeIngredient: linurUrMd(u.hraefni_md),
-        recipeInstructions: linurUrMd(u.adferd_md).map((text) => ({ '@type': 'HowToStep', text })),
-        datePublished: u.birt_at ?? u.created_at,
-        inLanguage: tungumal(),
-        author: hofundurVefs,
-      }}
+      gogn={uppskriftarGogn(u, thyda(teg.results), deilimynd(myndir.get(u.forsidumynd_id)))}
     >
       <article>
         <header class="efnishaus">

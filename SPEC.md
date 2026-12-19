@@ -180,6 +180,8 @@ CREATE TABLE uppskriftir (
   hraefni_md      TEXT,
   adferd_md       TEXT,
   vinnubok_md     TEXT,                  -- "Úr vinnubókinni": hvernig gekk, hvað myndi ég gera öðruvísi
+  undirbuningur_min INTEGER,            -- mínútur (migration 0016), fyrir prepTime í Recipe-gögnum
+  eldun_min       INTEGER,               -- mínútur, fyrir cookTime; biðtími (bleyti, yfir nótt) ekki talinn
   forsidumynd_id  INTEGER REFERENCES myndir(id) ON DELETE SET NULL,
   stada           TEXT NOT NULL DEFAULT 'drog' CHECK (stada IN ('drog','birt')),
   birt_at         TEXT,
@@ -710,6 +712,7 @@ Hvert spil hefur:
 - **Tenglar á aðra vefi** opnast í nýjum glugga (`target="_blank" rel="noopener"`). Það er gert á einum stað, `ytriTenglar()` í `src/index.ts` (HTMLRewriter á öllum HTML-svörum), svo það gildir líka um tengla í Markdown-greinum. Tenglar á jurtalind.is eru látnir vera.
 - **Plöntu-orð í leitarvélatitlum** (19. desember 2026): leitargögn sýndu að fólk leitar meira að „plöntum“ en vefurinn notaði. „Jurt“ er áfram orð vefsins, en „plöntur“, „plöntuskrá“, „greiningarlykill“ og „hvaða planta er þetta“ eru í titlum og lýsingum forsíðu, /jurtir, /greina, /skra og /um (`leitarvelarSidur`).
 - **Eitraðar plöntur á Íslandi** (`/eitradar-plontur` og `/en/eitradar-plontur`, 19. desember 2026): leiðarvísir eins og /nytjajurtir (`vefur.eitradar` í is.ts og en.ts; sameiginlegt `Flokkasvaedi` og `tegundirFlokka` í `src/routes/leidarvisar.tsx`). Neyðarreitur með Eitrunarmiðstöð Landspítala (543 2222) og 112, sex flokkar (eitraðar villtar jurtir, eitraðir sveppir, sveipjurtir sem má rugla, matsveppir sem líkjast eitruðum, garður og eldhús, eitrað hundum og köttum), spurt og svarað með FAQPage-gögnum og fyrirvari. Textinn byggir á varúðartextum tegundanna (`varast_md`). Tengt úr fæti, úr flokknum Varist í Jurtabókinni og í vefkortinu.
+- **Structured data uppskrifta** (19. desember 2026, eftir ábendingu Search Console): matur og drykkir fá `Recipe` með `keywords` (flokkur, jurtir, „íslenskar jurtir“), `recipeCuisine`, `prepTime`, `cookTime` og `totalTime` úr `undirbuningur_min`/`eldun_min`. Smyrsl, olíur og böð fá `HowTo` (Recipe er fyrir mat). Myndir eða myndbönd við hvert skref eru ekki til, svo þær athugasemdir Google standa áfram; þær eru ekki alvarlegar.
 
 ## 6m. Mánaðarpósturinn (11. desember 2026)
 
