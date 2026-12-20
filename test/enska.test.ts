@@ -61,7 +61,7 @@ describe('enski vefurinn undir /en', () => {
 
   it('síður sem eru ekki til á ensku vísa á íslensku síðuna', async () => {
     const r = await fetchW('/en/baekur')
-    expect(r.status).toBe(302)
+    expect(r.status).toBe(301)
     expect(new URL(r.headers.get('location')!, 'https://jurtalind.test').pathname).toBe('/baekur')
   })
 

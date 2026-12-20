@@ -52,7 +52,7 @@ export function ekkiFundid(c: Context<AppEnv>, t: Textar) {
   c.status(404)
   c.header('Cache-Control', 'no-store')
   return c.html(
-    <Rammi titill={vefur.fannstEkki} t={t}>
+    <Rammi titill={vefur.fannstEkki} t={t} villusida>
       <section class="efnishaus">
         <div class="innri">
           <h1>{vefur.fannstEkki}</h1>

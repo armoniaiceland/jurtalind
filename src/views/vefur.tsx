@@ -116,6 +116,8 @@ export function stadfestingarkodi(gildi: string): string | undefined {
 
 export function Rammi(props: {
   titill?: string
+  /** Villusíða (404): engin canonical-slóð og noindex. */
+  villusida?: true
   lysing?: string
   virk?: SidaLykill
   breyta?: string
@@ -147,7 +149,7 @@ export function Rammi(props: {
   const kanonisk = url ? (en ? `${VEFUR}${innriSlod === '/' ? '/en' : `/en${innriSlod}`}${kanoniskSlod(url).slice(VEFUR.length + innriSlod.length)}` : kanoniskSlod(url)) : undefined
   const enskSlod = onnurSlod(innriSlod, 'is')
   const isl = { is: innriSlod, en: enskSlod }
-  const ekkiSkra = url ? aEkkiAdSkra(url) : false
+  const ekkiSkra = props.villusida || (url ? aEkkiAdSkra(url) : false)
   const gogn = props.gogn ? (Array.isArray(props.gogn) ? props.gogn : [props.gogn]) : []
   return (
     <html lang={tungumal()}>
@@ -157,7 +159,7 @@ export function Rammi(props: {
         <title>{titill}</title>
         <meta name="description" content={lysing} />
         {ekkiSkra && <meta name="robots" content="noindex, follow" />}
-        {kanonisk && <link rel="canonical" href={kanonisk} />}
+        {kanonisk && !props.villusida && <link rel="canonical" href={kanonisk} />}
         <meta property="og:site_name" content={vefur.nafn} />
         <meta property="og:locale" content={en ? 'en_GB' : 'is_IS'} />
         {isl.en && <link rel="alternate" hreflang="is" href={algild(isl.is)} />}

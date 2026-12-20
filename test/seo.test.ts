@@ -83,3 +83,19 @@ describe('Leitarvélar', () => {
     expect(textiUrMd('## Fyrirsögn\n\nTexti með [tengli](https://x.is) og **feitu**.', 30)).toBe('Fyrirsögn Texti með tengli…')
   })
 })
+
+describe('skráning hjá leitarvélum', () => {
+  it('vísar slóð með skástriki í lokin á slóð án þess', async () => {
+    const r = await fetchW('/jurtir/')
+    expect(r.status).toBe(301)
+    expect(r.headers.get('location')).toMatch(/\/jurtir$/)
+  })
+
+  it('villusíða er noindex og án canonical', async () => {
+    const r = await fetchW('/ekki-til-xyz')
+    expect(r.status).toBe(404)
+    const h = await r.text()
+    expect(h).toContain('name="robots" content="noindex, follow"')
+    expect(h).not.toContain('rel="canonical"')
+  })
+})

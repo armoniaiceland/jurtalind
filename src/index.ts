@@ -59,9 +59,12 @@ app.use('*', async (c, next) => {
   const url = new URL(c.req.url)
   const www = url.hostname.startsWith('www.')
   const http = url.protocol === 'http:' && !STADBUNDID.has(url.hostname)
-  if (www || http) {
+  // Slóð sem endar á / (önnur en forsíðan) vísar á sömu slóð án skástriksins.
+  const skastrik = (c.req.method === 'GET' || c.req.method === 'HEAD') && url.pathname.length > 1 && url.pathname.endsWith('/')
+  if (www || http || skastrik) {
     if (www) url.hostname = url.hostname.slice(4)
     if (http) url.protocol = 'https:'
+    if (skastrik) url.pathname = url.pathname.replace(/\/+$/, '') || '/'
     return c.redirect(url.toString(), 301)
   }
   await next()
@@ -194,7 +197,7 @@ async function afgreidaMal(req: Request, env: Env, ctx: ExecutionContext): Promi
   if (!m) return app.fetch(new Request(req, { headers: haus }), env, ctx)
   const slod = m[1] && m[1] !== '/' ? m[1].replace(/\/$/, '') : '/'
   const ensk = ENSKAR_SLODIR.test(slod) || /^\/(m|myndir|skjol|fonts)\//.test(slod) || KYRRAR_SLODIR.includes(slod)
-  if (!ensk) return Response.redirect(new URL(slod + url.search, url).toString(), 302)
+  if (!ensk) return Response.redirect(new URL(slod + url.search, url).toString(), 301)
   haus.set(TUNGUMALSHAUS, 'en')
   const innri = new URL(slod + url.search, url)
   const svar = await app.fetch(new Request(innri, { method: req.method, headers: haus, body: req.body, redirect: 'manual' }), env, ctx)
