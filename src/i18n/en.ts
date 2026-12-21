@@ -257,6 +257,7 @@ export const vefur: Hluti<typeof is.vefur> = {
     flokkar: { '': 'All', jurt: 'Herbs', tre: 'Trees and heather', ber: 'Berries', thorungur: 'Seaweed', flett: 'Lichens', sveppur: 'Mushrooms', gardur: 'The garden', varist: 'Beware' },
     flokkarMerki: 'Show',
     gardurTexti: 'Medicinal herbs, tea and culinary herbs, vegetables and berries that can be grown in Iceland, in a garden or on a windowsill. Each page has growing tips and when to sow, plant out and harvest.',
+    jurtabokUndirtitill: 'Icelandic herbs and plants',
     varistTexti:
       'Poisonous plants and fungi that are good to know, so you don’t pick them by mistake, and protected species that must not be picked in the wild.',
     ekkertIFlokki: 'No species in this category yet.',

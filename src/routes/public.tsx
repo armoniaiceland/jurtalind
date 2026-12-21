@@ -331,11 +331,14 @@ function dagsetning(iso: string): string {
 
 // --- Listasíður -------------------------------------------------------------
 
-function ListaHaus(props: { titill: string; inngangur: string; children?: Child }) {
+function ListaHaus(props: { titill: string; undirtitill?: string; inngangur: string; children?: Child }) {
   return (
     <section class="efnishaus">
       <div class="innri">
-        <h1>{props.titill}</h1>
+        <h1>
+          {props.titill}
+          {props.undirtitill && <span class="undirtitill">{props.undirtitill}</span>}
+        </h1>
         <p class="inngangur">{props.inngangur}</p>
         {props.children}
       </div>
@@ -562,7 +565,7 @@ opinbert.get('/jurtir', async (c) => {
   const myndir = await myndirEftirId(db, listi.map((x) => x.forsidumynd_id))
   return c.html(
     <Rammi t={t} titill={valinn ? `${vefur.verkfaeri.flokkar[valinn as keyof typeof vefur.verkfaeri.flokkar]} · ${vefur.sidur.jurtir}` : vefur.sidur.jurtir} virk="jurtir" breyta="/admin/tegundir">
-      <ListaHaus titill={vefur.sidur.jurtir} inngangur={t('sidur.jurtir_inngangur')}>
+      <ListaHaus titill={vefur.sidur.jurtir} undirtitill={vefur.verkfaeri.jurtabokUndirtitill} inngangur={t('sidur.jurtir_inngangur')}>
         <Verkfaerispjold
           merki={vefur.verkfaeri.jurtabokVerkfaeri}
           atridi={jurtabokarVerkfaeri.filter((k) =>

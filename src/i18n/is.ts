@@ -128,12 +128,12 @@ const fjoldiOrd = ['', 'ein', 'tvær', 'þrjár', 'fjórar', 'fimm', 'sex', 'sj�
  */
 export const leitarvelarSidur: Record<string, { titill?: string; lysing?: string }> = {
   '/': {
-    titill: 'Jurtalind – lækningajurtir, nytjajurtir og grasalækningar',
+    titill: 'Jurtalind – íslenskar jurtir, nytjajurtir og grasalækningar',
     lysing:
       'Íslenskar jurtir og plöntur, lækningajurtir og nytjajurtir: tínsla, jurtate, smyrsl og gömul grasalækningahefð, með myndum og heimildum. Jurtavefur Guðnýjar Láru grasalæknis.',
   },
   '/jurtir': {
-    titill: 'Jurtabókin – íslenskar plöntur, lækningajurtir og nytjajurtir',
+    titill: 'Íslenskar jurtir og plöntur – lækningajurtir og nytjajurtir',
     lysing:
       'Íslenskar jurtir og villtar plöntur, lækningajurtir, nytjajurtir og matsveppir: útlit, búsvæði, tínslutími og hefðbundin notkun, með myndum og heimildum.',
   },
@@ -298,6 +298,7 @@ export const vefur = {
     flokkar: { '': 'Allt', jurt: 'Jurtir', tre: 'Tré og lyng', ber: 'Ber', thorungur: 'Þang og þari', flett: 'Fléttur', sveppur: 'Sveppir', gardur: 'Garðurinn', varist: 'Varist' },
     flokkarMerki: 'Sýna',
     gardurTexti: 'Lækninga-, te- og kryddjurtir, grænmeti og ber sem hægt er að rækta á Íslandi, í garði eða gluggakistu. Á hverri síðu eru ræktunarráð og hvenær á að sá, planta út og uppskera.',
+    jurtabokUndirtitill: 'Íslenskar jurtir og plöntur',
     varistTexti:
       'Eitraðar jurtir og sveppir sem gott er að þekkja, svo þú tínir þær ekki í misgripum, og friðaðar tegundir sem má ekki tína villtar.',
     ekkertIFlokki: 'Engin tegund í þessum flokki enn.',

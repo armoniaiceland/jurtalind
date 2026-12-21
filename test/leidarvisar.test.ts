@@ -15,10 +15,10 @@ describe('leiðarvísar og leitarvélatitlar', () => {
 
   it('forsíðan og Jurtabókin fá leitarorð í titli og eigin lýsingu', async () => {
     const h = await (await fetchW('/')).text()
-    expect(h).toContain('<title>Jurtalind – lækningajurtir, nytjajurtir og grasalækningar</title>')
+    expect(h).toContain('<title>Jurtalind – íslenskar jurtir, nytjajurtir og grasalækningar</title>')
     expect(h).toContain('<meta name="twitter:title"')
     const j = await (await fetchW('/jurtir')).text()
-    expect(j).toContain('Jurtabókin – íslenskar plöntur, lækningajurtir og nytjajurtir · Jurtalind</title>')
+    expect(j).toContain('Íslenskar jurtir og plöntur – lækningajurtir og nytjajurtir · Jurtalind</title>')
     expect(j).toContain('content="Íslenskar jurtir og villtar plöntur, lækningajurtir')
   })
 
