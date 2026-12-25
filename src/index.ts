@@ -162,7 +162,38 @@ app.notFound(async (c) => ekkiFundid(c, await saekjaTexta(c.env.DB)))
  * til á ensku vísa á íslensku síðuna.
  */
 async function afgreida(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  return ytriTenglar(await afgreidaMal(req, env, ctx))
+  if (!maSkyndiminni(req)) return ytriTenglar(await afgreidaMal(req, env, ctx))
+  const minni = caches.default
+  const til = await minni.match(req)
+  if (til) return til
+  const svar = ytriTenglar(await afgreidaMal(req, env, ctx))
+  const geymt = tilGeymslu(svar)
+  if (!geymt) return svar
+  const [a, b] = svar.body ? svar.body.tee() : [null, null]
+  ctx.waitUntil(minni.put(req, new Response(b, { status: svar.status, headers: geymt })))
+  return new Response(a, svar)
+}
+
+/**
+ * Skyndiminni á Cloudflare-netinu (SPEC.md 2): opinberar síður eru geymdar í `SIDA_SEK` sekúndur
+ * og myndir, letur og aðrar skrár eins lengi og Cache-Control þeirra segir. Ekki admin, api,
+ * leit (`?q=`), innskráðir notendur (Access-kaka), Range-beiðnir né svör með no-store/private.
+ */
+const SIDA_SEK = 300
+function maSkyndiminni(req: Request): boolean {
+  if (req.method !== 'GET' || req.headers.has('range')) return false
+  const url = new URL(req.url)
+  if (STADBUNDID.has(url.hostname) || url.hostname.endsWith('.test')) return false
+  if (/^\/(en\/)?(admin|api|eyda)(\/|$)/.test(url.pathname) || url.searchParams.has('q')) return false
+  return !/CF_Authorization=/.test(req.headers.get('cookie') ?? '')
+}
+function tilGeymslu(svar: Response): Headers | null {
+  if (svar.status !== 200 || svar.headers.has('set-cookie')) return null
+  const cc = svar.headers.get('cache-control') ?? ''
+  if (/no-store|private|no-cache/.test(cc)) return null
+  const h = new Headers(svar.headers)
+  if ((h.get('content-type') ?? '').startsWith('text/html') || !/max-age=\d+/.test(cc)) h.set('cache-control', `public, max-age=${SIDA_SEK}`)
+  return h
 }
 
 /**

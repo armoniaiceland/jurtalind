@@ -55,7 +55,7 @@ export function Turnstile(props: { sitekey?: string }) {
   return (
     <>
       <div class="cf-turnstile" data-sitekey={props.sitekey} data-language="is" data-theme="light"></div>
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <script src="/turnstile.js" defer></script>
       <noscript>
         <p class="hjalp">{S.jsVantar}</p>
       </noscript>
