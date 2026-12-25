@@ -814,6 +814,12 @@ export const vefur = {
     aJurtasidu: 'Gömul ráð við kvillum',
     tengill: 'Leita eftir kvillum',
     engarFaerslur: 'Engar færslur enn.',
+    kvillaTitill: (kvilli: string) => `${kvilli}: íslenskar jurtir og gömul ráð`,
+    kvillaLysing: (kvilli: string, jurtir: string[]) =>
+      `${kvilli}: ${jurtir.slice(0, 5).join(', ')}. Íslenskar jurtir í hefðbundinni notkun og grasalækningum, með varúð og heimildum.`,
+    kvillaInngangur: (jurtir: string[]) =>
+      `${jurtir.length === 1 ? 'Þessi jurt hefur verið notuð' : `Þessar ${jurtir.length} jurtir hafa verið notaðar`} í íslenskri alþýðuhefð og grasalækningum. Hér er sagt frá hefðinni og heimildunum, með varúð við hverja færslu.`,
+    adrirKvillar: 'Aðrir kvillar',
   },
   utbreidsla: {
     titill: 'Útbreiðsla',

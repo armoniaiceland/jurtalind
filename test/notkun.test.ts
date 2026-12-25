@@ -53,8 +53,29 @@ describe('hefðbundin notkun', () => {
     expect(h).not.toContain('javascript:')
     expect(h).not.toContain('Leynijurt')
     const allir = await html('/notkun')
-    expect(allir).toContain('href="/notkun?q=kvef"')
+    expect(allir).toContain('href="/notkun/kvef"')
     expect(allir).not.toContain('q=svefnleysi')
+  })
+
+  it('kvillasíður: ein síða á leitarorð, noindex ef færslur eru færri en tvær', async () => {
+    const r = await fetchW('/notkun/kvef')
+    expect(r.status).toBe(200)
+    const h = await r.text()
+    expect(h).toContain('<title>Kvef: íslenskar jurtir og gömul ráð · Jurtalind</title>')
+    expect(h).toContain('<h1>Kvef</h1>')
+    expect(h).toContain('Vallhumall')
+    expect(h).toContain('Blóðberg')
+    expect(h).toContain('ekki læknisráð')
+    expect(h).not.toContain('noindex')
+    expect(h).toContain('rel="canonical" href="https://jurtalind.is/notkun/kvef"')
+    // Hósti: aðeins Blóðberg -> noindex og ekki í vefkortinu
+    expect(await html('/notkun/hosti')).toContain('noindex')
+    expect((await fetchW('/notkun/svefnleysi')).status).toBe(404) // aðeins drög
+    expect((await fetchW('/notkun/ekki-til')).status).toBe(404)
+    expect(await html('/notkun')).toContain('href="/notkun/kvef"')
+    const kort = await html('/sitemap.xml')
+    expect(kort).toContain('/notkun/kvef</loc>')
+    expect(kort).not.toContain('/notkun/hosti</loc>')
   })
 
   it('tegundarsíðan og Jurtabókin vísa á notkunina', async () => {

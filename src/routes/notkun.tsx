@@ -1,4 +1,4 @@
-// Hefðbundin notkun (SPEC.md 6c, verk 17): /notkun?q=kvef. Allur texti kemur frá
+// Hefðbundin notkun (SPEC.md 6c, verk 17): /notkun?q=kvef og kvillasíður /notkun/kvef. Allur texti kemur frá
 // grasakonunni í admin. Hver færsla sýnir grunn (hefð eða rannsóknir), varúð og heimild,
 // og fyrirvarinn er efst á hverri síðu.
 
@@ -10,6 +10,7 @@ import { islenskRod, leitartexti } from '../lib/texti'
 import { saekjaTexta } from '../lib/vefur'
 import { Md, Rammi } from '../views/vefur'
 import { birtarSidur } from './sidur'
+import { ekkiFundid } from './public'
 
 export const notkun = new Hono<AppEnv>()
 
@@ -70,6 +71,22 @@ export async function notkunTegundar(db: D1Database, tegundId: number): Promise<
   return results.sort((a, b) => islenskRod(a.kvilli, b.kvilli))
 }
 
+/**
+ * Kvillasíður (/notkun/:slod): ein síða fyrir hvert orð sem fólk leitar að, t.d. „Hálsbólga“.
+ * Orðin eru algengu leitirnar og tillögurnar í `vefur.notkun`; færslurnar eru þær sömu og leitin
+ * skilar (með samheitunum í src/lib/kvillar.ts). Síða með færri en `KVILLASIDA_LAGMARK` færslur
+ * er `noindex` og ekki í vefkortinu, svo Google fái ekki þunnar síður.
+ */
+export const KVILLASIDA_LAGMARK = 2
+export const kvillaSlod = (ord: string) => leitartexti(ord).replace(/ /g, '-')
+const KVILLAORD = [...new Map([...N.algeng, ...N.tillogur].map((o) => [kvillaSlod(o), o])).entries()]
+
+export async function kvillasidur(db: D1Database, allar?: Rod[]): Promise<{ slod: string; ord: string; faerslur: Notkunarfaersla[] }[]> {
+  const a = allar ?? (await allarFaerslur(db))
+  const ut = await Promise.all(KVILLAORD.map(async ([slod, ord]) => ({ slod, ord, faerslur: await leitaNotkun(db, ord, a) })))
+  return ut.filter((k) => k.faerslur.length > 0).sort((x, y) => islenskRod(x.ord, y.ord))
+}
+
 export function Fyrirvari(props: { tengill: boolean }) {
   return (
     <p class="varud">
@@ -127,6 +144,7 @@ notkun.get('/notkun', async (c) => {
   const q = (c.req.query('q') ?? '').trim().slice(0, 100)
   const [t, upplysingasidur, allar] = await Promise.all([saekjaTexta(db), birtarSidur(db), allarFaerslur(db)])
   const radir = q ? await leitaNotkun(db, q, allar) : []
+  const sidur = await kvillasidur(db, allar)
   // Einn liður á hvern kvilla; fjöldinn er sá sem tengillinn (leit að heiti kvillans) sýnir.
   const kvillar = new Map<string, string>()
   for (const f of allar) if (f.kvilli_leit && !kvillar.has(f.kvilli_leit)) kvillar.set(f.kvilli_leit, f.kvilli)
@@ -150,15 +168,17 @@ notkun.get('/notkun', async (c) => {
               {[...new Set([...N.algeng, ...N.tillogur, ...listi.map((k) => k.kvilli)])].map((v) => <option value={v} />)}
             </datalist>
           </form>
-          <p class="notkun-algeng vidmot">
-            <span class="aukatexti">{N.algengtMerki}</span>{' '}
-            {N.algeng.map((v, i) => (
-              <>
-                {i > 0 && ' · '}
-                <a class="tengill" href={`/notkun?q=${encodeURIComponent(v)}`}>{v}</a>
-              </>
-            ))}
-          </p>
+          {sidur.length > 0 && (
+            <p class="notkun-algeng vidmot">
+              <span class="aukatexti">{N.algengtMerki}</span>{' '}
+              {sidur.map((k, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a class="tengill" href={`/notkun/${k.slod}`}>{k.ord}</a>
+                </>
+              ))}
+            </p>
+          )}
         </div>
       </section>
       <section class="flotur notkun">
@@ -180,13 +200,66 @@ notkun.get('/notkun', async (c) => {
             <ul class="notkun-kvillar vidmot">
               {listi.map((k) => (
                 <li>
-                  <a class="tengill" href={`/notkun?q=${encodeURIComponent(k.kvilli)}`}>{k.kvilli}</a>
+                  <a class="tengill" href={sidur.some((x) => x.slod === kvillaSlod(k.kvilli)) ? `/notkun/${kvillaSlod(k.kvilli)}` : `/notkun?q=${encodeURIComponent(k.kvilli)}`}>{k.kvilli}</a>
                   <span class="aukatexti">{` (${k.n})`}</span>
                 </li>
               ))}
             </ul>
           ) : (
             <p class="aukatexti">{N.engarFaerslur}</p>
+          )}
+        </div>
+      </section>
+    </Rammi>,
+  )
+})
+
+notkun.get('/notkun/:slod', async (c) => {
+  const db = c.env.DB
+  const [t, upplysingasidur, sidur] = await Promise.all([saekjaTexta(db), birtarSidur(db), kvillasidur(db)])
+  const k = sidur.find((x) => x.slod === c.req.param('slod'))
+  if (!k) return ekkiFundid(c, t)
+  const jurtir = [...new Set(k.faerslur.map((f) => f.heiti))]
+  const adrar = sidur.filter((x) => x.slod !== k.slod && x.faerslur.length >= KVILLASIDA_LAGMARK)
+  return c.html(
+    <Rammi
+      t={t}
+      titill={N.kvillaTitill(k.ord)}
+      lysing={N.kvillaLysing(k.ord, jurtir)}
+      virk="jurtir"
+      breyta="/admin/notkun"
+      ekkiSkra={k.faerslur.length < KVILLASIDA_LAGMARK || undefined}
+    >
+      <section class="efnishaus">
+        <div class="innri">
+          <p class="vidmot">
+            <a class="tengill" href="/notkun">{`← ${N.titill}`}</a>
+          </p>
+          <h1>{k.ord}</h1>
+          <p class="inngangur">{N.kvillaInngangur(jurtir)}</p>
+          <Fyrirvari tengill={upplysingasidur.has('fyrirvari')} />
+        </div>
+      </section>
+      <section class="flotur notkun">
+        <div class="innri">
+          <p class="skra-fjoldi">{N.fjoldi(k.faerslur.length)}</p>
+          <ol class="notkun-listi">
+            {k.faerslur.map((f) => (
+              <NotkunFaersla f={f} fyrirsogn="tegund" />
+            ))}
+          </ol>
+          {adrar.length > 0 && (
+            <>
+              <h2 class="notkun-allir">{N.adrirKvillar}</h2>
+              <p class="notkun-algeng vidmot">
+                {adrar.map((x, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a class="tengill" href={`/notkun/${x.slod}`}>{x.ord}</a>
+                  </>
+                ))}
+              </p>
+            </>
           )}
         </div>
       </section>

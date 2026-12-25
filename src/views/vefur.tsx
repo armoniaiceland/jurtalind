@@ -118,6 +118,8 @@ export function Rammi(props: {
   titill?: string
   /** Villusíða (404): engin canonical-slóð og noindex. */
   villusida?: true
+  /** Síða sem á ekki heima í leitarvélum (noindex, follow). */
+  ekkiSkra?: true
   lysing?: string
   virk?: SidaLykill
   breyta?: string
@@ -149,7 +151,7 @@ export function Rammi(props: {
   const kanonisk = url ? (en ? `${VEFUR}${innriSlod === '/' ? '/en' : `/en${innriSlod}`}${kanoniskSlod(url).slice(VEFUR.length + innriSlod.length)}` : kanoniskSlod(url)) : undefined
   const enskSlod = onnurSlod(innriSlod, 'is')
   const isl = { is: innriSlod, en: enskSlod }
-  const ekkiSkra = props.villusida || (url ? aEkkiAdSkra(url) : false)
+  const ekkiSkra = props.villusida || props.ekkiSkra || (url ? aEkkiAdSkra(url) : false)
   const gogn = props.gogn ? (Array.isArray(props.gogn) ? props.gogn : [props.gogn]) : []
   return (
     <html lang={tungumal()}>

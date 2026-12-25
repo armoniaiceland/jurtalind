@@ -17,7 +17,7 @@ import { raektun } from './routes/raektun'
 import { greina } from './routes/greina'
 import { leikur } from './routes/leikur'
 import { kort } from './routes/kort'
-import { notkun } from './routes/notkun'
+import { kvillasidur, KVILLASIDA_LAGMARK, notkun } from './routes/notkun'
 import { leidarvisar } from './routes/leidarvisar'
 import { saekjaTexta } from './lib/vefur'
 import { takaAfrit } from './lib/afrit'
@@ -116,8 +116,10 @@ app.get('/sitemap.xml', async (c) => {
       "SELECT '/grasavis/' || slug AS slod, updated_at AS breytt FROM spil WHERE stada = 'birt' ORDER BY slug",
     ].map((q) => db.prepare(q).all<R>().then((r) => r.results)),
   )
+  const kvillar = (await kvillasidur(db)).filter((k) => k.faerslur.length >= KVILLASIDA_LAGMARK)
   const faerslur = [
     ...FASTAR.map((slod) => ({ slod })),
+    ...kvillar.map((k) => ({ slod: `/notkun/${k.slod}` })),
     ...Array.from({ length: 12 }, (_, i) => ({ slod: `/dagatal/${i + 1}` })),
     ...Array.from({ length: 12 }, (_, i) => ({ slod: `/raektun/${i + 1}` })),
     ...baekur.map((b) => ({ slod: `/baekur/${b.slug}` })),
