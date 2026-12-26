@@ -1,0 +1,2337 @@
+[
+  {
+    "slug": "blodberg",
+    "heiti": "Blóðberg",
+    "latneskt_heiti": "Thymus praecox subsp. arcticus",
+    "aett": "Varablómaætt (Lamiaceae)",
+    "nytjar": [
+      "te",
+      "krydd",
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmandi smárunni sem myndar lágar, rauðfjólubláar breiður á melum og í móum. Ein vinsælasta tejurt landsins.",
+    "einkenni_md": "Jarðlægur smárunni með trénaða stöngla. Blöðin eru smá, gagnstæð og sporbaugótt. Blómin eru rauðfjólublá, mörg saman í kollum á enda greina. Öll jurtin ilmar sterkt þegar hún er snert.",
+    "busvaedi_md": "Algengt um allt land, einkum á þurrum melum, í holtum, móum og sendnum jarðvegi, frá láglendi upp í um 1000 m hæð.",
+    "inngangur_md": "Blóðberg er tínt í blóma, oftast í júní og júlí, og þurrkað í te. Það er líka notað sem krydd á lambakjöt, í kryddsalt og í síróp. Tínið ofanjarðarhluta með skærum og skiljið rótina eftir.",
+    "varast_md": null,
+    "frodleikur_md": "Blóðberg var notað í alþýðulækningum við kvefi, hósta og meltingartruflunum. Það er eina tegund ættkvíslarinnar sem vex villt á Íslandi.",
+    "onnur_heiti": "Blóðbergslyng, tímían"
+  },
+  {
+    "slug": "vallhumall",
+    "heiti": "Vallhumall",
+    "latneskt_heiti": "Achillea millefolium",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "nytjar": [
+      "te",
+      "laekningar",
+      "krydd"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Ilmrík jurt með fjaðurskiptum blöðum og hvítum eða bleikum blómsveipum. Ein þekktasta lækningajurt landsins.",
+    "einkenni_md": "Fjölær, 10–50 cm á hæð. Blöðin eru margfjaðurskipt og fínleg. Blómkörfurnar eru smáar, hvítar eða bleikar, margar saman í flötum hálfsveip. Ilmurinn er sterkur og beiskur.",
+    "busvaedi_md": "Algengur um allt land, í graslendi, túnjöðrum, vegköntum og brekkum á láglendi.",
+    "inngangur_md": "Blöð og blómsveipir eru tíndir í blóma og þurrkaðir í te. Ung blöð má nota í smáum skömmtum í salöt og sem beiskt krydd. Vallhumall er líka notaður í smyrsl og baðvörur.",
+    "varast_md": "Vallhumall getur valdið ofnæmi hjá þeim sem eru viðkvæmir fyrir körfublómaætt. Barnshafandi konur ættu að forðast hann.",
+    "frodleikur_md": "Latneska heitið vísar til Akkillesar, sem átti að hafa grætt sár hermanna sinna með jurtinni. Á Íslandi var hann notaður á sár og við kvefi og magakvillum.",
+    "onnur_heiti": "Humall"
+  },
+  {
+    "slug": "brenninetla",
+    "heiti": "Brenninetla",
+    "latneskt_heiti": "Urtica dioica",
+    "aett": "Netluætt (Urticaceae)",
+    "nytjar": [
+      "matur",
+      "te",
+      "litun",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "stutt_lysing": "Hávaxin jurt með brennihárum sem stinga. Ung blöð eru næringarrík og góð í súpur og te.",
+    "einkenni_md": "Fjölær, 30–100 cm á hæð, með ferstrendum stöngli. Blöðin eru gagnstæð, hjartalaga og gróftennt. Bæði stöngull og blöð eru alsett brennihárum. Blómin eru smá og græn í hangandi skúfum.",
+    "busvaedi_md": "Vex einkum við bæi, útihús, gamlar tóftir og í köfnunarefnisríkum jarðvegi. Algengust á Suður- og Vesturlandi.",
+    "inngangur_md": "Tínið efstu blaðpörin á ungum plöntum á vorin, með hönskum. Suða eða þurrkun eyðir brenninu. Blöðin eru notuð í súpur, jafninga, pestó og te. Af henni fæst grænn litur til ullarlitunar.",
+    "varast_md": "Tínið ekki gömul blöð síðsumars eftir blómgun. Tínið ekki við vegi eða þar sem áburður og mengun safnast fyrir.",
+    "frodleikur_md": "Netlur voru notaðar í trefjar og vefnað víða í Evrópu. Á Íslandi uxu þær helst við bæi, og fundur þeirra bendir oft á fornar byggðir.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "aetihvonn",
+    "heiti": "Ætihvönn",
+    "latneskt_heiti": "Angelica archangelica",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "nytjar": [
+      "matur",
+      "krydd",
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Stórvaxin og ilmrík sveipjurt sem var ein mikilvægasta matjurt Íslendinga frá landnámi.",
+    "einkenni_md": "Fjölær, allt að 2 m á hæð, með holum og gáróttum stöngli. Blöðin eru stór og tvífjaðurskipt, með uppblásnum blaðslíðrum. Blómin eru grænhvít í stórum, kúlulaga sveipum. Ilmurinn er sterkur og sætur.",
+    "busvaedi_md": "Vex við ár og læki, í gilum, hólmum og frjósömum brekkum um allt land, oft í stórum breiðum.",
+    "inngangur_md": "Ungir stönglar og blaðstilkar voru borðaðir hráir eða soðnir. Rótin var grafin upp og þurrkuð. Fræin eru notuð sem krydd og í drykki. Stönglar eru sykraðir í sælgæti.",
+    "varast_md": "Margar sveipjurtir líkjast hvönn og sumar eru eitraðar. Tínið aðeins það sem þið þekkið með vissu. Safinn getur valdið sólbruna á húð (ljósnæmi), svo verjið hendur í sól.",
+    "frodleikur_md": "Hvönn var svo verðmæt að í fornum lögum voru ákvæði um hvannagarða. Á miðöldum var hún flutt út til Noregs.",
+    "onnur_heiti": "Hvönn, erkihvönn"
+  },
+  {
+    "slug": "geithvonn",
+    "heiti": "Geithvönn",
+    "latneskt_heiti": "Angelica sylvestris",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "nytjar": [
+      "matur",
+      "litun"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Minni og fíngerðari ættingi ætihvannar með hvítum eða bleikleitum sveipum.",
+    "einkenni_md": "Fjölær, 50–150 cm á hæð. Stöngullinn er oft rauðleitur. Blöðin eru fjaðurskipt og smáblöðin egglaga. Sveipirnir eru hvítir eða ljósbleikir og flatari en á ætihvönn.",
+    "busvaedi_md": "Vex í gróðursælum brekkum, kjarri, gilum og við læki, einkum á láglendi.",
+    "inngangur_md": "Ungir stönglar voru borðaðir eins og af ætihvönn, en þykja síðri. Jurtin hefur verið notuð til litunar.",
+    "varast_md": "Ruglist ekki saman við aðrar sveipjurtir. Safinn getur valdið ljósnæmi á húð.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "fjallagros",
+    "heiti": "Fjallagrös",
+    "latneskt_heiti": "Cetraria islandica",
+    "aett": "Fléttur (Parmeliaceae)",
+    "nytjar": [
+      "matur",
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 10,
+    "stutt_lysing": "Flétta, ekki jurt, sem vex í móum og var mikilvæg fæða Íslendinga um aldir.",
+    "einkenni_md": "Blaðkennd flétta, 3–10 cm á hæð, með greindum, rennulaga sneplum. Litur er ólífubrúnn eða grænbrúnn, oft rauðleitur neðst. Jaðrarnir eru með smáum gaddahárum.",
+    "busvaedi_md": "Algeng um allt land í mólendi og lyngmóum, einkum til fjalla og á heiðum.",
+    "inngangur_md": "Fjallagrös eru tínd í raka, því þá losna þau auðveldar. Þau eru hreinsuð og þurrkuð og notuð í fjallagrasamjólk, grauta, brauð og te. Beiskjuna má minnka með því að leggja þau í bleyti.",
+    "varast_md": null,
+    "frodleikur_md": "Grasaferðir voru fastur liður í sveitum. Fólk fór saman á heiðar og lá úti við tínslu. Fjallagrös voru talin jafngilda mjöli að næringu og voru notuð við hósta og kvefi.",
+    "onnur_heiti": "Grös",
+    "hopur": "flett"
+  },
+  {
+    "slug": "hundasura",
+    "heiti": "Hundasúra",
+    "latneskt_heiti": "Rumex acetosella",
+    "aett": "Súruætt (Polygonaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lítil súra með spjótlaga blöðum. Blöðin eru súr og fersk á bragðið.",
+    "einkenni_md": "Fjölær, 10–30 cm á hæð. Blöðin eru spjótlaga með útstæðum sepum við grunninn. Blómin eru smá og rauðleit í gisnum skúfum, og breiðurnar verða rauðar síðsumars.",
+    "busvaedi_md": "Algeng um allt land í þurru, sendnu eða grýttu landi, melum og túnjöðrum.",
+    "inngangur_md": "Blöðin eru borðuð fersk, í salöt, súpur og sósur. Súra bragðið kemur af oxalsýru.",
+    "varast_md": "Inniheldur oxalsýru og ætti ekki að borða í miklu magni, síst þeir sem hætt er við nýrnasteinum.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "tunsura",
+    "heiti": "Túnsúra",
+    "latneskt_heiti": "Rumex acetosa",
+    "aett": "Súruætt (Polygonaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "stutt_lysing": "Hávaxnari súra en hundasúra, með örvarlaga blöðum. Gömul matjurt.",
+    "einkenni_md": "Fjölær, 30–80 cm á hæð. Blöðin eru örvarlaga með sepum sem vísa niður. Blómin eru rauðbrún í uppréttum skúfum.",
+    "busvaedi_md": "Algeng í túnum, graslendi og frjósömum brekkum um allt land.",
+    "inngangur_md": "Ung blöð eru tínd á vorin og borðuð fersk eða soðin. Súrur voru notaðar í skyrhræring og súrsaðar til vetrarins.",
+    "varast_md": "Inniheldur oxalsýru. Borðið í hófi.",
+    "frodleikur_md": "Súrur voru mikilvæg uppspretta C-vítamíns á vorin, þegar skyrbjúgur gerði vart við sig.",
+    "onnur_heiti": "Vallarsúra"
+  },
+  {
+    "slug": "njoli",
+    "heiti": "Njóli",
+    "latneskt_heiti": "Rumex longifolius",
+    "aett": "Súruætt (Polygonaceae)",
+    "nytjar": [
+      "matur",
+      "litun",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "stutt_lysing": "Stórvaxin jurt sem vex við bæi. Ung blöð voru soðin og borðuð.",
+    "einkenni_md": "Fjölær, 60–150 cm á hæð, með stórum, aflöngum blöðum með bylgjóttum jöðrum. Blómin eru græn í þéttum skúfum sem verða brúnir við þroska.",
+    "busvaedi_md": "Algengur við bæi, í gömlum túnum, við útihús og í köfnunarefnisríkum jarðvegi.",
+    "inngangur_md": "Ung blöð eru tínd á vorin, áður en stöngullinn vex upp, og soðin eins og spínat. Rótin hefur verið notuð til litunar.",
+    "varast_md": "Inniheldur oxalsýru. Notið aðeins ung blöð og borðið í hófi.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Fardagakál"
+  },
+  {
+    "slug": "kornsura",
+    "heiti": "Kornsúra",
+    "latneskt_heiti": "Bistorta vivipara",
+    "aett": "Súruætt (Polygonaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Algeng jurt með löngu axi. Neðst í axinu eru æxlilaukar sem eru ætir.",
+    "einkenni_md": "Fjölær, 10–30 cm á hæð. Blöðin eru lensulaga. Axið er langt og mjótt, með hvítum eða bleikum blómum efst og rauðbrúnum æxlilaukum neðst.",
+    "busvaedi_md": "Mjög algeng um allt land, í mólendi, graslendi og til fjalla.",
+    "inngangur_md": "Æxlilaukarnir og rótin eru æt og voru borðuð, ýmist hrá eða soðin. Laukarnir hafa hnetukennt bragð.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "olafssura",
+    "heiti": "Ólafssúra",
+    "latneskt_heiti": "Oxyria digyna",
+    "aett": "Súruætt (Polygonaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Súr og safarík jurt með nýrnalaga blöðum, sem vex í skriðum og við læki.",
+    "einkenni_md": "Fjölær, 10–30 cm á hæð, með nýrnalaga eða kringlóttum, holdugum blöðum. Blómin eru smá og græn, en aldinin verða rauð.",
+    "busvaedi_md": "Algeng um allt land í rökum skriðum, klettum og við læki, einkum til fjalla.",
+    "inngangur_md": "Blöðin eru borðuð fersk eða soðin. Bragðið minnir á súrur.",
+    "varast_md": "Inniheldur oxalsýru. Borðið í hófi.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "kumen",
+    "heiti": "Kúmen",
+    "latneskt_heiti": "Carum carvi",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "nytjar": [
+      "krydd",
+      "te"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Sveipjurt sem fluttist til landsins sem krydd og hefur breiðst út. Fræin eru þekkt krydd.",
+    "einkenni_md": "Tvíær, 30–60 cm á hæð. Blöðin eru fínleg og tvífjaðurskipt. Blómin eru hvít eða bleikleit í sveipum. Aldinin eru aflöng og rifjuð og ilma sterkt.",
+    "busvaedi_md": "Vex í túnum og graslendi, einkum þar sem það hefur verið ræktað. Algengast á Suður- og Vesturlandi, meðal annars í Viðey.",
+    "inngangur_md": "Aldinin (fræin) eru tínd síðsumars þegar þau eru orðin brún, og þurrkuð. Þau eru notuð í brauð, ost, kjötrétti, brennivín og te.",
+    "varast_md": "Kúmen er sveipjurt og líkist öðrum, sumum eitruðum. Þekkið plöntuna vel áður en þið tínið fræ.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "skarfakal",
+    "heiti": "Skarfakál",
+    "latneskt_heiti": "Cochlearia officinalis",
+    "aett": "Krossblómaætt (Brassicaceae)",
+    "nytjar": [
+      "matur",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 8,
+    "stutt_lysing": "Holdug strandjurt, rík af C-vítamíni. Var notuð gegn skyrbjúgi.",
+    "einkenni_md": "Tvíær eða fjölær, 5–25 cm á hæð. Stofnblöðin eru kringlótt eða hjartalaga og holdug. Blómin eru hvít með fjórum krónublöðum.",
+    "busvaedi_md": "Vex við sjó, á sjávarklettum, í fuglabjörgum og við varp, um allt land.",
+    "inngangur_md": "Blöðin eru borðuð fersk í salöt. Bragðið er beiskt og piparkennt, svipað og af karsa.",
+    "varast_md": null,
+    "frodleikur_md": "Sjómenn átu skarfakál til varnar skyrbjúgi, enda er það ríkt af C-vítamíni.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "fjorukal",
+    "heiti": "Fjörukál",
+    "latneskt_heiti": "Cakile maritima",
+    "aett": "Krossblómaætt (Brassicaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Holdug einær jurt sem vex í sandfjörum.",
+    "einkenni_md": "Einær, 10–30 cm, oft jarðlæg. Blöðin eru holdug og fjaðurflipótt. Blómin eru ljósfjólublá eða hvít.",
+    "busvaedi_md": "Vex í sandfjörum og á þangreki við ströndina, einkum á Suður- og Vesturlandi.",
+    "inngangur_md": "Ung blöð og stönglar eru borðuð fersk. Bragðið er saltkennt og piparkennt.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "hrafnaklukka",
+    "heiti": "Hrafnaklukka",
+    "latneskt_heiti": "Cardamine nymanii",
+    "aett": "Krossblómaætt (Brassicaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "stutt_lysing": "Fíngerð jurt með ljósfjólubláum blómum í rökum mýrum. Blöðin bragðast eins og karsi.",
+    "einkenni_md": "Fjölær, 10–30 cm á hæð. Stofnblöðin eru fjaðurskipt með kringlóttum smáblöðum. Blómin eru ljósfjólublá eða hvít með fjórum krónublöðum.",
+    "busvaedi_md": "Algeng um allt land í rökum mýrum, flóum og graslendi.",
+    "inngangur_md": "Blöð og blóm eru borðuð fersk í salöt. Bragðið er sterkt, líkt karsa.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "hjartarfi",
+    "heiti": "Hjartarfi",
+    "latneskt_heiti": "Capsella bursa-pastoris",
+    "aett": "Krossblómaætt (Brassicaceae)",
+    "nytjar": [
+      "matur",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 9,
+    "stutt_lysing": "Algengt illgresi með þríhyrndum, hjartalaga skálpum. Æt jurt.",
+    "einkenni_md": "Einær, 10–40 cm. Stofnblöðin mynda hvirfingu og eru tennt eða fjaðurflipótt. Blómin eru smá og hvít. Skálparnir eru þríhyrndir eins og hjarta.",
+    "busvaedi_md": "Algengur í görðum, við bæi, í flögum og vegköntum.",
+    "inngangur_md": "Ung blöð eru borðuð fersk eða soðin. Bragðið er kálkennt.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "hrutaber",
+    "heiti": "Hrútaber",
+    "latneskt_heiti": "Rubus saxatilis",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Lágvaxin jurt með skærrauðum, safaríkum berjum sem minna á hindber.",
+    "einkenni_md": "Fjölær, 10–30 cm, með löngum jarðlægum renglum. Blöðin eru þrífingruð. Blómin eru smá og hvít. Berin eru rauð og glansandi, sett saman úr fáum, stórum steinaldinum.",
+    "busvaedi_md": "Vex í kjarri, skóglendi, gróðursælum brekkum og gjótum, einkum á Austur- og Norðurlandi.",
+    "inngangur_md": "Berin eru borðuð fersk eða notuð í hlaup og saft. Þau eru súr en bragðmikil.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "blaber",
+    "heiti": "Bláber",
+    "latneskt_heiti": "Vaccinium uliginosum",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "matur",
+      "litun"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Algengasta berjalyng landsins. Berin eru blá með hvítu innvolsi.",
+    "einkenni_md": "Smárunni, 10–40 cm á hæð. Blöðin eru heilrend, blágræn og falla á haustin. Blómin eru smá, bleikhvít og krukkulaga. Berin eru blá með dögg og ljósu aldinkjöti.",
+    "busvaedi_md": "Algeng um allt land í lyngmóum, kjarri og hlíðum, frá láglendi upp á heiðar.",
+    "inngangur_md": "Berin eru tínd síðsumars og á haustin og borðuð fersk, með skyri og rjóma, eða notuð í sultur, saft og bakstur. Berin og lyngið hafa verið notuð til litunar.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Bláberjalyng",
+    "hopur": "tre"
+  },
+  {
+    "slug": "adalblaber",
+    "heiti": "Aðalbláber",
+    "latneskt_heiti": "Vaccinium myrtillus",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "matur",
+      "litun",
+      "laekningar"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Bragðmeiri ættingi bláberja, með dökkum berjum sem lita munninn bláan.",
+    "einkenni_md": "Smárunni, 10–40 cm, með grænum, strendum greinum. Blöðin eru ljósgræn, fíntennt og falla á haustin. Berin eru dökkblá eða svört með dökku aldinkjöti.",
+    "busvaedi_md": "Vex í kjarri og skjólgóðum lyngbrekkum, einkum á Vestfjörðum, Norðurlandi og Austurlandi. Sjaldgæfari á Suðurlandi.",
+    "inngangur_md": "Berin eru tínd síðsumars og eru talin bestu ber landsins. Þau eru borðuð fersk og notuð í sultur, saft og bakstur.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Aðalbláberjalyng",
+    "hopur": "tre"
+  },
+  {
+    "slug": "kraekilyng",
+    "heiti": "Krækilyng",
+    "latneskt_heiti": "Empetrum nigrum",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "matur",
+      "litun"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 10,
+    "stutt_lysing": "Sígrænt lyng með svörtum, safaríkum berjum. Útbreiddasta berjalyng landsins.",
+    "einkenni_md": "Jarðlægur, sígrænn smárunni. Blöðin eru nállaga með niðurbeygðum jöðrum. Blómin eru örsmá og rauðleit. Berin (krækiber) eru svört og glansandi.",
+    "busvaedi_md": "Mjög algengt um allt land í mólendi, á heiðum og í hraunum, frá láglendi upp í mikla hæð.",
+    "inngangur_md": "Krækiberin eru tínd á haustin og notuð í saft, hlaup og vín, eða borðuð með skyri. Saftin var notuð sem drykkur og litarefni.",
+    "varast_md": null,
+    "frodleikur_md": "Krækiberjasaft var vinsæl drykkjarvara og krækiber voru helsta uppspretta C-vítamíns víða um land.",
+    "onnur_heiti": "Krækiber, berjalyng",
+    "hopur": "tre"
+  },
+  {
+    "slug": "jardarber",
+    "heiti": "Jarðarber",
+    "latneskt_heiti": "Fragaria vesca",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "matur",
+      "te"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Villt jarðarber, smá en ilmandi og sæt.",
+    "einkenni_md": "Fjölær, 5–20 cm, með renglum. Blöðin eru þrífingruð og tennt. Blómin eru hvít með fimm krónublöðum. Berin eru smá og rauð, með fræin utan á.",
+    "busvaedi_md": "Vex í skjólgóðum, sólríkum brekkum, kjarri og hraunbollum, einkum á Suður- og Vesturlandi.",
+    "inngangur_md": "Berin eru borðuð fersk. Blöðin má þurrka í te.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Villijarðarber"
+  },
+  {
+    "slug": "reynivid",
+    "heiti": "Reyniviður",
+    "latneskt_heiti": "Sorbus aucuparia",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 9,
+    "tinsla_til": 10,
+    "stutt_lysing": "Tré með fjaðurskiptum blöðum og rauðum berjaklösum á haustin.",
+    "einkenni_md": "Tré eða runni, allt að 10–15 m. Blöðin eru stakfjöðruð með tenntum smáblöðum. Blómin eru hvít í stórum hálfsveipum og ilma sterkt. Berin eru appelsínurauð.",
+    "busvaedi_md": "Vex villtur í birkiskógum og gjám, einkum á Suður- og Austurlandi, og er mikið ræktaður í görðum.",
+    "inngangur_md": "Berin eru tínd eftir fyrsta frost, þegar beiskjan minnkar, og notuð í hlaup, sultur og saft með eplum eða öðrum berjum.",
+    "varast_md": "Hrá reyniber geta valdið magaóþægindum. Sjóðið þau eða frystið fyrir notkun.",
+    "frodleikur_md": "Reynirinn var talinn heilagt tré í norrænni trú og tengdur Þór. Sú trú lifði lengi að ekki mætti höggva reyni.",
+    "onnur_heiti": "Reynir",
+    "hopur": "tre"
+  },
+  {
+    "slug": "birki",
+    "heiti": "Birki",
+    "latneskt_heiti": "Betula pubescens",
+    "aett": "Bjarkarætt (Betulaceae)",
+    "nytjar": [
+      "te",
+      "matur",
+      "litun",
+      "bad",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "stutt_lysing": "Eina skógmyndandi tréð í náttúrulegum gróðri landsins.",
+    "einkenni_md": "Tré eða runni, oft kræklótt, 2–12 m. Börkurinn er hvítur eða brúnn. Blöðin eru egglaga og tennt. Reklarnir eru sívalir.",
+    "busvaedi_md": "Vex um allt land, í birkiskógum og kjarri, frá láglendi upp í um 500 m hæð.",
+    "inngangur_md": "Ung blöð eru tínd á vorin og þurrkuð í te eða notuð í bað og baðsölt. Á vorin má tappa birkisafa af trjánum. Blöðin gefa gulan lit til ullarlitunar.",
+    "varast_md": "Takið aðeins lítið af hverju tré og tappið ekki safa af ungum trjám.",
+    "frodleikur_md": "Birkið var aðalefni í eldivið og kolagerð um aldir, og skógarnir eyddust að miklu leyti eftir landnám.",
+    "onnur_heiti": "Björk, ilmbjörk",
+    "hopur": "tre"
+  },
+  {
+    "slug": "fjalldrapi",
+    "heiti": "Fjalldrapi",
+    "latneskt_heiti": "Betula nana",
+    "aett": "Bjarkarætt (Betulaceae)",
+    "nytjar": [
+      "te",
+      "annad"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lágvaxinn runni með smáum, kringlóttum blöðum sem roðna á haustin.",
+    "einkenni_md": "Jarðlægur eða uppsveigður runni, 20–80 cm. Blöðin eru smá, kringlótt og bogtennt, og verða rauð á haustin.",
+    "busvaedi_md": "Algengur um allt land í mólendi, mýrum og á heiðum.",
+    "inngangur_md": "Fjalldrapi var notaður í eldivið og til að kveikja upp. Blöðin hafa verið notuð í te.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Hrís",
+    "hopur": "tre"
+  },
+  {
+    "slug": "einir",
+    "heiti": "Einir",
+    "latneskt_heiti": "Juniperus communis",
+    "aett": "Sýprisætt (Cupressaceae)",
+    "nytjar": [
+      "krydd",
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 10,
+    "stutt_lysing": "Eina barrtréð sem vex villt á Íslandi. Berin eru notuð sem krydd.",
+    "einkenni_md": "Jarðlægur, sígrænn runni með oddhvössum nálum í þrem krönsum. Berin eru köngulber, fyrst græn og blá á öðru ári.",
+    "busvaedi_md": "Algengur um allt land í lyngmóum, hraunum og kjarri.",
+    "inngangur_md": "Þroskuð, blá berin eru tínd og notuð sem krydd á villibráð og lamb og í gin. Greinar voru notaðar til að reykja mat.",
+    "varast_md": "Notið berin í litlu magni. Barnshafandi konur og fólk með nýrnasjúkdóma ætti að forðast eini.",
+    "frodleikur_md": "Einir var brenndur til að hreinsa loft og var talinn vernda gegn illum öflum.",
+    "onnur_heiti": "Einiber",
+    "hopur": "tre"
+  },
+  {
+    "slug": "gulvidir",
+    "heiti": "Gulvíðir",
+    "latneskt_heiti": "Salix phylicifolia",
+    "aett": "Víðiætt (Salicaceae)",
+    "nytjar": [
+      "annad",
+      "litun",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 9,
+    "stutt_lysing": "Algengur víðir með gljáandi blöðum. Greinar voru notaðar í körfur.",
+    "einkenni_md": "Runni, 1–4 m. Blöðin eru gljáandi að ofan og blágræn að neðan. Reklarnir koma fram snemma vors.",
+    "busvaedi_md": "Algengur um allt land í kjarri, mýrum, við læki og í hlíðum.",
+    "inngangur_md": "Sveigjanlegar greinar eru notaðar í körfugerð. Börkur og blöð gefa liti til ullarlitunar.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null,
+    "hopur": "tre"
+  },
+  {
+    "slug": "mjadurt",
+    "heiti": "Mjaðurt",
+    "latneskt_heiti": "Filipendula ulmaria",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "te",
+      "laekningar",
+      "krydd"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmandi jurt með rjómahvítum blómskúfum. Notuð til að bragðbæta mjöð.",
+    "einkenni_md": "Fjölær, 50–150 cm. Blöðin eru fjaðurskipt með stóru endasmáblaði. Blómin eru smá og rjómahvít í þéttum skúfum og ilma sætt, líkt og möndlur.",
+    "busvaedi_md": "Vex í rökum, frjósömum brekkum, við læki og í gilum, einkum á Suður- og Vesturlandi.",
+    "inngangur_md": "Blómin eru tínd í fullum blóma og þurrkuð í te eða notuð í síróp og drykki.",
+    "varast_md": "Inniheldur salisýlöt (skyld aspiríni). Þeir sem hafa ofnæmi fyrir aspiríni eða taka blóðþynningarlyf ættu að forðast hana.",
+    "frodleikur_md": "Nafnið vísar til þess að jurtin var notuð til að bragðbæta mjöð.",
+    "onnur_heiti": "Mjaðjurt"
+  },
+  {
+    "slug": "mariustakkur",
+    "heiti": "Maríustakkur",
+    "latneskt_heiti": "Alchemilla vulgaris",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Jurt með felldum, skjaldlaga blöðum sem safna vatnsdropum.",
+    "einkenni_md": "Fjölær, 10–40 cm. Blöðin eru kringlótt, sepótt og felld eins og stakkur. Dögg og regndropar sitja oft í miðju blaðsins. Blómin eru smá og gulgræn.",
+    "busvaedi_md": "Algengur um allt land í graslendi, túnum, brekkum og kjarri. Á Íslandi vaxa nokkrar náskyldar tegundir.",
+    "inngangur_md": "Blöðin eru tínd í blóma og þurrkuð í te.",
+    "varast_md": "Barnshafandi konur ættu ekki að drekka te af maríustakki.",
+    "frodleikur_md": "Gullgerðarmenn söfnuðu döggunum af blöðunum, og af því dregur ættkvíslin latneska heitið Alchemilla.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "ljonslappi",
+    "heiti": "Ljónslappi",
+    "latneskt_heiti": "Alchemilla alpina",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lágvaxinn ættingi maríustakks með fingruðum, silfurgljáandi blöðum.",
+    "einkenni_md": "Fjölær, 5–20 cm. Blöðin eru fingruð með 5–7 smáblöðum, græn að ofan og silfurhærð að neðan. Blómin eru smá og gulgræn.",
+    "busvaedi_md": "Algengur á Austurlandi og Norðurlandi í mólendi og brekkum. Sjaldgæfari annars staðar.",
+    "inngangur_md": "Blöðin eru notuð í te eins og maríustakkur.",
+    "varast_md": "Barnshafandi konur ættu ekki að drekka te af ljónslappa.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "holtasoley",
+    "heiti": "Holtasóley",
+    "latneskt_heiti": "Dryas octopetala",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 7,
+    "stutt_lysing": "Þjóðarblóm Íslands. Hvít blóm með átta krónublöðum á melum og í holtum.",
+    "einkenni_md": "Jarðlægur, sígrænn smárunni. Blöðin eru egglaga, bogtennt, dökkgræn að ofan og hvítlóhærð að neðan. Blómin eru hvít, venjulega með átta krónublöðum. Aldinin hafa langar, fiðraðar trjónur (hárbrúða).",
+    "busvaedi_md": "Mjög algeng um allt land á melum, í holtum og mólendi.",
+    "inngangur_md": "Blöðin voru þurrkuð og notuð í te, sem kallað var þjóðte.",
+    "varast_md": null,
+    "frodleikur_md": "Holtasóley var valin þjóðarblóm Íslendinga árið 2004. Blöðin voru kölluð rjúpnalauf, því rjúpan sækir í þau.",
+    "onnur_heiti": "Rjúpnalauf, hárbrúða"
+  },
+  {
+    "slug": "fjalldalafifill",
+    "heiti": "Fjalldalafífill",
+    "latneskt_heiti": "Geum rivale",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "krydd",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Jurt með drúpandi, bjöllulaga blómum. Rótin ilmar af negul.",
+    "einkenni_md": "Fjölær, 20–50 cm. Stofnblöðin eru fjaðurskipt með stóru endasmáblaði. Blómin eru drúpandi, rauðbrún að utan og gulrauð að innan.",
+    "busvaedi_md": "Algengur um allt land í rökum graslendum, gróðursælum brekkum og kjarri.",
+    "inngangur_md": "Rótin ilmar af negul og var notuð sem krydd og í te.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "engjaros",
+    "heiti": "Engjarós",
+    "latneskt_heiti": "Comarum palustre",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "te",
+      "litun"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Mýrajurt með dökkrauðum, stjörnulaga blómum.",
+    "einkenni_md": "Fjölær, 20–50 cm, með skriðulum jarðstöngli. Blöðin eru fjaðurskipt með tenntum smáblöðum. Blómin eru dökkpurpurarauð.",
+    "busvaedi_md": "Algeng um allt land í mýrum, flóum og við tjarnir.",
+    "inngangur_md": "Blöðin hafa verið notuð í te og jurtin til ullarlitunar.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Mýrasóley (staðbundið)"
+  },
+  {
+    "slug": "tagamura",
+    "heiti": "Tágamura",
+    "latneskt_heiti": "Argentina anserina",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 9,
+    "tinsla_til": 10,
+    "stutt_lysing": "Jurt með silfruðum, fjaðurskiptum blöðum. Ræturnar voru grafnar upp og borðaðar.",
+    "einkenni_md": "Fjölær, jarðlæg, með löngum, rótskeyttum renglum. Blöðin eru fjaðurskipt og silfurhærð að neðan. Blómin eru gul.",
+    "busvaedi_md": "Algeng við sjó, á árbökkum, í vegköntum og rökum söndum, einkum á láglendi.",
+    "inngangur_md": "Ræturnar eru grafnar upp á haustin og borðaðar soðnar eða ristaðar. Bragðið minnir á pastinakka.",
+    "varast_md": null,
+    "frodleikur_md": "Tágamururætur voru mikilvæg fæða í hallærum og kallaðar „mururætur“.",
+    "onnur_heiti": "Murutág, mura"
+  },
+  {
+    "slug": "gulmadra",
+    "heiti": "Gulmaðra",
+    "latneskt_heiti": "Galium verum",
+    "aett": "Möðruætt (Rubiaceae)",
+    "nytjar": [
+      "litun",
+      "annad"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmandi jurt með þéttum, gulum blómskúfum. Notuð til litunar og ystingar.",
+    "einkenni_md": "Fjölær, 10–40 cm. Blöðin eru nállaga, 8–12 saman í krönsum. Blómin eru smá, skærgul og ilma af hunangi.",
+    "busvaedi_md": "Algeng um allt land í þurru graslendi, móum og brekkum.",
+    "inngangur_md": "Rótin gefur rauðan lit til ullarlitunar og blómin gulan. Jurtin var notuð til að hleypa mjólk í ostagerð.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "tunfifill",
+    "heiti": "Túnfífill",
+    "latneskt_heiti": "Taraxacum officinale",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "nytjar": [
+      "matur",
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 9,
+    "stutt_lysing": "Algengasta blóm landsins. Öll jurtin er æt, blöð, blóm og rót.",
+    "einkenni_md": "Fjölær, með stólparót og hvirfingu af tenntum blöðum. Blómkörfurnar eru gular á holum stönglum með hvítum mjólkursafa. Aldinin mynda hvíta biðukollu.",
+    "busvaedi_md": "Mjög algengur um allt land í túnum, görðum, vegköntum og graslendi. Á Íslandi eru margar smátegundir fífla.",
+    "inngangur_md": "Ung blöð eru borðuð í salöt á vorin, áður en jurtin blómstrar. Blómin eru notuð í síróp og vín. Rótin er ristuð og notuð sem kaffilíki.",
+    "varast_md": "Getur valdið ofnæmi hjá þeim sem eru viðkvæmir fyrir körfublómaætt. Tínið ekki við vegi eða þar sem eitrað hefur verið.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Fífill"
+  },
+  {
+    "slug": "vegbreida",
+    "heiti": "Græðisúra",
+    "latneskt_heiti": "Plantago major",
+    "aett": "Græðisúruætt (Plantaginaceae)",
+    "nytjar": [
+      "laekningar",
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lágvaxin jurt með breiðum blöðum sem lögð voru á sár.",
+    "einkenni_md": "Fjölær, með hvirfingu breiðra, egglaga blaða með áberandi bogstrengjum. Blómin eru smá í löngum, mjóum öxum.",
+    "busvaedi_md": "Algeng við bæi, í hlaðvörpum, götum og troðnu landi.",
+    "inngangur_md": "Ung blöð eru æt soðin. Blöðin voru lögð við sár og skrámur.",
+    "varast_md": null,
+    "frodleikur_md": "Nafnið græðisúra vísar til þess að jurtin var talin græða sár.",
+    "onnur_heiti": "Vegbreiða"
+  },
+  {
+    "slug": "kattartunga",
+    "heiti": "Kattartunga",
+    "latneskt_heiti": "Plantago maritima",
+    "aett": "Græðisúruætt (Plantaginaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Strandjurt með mjóum, holdugum blöðum sem eru æt.",
+    "einkenni_md": "Fjölær, 5–25 cm, með hvirfingu mjórra, holdugra blaða. Blómin eru smá í mjóum öxum.",
+    "busvaedi_md": "Algeng við sjó, á sjávarflæðum og klettum, en vex líka inn til landsins á melum.",
+    "inngangur_md": "Ung blöðin eru borðuð fersk eða léttsoðin. Bragðið er saltkennt.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "kloelfting",
+    "heiti": "Klóelfting",
+    "latneskt_heiti": "Equisetum arvense",
+    "aett": "Elftingarætt (Equisetaceae)",
+    "nytjar": [
+      "te",
+      "annad",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "stutt_lysing": "Gróplanta með liðskiptum, kransgreindum stönglum. Kísilrík.",
+    "einkenni_md": "Fjölær gróplanta. Á vorin koma upp ljósbrúnir, ógreindir gróstönglar með gróaxi, síðan grænir, kransgreindir stönglar, 10–40 cm.",
+    "busvaedi_md": "Mjög algeng um allt land í túnum, vegköntum, melum og rökum jarðvegi.",
+    "inngangur_md": "Grænu stönglarnir voru notaðir til að fægja potta vegna kísilsins. Þeir hafa líka verið þurrkaðir í te.",
+    "varast_md": "Aðrar elftingar, t.d. mýrelfting, geta verið eitraðar, einkum búfé. Þekkið tegundina vel. Drekkið ekki elftingarte að staðaldri og ekki á meðgöngu.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Elfting"
+  },
+  {
+    "slug": "lyfjagras",
+    "heiti": "Lyfjagras",
+    "latneskt_heiti": "Pinguicula vulgaris",
+    "aett": "Blöðrujurtarætt (Lentibulariaceae)",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 7,
+    "stutt_lysing": "Kjötæta með límkenndum blöðum og fjólubláum blómum.",
+    "einkenni_md": "Fjölær, 5–15 cm. Blöðin mynda hvirfingu við jörð og eru ljósgræn og límkennd, þar festast smádýr. Blómin eru fjólublá með spora.",
+    "busvaedi_md": "Algengt um allt land í rökum mólendi, mýrum og við læki.",
+    "inngangur_md": "Blöðin voru notuð til að hleypa mjólk. Þau innihalda ensím sem hleypa henni.",
+    "varast_md": null,
+    "frodleikur_md": "Nafnið vísar til þess að jurtin þótti græðandi.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "sortulyng",
+    "heiti": "Sortulyng",
+    "latneskt_heiti": "Arctostaphylos uva-ursi",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "litun",
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Sígrænt lyng með gljáandi blöðum og rauðum berjum. Notað til litunar og sútunar.",
+    "einkenni_md": "Jarðlægur, sígrænn smárunni. Blöðin eru öfugegglaga, leðurkennd og gljáandi. Blómin eru bleikhvít og krukkulaga. Berin eru rauð og mjölvuð.",
+    "busvaedi_md": "Algengt í lyngmóum, kjarri og hraunum, einkum á Norður- og Austurlandi.",
+    "inngangur_md": "Blöðin voru notuð til að lita ull svarta (sortu) og til sútunar. Þau voru einnig notuð í alþýðulækningum við þvagfærakvillum.",
+    "varast_md": "Blöðin innihalda arbútín. Þau ætti ekki að nota lengi í senn, á meðgöngu eða handa börnum.",
+    "frodleikur_md": "Nafnið kemur af því að lyngið var notað til sortulitunar.",
+    "onnur_heiti": null,
+    "hopur": "tre"
+  },
+  {
+    "slug": "beitilyng",
+    "heiti": "Beitilyng",
+    "latneskt_heiti": "Calluna vulgaris",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "te",
+      "litun",
+      "bad",
+      "laekningar"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Lyng sem blómstrar bleikt síðsumars og litar heilu hlíðarnar.",
+    "einkenni_md": "Sígrænn smárunni, 10–50 cm. Blöðin eru örsmá og hreisturkennd í fjórum röðum. Blómin eru smá og bleik eða ljósfjólublá í löngum klösum.",
+    "busvaedi_md": "Algengt á Suður- og Vesturlandi í lyngmóum og hlíðum. Sjaldgæfara norðan- og austanlands.",
+    "inngangur_md": "Blómstrandi greinar eru tíndar og þurrkaðar í te og notaðar í bað. Lyngið gefur gulan lit til ullarlitunar.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null,
+    "hopur": "tre"
+  },
+  {
+    "slug": "burnirot",
+    "heiti": "Burnirót",
+    "latneskt_heiti": "Rhodiola rosea",
+    "aett": "Hnoðraætt (Crassulaceae)",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Holdug jurt sem vex í klettum. Rótin ilmar af rósum.",
+    "einkenni_md": "Fjölær, 10–30 cm, með gildum, holdugum jarðstöngli. Blöðin eru holdug og blágræn. Blómin eru gul eða rauðleit í þéttum kolli.",
+    "busvaedi_md": "Vex í klettum, gjám og skriðum um allt land, einkum til fjalla og við sjó.",
+    "inngangur_md": "Rótin hefur verið notuð í alþýðulækningum, meðal annars gegn þreytu. Hún er grafin upp síðsumars.",
+    "varast_md": "Burnirót er víða í hættu vegna ofnýtingar. Takið aldrei nema lítinn hluta af hverjum stofni og aldrei í friðlöndum. Fólk á lyfjum ætti að ráðfæra sig við lækni.",
+    "frodleikur_md": "Burnirót er talin hafa verið notuð af víkingum til að auka þrótt.",
+    "onnur_heiti": "Blóðrót"
+  },
+  {
+    "slug": "baldursbra",
+    "heiti": "Baldursbrá",
+    "latneskt_heiti": "Tripleurospermum maritimum",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "nytjar": [
+      "te",
+      "laekningar",
+      "bad"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmlítil systir kamillu, með hvítum blómkörfum og gulri miðju.",
+    "einkenni_md": "Einær eða tvíær, 10–50 cm. Blöðin eru margfjaðurskipt með mjóum, holdugum flipum. Blómkörfurnar eru stórar með hvítum tungukrónum og gulum hólkkrónum.",
+    "busvaedi_md": "Algeng við sjó, í görðum, við bæi og á röskuðu landi.",
+    "inngangur_md": "Blómkörfurnar voru notaðar í te og bakstra líkt og kamilla, og í bað.",
+    "varast_md": "Getur valdið ofnæmi hjá þeim sem eru viðkvæmir fyrir körfublómaætt.",
+    "frodleikur_md": "Nafnið vísar til Baldurs hins góða, sem var svo bjartur að hvít blóm voru kennd við brár hans.",
+    "onnur_heiti": "Baldursbrá"
+  },
+  {
+    "slug": "gardabruda",
+    "heiti": "Garðabrúða",
+    "latneskt_heiti": "Valeriana sambucifolia",
+    "aett": "Garðabrúðuætt (Valerianaceae)",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 10,
+    "stutt_lysing": "Hávaxin jurt með ljósbleikum blómskúfum. Rótin var notuð sem róandi lyf.",
+    "einkenni_md": "Fjölær, 50–120 cm. Blöðin eru fjaðurskipt. Blómin eru smá og ljósbleik í hvelfdum skúfum og ilma sætt. Rótin hefur sérkennilega, sterka lykt.",
+    "busvaedi_md": "Vex í gróðursælum brekkum, gilum og kjarri, einkum á Suður- og Austurlandi.",
+    "inngangur_md": "Rótin er grafin upp á haustin og þurrkuð. Hún var notuð í alþýðulækningum sem svefnmeðal.",
+    "varast_md": "Getur aukið áhrif svefnlyfja og áfengis. Notið ekki á meðgöngu eða við akstur.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Hagabrúða, Valeriana"
+  },
+  {
+    "slug": "hvitsmari",
+    "heiti": "Hvítsmári",
+    "latneskt_heiti": "Trifolium repens",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "nytjar": [
+      "matur",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Algengur smári með hvítum, ilmandi blómkollum. Blómin eru sæt og æt.",
+    "einkenni_md": "Fjölær, jarðlægur, með rótskeyttum renglum. Blöðin eru þrífingruð, oft með ljósu belti. Blómkollarnir eru hvítir eða bleikleitir.",
+    "busvaedi_md": "Algengur um allt land í túnum, graslendi og vegköntum.",
+    "inngangur_md": "Blómin eru borðuð fersk eða þurrkuð í te. Ung blöðin má nota í salöt.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Smári"
+  },
+  {
+    "slug": "raudsmari",
+    "heiti": "Rauðsmári",
+    "latneskt_heiti": "Trifolium pratense",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "nytjar": [
+      "te",
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Smári með rauðbleikum blómkollum. Algengur í ræktuðu landi.",
+    "einkenni_md": "Fjölær, 15–50 cm, uppréttur. Blöðin eru þrífingruð. Blómkollarnir eru rauðbleikir eða purpurarauðir.",
+    "busvaedi_md": "Vex í túnum, vegköntum og graslendi, einkum þar sem hann hefur borist með fræi.",
+    "inngangur_md": "Blómin eru þurrkuð í te og notuð í salöt.",
+    "varast_md": "Konur á meðgöngu eða með hormónatengda sjúkdóma ættu að forðast rauðsmárate.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "umfedmingur",
+    "heiti": "Umfeðmingur",
+    "latneskt_heiti": "Vicia cracca",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Klifurjurt með fjólubláum blómklösum. Mikilvæg fóðurjurt.",
+    "einkenni_md": "Fjölær, 30–100 cm, klifrar með vafþráðum. Blöðin eru fjaðurskipt. Blómin eru blá eða fjólublá í löngum, einhliða klösum.",
+    "busvaedi_md": "Algengur á láglendi í graslendi, kjarri og vegköntum.",
+    "inngangur_md": "Umfeðmingur er góð fóðurjurt og bindur köfnunarefni.",
+    "varast_md": "Fræin eru ekki talin æt.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "hrimbladka",
+    "heiti": "Hrímblaðka",
+    "latneskt_heiti": "Atriplex glabriuscula",
+    "aett": "Hélunjólaætt (Chenopodiaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "stutt_lysing": "Einær strandjurt með þríhyrndum, holdugum blöðum. Æt eins og spínat.",
+    "einkenni_md": "Einær, jarðlæg eða upprétt, 10–50 cm. Blöðin eru þríhyrnd eða spjótlaga og oft hrímug. Blómin eru smá og græn.",
+    "busvaedi_md": "Vex í fjörum, á þangreki og sjávarbökkum um allt land.",
+    "inngangur_md": "Blöðin eru borðuð fersk eða soðin eins og spínat.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "blalilja",
+    "heiti": "Blálilja",
+    "latneskt_heiti": "Mertensia maritima",
+    "aett": "Munablómaætt (Boraginaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Blágræn strandjurt með bláum blómum. Blöðin bragðast eins og ostrur.",
+    "einkenni_md": "Fjölær, jarðlæg, með holdugum, blágrænum blöðum. Blómin eru bjöllulaga, fyrst bleik en síðan himinblá.",
+    "busvaedi_md": "Vex í sand- og malarfjörum um allt land.",
+    "inngangur_md": "Blöðin eru borðuð fersk. Bragðið er saltkennt og minnir á ostrur.",
+    "varast_md": "Blálilja er víða sjaldgæf og viðkvæm. Takið aðeins fá blöð af hverri plöntu.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Ostrujurt"
+  },
+  {
+    "slug": "fjoruarfi",
+    "heiti": "Fjöruarfi",
+    "latneskt_heiti": "Honckenya peploides",
+    "aett": "Hjartagrasaætt (Caryophyllaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Holdug strandjurt sem myndar þéttar breiður í sandi. Æt og rík af C-vítamíni.",
+    "einkenni_md": "Fjölær, jarðlæg, með þéttum, holdugum, egglaga blöðum í krossstæðum pörum. Blómin eru smá og grænhvít.",
+    "busvaedi_md": "Algengur í sandfjörum um allt land.",
+    "inngangur_md": "Ung blöð og sprotar eru borðuð fersk eða súrsuð.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "haugarfi",
+    "heiti": "Haugarfi",
+    "latneskt_heiti": "Stellaria media",
+    "aett": "Hjartagrasaætt (Caryophyllaceae)",
+    "nytjar": [
+      "matur",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 10,
+    "stutt_lysing": "Algengt illgresi sem er ætt og mjúkt, gott í salöt.",
+    "einkenni_md": "Einær, jarðlæg, með mjúkum stönglum með hárrönd á einni hlið. Blöðin eru egglaga. Blómin eru smá og hvít, með klofnum krónublöðum.",
+    "busvaedi_md": "Algengur í görðum, við bæi, í kartöflugörðum og á röskuðu landi.",
+    "inngangur_md": "Ungir sprotar eru borðaðir ferskir í salöt eða léttsoðnir.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Arfi"
+  },
+  {
+    "slug": "lambagras",
+    "heiti": "Lambagras",
+    "latneskt_heiti": "Silene acaulis",
+    "aett": "Hjartagrasaætt (Caryophyllaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 7,
+    "stutt_lysing": "Þúfumyndandi jurt sem þekur sig bleikum blómum snemma sumars.",
+    "einkenni_md": "Fjölær, myndar þéttar, kúptar þúfur. Blöðin eru smá og nállaga. Blómin eru bleik og sitja þétt á þúfunni.",
+    "busvaedi_md": "Mjög algengt um allt land á melum, í holtum og til fjalla.",
+    "inngangur_md": "Rótin var borðuð soðin í mjólk í hallærum.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": "Holtarót"
+  },
+  {
+    "slug": "melgresi",
+    "heiti": "Melgresi",
+    "latneskt_heiti": "Leymus arenarius",
+    "aett": "Grasaætt (Poaceae)",
+    "nytjar": [
+      "matur",
+      "annad"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "stutt_lysing": "Stórvaxið gras sem bindur sand. Fræin, melkorn, voru eina kornið sem skorið var á Íslandi.",
+    "einkenni_md": "Fjölært, 50–120 cm, blágrænt gras með breiðum blöðum og löngum, skriðulum jarðstönglum. Öxin eru löng og þétt.",
+    "busvaedi_md": "Algengt í sandfjörum og á söndum, einkum á Suðurlandi og Melrakkasléttu.",
+    "inngangur_md": "Melkornið var skorið síðsumars, þurrkað og malað í mjöl. Stráin voru notuð í reipi, mottur og þök.",
+    "varast_md": null,
+    "frodleikur_md": "Melskurður var stundaður í Skaftafellssýslum fram á 19. öld. Melgresi er mikið notað til uppgræðslu sanda.",
+    "onnur_heiti": "Melur"
+  },
+  {
+    "slug": "sigurskufur",
+    "heiti": "Sigurskúfur",
+    "latneskt_heiti": "Chamaenerion angustifolium",
+    "aett": "Eyrarrósarætt (Onagraceae)",
+    "nytjar": [
+      "te",
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Hávaxin jurt með skærbleikum blómklösum. Gerjuð blöð eru notuð í te.",
+    "einkenni_md": "Fjölær, 50–150 cm. Blöðin eru lensulaga. Blómin eru stór og bleik í löngum, uppréttum klösum.",
+    "busvaedi_md": "Vex í kjarri, skóglendi, brekkum og vegköntum, einkum á Austur- og Norðurlandi.",
+    "inngangur_md": "Blöðin eru tínd fyrir blómgun, gerjuð og þurrkuð í te. Ungir sprotar eru ætir soðnir.",
+    "varast_md": null,
+    "frodleikur_md": "Gerjað sigurskúfste er þekkt í Rússlandi sem ívan-te.",
+    "onnur_heiti": "Gullrifs (staðbundið)"
+  },
+  {
+    "slug": "eyraros",
+    "heiti": "Eyrarrós",
+    "latneskt_heiti": "Chamaenerion latifolium",
+    "aett": "Eyrarrósarætt (Onagraceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Skærbleik jurt sem litar áreyrar. Eitt fegursta blóm landsins.",
+    "einkenni_md": "Fjölær, 20–40 cm. Blöðin eru blágræn og holdug. Blómin eru stór og skærbleik.",
+    "busvaedi_md": "Algeng á áreyrum, söndum og í skriðum um allt land.",
+    "inngangur_md": "Ung blöð og sprotar eru æt soðin.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "blagresi",
+    "heiti": "Blágresi",
+    "latneskt_heiti": "Geranium sylvaticum",
+    "aett": "Blágresisætt (Geraniaceae)",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Fjólublátt blóm sem litar brekkur og kjarr snemma sumars.",
+    "einkenni_md": "Fjölær, 20–60 cm. Blöðin eru handskipt með djúpum flipum. Blómin eru fjólublá eða blá með fimm krónublöðum.",
+    "busvaedi_md": "Algengt um allt land í gróðursælum brekkum, kjarri og graslendi.",
+    "inngangur_md": "Blómin gefa bláan lit og jurtin var notuð til ullarlitunar.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "sol",
+    "heiti": "Söl",
+    "latneskt_heiti": "Palmaria palmata",
+    "aett": "Rauðþörungar (Palmariaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Rauðþörungur sem hefur verið borðaður á Íslandi frá landnámi.",
+    "einkenni_md": "Rauðbrúnn, blaðkenndur þörungur, 20–50 cm, með handskiptum, flötum greinum.",
+    "busvaedi_md": "Vex í fjörum, á klettum og á stilkum stórþörunga, á fjöru og neðan fjörumarka.",
+    "inngangur_md": "Söl eru tínd á fjöru, þurrkuð og borðuð sem snakk, með smjöri eða í brauð og súpur.",
+    "varast_md": "Tínið aðeins í hreinum sjó, fjarri frárennsli og höfnum.",
+    "frodleikur_md": "Sölvafjörur voru verðmæt hlunnindi og söl voru verslunarvara, meðal annars í skiptum fyrir mjöl og fisk.",
+    "onnur_heiti": null,
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "fjorugros",
+    "heiti": "Fjörugrös",
+    "latneskt_heiti": "Chondrus crispus",
+    "aett": "Rauðþörungar (Gigartinaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 9,
+    "stutt_lysing": "Rauðþörungur sem notaður er til að hleypa búðinga og grauta.",
+    "einkenni_md": "Lágvaxinn, 5–15 cm, rauðbrúnn eða purpurarauður þörungur með flötum, kvíslgreindum greinum.",
+    "busvaedi_md": "Vex á klettum neðarlega í fjörunni, einkum á Suðvestur- og Vesturlandi.",
+    "inngangur_md": "Fjörugrös eru þurrkuð og soðin í mjólk, sem hleypur þá í búðing.",
+    "varast_md": "Tínið aðeins í hreinum sjó.",
+    "frodleikur_md": null,
+    "onnur_heiti": null,
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "marinkjarni",
+    "heiti": "Marinkjarni",
+    "latneskt_heiti": "Alaria esculenta",
+    "aett": "Brúnþörungar (Alariaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 4,
+    "tinsla_til": 6,
+    "stutt_lysing": "Stór, ætur brúnþörungur með löngu blaði og miðrifi.",
+    "einkenni_md": "Brúnn þari, 1–2 m, með löngu, þunnu blaði með áberandi miðrifi.",
+    "busvaedi_md": "Vex á klettum neðan fjörumarka, á brimasömum stöðum.",
+    "inngangur_md": "Blaðið og miðrifið eru borðuð fersk eða þurrkuð, í salöt og súpur.",
+    "varast_md": "Tínið aðeins í hreinum sjó.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Bjöllumarinkjarni",
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "klofifa",
+    "heiti": "Klófífa",
+    "latneskt_heiti": "Eriophorum angustifolium",
+    "aett": "Stararætt (Cyperaceae)",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Hvítir ullarkollar sem lýsa upp mýrarnar síðsumars. Fífan var notuð í kveiki, sængur og kodda.",
+    "einkenni_md": "Starartegund með mjó, gróplaga blöð og skriðulan jarðstöngul. Eftir blómgun vaxa langir, hvítir hárskúfar á fræjunum, 2–3 cm, sem mynda mjúka ullarkolla, oft nokkra saman á hverjum stöngli.",
+    "busvaedi_md": "Í mýrum, flóum og við tjarnir um allt land, algeng á láglendi en finnst upp í um 1200 m hæð.",
+    "inngangur_md": "Fífan er tínd þegar kollarnir eru fullþroska og þurrir, síðsumars. Hún var notuð í fyllingu í kodda og sængur og stundum spunnin saman við ull. Fyrr á öldum var hún líka notuð í kveiki í lýsislampa.",
+    "varast_md": null,
+    "frodleikur_md": "Blöðin voru kölluð hringabrok eða brok. Hvítar fífubreiður sjást langt að og hafa löngum verið tákn um mýrlendi.",
+    "onnur_heiti": "Fífa, hringabrok"
+  },
+  {
+    "slug": "hofsoley",
+    "heiti": "Hófsóley",
+    "latneskt_heiti": "Caltha palustris",
+    "aett": "Sóleyjaætt (Ranunculaceae)",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "stutt_lysing": "Stór, gljáandi gul blóm og hóflaga blöð í lækjum og dýjum snemma sumars. Notuð til litunar, en eitruð.",
+    "einkenni_md": "Fjölær jurt með stór, gljáandi gul blóm sem hafa enga bikarblaða heldur fimm gul krónulík blöð. Blöðin eru dökkgræn, gljáandi og hóflaga eða nýrlaga, með tenntum jaðri.",
+    "busvaedi_md": "Algeng á láglendi í mýrum, dýjum, við læki og uppsprettur. Við jarðhita vex hún upp í um 600 m hæð.",
+    "inngangur_md": "Gul blómin voru notuð til að lita band og klæði gul. Hófsóleyjan er ein fyrsta jurtin sem blómstrar í votlendi á vorin.",
+    "varast_md": "**Hófsóley er eitruð og á ekki að borða hana.** Hún inniheldur sömu ertandi efni og aðrar sóleyjar og búfé forðast hana. Notið hanska ef safinn ertir húðina.",
+    "frodleikur_md": "Sagt var að sláttur ætti að hefjast þegar hófsóleyjan felldi blöðin.",
+    "onnur_heiti": "Hófgresi, hófblaðka, dýjasóley, lækjasóley"
+  },
+  {
+    "slug": "brennisoley",
+    "heiti": "Brennisóley",
+    "latneskt_heiti": "Ranunculus acris",
+    "aett": "Sóleyjaætt (Ranunculaceae)",
+    "nytjar": [],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "stutt_lysing": "Algengasta sóleyin, gul og gljáandi í túnum. Eitruð fersk og ertir húðina.",
+    "einkenni_md": "Hávaxin jurt, 30–100 cm, með gljáandi gul fimmdeild blóm. Blöðin eru handskipt og djúpflipótt. Blómstrar í maí og júní og fram eftir sumri.",
+    "busvaedi_md": "Í túnum, graslendi og úthaga um nær allt land, upp í um 900 m hæð.",
+    "inngangur_md": null,
+    "varast_md": "**Brennisóley er eitruð og á ekki að borða hana.** Hún inniheldur ranúnkúlín sem breytist í ertandi eitur, prótóanemónín. Langvarandi snerting getur valdið roða á húð og ef hún er étin veldur hún bólgu í maga. Búfé forðast hana ferska, en eitrið hverfur þegar hún þornar í heyi.",
+    "frodleikur_md": "Nafnið vísar til þess að safinn brennir húðina. Nýlegar rannsóknir benda til að íslenska brennisóleyin sé jafnvel sérstök tegund, Ranunculus subborealis.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "skessujurt",
+    "heiti": "Skessujurt",
+    "latneskt_heiti": "Levisticum officinale",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "nytjar": [
+      "krydd",
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Stórvaxin garðjurt með selleríbragði. Blöð og fræ eru krydd, oft í kjötsúpu.",
+    "einkenni_md": "Stórvaxin fjölær jurt, 1–1,5 m og stundum yfir 2 m. Blöðin eru stór, gljáandi og margfjöðruð og ilma sterkt af sellerí. Grængul blóm í sveipum í júlí.",
+    "busvaedi_md": "Ræktuð í görðum víða um land og lifir lengi við gömul hús og bæi.",
+    "inngangur_md": "Blöðin eru notuð fersk eða þurrkuð sem krydd í súpur, kjötsúpu og sósur, eins og sellerí en sterkari, svo lítið þarf. Fræin eru líka krydd. Tínið ung blöð snemmsumars.",
+    "varast_md": "Skessujurt líkist öðrum sveipjurtum, sem sumar eru eitraðar. Tínið aðeins skessujurt sem þið vitið að hafi verið ræktuð, og notið hana í hófi. Þungaðar konur ættu ekki að nota hana sem lækningajurt.",
+    "frodleikur_md": "Skessujurt var ræktuð í klausturgörðum á miðöldum, og rótin var notuð til lækninga.",
+    "onnur_heiti": "Lofstilkur",
+    "saning_inni_fra": null,
+    "saning_inni_til": null,
+    "saning_uti_fra": null,
+    "saning_uti_til": null,
+    "utplontun_fra": 5,
+    "utplontun_til": 6,
+    "sol": "halfskuggi",
+    "vetrarthol": "fjolaer",
+    "raektun_md": "- Fáið plöntu eða rótarbút og gróðursetjið í maí–júní. Hún verður stór, 1,5–2 m, svo hún þarf pláss.\n- Hún er fjölær og mjög harðgerð og hefur vaxið í íslenskum görðum í aldir.\n- Hún vill raka, frjóa mold og þolir hálfskugga.\n- Ung blöð og stilkar eru best. Klippið hana niður um mitt sumar, þá vaxa ný, mild blöð."
+  },
+  {
+    "slug": "spanarkerfill",
+    "heiti": "Spánarkerfill",
+    "latneskt_heiti": "Myrrhis odorata",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "nytjar": [
+      "krydd",
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmandi garðjurt með anísbragði. Blöð, græn fræ og rót eru æt.",
+    "einkenni_md": "Fjölær, allt að 1–1,5 m há sveipjurt. Blöðin eru fínfjöðruð, mjúk og oft með hvítum blettum, og öll jurtin ilmar af anís þegar hún er nudduð. Hvít blóm í sveipum snemmsumars og síðan löng, dökk fræ.",
+    "busvaedi_md": "Garðjurt sem hefur sáð sér út við gömul hús og í görðum víða um land.",
+    "inngangur_md": "Blöðin eru sæt og anískennd og góð í salöt, súpur og með rabarbara, því þau draga úr súrbragði. Græn, óþroskuð fræin má borða eða nota sem krydd.",
+    "varast_md": "Spánarkerfill líkist öðrum sveipjurtum. Þekkið hann á anísilminum og tínið aðeins þar sem hann hefur verið ræktaður.",
+    "frodleikur_md": "Spánarkerfill er eina tegund ættkvíslarinnar Myrrhis.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "klothang",
+    "heiti": "Klóþang",
+    "latneskt_heiti": "Ascophyllum nodosum",
+    "aett": "Þangætt (Fucaceae)",
+    "nytjar": [
+      "fodur",
+      "annad",
+      "litun"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 9,
+    "stutt_lysing": "Langt, ólífugrænt þang með loftbólum í röð, í breiðum belti í skjólsælum fjörum. Mjöl úr því er unnið á Reykhólum.",
+    "einkenni_md": "Brúnþörungur, oftast 50 cm til 1 m en allt að 2 m langur. Þalið er mjótt og ólífugrænt, án miðtauga, með stökum, sporöskjulaga loftbólum í röð eftir greinunum.",
+    "busvaedi_md": "Myndar breið belti í fjörum þar sem skjól er, til dæmis í Breiðafirði.",
+    "inngangur_md": "Klóþang er skorið við Breiðafjörð og unnið í þangmjöl á Reykhólum, sem er notað í fóður og áburð og mest flutt út. Fyrr á öldum var það notað í harðindum.",
+    "varast_md": "Tínið þang aðeins í hreinum fjörum, fjarri skólpi og höfnum. Þang er ríkt af joði, svo borðið það í hófi.",
+    "frodleikur_md": "Eggert Ólafsson og Bjarni Pálsson sögðu frá því í ferðabók sinni að þang hefði verið soðið í graut í hallærum. Í Færeyjum var það notað til litunar.",
+    "onnur_heiti": null,
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "boluthang",
+    "heiti": "Bóluþang",
+    "latneskt_heiti": "Fucus vesiculosus",
+    "aett": "Þangætt (Fucaceae)",
+    "nytjar": [
+      "fodur",
+      "annad",
+      "bad"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 9,
+    "stutt_lysing": "Algengasta þangið í fjörunni, með loftbólum í pörum. Notað í fóður, áburð og þangböð.",
+    "einkenni_md": "Brúnþörungur, 40–90 cm langur. Þalið er flatt og kvíslgreint með greinilegri miðtaug og loftbólum sem sitja í pörum sitt hvorum megin hennar.",
+    "busvaedi_md": "Algengt í fjörum allt í kringum landið, einkum um miðja fjöru á klöppum og í grjótfjörum.",
+    "inngangur_md": "Bóluþang var gefið búfé og borið á tún og kálgarða sem áburður. Það er líka notað í þangböð. Skerið þangið ofan við festuna svo það vaxi aftur.",
+    "varast_md": "Tínið þang aðeins í hreinum fjörum, fjarri skólpi og höfnum. Þang er ríkt af joði, svo borðið það í hófi og ekki ef þið hafið skjaldkirtilssjúkdóm.",
+    "frodleikur_md": null,
+    "onnur_heiti": "Blöðruþang",
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "beltisthari",
+    "heiti": "Beltisþari",
+    "latneskt_heiti": "Saccharina latissima",
+    "aett": "Þaraætt (Laminariaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 4,
+    "tinsla_til": 6,
+    "stutt_lysing": "Langur, borðalaga þari með bylgjóttum jöðrum. Sætur matþari, notaður eins og kombu.",
+    "einkenni_md": "Brúnþörungur, allt að 5 m langur og 20 cm breiður. Blaðkan er ein, borðalaga, með bylgjóttum, krumpuðum jöðrum og situr á stuttum stilk með greinóttri festu.",
+    "busvaedi_md": "Neðst í fjörunni og neðan fjöru, á grjóti í skjólsælum víkum og fjörðum.",
+    "inngangur_md": "Beltisþari er góður matþari. Hann er notaður í súpusoð eins og kombu í japanskri matargerð, í miso-súpu og þurrkaður sem snakk. Hann er bestur að vori og snemma sumars. Þurrkaður þari fær hvíta sæta húð, mannitól.",
+    "varast_md": "Tínið þara aðeins í hreinum fjörum. Þari er mjög ríkur af joði, svo borðið hann í litlu magni.",
+    "frodleikur_md": null,
+    "onnur_heiti": null,
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "hrossathari",
+    "heiti": "Hrossaþari",
+    "latneskt_heiti": "Laminaria digitata",
+    "aett": "Þaraætt (Laminariaceae)",
+    "nytjar": [
+      "annad",
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 8,
+    "stutt_lysing": "Stór þari með fingraskipta blöðku sem myndar þaraskóga neðan fjöru. Var notaður í áburð.",
+    "einkenni_md": "Stór brúnþörungur með sveigjanlegum stilk og breiðri blöðku sem klofnar í marga fingur. Myndar þéttar breiður, þaraskóga, á botni neðan fjöru.",
+    "busvaedi_md": "Neðan fjöru allt í kringum landið, sést í stórstraumsfjöru.",
+    "inngangur_md": "Hrossaþari var notaður í áburð og fyrr á tímum unninn til að fá pottösku og joð. Ungar blöðkur má nota í súpusoð eins og annan þara.",
+    "varast_md": "Tínið þara aðeins í hreinum fjörum. Þari er mjög ríkur af joði, svo borðið hann í litlu magni.",
+    "frodleikur_md": null,
+    "onnur_heiti": null,
+    "hopur": "thorungur"
+  },
+  {
+    "slug": "ilmreyr",
+    "heiti": "Ilmreyr",
+    "latneskt_heiti": "Anthoxanthum odoratum",
+    "aett": "Grasaætt (Poaceae)",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 7,
+    "stutt_lysing": "Snemmblómstrandi gras sem gefur nýslegnu heyi sætan ilm.",
+    "einkenni_md": "Lágt gras með þéttum, gulbrúnum axpunti sem blómstrar snemma vors, á undan flestum öðrum grösum. Þegar það þornar ilmar það sætt, af kúmaríni.",
+    "busvaedi_md": "Mjög algengt um allt land á láglendi, í túnum, móum og graslendi.",
+    "inngangur_md": "Þurrkaður ilmreyr ilmar lengi og má leggja í hirslur, kodda eða poka til að gefa ilm.",
+    "varast_md": "Ilmurinn kemur af kúmaríni, sem er ekki ætlað til neyslu í miklu magni.",
+    "frodleikur_md": "Sæti ilmurinn af ilmreyr er stór hluti af ilmi af nýþurrkuðu heyi.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "augnfro",
+    "heiti": "Augnfró",
+    "latneskt_heiti": "Euphrasia frigida",
+    "aett": "Grímublómaætt (Scrophulariaceae)",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Smávaxin einær jurt með hvítum, fjólurákóttum blómum. Nafnið segir til um gamla notkun við augnkvillum.",
+    "einkenni_md": "Lítil einær jurt, oft aðeins nokkrir cm á hæð, með smáum, tenntum og oft fjólubláleitum blöðum. Blómin eru hvít með fjólubláum rákum og gulum bletti. Hún er hálfsníkill sem tekur næringu frá rótum grasa.",
+    "busvaedi_md": "Algeng um allt land í móum, graslendi og á melum.",
+    "inngangur_md": "Augnfró á sér langa sögu sem augnjurt í evrópskum alþýðulækningum, þar sem seyði var notað í bakstra við þreyttum og bólgnum augum. Hún er tínd í blóma.",
+    "varast_md": "Setjið aldrei heimagert seyði í augun: það getur borið með sér sýkla. Leitið til læknis vegna augnkvilla.",
+    "frodleikur_md": "Latneska heitið Euphrasia merkir gleði, og íslenska heitið vísar líka til þess að hún gleðji augun.",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "selgresi",
+    "heiti": "Selgresi",
+    "latneskt_heiti": "Plantago lanceolata",
+    "aett": "Græðisúruætt (Plantaginaceae)",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lensulaga blöð í hvirfingu og dökkur blómkollur á löngum stöngli. Gömul hóstajurt.",
+    "einkenni_md": "Fjölær jurt, 10–40 cm, með mjó, lensulaga blöð með greinilegum langæðum í hvirfingu við jörð. Blómin eru í stuttum, dökkbrúnum kolli á löngum, gáróttum stöngli, og fræflarnir standa út eins og hvítur kragi.",
+    "busvaedi_md": "Á láglendi á Suðurlandi, í graslendi og við vegi. Á Norðurlandi helst við jarðhita.",
+    "inngangur_md": "Blöð selgresis hafa lengi verið notuð í Evrópu í te við hósta og ertingu í hálsi, og fersk blöð voru lögð við smásár og skordýrabit, eins og græðisúra.",
+    "varast_md": "Leitið læknis ef hósti varir lengur en viku eða fylgir hiti.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "blodkollur",
+    "heiti": "Blóðkollur",
+    "latneskt_heiti": "Sanguisorba officinalis",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "stutt_lysing": "Dökkrauðir, egglaga blómkollar á háum stönglum. Sjaldgæfur, aðeins á Vesturlandi.",
+    "einkenni_md": "Fjölær jurt, allt að um 1 m á hæð, með fjöðruð blöð og tennt smáblöð. Blómin eru smá og dökkrauð í þéttum, egglaga kollum á enda greina.",
+    "busvaedi_md": "Í grösugum árbökkum og graslendi. Fremur sjaldgæfur hér og finnst aðeins á Vesturlandi.",
+    "inngangur_md": "Latneska heitið Sanguisorba merkir „sá sem drekkur í sig blóð“, og jurtin var í evrópskum alþýðulækningum notuð til að stöðva blæðingar. Vegna þess hve sjaldgæf hún er hér ætti ekki að tína hana.",
+    "varast_md": "Blóðkollur er sjaldgæfur á Íslandi. Njótið hans þar sem hann vex og tínið hann ekki.",
+    "frodleikur_md": null,
+    "onnur_heiti": null
+  },
+  {
+    "slug": "snepaskof",
+    "heiti": "Snepaskóf",
+    "latneskt_heiti": "Parmelia saxatilis",
+    "aett": "Litskófarætt (Parmeliaceae)",
+    "hopur": "flett",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 10,
+    "onnur_heiti": "Litunarmosi",
+    "stutt_lysing": "Grá blaðflétta á klettum og steinum, ein algengasta flétta landsins. Hét áður litunarmosi og var notuð til að lita ull brúna.",
+    "einkenni_md": "Stórt, flatt þal, oft 10–20 cm eða meira, sem liggur þétt að steininum. Efra borðið er grátt eða grábrúnt með aflöngum raufum og netlaga hryggjum, og oft er það nær þakið smáum, sívölum snepum sem eru svartir í endann og brotna auðveldlega af.",
+    "busvaedi_md": "Vex aðallega á klettum og steinum en stundum á trjábolum. Algeng um allt land frá láglendi upp í 900 m hæð, bæði við ströndina og inn til landsins, ekki síst í lyngmóum.",
+    "inngangur_md": "Snepaskóf er ein þriggja litunarskófa sem vaxa hér, ásamt litunarskóf og hraufuskóf. Litunarskófir gefa dökkbrúnan, rauðbrúnan eða gulbrúnan lit eftir því hvernig farið er að við litunina. Fléttan er skafin af steinum og soðin með ullinni; ekki þarf að festa litinn með beisli eins og með flestum jurtum.",
+    "varast_md": "Fléttur vaxa afar hægt, aðeins nokkra millimetra á ári. Skafið aldrei alla fléttuna af sama steini og takið aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Snepaskóf er notuð til að fylgjast með brennisteins- og flúormengun frá iðnaði við Grundartanga. Í rannsóknum hefur seyði af henni hamlað RS-kvefveirum og herpesveirum á tilraunastofu, sem er rakið til salazinsýru í fléttunni; það segir þó ekkert um notkun hennar sem lyfs.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "hreindyrakrokar",
+    "heiti": "Hreindýrakrókar",
+    "latneskt_heiti": "Cladonia arbuscula",
+    "aett": "Bikarfléttuætt (Cladoniaceae)",
+    "hopur": "flett",
+    "nytjar": [
+      "fodur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Hreindýramosi",
+    "stutt_lysing": "Ljós, gulleit og marggreind runnaflétta á þúfum í mólendi. Helsta vetrarfæða hreindýra.",
+    "einkenni_md": "Runnkennd, marggreind flétta sem myndar ljósar, gulleitar breiður. Greinarnar eru grannar og sveigjast til sömu hliðar í endann, svo fléttan minnir á smávaxinn runna. Guli blærinn kemur af úsninsýru. Grákrókar (*Cladonia rangiferina*) eru mjög líkir en gráir á lit.",
+    "busvaedi_md": "Mjög algengir á þúfum í mólendi um allt land, sérstaklega uppi á heiðum.",
+    "inngangur_md": "Eins og nafnið segir eru hreindýrakrókar mikilvæg fæða hreindýra, sem krafsa eftir þeim undir snjónum á veturna. Fólk borðar þá ekki svo neinu nemi, en þeir hafa verið notaðir til skreytinga.",
+    "varast_md": "Fléttur vaxa afar hægt og breiðurnar eru lengi að jafna sig eftir rask. Gangið varlega um þær og tínið ekki.",
+    "frodleikur_md": "Hreindýrakrókar og grákrókar vaxa oft saman, en grákrókar eru nær alltaf í minni mæli.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "purpurahimna",
+    "heiti": "Purpurahimna",
+    "latneskt_heiti": "Porphyra umbilicalis",
+    "aett": "Rauðþörungar (Bangiaceae)",
+    "hopur": "thorungur",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 4,
+    "tinsla_til": 7,
+    "onnur_heiti": null,
+    "stutt_lysing": "Þunnur, himnukenndur rauðþörungur í fjörum. Náskyldur nori, þörungnum sem er notaður utan um sushi.",
+    "einkenni_md": "Örþunnar, gegnsæjar og sleipar himnur, purpurarauðar, brúnar eða ólífugrænar, sem verða svartar og stökkar þegar þær þorna á steinum. Himnurnar eru festar við steininn í einum punkti og geta orðið 20 cm eða meira.",
+    "busvaedi_md": "Algeng í fjörum, oft ofarlega á steinum og klöppum sem sjór gengur yfir.",
+    "inngangur_md": "Purpurahimna er ein af algengustu rauðþörungum í fjörunni, ásamt sölvum og fjörugrösum. Annars staðar er hún eftirsótt til matar: í Wales er hún soðin í mauk, *laverbread*, og skyldar tegundir eru þurrkaðar í nori-blöð í Japan. Hér á landi hafa söl hins vegar verið eini þörungurinn sem hafður er til matar á seinni tímum. Purpurahimnu má skola vel, þurrka og rista, eða sjóða lengi í mauk.",
+    "varast_md": "Tínið aðeins í hreinni fjöru, fjarri skólpi og höfnum. Þörungar safna í sig joði og þungmálmum úr sjónum, svo borðið þá í hófi.",
+    "frodleikur_md": "Breski þörungafræðingurinn Kathleen Drew-Baker uppgötvaði lífsferil nori árið 1949. Sú uppgötvun bjargaði noriræktinni í Japan, þar sem hún er heiðruð enn í dag.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "baunagras",
+    "heiti": "Baunagras",
+    "latneskt_heiti": "Lathyrus japonicus",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Ertujurt með purpurabláum blómum í fjörusandi. Vex víða þar sem áður voru uppskipunarhafnir.",
+    "einkenni_md": "Jarðlægir stönglar, 50–80 cm langir, en jurtin sjálf er aðeins 15–25 cm á hæð. Blöðin eru vaxborin og fjöðruð, með 3–4 smáblaðapörum, og endasmáblaðið er oft vafþráður. Blómin eru purpurablá, 2–2,5 cm, og belgirnir 4–7 cm langir.",
+    "busvaedi_md": "Vex í fjörusandi. Á Íslandi finnst það víða þar sem áður voru uppskipunarhafnir, og fræin bárust líklega með kjölfestusandi skipa.",
+    "inngangur_md": "Ungir, grænir belgir baunagrass eru ætir og má sjóða eins og sykurbaunir. Í hefðbundinni kínverskri lyfjafræði eru blöðin notuð.",
+    "varast_md": "Fullþroska baunir af *Lathyrus*-tegundum innihalda efni sem getur valdið taugasjúkdómnum latýrisma ef mikið er borðað af þeim lengi. Borðið aðeins unga belgi, og aðeins af og til. Takið aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Rætur baunagrass bera hnýði með bakteríum sem binda köfnunarefni úr loftinu, svo það getur vaxið í næringarsnauðum sandi.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "threnningarfjola",
+    "heiti": "Þrenningarfjóla",
+    "latneskt_heiti": "Viola tricolor",
+    "aett": "Fjóluætt (Violaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": "Þrenningargras",
+    "stutt_lysing": "Lítil fjóla með þrílitum blómum, fjólubláum, gulum og hvítum. Gömul lækningajurt við húðkvillum.",
+    "einkenni_md": "Einær eða fjölær, 10–20 cm á hæð. Blómin eru 1,5–2,5 cm, lútandi, fjólublá, gul og hvít, með hvítleita eða gula miðju og dökkar æðar. Neðri blöðin eru nær kringlótt, þau efri öfugegglaga og gróftennt.",
+    "busvaedi_md": "Í þurrum melbrekkum og á söndum. Finnst víða um land, en aðallega norðan- og vestanlands, og allt upp í 730 m hæð á miðhálendinu.",
+    "inngangur_md": "Þrenningarfjóla hefur verið notuð við húðsjúkdómum, astma og jafnvel flogaveiki. Hún er tínd í blóma, þurrkuð og notuð í te eða bakstra. Blómin eru líka æt og falleg á salat.",
+    "varast_md": "Ekki nota hana við flogaveiki, astma eða öðrum alvarlegum sjúkdómum; leitið til læknis. Hún er tínd í blóma og aðeins lítið á hverjum stað.",
+    "frodleikur_md": "Garðfjólurnar sem seldar eru á vorin eru kynblendingar sem ræktaðir voru út frá þrenningarfjólu á 19. öld.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "hardepla",
+    "heiti": "Hárdepla",
+    "latneskt_heiti": "Veronica officinalis",
+    "aett": "Græðisúruætt (Plantaginaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lágvaxin, loðin jurt sem myndar breiður, með ljósbláum eða ljósfjólubláum blómum í klösum. Gömul lækningajurt.",
+    "einkenni_md": "Fjölær jurt með loðna, jarðlæga stöngla, 10–50 cm langa, sem mynda breiður. Blöðin eru gagnstæð, sporöskjulaga og fíntennt. Blómin eru smá, ljósblá eða ljósfjólublá með dekkri æðum, í uppréttum klösum.",
+    "busvaedi_md": "Í móum, graslendi og skógarbotnum. Algengust á sunnan- og vestanverðu landinu.",
+    "inngangur_md": "Latneska heitið *officinalis* sýnir að hárdepla var lyfjajurt í apótekum fyrri alda. Hún hefur verið mikið notuð sem lækningajurt, einkum í te við hósta og kvefi og við meltingaróþægindum. Hún er tínd í blóma.",
+    "varast_md": "Engar rannsóknir styðja notkun hennar. Notið hana ekki á meðgöngu eða með brjóstagjöf, og leitið læknis ef hósti dregst á langinn.",
+    "frodleikur_md": "Nafnið *Veronica* er stundum tengt heilagri Veróniku, en það er óvíst.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "horbladka",
+    "heiti": "Horblaðka",
+    "latneskt_heiti": "Menyanthes trifoliata",
+    "aett": "Horblöðkuætt (Menyanthaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Mýrarjurt með þrískipt blöð og hvít, kögruð blóm sem eru bleik í knappinn. Beisk lækningajurt.",
+    "einkenni_md": "Fjölær jurt með gilda, skriðula jarðstöngla. Blöðin eru þrífingruð, á löngum stilk, smáblöðin heilrend og gljáandi. Blómin standa í klasa á 15–30 cm háum stöngli; krónan er hvít eða ljósbleik og innra borð krónublaðanna þakið hvítum hárum, svo blómin virðast kögruð.",
+    "busvaedi_md": "Í mýrum, flóum, tjarnarjöðrum og grunnum pollum, oft í vatni. Algeng um allt land á láglendi.",
+    "inngangur_md": "Horblaðka er ein beiskasta jurt landsins. Beiskjan kemur úr blöðunum, sem hafa um aldir verið notuð í te til að örva matarlyst og meltingu. Oddur Hjaltalín segir kraft hennar „magastyrkjandi“. Á Norðurlöndum voru blöðin líka notuð í stað humla við ölgerð.",
+    "varast_md": "Stórir skammtar geta valdið ógleði og uppköstum. Notið hana ekki við niðurgang, ristilbólgu eða magasár, né á meðgöngu.",
+    "frodleikur_md": "Blómin eru með fegurstu blómum íslenskrar flóru þegar að er gáð: hvít, kögruð stjarna sem rís upp úr mýrinni í júní."
+  },
+  {
+    "slug": "blodmura",
+    "heiti": "Engjamura",
+    "latneskt_heiti": "Potentilla erecta",
+    "aett": "Rósaætt (Rosaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "litun"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Blóðmura, blóðrót (eldra heiti)",
+    "stutt_lysing": "Lágvaxin jurt með gul, fjögurra krónublaða blóm og rauða rót. Gömul lækningajurt í Evrópu en mjög sjaldgæf á Íslandi.",
+    "einkenni_md": "Fjölær jurt með grönnum, uppsveigðum stönglum, 10–30 cm. Stöngulblöðin eru þrífingruð og sitja nær stilklaus, með tveimur stórum axlablöðum svo þau virðast fimmfingruð. Blómin eru gul, um 1 cm, og hafa **fjögur** krónublöð, sem greinir hana frá skyldum murum. Jarðstöngullinn er hnúðóttur og rauður að innan.",
+    "busvaedi_md": "Mjög sjaldgæf á Íslandi: vex aðeins á litlum bletti við jarðhita í Reykjarfirði nyrðri á Ströndum, og óvíst er hve lengi hún hefur vaxið þar. Í Evrópu er hún algeng í móum, graslendi og lyngbrekkum.",
+    "inngangur_md": "Rótin er rík af sútunarefnum og verður blóðrauð þegar hún er skorin, sem gefur nafnið. Hún hefur líka verið kölluð blóðmura, og Oddur Hjaltalín kallar hana blóðrót, en það heiti er nú oftast haft um burnirót. Hún hefur verið notuð við niðurgangi og til að skola munn við bólgu í tannholdi, og til að súta skinn og lita rautt. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun hennar við vægum niðurgangi.",
+    "varast_md": "**Tínið hana ekki hér á landi.** Hún vex aðeins á einum stað. Rótin sem notuð er í lækningaskyni er keypt þurrkuð.\n\nMikil sútunarefni geta ert maga. Ekki nota lengur en í nokkra daga, og leitið læknis ef niðurgangur varir eða blóð fylgir. Börn og barnshafandi konur ættu ekki að nota hana.",
+    "frodleikur_md": "Ekki rugla henni saman við burnirót, sem er líka kölluð blóðrót. Oddur Hjaltalín varar sjálfur við að rugla saman jurtum sem bera þetta heiti."
+  },
+  {
+    "slug": "mariuvondur",
+    "heiti": "Maríuvöndur",
+    "latneskt_heiti": "Gentianella campestris",
+    "aett": "Maríuvandarætt (Gentianaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lágvaxin jurt með fjólubláum, pípulaga blómum sem eru kögruð í gininu. Beisk magajurt.",
+    "einkenni_md": "Einær eða tvíær jurt, 5–20 cm, oft greinótt. Blöðin eru gagnstæð og lensulaga. Blómin eru fjólublá (stundum hvít), pípulaga, með fjórum krónuflipum og hárkögri í gininu. Tveir ytri bikarflipar eru miklu breiðari en hinir.",
+    "busvaedi_md": "Í graslendi, túnum, móum og brekkum. Algengur um allt land.",
+    "inngangur_md": "Maríuvöndur er af sömu ætt og gentíanurótin sem er notuð í beiskjudropa um allan heim, og er sjálfur mjög beiskur. Oddur Hjaltalín segir kraft hans „styrkjandi“ og góðan „móti matarólyst, vindum og uppþembíngi“. Hann var notaður í te til að örva matarlyst.",
+    "varast_md": "Notið ekki við magasár eða brjóstsviða, því beiskjuefni auka magasýrur. Ekki á meðgöngu.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "blakolla",
+    "heiti": "Blákolla",
+    "latneskt_heiti": "Prunella vulgaris",
+    "aett": "Varablómaætt (Lamiaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lágvaxin jurt með þéttum, ferköntuðum öxum af blá-fjólubláum varablómum.",
+    "einkenni_md": "Fjölær jurt, 5–20 cm, með ferstrendan stöngul. Blöðin eru gagnstæð, egglaga og stilkuð. Blómin eru blá-fjólublá varablóm í þéttu, nær ferköntuðu axi á stöngulendanum.",
+    "busvaedi_md": "Í graslendi og túnum, einkum á jarðhitasvæðum og á sunnanverðu landinu.",
+    "inngangur_md": "Í Evrópu og Kína hefur blákolla lengi verið notuð við hálsbólgu og munnsárum og á smásár; enska heitið *self-heal* lýsir orðsporinu. Hún er barkandi og er notuð sem skol eða te.",
+    "varast_md": "**Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest. Engar traustar rannsóknir styðja notkunina.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "gardahjalmgras",
+    "heiti": "Garðahjálmgras",
+    "latneskt_heiti": "Galeopsis tetrahit",
+    "aett": "Varablómaætt (Lamiaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Stinnhærð einær jurt með bleikum varablómum, algeng við bæi og í görðum.",
+    "einkenni_md": "Einær jurt, 20–60 cm, með ferstrendan, stinnhærðan stöngul sem er gildur undir liðunum. Blöðin eru gagnstæð, egglaga og gróftennt. Blómin eru bleik eða hvít með gulum og fjólubláum flekkjum á neðri vörinni, í krönsum í blaðöxlunum.",
+    "busvaedi_md": "Við bæi, í görðum, kálgörðum og á röskuðu landi um allt land.",
+    "inngangur_md": "Oddur Hjaltalín segir um hjálmgrasið: „Seyði af urtarinnar blöðum er gott að skola með hálsinn móti kverkabólgu.“ Skyld tegund (*Galeopsis segetum*) hefur verið notuð í te við hósta í Mið-Evrópu.",
+    "varast_md": "Stinn hárin stinga. **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "klukkublom",
+    "heiti": "Klukkublóm",
+    "latneskt_heiti": "Pyrola minor",
+    "aett": "Lyngætt (Ericaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": "Vetrarlilja",
+    "stutt_lysing": "Lágvaxin, sígræn jurt með hvirfingu af kringlóttum blöðum og hvítum eða ljósbleikum, klukkulaga blómum.",
+    "einkenni_md": "Fjölær, 5–20 cm. Blöðin eru í hvirfingu við jörð, kringlótt eða egglaga, leðurkennd og sígræn. Blómin eru kúlulaga klukkur, hvít eða ljósbleik, í klasa á blaðlausum stöngli. Stíllinn er stuttur og nær ekki út úr blóminu, sem greinir hana frá bjöllulilju.",
+    "busvaedi_md": "Í kjarri, lyngmóum og snjódældum um allt land.",
+    "inngangur_md": "Oddur Hjaltalín segir að „te af blöðum urtarinnar er gott við brjóstveiki“ um vetrarliljuna, og sama gildi um skyldar tegundir. Blöðin eru barkandi og hafa verið notuð á smásár.",
+    "varast_md": "Blöðin innihalda arbútín eins og sortulyng. Notið ekki lengur en viku í senn, ekki á meðgöngu og ekki fyrir börn.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "geldingahnappur",
+    "heiti": "Geldingahnappur",
+    "latneskt_heiti": "Armeria maritima",
+    "aett": "Gullintoppuætt (Plumbaginaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Þúfumyndandi jurt með mjóum blöðum og bleikum, kúlulaga blómkollum á blaðlausum stöngli.",
+    "einkenni_md": "Fjölær, myndar þéttar þúfur af mjóum, striklaga blöðum. Blómin eru bleik (stundum hvít), í kúlulaga kolli á 5–25 cm blaðlausum stöngli, með pappírskenndum stoðblöðum undir.",
+    "busvaedi_md": "Á melum, söndum, sjávarklettum og til fjalla um allt land.",
+    "inngangur_md": "Oddur Hjaltalín segir geldingahnappinn „búkhreinsandi og þvagleiðandi“. Annað er lítið vitað um notkun hans hér á landi og hans er fyrst og fremst getið sem einkennisjurtar mela og stranda.",
+    "varast_md": "Engar rannsóknir styðja notkun hans. Hann er hér fyrst og fremst til fróðleiks og ekki ætlaður til tínslu.",
+    "frodleikur_md": "Hann þolir salt og þungmálma og er ein af fyrstu jurtunum sem nema land á melum."
+  },
+  {
+    "slug": "husapuntur",
+    "heiti": "Húsapuntur",
+    "latneskt_heiti": "Elymus repens",
+    "aett": "Grasaætt (Poaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar",
+      "matur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Grastegund með langa, hvíta, skriðula jarðstöngla. Illgresi í görðum, en rótin er gömul þvagdrífandi lækning.",
+    "einkenni_md": "Fjölært gras, 30–100 cm, með löngum, hvítum, skriðulum jarðstönglum. Blöðin eru flöt og grágræn. Smáöxin sitja í tveimur röðum á axi og snúa breiðu hliðinni að axinu.",
+    "busvaedi_md": "Við bæi, í görðum, túnum og á röskuðu landi, mest á láglendi.",
+    "inngangur_md": "Oddur Hjaltalín kallar hann villihveiti og segir rótina „eitthvört hit ágætasta uppleysandi og þvagdrífandi meðal“. Lyfjastofnun Evrópu (EMA) viðurkennir hefðbundna notkun jarðstönglanna til að auka þvagmyndun við vægum þvagfærakvillum. Í hallærum var rótin þurrkuð og möluð í mjöl.",
+    "varast_md": "Notið ekki við bjúg vegna hjarta- eða nýrnabilunar. Leitið læknis við hita, blóði í þvagi eða verkjum. **Meðganga og brjóstagjöf:** Öryggi hefur ekki verið staðfest.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "flodapuntur",
+    "heiti": "Flóðapuntur",
+    "latneskt_heiti": "Glyceria fluitans",
+    "aett": "Grasaætt (Poaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "matur",
+      "fodur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Sjaldgæft vatnagras með fljótandi blöðum. Fræið var áður eftirsótt sem „mannagrjón“.",
+    "einkenni_md": "Fjölært gras, 30–100 cm, með uppsveigðum stráum og flötum blöðum sem fljóta oft á vatni. Punturinn er grannur og einhliða, smáöxin löng og sívöl.",
+    "busvaedi_md": "Í tjörnum, skurðum og lækjum. Sjaldgæfur á Íslandi.",
+    "inngangur_md": "Oddur Hjaltalín segir flóðapuntinn „allra grasa ágætasta fóðr“ og að fræ hans sé „einhvör hin dýrmætasta grjónategund, er kallast mannagrjón“. Í Mið-Evrópu var fræinu safnað og soðið í graut fram á 19. öld. Oddur bætir við að lítið vaxi af honum hér, „mun nytsemi hennar ogsvo lítil“.",
+    "varast_md": "Hann er sjaldgæfur hér og á ekki að tína.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "helluhnodri",
+    "heiti": "Helluhnoðri",
+    "latneskt_heiti": "Sedum acre",
+    "aett": "Helluhnoðraætt (Crassulaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Smávaxin þykkblöðungur með stjörnulaga, skærgul blóm. Bragðið er brennandi og jurtin er eitruð í meira magni.",
+    "einkenni_md": "Fjölær, 3–10 cm, myndar breiður. Blöðin eru smá, þykk, egglaga og þétt á stönglinum. Blómin eru skærgul, stjörnulaga með fimm oddmjóum krónublöðum. Bragðið er sterkt og piparkennt.",
+    "busvaedi_md": "Á melum, söndum, klettum og í hraunum, mest á sunnanverðu landinu.",
+    "inngangur_md": "Oddur Hjaltalín segir helluhnoðrann góðan „móti skyrbjúgi, nýrnasteini, kvefi, hústa“ en að hann „verkar uppsölu og niðrgáng“. Það síðarnefnda er ástæðan til að nota hann ekki í dag.",
+    "varast_md": "**Eitraður.** Veldur uppköstum og niðurgangi og getur ert húð. Ekki borða hann og ekki nota til lækninga.",
+    "frodleikur_md": "Hann geymir vatn í blöðunum og þolir mikla þurrka á heitum melum."
+  },
+  {
+    "slug": "gullkollur",
+    "heiti": "Gullkollur",
+    "latneskt_heiti": "Anthyllis vulneraria",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "litun",
+      "laekningar",
+      "fodur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 7,
+    "onnur_heiti": null,
+    "stutt_lysing": "Ertublóm með gula, ullhærða blómkolla á melum og í brekkum. Gömul sárajurt og litunarjurt.",
+    "einkenni_md": "Fjölær, 10–30 cm. Blöðin eru fjöðruð, endasmáblaðið stærst. Blómin eru gul (stundum rauðleit), í þéttum kollum, og bikarinn er uppblásinn og ullhærður.",
+    "busvaedi_md": "Á melum, í brekkum og þurru graslendi, mest á sunnan- og vestanverðu landinu.",
+    "inngangur_md": "Latneska heitið *vulneraria* merkir sárajurt, og hún var lögð við sár víða í Evrópu. Oddur Hjaltalín segir að „með blómstrum hennar má lita gult“ og að hún sé „hin ágætasta fóðr-urt fyrir naut og sauði“.",
+    "varast_md": "Engar rannsóknir styðja notkun hennar á sár. Hreinsið sár vel og leitið læknis ef roði eða hiti kemur í þau.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "soldogg",
+    "heiti": "Sóldögg",
+    "latneskt_heiti": "Drosera rotundifolia",
+    "aett": "Sóldaggarætt (Droseraceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Smávaxin skordýraæta í mýrum. Kringlótt blöðin eru þakin rauðum kirtilhárum með límdropum sem veiða smáskordýr.",
+    "einkenni_md": "Fjölær, 5–15 cm. Blöðin eru í hvirfingu, kringlótt á löngum stilk, þakin rauðum kirtilhárum með glitrandi límdropa á endanum. Blómin eru smá og hvít, í einhliða klasa á grönnum stöngli.",
+    "busvaedi_md": "Í mýrum og rökum mosaþembum, helst á vestan- og norðvestanverðu landinu.",
+    "inngangur_md": "Sóldögg veiðir smáflugur með límdropunum og leysir þær upp til að fá köfnunarefni, sem er lítið af í mýrinni. Oddur Hjaltalín segir að með henni „soðinni í mjólk má burttaka freknur“ og að hún eyði hringormi. Í Evrópu var hún lengi notuð við hósta, en villtum stofnum hefur hrakað þar vegna tínslu.",
+    "varast_md": "Hún er víða sjaldgæf og á ekki að tína. Notkun við hósta er ekki studd rannsóknum.",
+    "frodleikur_md": "Nafnið er dregið af dropunum sem glitra í sólinni eins og dögg."
+  },
+  {
+    "slug": "vetrarblom",
+    "heiti": "Vetrarblóm",
+    "latneskt_heiti": "Saxifraga oppositifolia",
+    "aett": "Steinbrjótsætt (Saxifragaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "te",
+      "matur",
+      "laekningar"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "onnur_heiti": null,
+    "stutt_lysing": "Fyrsta blóm vorsins: lágar breiður með bleik-fjólubláum blómum sem springa út meðan snjór er enn í kring.",
+    "einkenni_md": "Fjölær, jarðlæg og myndar þéttar breiður. Blöðin eru smá, gagnstæð og þéttstæð á stönglunum. Blómin eru stök, bleik eða fjólublá, með fimm krónublöðum.",
+    "busvaedi_md": "Á melum, í klettum og skriðum, frá láglendi upp á hæstu fjöll. Algengt um allt land.",
+    "inngangur_md": "Vetrarblómið blómstrar oft í apríl og er fyrsti vorboðinn í flóru landsins. Oddur Hjaltalín segir steinbrjótana „þvagdreifandi og mýkjandi“ og mælir með tei af þeim. Á Grænlandi og í norðurhluta Kanada eru blómin borðuð, og te gert af blöðunum.",
+    "varast_md": "Tínið aðeins fá blóm af hverri breiðu, því plantan vex hægt.",
+    "frodleikur_md": "Það er einkennisblóm Nunavut í Kanada."
+  },
+  {
+    "slug": "ferlaufungur",
+    "heiti": "Ferlaufungur",
+    "latneskt_heiti": "Paris quadrifolia",
+    "aett": "Ferlaufungsætt (Melanthiaceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Fjögralaufajurt",
+    "stutt_lysing": "Sjaldgæf, eitruð skógarjurt með fjögur blöð í kransi og eitt svart ber.",
+    "einkenni_md": "Fjölær, 15–30 cm. Á stönglinum er einn krans af fjórum (stundum fimm) breiðum, heilrendum blöðum og upp úr honum eitt grænleitt blóm. Í ágúst þroskast eitt blásvart ber.",
+    "busvaedi_md": "Í skjólgóðu kjarri, gjám og hraunbollum. Sjaldgæfur; Oddur Hjaltalín segir hann vaxa í Búðahrauni.",
+    "inngangur_md": "Ferlaufungur er á listanum sem varúðarjurt. Oddur Hjaltalín segir að „ber hennar eru haldin eitruð“, og öll jurtin, einkum berið og rótin, er eitruð.",
+    "varast_md": "**Eitraður.** Berið líkist bláberi en getur valdið uppköstum, niðurgangi og svima. Börn eru í mestri hættu. Við grun um eitrun: hringið í Eitrunarmiðstöð Landspítala, 543 2222, eða 112.",
+    "frodleikur_md": null
+  },
+  {
+    "slug": "graenlilja",
+    "heiti": "Grænlilja",
+    "latneskt_heiti": "Orthilia secunda",
+    "aett": "Lyngætt (Ericaceae)",
+    "nytjar": [
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Lágvaxin, sígræn skógarjurt með grænhvítum blómum sem hanga öll til sömu hliðar á stönglinum.",
+    "einkenni_md": "Fjölær, 5–20 cm. Blöðin eru egglaga, fíntennt og ljósgræn, neðarlega á stönglinum. Blómin eru smá, grænhvít klukkublóm sem hanga öll í einhliða klasa sem sveigist í toppinn. Stíllinn stendur beinn út úr blóminu.",
+    "busvaedi_md": "Í birkiskógum, kjarri og lyngmóum um allt land.",
+    "inngangur_md": "Blöð grænliljunnar hafa verið notuð í te eins og blöð skyldra tegunda, klukkublóms og bjöllulilju. Oddur Hjaltalín segir um vetrarliljurnar að te af blöðunum sé gott við brjóstveiki. Í Rússlandi og Mið-Asíu er skyld tegund vinsælt kvennate.",
+    "varast_md": "Blöðin innihalda arbútín eins og sortulyng. Drekkið ekki te af þeim lengur en viku í senn, og ekki á meðgöngu eða fyrir börn.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "fjalladunurt",
+    "heiti": "Fjalladúnurt",
+    "latneskt_heiti": "Epilobium anagallidifolium",
+    "aett": "Eyrarrósarætt (Onagraceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Smávaxin dúnurt með litlum bleikum blómum, algeng í rökum jarðvegi til fjalla.",
+    "einkenni_md": "Fjölær, 3–15 cm, oft með rauðleitan stöngul sem slútir í toppinn fyrir blómgun. Blöðin eru gagnstæð, lítil og heilrend eða ógreinilega tennt. Blómin eru smá, ljósbleik, með fjórum sýldum krónublöðum. Fræhýðið er langt og mjótt, og fræin bera hvítan dún.",
+    "busvaedi_md": "Við lindir, læki, í snjódældum og rökum mosa, frá láglendi upp á hálendi. Algeng um allt land.",
+    "inngangur_md": "Dúnurtir eru af sömu ætt og sigurskúfur og eyrarrós, og ung blöð þeirra og sprotar eru æt, hrá eða soðin. Fjalladúnurtin er smávaxin og nýtist helst sem viðbót í salat á göngu.",
+    "varast_md": "Tínið aðeins þar sem nóg er af henni og lítið af hverri plöntu.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "ljosadunurt",
+    "heiti": "Ljósadúnurt",
+    "latneskt_heiti": "Epilobium lactiflorum",
+    "aett": "Eyrarrósarætt (Onagraceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Dúnurt með hvítum blómum og bláleitum blöðum, í giljum og lækjabökkum.",
+    "einkenni_md": "Fjölær, 10–30 cm. Blöðin eru gagnstæð, egglaga og bláleit, með fáum tönnum. Blómin eru hvít, stundum með bleikri slikju, með fjórum sýldum krónublöðum. Fræin bera hvítan dún.",
+    "busvaedi_md": "Í giljum, gljúfrum, lækjabökkum og kjarri, helst á norðan- og austanverðu landinu.",
+    "inngangur_md": "Eins og aðrar dúnurtir eru ung blöð og sprotar ljósadúnurtar æt. Hún er hér líka til að greina frá öðrum hvítblómstrandi jurtum í giljum.",
+    "varast_md": "Tínið aðeins þar sem nóg er af henni og lítið af hverri plöntu.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "marhalmur",
+    "heiti": "Marhálmur",
+    "latneskt_heiti": "Zostera marina",
+    "aett": "Marhálmsætt (Zosteraceae)",
+    "hopur": "thorungur",
+    "nytjar": [
+      "fodur",
+      "annad"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "stutt_lysing": "Sæjurt, ekki þari: blómplanta með löngum, mjóum, grænum blöðum sem myndar engi á leirbotni í sjó.",
+    "einkenni_md": "Fjölær blómplanta sem vex alveg í sjó. Blöðin eru borðalaga, 3–8 mm breið og allt að metri á lengd, með ávölum enda. Jarðstönglarnir skríða í leirnum. Blómin eru ósjáleg, í slíðri á blaðinu.",
+    "busvaedi_md": "Á grunnum, skjólgóðum leir- og sandbotni í sjó, einkum í fjörðum og vogum á vestanverðu landinu. Rekur oft upp í fjörur.",
+    "inngangur_md": "Marhálmur er ein fárra blómplantna sem lifa í sjó. Oddur Hjaltalín segir að „urtin nýslegin er gott fóðr, einkum fyrir nautpening“. Rekinn marhálmur var þurrkaður og notaður í dýnur, sem þakefni og til einangrunar víða um Norður-Evrópu.",
+    "varast_md": "Marhálmsengi eru mikilvæg uppeldisstöð fiska og binda kolefni. Takið aðeins rekinn marhálm úr fjörunni, aldrei lifandi plöntur.",
+    "frodleikur_md": "Fræin eru æt og voru borðuð af frumbyggjum við Kaliforníuflóa.",
+    "riki": "jurt",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "myrfjola",
+    "heiti": "Mýrfjóla",
+    "latneskt_heiti": "Viola palustris",
+    "aett": "Fjóluætt (Violaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "stutt_lysing": "Lágvaxin fjóla með nýrlaga blöðum og ljósfjólubláum blómum með dökkum æðum, í mýrum og deigum.",
+    "einkenni_md": "Fjölær, 5–15 cm, með skriðulum jarðstöngli. Blöðin eru nýrlaga, ljósgræn og hárlaus, á löngum stilk. Blómin eru ljósfjólublá eða nær hvít með dökkfjólubláum æðum, með stuttum spora.",
+    "busvaedi_md": "Í mýrum, deiglendi, lækjabökkum og rökum skógarbotnum um allt land.",
+    "inngangur_md": "Blóm fjóla eru æt og falleg í salat og til skreytingar. Ung blöð má líka nota í salat. Blóm skyldrar tegundar, þrenningarfjólu, hafa verið notuð í te við húðkvillum.",
+    "varast_md": "Tínið aðeins nokkur blóm af hverjum stað.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "reyrgresi",
+    "heiti": "Reyrgresi",
+    "latneskt_heiti": "Hierochloe odorata",
+    "aett": "Grasaætt (Poaceae)",
+    "nytjar": [
+      "annad",
+      "te"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "stutt_lysing": "Ilmandi gras með gljáandi, gullbrúnum punti. Þurrkað ilmar það af vanillu og nýslegnu heyi.",
+    "einkenni_md": "Fjölært gras, 20–50 cm, með skriðulum jarðstönglum. Blöðin eru flöt og gljáandi að ofan. Punturinn er gisinn og smáöxin gljáandi, gullbrún. Grasið ilmar sætt, einkum þegar það þornar.",
+    "busvaedi_md": "Í graslendi, móum og deiglendi, helst á Norðurlandi og Austurlandi.",
+    "inngangur_md": "Ilmurinn kemur úr kúmaríni, sama efni og gefur ilmreyr og töðu sætan ilm. Reyrgresi var lagt í kistur og rúmföt og fléttað í körfur, og meðal frumbyggja Norður-Ameríku er það heilagt gras sem er brennt við athafnir. Í Póllandi er það sett í vodka (*żubrówka*).",
+    "varast_md": "Kúmarín getur skaðað lifur í miklu magni. Notið það til ilms eða í litlum mæli í drykki, ekki daglega.",
+    "frodleikur_md": "Ekki rugla því saman við ilmreyr (*Anthoxanthum odoratum*), sem ilmar líka af kúmaríni en er önnur grastegund.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null
+  },
+  {
+    "slug": "skeljamura",
+    "heiti": "Skeljamura",
+    "latneskt_heiti": "Potentilla egedii",
+    "aett": "Rósaætt (Rosaceae)",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 9,
+    "tinsla_til": 10,
+    "stutt_lysing": "Muruætt við sjávarsíðuna með fjöðruð blöð, gul blóm og æta rót, náskyld tágamuru.",
+    "einkenni_md": "Fjölær með löngum renglum. Blöðin eru fjöðruð með 5–9 tenntum smáblöðum, græn og nær hárlaus að ofan. Blómin eru gul, um 2 cm, með fimm krónublöðum. Hún líkist tágamuru en er minna silfurhærð.",
+    "busvaedi_md": "Vex eingöngu á sjávarfitjum, grónu landi við sjó sem flæðir yfir í stórstraumsflóði. Víða með ströndum á norðanverðu landinu, sjaldgæfari annars staðar.",
+    "inngangur_md": "Eins og rót tágamuru er rót skeljamuru æt, soðin eða ristuð, og var safnað í hallærum. Á norðvesturströnd Ameríku var rót skyldrar tegundar mikilvæg vetrarfæða.",
+    "varast_md": "Tínið aðeins þar sem nóg er af henni og skiljið eftir rætur.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "thistill",
+    "heiti": "Þistill",
+    "latneskt_heiti": "Cirsium arvense",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "nytjar": [
+      "matur",
+      "annad"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "stutt_lysing": "Þyrnótt jurt með fjólubláum körfum og fræjum með hvítum svifhárum. Ungir stönglar eru ætir.",
+    "einkenni_md": "Fjölær, 30–100 cm, með skriðulum rótum sem mynda breiður. Blöðin eru fjaðursepótt með hvössum þyrnum á röndunum. Blómkörfurnar eru ljósfjólubláar, um 2 cm, og fræin bera hvít svifhár.",
+    "busvaedi_md": "Við bæi, í görðum, túnum og vegköntum, mest á sunnanverðu landinu.",
+    "inngangur_md": "Ungir stönglar þistilsins eru ætir þegar búið er að fletta þyrnunum af, hráir eða soðnir. Oddur Hjaltalín segir að ullina megi „brúka til að fylla með dýnur“, og svifhárin voru notuð í kveiki.",
+    "varast_md": "Þyrnarnir stinga; notið hanska. Hann er ágengur í görðum.",
+    "riki": "jurt",
+    "hopur": "jurt",
+    "onnur_heiti": null,
+    "frodleikur_md": null
+  },
+  {
+    "slug": "lupina",
+    "heiti": "Alaskalúpína",
+    "latneskt_heiti": "Lupinus nootkatensis",
+    "aett": "Ertublómaætt (Fabaceae)",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Lúpína",
+    "stutt_lysing": "Stórvaxin ertublómajurt með bláum blómaxi, flutt inn til landgræðslu. Lúpínuseyði hefur verið vinsælt alþýðuráð, en fræin eru eitruð.",
+    "einkenni_md": "Fjölær, 50–120 cm. Blöðin eru fingruð með 6–8 smáblöðum. Blómin eru blá (stundum bleik eða hvít) í löngum, uppréttum klasa. Fræbelgirnir eru loðnir.",
+    "busvaedi_md": "Á melum, söndum, í hlíðum og vegköntum um allt land. Breiðist hratt út og myndar samfelldar breiður.",
+    "inngangur_md": "Alaskalúpína var flutt til Íslands um 1945 og notuð til að græða upp mela og sanda, því hún bindur köfnunarefni og bætir jarðveg. Hún er nú talin ágeng tegund sem kæfir lágvaxinn gróður.\n\nUpp úr 1980 varð **lúpínuseyði** vinsælt hér á landi. Það var soðið af rótum og drukkið til að styrkja ónæmiskerfið og jafnvel gegn krabbameini. Engar rannsóknir hafa sýnt að það geri gagn.",
+    "varast_md": "**Fræ og belgir eru eitruð** vegna beiskra lúpínualkalóíða, sem geta valdið eitrun með ógleði, svima og hjartsláttartruflunum. Lúpínuseyði er ekki staðfest sem öruggt; drekkið það ekki á meðgöngu, með brjóstagjöf eða fyrir börn, og ekki í stað læknismeðferðar. Við grun um eitrun: hringið í Eitrunarmiðstöð Landspítala, 543 2222, eða 112.",
+    "frodleikur_md": "Sætar lúpínutegundir (*Lupinus albus* o.fl.) eru ræktaðar til matar í Evrópu, en fræ alaskalúpínu eru beisk og óæt.",
+    "riki": "jurt",
+    "hopur": "jurt"
+  },
+  {
+    "slug": "kamilla",
+    "heiti": "Kamilla",
+    "latneskt_heiti": "Matricaria chamomilla",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "hopur": "jurt",
+    "riki": "jurt",
+    "nytjar": [
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "onnur_heiti": "Kryddbaldursbrá",
+    "stutt_lysing": "Ilmandi körfublóm sem líkist baldursbrá, með holan, keilulaga blómbotn. Eitt þekktasta jurtate heims.",
+    "einkenni_md": "Einær, 15–40 cm, greinótt. Blöðin eru tví- til þrífjöðruð í mjóa flipa. Körfurnar eru 1–2 cm, með hvítum tungukrónum sem sveigjast niður og gulum, keilulaga hvirfli. Skerið körfuna sundur: blómbotninn er **holur**, sem greinir hana frá baldursbrá. Hún ilmar sætt af eplum.",
+    "busvaedi_md": "Slæðingur við bæi, í görðum og á röskuðu landi, mest á sunnanverðu landinu. Hún er líka ræktuð.",
+    "inngangur_md": "Kamilla er ekki upprunaleg í íslenskri flóru en vex hér sem slæðingur og er mikið ræktuð. Blómin eru notuð í te við meltingaróþægindum, kvefi og streitu, og í bakstra og bað á húð. Baldursbrá, sem er algeng hér, hefur verið notuð á svipaðan hátt en er mun veikari.",
+    "varast_md": "Getur valdið **ofnæmi** hjá þeim sem hafa ofnæmi fyrir körfublómaætt. Notið aðeins blómin.",
+    "frodleikur_md": null,
+    "saning_inni_fra": 4,
+    "saning_inni_til": 4,
+    "saning_uti_fra": 5,
+    "saning_uti_til": 6,
+    "utplontun_fra": 6,
+    "utplontun_til": 6,
+    "sol": "sol",
+    "vetrarthol": "einaer",
+    "raektun_md": "- Kamilla er einær. Sáið inni í apríl eða beint úti í maí–júní. Fræin eru smá og þurfa birtu til að spíra: þrýstið þeim á moldina en hyljið ekki.\n- Plantið út í júní, 20 cm á milli, á sólríkan stað.\n- Tínið blómin þegar þau eru nýútsprungin og þurrkið á grisju í skugga.\n- Ef nokkur blóm fá að fella fræ sáir hún sér sjálf fyrir næsta ár."
+  },
+  {
+    "slug": "raudberjalyng",
+    "heiti": "Rauðberjalyng",
+    "latneskt_heiti": "Vaccinium vitis-idaea",
+    "aett": "Lyngætt (Ericaceae)",
+    "hopur": "tre",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Týtuber",
+    "stutt_lysing": "Sígrænn smárunni með gljáandi blöðum og rauðum, súrum berjum. Sjaldgæft á Íslandi, mest á Austfjörðum.",
+    "einkenni_md": "Sígrænn, jarðlægur smárunni, 5–15 cm. Blöðin eru leðurkennd, gljáandi og dökkgræn að ofan, ljósari og með dökkum dílum að neðan, og jaðrarnir sveigjast niður. Blómin eru hvít eða ljósbleik bjöllur í litlum klösum. Berin eru rauð, súr og safarík. Líkist sortulyngi, en blöð sortulyngs eru dílalaus að neðan og ber þess mélkennd.",
+    "busvaedi_md": "Í mólendi og kjarri. Sjaldgæft, mest á Austfjörðum frá Berufirði norður að Reyðarfirði, og á fáeinum stöðum öðrum.",
+    "inngangur_md": "Rauðberjalyng er sama tegund og týtuber Norðurlanda, sem þar eru soðin í sultu og borin fram með kjöti. Hér á landi er það svo sjaldgæft að það skiptir litlu sem matjurt, en það er gaman að þekkja það.",
+    "varast_md": "**Rauðberjalyng er friðað** samkvæmt auglýsingu nr. 1385/2021 og það má ekki tína villt, hvorki lyng né ber. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur).",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "myrberjalyng",
+    "heiti": "Mýrberjalyng",
+    "latneskt_heiti": "Vaccinium microcarpum",
+    "aett": "Lyngætt (Ericaceae)",
+    "hopur": "tre",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": 9,
+    "tinsla_til": 10,
+    "onnur_heiti": "Trönuber, Oxycoccus microcarpus",
+    "stutt_lysing": "Örsmár, skriðull lyngrunni í mýrum með rauðum berjum, náskyldur trönuberjum.",
+    "einkenni_md": "Örfínn, jarðlægur smárunni með þráðmjóa stöngla sem skríða yfir mosann. Blöðin eru smá, 3–6 mm, egglaga, gljáandi að ofan og hvítleit að neðan. Blómin eru bleik með aftursveigðum krónublöðum á löngum, grönnum legg. Berin eru kúlulaga, rauð eða rauðdröfnótt, súr.",
+    "busvaedi_md": "Í mýrum, oftast í mosaþembum. Allvíða frá Skagafirði austur í Mývatnssveit og á Fljótsdalshéraði, annars sjaldgæft.",
+    "inngangur_md": "Mýrberjalyng er skylt trönuberjum og berin eru æt, súr og góð í sultu eða með öðrum berjum. Þau eru lítil og dreifð og þroskast seint, oft ekki fyrr en í september.",
+    "varast_md": null,
+    "frodleikur_md": "Berin geymast lengi, og haldast jafnvel undir snjó yfir veturinn.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "saehvonn",
+    "heiti": "Sæhvönn",
+    "latneskt_heiti": "Ligusticum scoticum",
+    "aett": "Sveipjurtaætt (Apiaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur",
+      "krydd"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Gljáandi sveipjurt sem vex við sjó. Blöðin bragðast eins og sellerí og steinselja.",
+    "einkenni_md": "Fjölær, 15–80 cm, með gildan, oft rauðleitan stöngul. Blöðin eru tvíþrífingruð, smáblöðin breið, tennt, leðurkennd og gljáandi. Blómin eru hvít eða bleikleit í sveipum. Öll jurtin ilmar sterkt þegar hún er marin.",
+    "busvaedi_md": "Eingöngu við sjó, í sjávarhömrum, á sjávarbökkum og í urðum. Fremur sjaldgæf, mest á sunnan- og vestanverðu landinu.",
+    "inngangur_md": "Ung blöð og stönglar sæhvannar eru notuð eins og sellerí eða steinselja, í salat, súpur og sósur, og fræin sem krydd. Hún var borðuð við skyrbjúg víða við norðanvert Atlantshaf.",
+    "varast_md": "**Ruglist ekki** við aðrar sveipjurtir, sem sumar eru baneitraðar erlendis. Sæhvönn þekkist á gljáandi, þrískiptum blöðum og því að hún vex við sjó. Tínið hóflega, því hún er ekki algeng.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "villilaukur",
+    "heiti": "Villilaukur",
+    "latneskt_heiti": "Allium oleraceum",
+    "aett": "Laukætt (Amaryllidaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur",
+      "krydd"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 7,
+    "onnur_heiti": null,
+    "stutt_lysing": "Villtur laukur með mjó, hol blöð og laukbragð. Sjaldgæfur, vex á fáeinum stöðum við tún og bæi.",
+    "einkenni_md": "Fjölær laukjurt, 30–60 cm. Blöðin eru mjó og hálfsívöl. Blómskipunin er sveipur af fáum, fölbleikum eða grænleitum blómum innan um smálauka (æxlilauka), með tveimur löngum stoðblöðum. Öll jurtin lyktar af lauk.",
+    "busvaedi_md": "Í túnum og við bæi á fáeinum stöðum. Hann hefur líklega borist til landsins fyrir löngu, ef til vill sem lækninga- eða matjurt.",
+    "inngangur_md": "Blöðin og smálaukarnir eru notuð eins og graslaukur. Hann er sjaldgæfur hér, svo ef hann vex í garðinum þínum er betra að njóta hans þar en að tína hann villtan.",
+    "varast_md": "Lyktin skiptir máli: **engin laukjurtarlykt, engin tínsla**. Laukar eru eitraðir fyrir hunda og ketti.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "sursmaera",
+    "heiti": "Súrsmæra",
+    "latneskt_heiti": "Oxalis acetosella",
+    "aett": "Súrsmæruætt (Oxalidaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lítil jurt með smáralaga blöð og hvít blóm. Blöðin eru súr eins og súrur. Mjög sjaldgæf hér.",
+    "einkenni_md": "Fjölær, 5–15 cm, með skriðulan jarðstöngul. Blöðin eru þrífingruð eins og smári, smáblöðin hjartalaga og leggjast saman í myrkri og regni. Blómin eru stök, hvít með fjólubláum æðum.",
+    "busvaedi_md": "Í valllendi, mólendi og skóglendi. Mjög sjaldgæf, aðeins á örfáum stöðum á Austfjörðum.",
+    "inngangur_md": "Blöðin hafa ferskt, súrt bragð og eru borðuð í smáum skömmtum í salat víða í Evrópu. Hér er hún svo sjaldgæf að hún ætti að fá að vera í friði.",
+    "varast_md": "**Súrsmæra er friðuð** samkvæmt auglýsingu nr. 1385/2021 og hana má ekki tína villta. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur). Hún inniheldur líka **oxalsýru**, eins og súrur og rabarbari.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "smanetla",
+    "heiti": "Smánetla",
+    "latneskt_heiti": "Urtica urens",
+    "aett": "Netluætt (Urticaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "matur",
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Einær netla, minni en brenninetla, sem vex í görðum og fjörum. Brennir eins og brenninetla og er nýtt á sama hátt.",
+    "einkenni_md": "Einær, 20–40 cm, með ferstrendan stöngul. Blöðin eru gagnstæð, egglaga og gróftennt, ljósgrænni og minni en á brenninetlu, og þakin brennihárum. Blómin eru smá og grænleit í stuttum klösum í blaðöxlunum. Ólíkt brenninetlu er hún einær og hefur engar renglur.",
+    "busvaedi_md": "Slæðingur í matjurtagörðum, við byggð og í fjörum, mest við suðvesturströndina.",
+    "inngangur_md": "Smánetla er nýtt eins og brenninetla: ung blöð og toppar eru soðin í súpu og jafning eða þurrkuð í te. Suða eða þurrkun tekur broddinn úr hárunum.",
+    "varast_md": "Notið **hanska** við tínslu. Borðið netlu aðeins soðna eða þurrkaða, aldrei hráa.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "hladkolla",
+    "heiti": "Hlaðkolla",
+    "latneskt_heiti": "Matricaria discoidea",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "te",
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "onnur_heiti": "Gulbrá, Lepidotheca suaveolens",
+    "stutt_lysing": "Lítil, ilmandi jurt með grænum, keilulaga blómkollum án tungukróna. Vex á hlöðum og við hús. Skyld kamillu.",
+    "einkenni_md": "Einær, 5–30 cm, greinótt. Blöðin eru fínskipt, tví- til þrífjöðruð. Körfurnar eru gulgrænar og keilulaga, **án hvítra tungukróna**. Öll jurtin ilmar af ananas eða eplum þegar hún er marin, og blómbotninn er holur eins og á kamillu.",
+    "busvaedi_md": "Á hlöðum, við hús og bæi, í hlaðvörpum, vegköntum og á troðnu, röskuðu landi. Hún barst til landsins um 1895 og er nú algeng í og við þéttbýli.",
+    "inngangur_md": "Hlaðkolla er skyld kamillu og blómkollarnir eru notaðir í te á svipaðan hátt, við meltingaróþægindum og til að róa. Hún er mildari en kamilla. Tínið hana fjarri umferð og þar sem hundar fara ekki um.",
+    "varast_md": "Getur valdið **ofnæmi** hjá þeim sem hafa ofnæmi fyrir körfublómaætt.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "vatnamynta",
+    "heiti": "Vatnamynta",
+    "latneskt_heiti": "Mentha aquatica",
+    "aett": "Varablómaætt (Lamiaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "te",
+      "krydd",
+      "laekningar"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Villt mynta sem vex við jarðhita á örfáum stöðum. Ilmar sterkt af myntu.",
+    "einkenni_md": "Fjölær, 20–50 cm, með ferstrendan, oft rauðleitan og hærðan stöngul. Blöðin eru gagnstæð, egglaga og tennt. Blómin eru ljósfjólublá í þéttum, kúlulaga kollum efst á stönglinum. Ilmar sterkt af myntu.",
+    "busvaedi_md": "Ílendur slæðingur, aðeins á þremur stöðum við jarðhita, til dæmis á Reykhólum.",
+    "inngangur_md": "Vatnamynta er móðurtegund piparmyntu og notuð á sama hátt: blöðin í te við meltingaróþægindum og kvefi og sem krydd. Hún er svo sjaldgæf hér að betra er að rækta piparmyntu í garðinum.",
+    "varast_md": "**Sjaldgæf:** tínið hana ekki villta. Myntute getur aukið brjóstsviða.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "hoffifill",
+    "heiti": "Hóffífill",
+    "latneskt_heiti": "Tussilago farfara",
+    "aett": "Körfublómaætt (Asteraceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": null,
+    "stutt_lysing": "Gult vorblóm sem blómstrar á blaðlausum stönglum. Stóru, hóflaga blöðin koma eftir blómgun. Gamalt hóstagras.",
+    "einkenni_md": "Fjölær, 10–20 cm, með skriðulum jarðstönglum. Blómkörfurnar eru gular og koma snemma vors, í apríl og maí, á hreisturblöðóttum stönglum **áður en blöðin vaxa**. Blöðin eru stór, hóflaga eða hjartalaga, gróftennt og hvítlóhærð að neðan.",
+    "busvaedi_md": "Í frjóum, rökum jarðvegi við hús og bæi og meðfram vegum, mest á röskuðu landi. Nokkuð algengur við Reykjavík og víða á Suðurlandi, annars sjaldgæfur.",
+    "inngangur_md": "Latneska heitið *Tussilago* þýðir það sem rekur hóstann burt, og hóffífill var eitt helsta hóstagras Evrópu um aldir. Nú er vitað að hann inniheldur efni sem geta skaðað lifrina, og ekki er lengur mælt með að hann sé drukkinn eða borðaður.",
+    "varast_md": "Inniheldur **pýrrólisidín-alkalóíða** sem geta valdið lifrarskemmdum. Notið hann **ekki** í te eða mat, allra síst á meðgöngu, með barn á brjósti eða handa börnum.",
+    "frodleikur_md": "Hóffífill er með fyrstu blómum vorsins og mikilvægur fyrir býflugur og humlur snemma vors.",
+    "riki": "jurt"
+  },
+  {
+    "slug": "koldugras",
+    "heiti": "Köldugras",
+    "latneskt_heiti": "Polypodium vulgare",
+    "aett": "Köldugrasaætt (Polypodiaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Sæturót",
+    "stutt_lysing": "Lítill, sígrænn burkni sem vex í urðum og klettum. Jarðstöngullinn er sætur á bragðið.",
+    "einkenni_md": "Fjölær burkni, 6–25 cm. Blöðin eru sígræn, leðurkennd og einfjaðurskipt með heilum eða smátenntum, löngum flipum. Gróblettirnir eru kringlóttir, gulir eða appelsínugulir, í tveimur röðum neðan á blöðunum. Jarðstöngullinn liggur í yfirborðinu, þakinn brúnu hreistri, og er sætur á bragðið.",
+    "busvaedi_md": "Í urðum, hraunum, klettaskorum og klettasprungum. Algengt á láglendi frá Vesturlandi um Suðurland norður til Reyðarfjarðar, sjaldgæft norðanlands.",
+    "inngangur_md": "Nafnið bendir til þess að köldugras hafi verið notað við köldu, það er hitasótt. Jarðstöngullinn er sætur og var notaður við hósta og kvefi og sem mildt hægðalyf.",
+    "varast_md": "Jarðstöngullinn er **hægðalosandi**. Takið hann ekki inn á meðgöngu eða handa börnum. Rífið ekki burknann upp úr klettunum.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "blodarfi",
+    "heiti": "Blóðarfi",
+    "latneskt_heiti": "Polygonum aviculare",
+    "aett": "Súruætt (Polygonaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "laekningar"
+    ],
+    "tinsla_fra": 6,
+    "tinsla_til": 8,
+    "onnur_heiti": null,
+    "stutt_lysing": "Lágvaxin, jarðlæg jurt á troðnu landi og hlöðum. Gömul jurt við blæðingum og niðurgangi.",
+    "einkenni_md": "Einær, 10–35 cm, oftast jarðlæg með seiga, greinótta stöngla. Blöðin eru lítil, oddbaugótt og grágræn, með silfruðum, rifnum slíðrum við blaðfótinn. Blómin eru örsmá, hvít eða bleikleit, 1–5 saman í blaðöxlunum.",
+    "busvaedi_md": "Við hús og bæi, á hlöðum, troðningum og athafnasvæðum, og hér og þar í fjörum. Algengur á láglendi um allt land.",
+    "inngangur_md": "Oddur Hjaltalín segir blóðarfa „barkandi og styrkjandi“ og góðan „móti allslags blóðlátum og lífsýki“, það er blæðingum og niðurgangi. Dufti af rótinni var stráð í sár.",
+    "varast_md": "Tínið hann ekki þar sem hundar fara um eða við umferð.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "lodvidir",
+    "heiti": "Loðvíðir",
+    "latneskt_heiti": "Salix lanata",
+    "aett": "Víðiætt (Salicaceae)",
+    "hopur": "tre",
+    "nytjar": [
+      "laekningar",
+      "annad"
+    ],
+    "tinsla_fra": 5,
+    "tinsla_til": 6,
+    "onnur_heiti": null,
+    "stutt_lysing": "Grár, loðinn víðirunni, algengur um allt land. Börkur víðis var notaður við verkjum og hita.",
+    "einkenni_md": "Lágvaxinn runni, 0,5–1,2 m. Greinarnar eru gildar og loðnar fyrst. Blöðin eru breið, egglaga eða nær kringlótt, heilrend og **gráloðin** á báðum borðum. Reklarnir eru gildir og gulir og springa út um leið og blöðin.",
+    "busvaedi_md": "Í lyngmóum, runnlendi, hlíðum og á árbökkum, oft í sendinni jörð. Algengur um allt land.",
+    "inngangur_md": "Börkur víðitegunda inniheldur salisín, sem líkaminn breytir í efni skylt aspiríni. Hann var notaður við verkjum, gigt og hita. Loðvíðir er auk þess góður skjólrunni og er mikið notaður í landgræðslu.",
+    "varast_md": "Notið ekki víðibörk ef þið **þolið ekki aspirín**, eruð á blóðþynnandi lyfjum, á meðgöngu eða handa börnum.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "krossmadra",
+    "heiti": "Krossmaðra",
+    "latneskt_heiti": "Galium boreale",
+    "aett": "Möðruætt (Rubiaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 8,
+    "tinsla_til": 9,
+    "onnur_heiti": null,
+    "stutt_lysing": "Upprétt maðra með blöð í fjögurra blaða krönsum og hvít blóm. Rótin var notuð til að lita rautt.",
+    "einkenni_md": "Fjölær, 8–30 cm, með uppréttan, ferstrendan stöngul. Blöðin eru fjögur saman í krönsum, mjó, þrítauguð. Blómin eru hvít, smá, í þéttum skúfum efst á stönglinum. Rótin er rauðleit.",
+    "busvaedi_md": "Í mólendi, skógarbotni, móum og grónum brekkum. Algeng á sunnan- og vestanverðu landinu, sjaldséðari annars staðar.",
+    "inngangur_md": "Rætur maðra innihalda rauð litarefni, skyld þeim sem eru í krapprót. Rætur krossmöðru voru grafnar upp til að lita band rautt eða rauðbrúnt. Gulmaðra gefur líka rauðan lit úr rótinni.",
+    "varast_md": "Grafið aðeins upp rætur þar sem mikið er af henni og fyllið í holuna.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "litunarjafni",
+    "heiti": "Litunarjafni",
+    "latneskt_heiti": "Diphasiastrum alpinum",
+    "aett": "Jafnaætt (Lycopodiaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "litun"
+    ],
+    "tinsla_fra": 7,
+    "tinsla_til": 9,
+    "onnur_heiti": "Jafni, Lycopodium alpinum",
+    "stutt_lysing": "Lágvaxinn jafni með þéttblöðóttar, gráleitar greinar. Var notaður við litun.",
+    "einkenni_md": "Sígrænn gróplanta, 8–15 cm, með skriðula stöngla og uppréttar, kvíslgreindar greinar. Blöðin eru örsmá, hreisturkennd og þrýst að greinunum, gráblágræn. Gróaxin sitja stök efst á greinunum síðsumars.",
+    "busvaedi_md": "Í grýttum jarðvegi innan um lyng og hrís, í bollum og snjódældum. Algengur eða allvíða á norðanverðu landinu, sjaldgæfur sunnanlands.",
+    "inngangur_md": "Jafnar safna í sig áli úr jarðveginum og voru því notaðir við litun, til að festa litinn í bandinu (sem festiefni). Í *Um íslenzkar drykkurtir* (1860) er jafni líka nefndur í seyði, en jafnar eru eitraðir og ekki ætti að drekka þá.",
+    "varast_md": "Jafnar innihalda **eitruð alkalóíð**. Notið þá aðeins við litun, ekki í te eða mat.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "bronugros",
+    "heiti": "Brönugrös",
+    "latneskt_heiti": "Dactylorhiza maculata",
+    "aett": "Brönugrasaætt (Orchidaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Friggjargras",
+    "stutt_lysing": "Villt brönugras með ljósbleikum, dröfnóttum blómum og blettóttum blöðum. Hafa verið notuð í ástagaldur.",
+    "einkenni_md": "Fjölær, 10–30 cm, með tvo fingraða rótarhnúða. Blöðin eru lensulaga og oft með dökkum blettum. Blómin eru ljósbleik eða hvít með fjólubláum dröfnum og strikum, í þéttu axi.",
+    "busvaedi_md": "Í graslendi, lyngbrekkum og kjarrlendi. Allvíða um landið, einkum norðanlands og í útsveitum, en vantar sums staðar alveg.",
+    "inngangur_md": "Rótarhnúðarnir líkjast tveimur höndum, annar ljós og annar dökkur, og samkvæmt þjóðtrúnni átti að vekja ást með þeim eða kæla hana. Oddur Hjaltalín segir rótina mýkjandi og nærandi og góða við niðurgangi, eins og salep sem var gert úr brönugrösum erlendis.",
+    "varast_md": "Grafið **ekki** upp brönugrös. Þau vaxa hægt og plantan deyr þegar hnúðarnir eru teknir.",
+    "frodleikur_md": null,
+    "riki": "jurt"
+  },
+  {
+    "slug": "tungljurt",
+    "heiti": "Tungljurt",
+    "latneskt_heiti": "Botrychium lunaria",
+    "aett": "Naðurtunguætt (Ophioglossaceae)",
+    "hopur": "jurt",
+    "nytjar": [
+      "annad"
+    ],
+    "tinsla_fra": null,
+    "tinsla_til": null,
+    "onnur_heiti": "Lásagras",
+    "stutt_lysing": "Lítill burkni með hálfmánalaga smáblöð og gróax. Samkvæmt þjóðtrú opnaði hún lása.",
+    "einkenni_md": "Fjölær, 5–15 cm. Upp af rótinni vex eitt blað sem skiptist í tvennt: gróðurblað með 3–7 pörum af hálfmána- eða viftulaga smáblöðum, og stilkað, greinótt gróax sem ber gulbrún gróhýði.",
+    "busvaedi_md": "Í þurrum grasbollum, grónum brekkum, hlíðum og móabörðum. Algeng um allt land.",
+    "inngangur_md": "Tungljurt var kölluð lásagras, því samkvæmt þjóðtrúnni opnaði hún lása, slitnuðu skeifur undan hestum sem stigu á hana og hún losaði járn. Hún átti að vera öflugust ef hún var tekin á Jónsmessunótt.",
+    "varast_md": null,
+    "frodleikur_md": null,
+    "riki": "jurt"
+  }
+]

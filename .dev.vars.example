@@ -1,0 +1,2 @@
+# Staðbundin þróun. Án ACCESS_AUD er innskráningu sleppt (aðeins þegar ENVIRONMENT=dev).
+ENVIRONMENT=dev

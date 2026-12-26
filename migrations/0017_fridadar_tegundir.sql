@@ -1,0 +1,4 @@
+-- Rauðberjalyng og súrsmæra eru friðaðar (auglýsing nr. 1385/2021): varúðartextinn segir það,
+-- og þær eru teknar úr tínsludagatalinu því ekki má tína þær villtar.
+UPDATE tegundir SET varast_md = '**Rauðberjalyng er friðað** samkvæmt auglýsingu nr. 1385/2021 og það má ekki tína villt, hvorki lyng né ber. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur).', tinsla_fra = NULL, tinsla_til = NULL, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE slug = 'raudberjalyng';
+UPDATE tegundir SET varast_md = '**Súrsmæra er friðuð** samkvæmt auglýsingu nr. 1385/2021 og hana má ekki tína villta. Sjá [Friðaðar plöntur á Íslandi](/fridadar-plontur). Hún inniheldur líka **oxalsýru**, eins og súrur og rabarbari.', tinsla_fra = NULL, tinsla_til = NULL, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE slug = 'sursmaera';

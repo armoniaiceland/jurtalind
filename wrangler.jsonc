@@ -1,0 +1,45 @@
+{
+  // Jurtalind: einn Worker (Hono). Sjá SPEC.md, kafla 2 og 9.
+  // Í loftinu á jurtalind.is (aðgangur Armonia). Þróun fer fram staðbundið (`npm run dev`).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jurtalind",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jurtalind-db",
+      "database_id": "23d2bbf8-1538-4651-bf10-c8a567e27ead",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "jurtalind-media"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production",
+    // Cloudflare Access (SPEC.md, kafli 3). Forritið „Jurtalind ritstjórn“ í Zero Trust.
+    "ACCESS_TEAM_DOMAIN": "proud-dawn-c72b.cloudflareaccess.com",
+    "ACCESS_AUD": "77cec0f00b524b62b460e2d6a7293d7aaab501ffa89b3b63acb4acbaa72539a9",
+    "ACCESS_NETFONG": "stefan@tolvuadstod.is,vetrarkvold@gmail.com,armoniaiceland@gmail.com",
+    // Tilkynningar um tímabókanir og efni frá lesendum (SPEC.md 6h, 6i). Virkar aðeins með `send_email`-tengingunni hér að neðan.
+    "POSTUR_FRA": "bokanir@jurtalind.is",
+    "TILKYNNING_NETFONG": "vetrarkvold@gmail.com,armoniaiceland@gmail.com"
+  },
+  // Tenging fyrir tölvupóst (SPEC.md 6i): Email Routing á jurtalind.is, aðeins á staðfest netföng.
+  "send_email": [
+    { "name": "POSTUR", "allowed_destination_addresses": ["vetrarkvold@gmail.com", "armoniaiceland@gmail.com"] }
+  ],
+  // Staðbundið endurskrifar wrangler dev slóðina á lénið; https hér svo http→https-reglan (src/index.ts) vísi ekki í hring.
+  "dev": { "upstream_protocol": "https" },
+  "routes": [
+    { "pattern": "jurtalind.is", "custom_domain": true },
+    { "pattern": "www.jurtalind.is", "custom_domain": true }
+  ],
+  // Vikulegt afrit af D1 í R2: sunnudaga kl. 03:17 (UTC). Sjá src/lib/afrit.ts.
+  "triggers": { "crons": ["17 3 * * SUN"] },
+  "observability": { "enabled": true }
+}
