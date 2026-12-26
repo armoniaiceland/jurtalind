@@ -850,7 +850,7 @@ jurtalind/
 8. ~~Grasavís: drátturinn, spilasíðan, CSS-snúningurinn, hnappur á forsíðu~~ (gert 7. desember 2026, sjá 6a)
 9. Hljóð: upptaka/upphleðsla, spilari á tegundarsíðu, í dagbók og á spilum, valfrjáls Whisper-texti
 10. ~~Vikulegt afrit í R2~~ (gert 8. desember 2026, sjá kafla 8)
-11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, Cloudflare Access fyrir `/admin*` og `/api*`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`.
+11. ~~Setja í loftið~~ (gert 7. desember 2026): D1 `jurtalind-db` og R2 `jurtalind-media` í WEUR, Cloudflare Access fyrir `/admin*` og `/api*`, jurtalind.is og www. Útgáfa: `npm run deploy` (sendir `public/` í R2 og keyrir `wrangler deploy`). Nýir flutningar: `wrangler d1 migrations apply jurtalind-db --remote`. **Sjálfvirk útgáfa (26. desember 2026):** Workers Builds í Cloudflare er tengt GitHub-safninu og deployar greinina `main`. Deploy-skipunin þar er `npm run deploy:ci`, sem keyrir fyrst nýja flutninga á D1, sendir svo `public/` í R2 og keyrir loks `wrangler deploy`. Build-tókinn þarf því réttindi á Workers, D1 og R2. Builds fyrir aðrar greinar eru óvirkar, því forskoðunarútgáfur myndu nota sama gagnagrunn og vefurinn. Breytingar fara í `main` með pull request.
 12. Guðný setur inn fyrstu þrjár jurtirnar, fyrstu færsluna („Manstu lyktina af blóðbergi?“) og fyrstu tíu spilin
 
 **Áfangi 2: skráin og leiðsögn**
